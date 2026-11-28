@@ -139,7 +139,7 @@
     if (!me.sound){ timerOnly(); return; }
     var base = me.film.audio === undefined ? '../../../assets/audio/films/' : me.film.audio;
     if (base){
-      var a = new Audio(base + me.id + '-' + (i + 1) + (hasKey(sc) && curLang() !== 'ru' ? '-' + curLang() : '') + '.mp3'); me.audio = a; var fell = false;
+      var a = new Audio(base + me.id + '-' + (i + 1) + (hasKey(sc) && curLang() !== 'ru' ? '-' + curLang() : '') + '.mp3' + (me.film.v ? '?v=' + me.film.v : '')); me.audio = a; var fell = false;
       var fb = function(){ if (fell || me._tok !== token) return; fell = true; me.audio = null; tts(); };
       a.onerror = fb; a.onended = done;
       var p; try { p = a.play(); } catch(e){ fb(); return; }
