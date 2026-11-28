@@ -4,7 +4,7 @@
 "use strict";
 function $(id){return document.getElementById(id)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
-function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^а-я]/g,'')}
+function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^а-я0-9]/g,'')}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function fb(){return el('div','fb')}
 function show(f,ok,t){f.className='fb show '+(ok?'ok':'no');f.innerHTML=t}
@@ -50,10 +50,10 @@ function run(P){
     var Wz=P.wizard,c=el('div','card');
     c.innerHTML='<h2>'+Wz.title+'</h2><div class="rule">'+Wz.rule+'</div><p>'+Wz.lead+'</p>';
     var holder=el('div'),i=0,part=0,tried=false;c.appendChild(holder);$('stage').appendChild(c);
-    function nextWord(){if(i>=Wz.items.length){mark('wizard');holder.innerHTML='<div class="fb show ok">Отлично! Ты справился со всеми словами.</div><p></p>';holder.lastChild.appendChild(nextBtn('wizard'));return}part=0;tried=false;draw()}
+    function nextWord(){if(i>=Wz.items.length){mark('wizard');holder.innerHTML='<div class="fb show ok">Отлично! Ты справился со всеми заданиями.</div><p></p>';holder.lastChild.appendChild(nextBtn('wizard'));return}part=0;tried=false;draw()}
     function draw(){
       var W=Wz.items[i],st=Wz.steps[part],OP=function(k){return (W.opts&&W.opts[k])||Wz.steps[k].opts},TT=function(k){return (W.titles&&W.titles[k])||Wz.steps[k].title};holder.innerHTML='';
-      holder.appendChild(el('div','q','Слово №'+(i+1)+' из '+Wz.items.length+': «'+W.w+'»'));
+      holder.appendChild(el('div','q',(Wz.noun||'Слово')+' №'+(i+1)+' из '+Wz.items.length+': «'+W.w+'»'));
       var done=el('div');holder.appendChild(done);
       for(var p=0;p<part;p++){var lab=OP(p).filter(function(o){return o[0]===W.a[p]})[0][1];done.appendChild(el('div','small','✔ '+TT(p)+' '+lab))}
       holder.appendChild(el('h3','',TT(part)));
@@ -69,7 +69,7 @@ function run(P){
 
   function stepSort(){
     var Sx=P.sort,c=el('div','card');
-    c.innerHTML='<h2>'+Sx.title+'</h2><p>Нажми на слово, потом на колонку, куда оно относится.</p>';
+    c.innerHTML='<h2>'+Sx.title+'</h2><p>Нажми на карточку, потом на колонку, куда она относится.</p>';
     var pool=el('div','pool'),cols=el('div','sorts'),f=fb(),sel=null,left=Sx.items.length,mistakes=0;
     var colById={};Sx.cols.forEach(function(k){colById[k.id]=k});
     shuffle(Sx.items).forEach(function(s){var ch=el('span','chip',s[0]);ch.onclick=function(){if(sel)sel.classList.remove('sel');sel=ch;ch.classList.add('sel');ch._d=s};pool.appendChild(ch)});
@@ -77,7 +77,7 @@ function run(P){
       if(!sel)return;var s=sel._d,ok=s[1]===k.id;
       if(!sel._t){sel._t=1;note(Sx.skill,ok)}
       if(ok){sel.classList.remove('sel');sel.classList.add('good');sel.onclick=null;col.appendChild(sel);sel=null;left--;show(f,true,'Верно!');
-        if(!left){mark('sort');show(f,true,'Все слова на местах'+(mistakes?'. Ошибок: '+mistakes:' без ошибок')+'! 🎉');nb.disabled=false}}
+        if(!left){mark('sort');show(f,true,'Всё на своих местах'+(mistakes?'. Ошибок: '+mistakes:' без ошибок')+'! 🎉');nb.disabled=false}}
       else{mistakes++;show(f,false,'«'+s[0]+'» — не в эту колонку. Подумай: '+colById[s[1]].why+'.')}};cols.appendChild(col)});
     c.appendChild(pool);c.appendChild(cols);c.appendChild(f);c.appendChild(hintBlock(Sx.hint1,Sx.hint2));
     var nb=nextBtn('sort',true);nb.style.marginTop='12px';c.appendChild(nb);$('stage').appendChild(c);
