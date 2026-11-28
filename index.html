@@ -171,6 +171,7 @@ html[dir=rtl] .subjects .direction-btn::after{content:"‹";}
     <div class="copy">
       <h1 data-i18n="hero_title"></h1>
       <p class="sub" data-i18n="landing_lead"></p>
+      <button type="button" class="welcome-btn" id="welcomeBtn"><span class="wb-play">▶</span><img src="assets/video/barsik-welcome.jpg" alt="" width="44" height="44" loading="lazy"><span data-i18n="welcome_btn">Приветствие Барсика</span></button>
       <div data-quick></div>
     </div>
 
@@ -851,6 +852,23 @@ html[dir=rtl] .subjects .direction-btn::after{content:"‹";}
   requestAnimationFrame(frame);
   window.__home = {S:S, poke:poke, setMode:setMode, state:function(){ return {mode:mode, gz:gz.name}; }};
 })();
+</script>
+<style>
+.welcome-btn{display:inline-flex;align-items:center;gap:10px;margin:12px 0 4px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#fff;color:#24324A;font:700 16px 'Nunito',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(59,108,246,.25);position:relative}
+.welcome-btn img{border-radius:50%;object-fit:cover}.welcome-btn .wb-play{position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:rgba(36,50,74,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.welcome-btn:hover{transform:translateY(-1px)}
+#welcomeBox{position:fixed;inset:0;background:rgba(15,25,50,.8);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+#welcomeBox.on{display:flex}#welcomeBox .in{position:relative;width:min(92vw,520px)}
+#welcomeBox video{width:100%;border-radius:20px;background:#000;display:block}
+#welcomeBox .x{position:absolute;right:-6px;top:-14px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 8px #0005}
+</style>
+<div id="welcomeBox" role="dialog" aria-modal="true"><div class="in"><button class="x" id="welcomeX" aria-label="Закрыть">×</button><video id="welcomeVid" playsinline controls preload="none" poster="assets/video/barsik-welcome.jpg"><source src="assets/video/barsik-welcome.mp4" type="video/mp4"></video></div></div>
+<script>
+(function(){var b=document.getElementById('welcomeBtn'),bx=document.getElementById('welcomeBox'),v=document.getElementById('welcomeVid');
+function close(){bx.classList.remove('on');v.pause()}
+b.onclick=function(){bx.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})};
+document.getElementById('welcomeX').onclick=close;bx.onclick=function(e){if(e.target===bx)close()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>
 </html>
