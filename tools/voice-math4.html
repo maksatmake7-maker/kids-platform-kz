@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Озвучка математики 4 кл. — ElevenLabs</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;background:#F4F7FF;color:#24324A;margin:0;padding:16px;max-width:900px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #3b6cf622}
+label{display:block;font-weight:600;margin:8px 0 3px}input,select{width:100%;padding:9px;border:1px solid #c9d3ee;border-radius:8px;font-size:15px;box-sizing:border-box}
+button{background:#3B6CF6;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer;margin:3px 4px 3px 0}
+button.g{background:#1F9D63}button.o{background:#F2A516;color:#24324A}button:disabled{opacity:.5}
+.row{border-top:1px solid #e3e9fa;padding:10px 0}.row:first-child{border:0}.nm{font-weight:700;color:#3B6CF6}.tx{margin:4px 0}
+.st{font-size:13px;color:#667}.ok{color:#1F9D63}.er{color:#d33}.grp{margin-top:14px;font-weight:700;font-size:17px}
+</style></head><body>
+<h1>Озвучка уроков — математика 4 класс</h1>
+<div class="st">Все фразы по отдельности. Нажмите «Озвучить всё» — ElevenLabs создаст каждый файл, потом «Скачать всё одним архивом».</div>
+<div class="card">
+<label>Ключ ElevenLabs (API key) — хранится только в вашем браузере</label>
+<input id="key" type="password" placeholder="sk_...">
+<label>Голос</label>
+<select id="voice"><option value="">— нажмите «Загрузить мои голоса» —</option></select>
+<button class="o" onclick="loadVoices()">Загрузить мои голоса</button>
+<label>Модель (по умолчанию Eleven v4 — как в 1 классе)</label>
+<input id="model" list="ml" value="eleven_v4"><datalist id="ml"><option value="eleven_v4"><option value="eleven_v3"><option value="eleven_multilingual_v2"></datalist>
+<label>Скорость речи: <span id="spv">1.0</span> (меньше — спокойнее)</label>
+<input id="spd" type="range" min="0.7" max="1.2" step="0.05" value="1.0" oninput="spv.textContent=this.value">
+<div style="margin-top:10px"><button class="g" id="all" onclick="runAll()">▶ Озвучить всё</button><button id="zip" onclick="zipAll()">⬇ Скачать всё архивом</button><span id="sum" class="st"></span></div>
+</div>
+<div id="list" class="card"></div>
+<script>
+var CLIPS=[{"id":"math4-divis","n":1,"file":"math4-divis-1.mp3","text":"Как узнать, делится ли число на 10, на 5 или на 2, не выполняя деления? Смотри на последнюю цифру числа."},{"id":"math4-divis","n":2,"file":"math4-divis-2.mp3","text":"Делимость на десять. На десять делятся числа, которые оканчиваются на ноль. Например, тридцать четыре тысячи пятьсот шестьдесят равно три тысячи четыреста пятьдесят шесть умножить на десять."},{"id":"math4-divis","n":3,"file":"math4-divis-3.mp3","text":"Делимость на пять. На пять делятся числа, которые оканчиваются на ноль или на пять. Например, шестьдесят пять тысяч пятьсот сорок и сорок две тысячи двести семьдесят пять."},{"id":"math4-divis","n":4,"file":"math4-divis-4.mp3","text":"Делимость на два. На два делятся числа, которые оканчиваются на ноль, два, четыре, шесть или восемь. Такие числа называют чётными. Числа, которые оканчиваются на один, три, пять, семь или девять, нечётные."},{"id":"math4-divis","n":5,"file":"math4-divis-5.mp3","text":"Запомни. Если число делится на десять, оно делится и на два, и на пять. Если число оканчивается на пять, оно делится на пять, но не делится на два. Если на четыре, то делится на два, но не делится на пять."},{"id":"math4-divis","n":6,"file":"math4-divis-6.mp3","text":"Теперь практика! Смотри на последнюю цифру и определяй, на какие числа делится число."}];
+// ударения, чтобы диктор читал правильно
+var L='(^|[^а-яёА-ЯЁ])',R='(?![а-яёА-ЯЁ])';
+var STRESS=[[new RegExp(L+'(П|п)адеж(а|у|е|ом|ей|ам|ах|ами)?'+R,'g'),function(m,a,b,e){return a+b+'аде\u0301ж'+(e||'')}],[new RegExp(L+'(С|с)логов'+R,'g'),function(m,a,b){return a+b+'ло\u0301гов'}]];
+function fix(t){STRESS.forEach(function(p){t=t.replace(p[0],p[1])});return t}
+var $=function(i){return document.getElementById(i)};var BL={};
+['key','voice','model'].forEach(function(k){var v=localStorage.getItem('m4_'+k);if(v&&k=='key')$(k).value=v});
+$('key').onchange=function(){localStorage.setItem('m4_key',$('key').value.trim())};
+async function loadVoices(){
+  var k=$('key').value.trim();if(!k){alert('Вставьте ключ');return}
+  localStorage.setItem('m4_key',k);
+  var r=await fetch('https://api.elevenlabs.io/v1/voices',{headers:{'xi-api-key':k}});
+  if(!r.ok){alert('Ошибка '+r.status+' — проверьте ключ');return}
+  var j=await r.json();var s=$('voice');s.innerHTML='';
+  j.voices.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id;o.textContent=v.name+(v.category?' ('+v.category+')':'');s.appendChild(o)});
+  var sv=localStorage.getItem('m4_voice');if(sv)s.value=sv;
+}
+$('voice').onchange=function(){localStorage.setItem('m4_voice',$('voice').value)};
+var list=$('list'),last='';
+CLIPS.forEach(function(c,i){
+  if(c.id!==last){last=c.id;var g=document.createElement('div');g.className='grp';g.textContent=c.id;list.appendChild(g)}
+  var d=document.createElement('div');d.className='row';
+  d.innerHTML='<div class="nm">'+c.file+'</div><div class="tx"></div><div class="st" id="s'+i+'">ждёт</div><div><button onclick="gen('+i+')">Озвучить</button><button class="o" onclick="play('+i+')">▶ Слушать</button><button class="g" onclick="dl('+i+')">⬇ Скачать</button></div>';
+  d.querySelector('.tx').textContent=c.text;list.appendChild(d);
+});
+async function gen(i){
+  var k=$('key').value.trim(),v=$('voice').value;if(!k||!v){alert('Нужны ключ и голос');return false}
+  var s=$('s'+i);s.className='st';s.textContent='создаю…';
+  try{var r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+v+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':k,'Content-Type':'application/json'},
+    body:JSON.stringify({text:fix(CLIPS[i].text),model_id:$('model').value,voice_settings:{stability:.5,similarity_boost:.8,speed:parseFloat($('spd').value)}})});
+    if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));
+    BL[i]=await r.blob();s.className='st ok';s.textContent='готово ✓';return true}
+  catch(e){s.className='st er';s.textContent='ошибка: '+e.message;return false}
+}
+async function runAll(){var b=$('all');b.disabled=true;
+  for(var i=0;i<CLIPS.length;i++){if(!BL[i]){var ok=await gen(i);if(!ok)break}$('sum').textContent=' готово '+Object.keys(BL).length+' из '+CLIPS.length}
+  b.disabled=false}
+function play(i){if(!BL[i]){alert('Сначала «Озвучить»');return}new Audio(URL.createObjectURL(BL[i])).play()}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function dl(i){if(!BL[i]){alert('Сначала «Озвучить»');return}save(BL[i],CLIPS[i].file)}
+// простой ZIP без сжатия
+var CT=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=-1;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+async function zipAll(){
+  var ids=Object.keys(BL);if(!ids.length){alert('Пока нечего скачивать');return}
+  var parts=[],cen=[],off=0,enc=new TextEncoder();
+  for(var q=0;q<ids.length;q++){var i=ids[q],u=new Uint8Array(await BL[i].arrayBuffer()),nm=enc.encode(CLIPS[i].file),cr=crc(u);
+    var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cr,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,u);
+    var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,cr,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);off+=30+nm.length+u.length}
+  var cs=0;cen.forEach(function(x){cs+=x.byteLength});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,ids.length,true);e.setUint16(10,ids.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  save(new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'}),'math4-voice.zip')}
+</script></body></html>
