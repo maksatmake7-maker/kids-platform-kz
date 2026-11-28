@@ -18,8 +18,10 @@ button.g{background:#1F9D63}button.o{background:#F2A516;color:#24324A}button:dis
 <label>Голос</label>
 <select id="voice"><option value="">— нажмите «Загрузить мои голоса» —</option></select>
 <button class="o" onclick="loadVoices()">Загрузить мои голоса</button>
-<label>Модель</label>
-<select id="model"><option value="eleven_multilingual_v2">eleven_multilingual_v2 (русский)</option><option value="eleven_v3">eleven_v3</option><option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option></select>
+<label>Модель (по умолчанию Eleven v4 — как в 1 классе)</label>
+<input id="model" list="ml" value="eleven_v4"><datalist id="ml"><option value="eleven_v4"><option value="eleven_v3"><option value="eleven_multilingual_v2"></datalist>
+<label>Скорость речи: <span id="spv">1.0</span> (меньше — спокойнее)</label>
+<input id="spd" type="range" min="0.7" max="1.2" step="0.05" value="1.0" oninput="spv.textContent=this.value">
 <div style="margin-top:10px"><button class="g" id="all" onclick="runAll()">▶ Озвучить всё</button><button id="zip" onclick="zipAll()">⬇ Скачать всё архивом</button><span id="sum" class="st"></span></div>
 </div>
 <div id="list" class="card"></div>
@@ -53,7 +55,7 @@ async function gen(i){
   var k=$('key').value.trim(),v=$('voice').value;if(!k||!v){alert('Нужны ключ и голос');return false}
   var s=$('s'+i);s.className='st';s.textContent='создаю…';
   try{var r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+v+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':k,'Content-Type':'application/json'},
-    body:JSON.stringify({text:fix(CLIPS[i].text),model_id:$('model').value,voice_settings:{stability:.5,similarity_boost:.8}})});
+    body:JSON.stringify({text:fix(CLIPS[i].text),model_id:$('model').value,voice_settings:{stability:.5,similarity_boost:.8,speed:parseFloat($('spd').value)}})});
     if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));
     BL[i]=await r.blob();s.className='st ok';s.textContent='готово ✓';return true}
   catch(e){s.className='st er';s.textContent='ошибка: '+e.message;return false}
