@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Озвучка русского 4 кл. (казахские школы) — ElevenLabs</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;background:#F4F7FF;color:#24324A;margin:0;padding:16px;max-width:900px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #3b6cf622}
+label{display:block;font-weight:600;margin:8px 0 3px}input,select{width:100%;padding:9px;border:1px solid #c9d3ee;border-radius:8px;font-size:15px;box-sizing:border-box}
+button{background:#3B6CF6;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer;margin:3px 4px 3px 0}
+button.g{background:#1F9D63}button.o{background:#F2A516;color:#24324A}button:disabled{opacity:.5}
+.row{border-top:1px solid #e3e9fa;padding:10px 0}.row:first-child{border:0}.nm{font-weight:700;color:#3B6CF6}.tx{margin:4px 0}
+.st{font-size:13px;color:#667}.ok{color:#1F9D63}.er{color:#d33}.grp{margin-top:14px;font-weight:700;font-size:17px}
+</style></head><body>
+<h1>Озвучка уроков — русский язык 4 класс</h1>
+<div class="st">Все фразы по отдельности. Нажмите «Озвучить всё» — ElevenLabs создаст каждый файл, потом «Скачать всё одним архивом».</div>
+<div class="card">
+<label>Ключ ElevenLabs (API key) — хранится только в вашем браузере</label>
+<input id="key" type="password" placeholder="sk_...">
+<label>Голос</label>
+<select id="voice"><option value="">— нажмите «Загрузить мои голоса» —</option></select>
+<button class="o" onclick="loadVoices()">Загрузить мои голоса</button>
+<label>Модель (по умолчанию Eleven v4 — как в 1 классе)</label>
+<input id="model" list="ml" value="eleven_v4"><datalist id="ml"><option value="eleven_v4"><option value="eleven_v3"><option value="eleven_multilingual_v2"></datalist>
+<label>Скорость речи: <span id="spv">1.0</span> (меньше — спокойнее)</label>
+<input id="spd" type="range" min="0.7" max="1.2" step="0.05" value="1.0" oninput="spv.textContent=this.value">
+<div style="margin-top:10px"><button class="g" id="all" onclick="runAll()">▶ Озвучить всё</button><button id="zip" onclick="zipAll()">⬇ Скачать всё архивом</button><span id="sum" class="st"></span></div>
+</div>
+<div id="list" class="card"></div>
+<script>
+var CLIPS=[{"id": "rus4k-k1noun", "n": 1, "file": "rus4k-k1noun-1.mp3", "text": "Имя существительное называет предмет и отвечает на вопросы кто? или что? Слова с вопросом кто? называют людей и животных. Это одушевлённые существительные: поэт, космонавт, лошадь, птица."}, {"id": "rus4k-k1noun", "n": 2, "file": "rus4k-k1noun-2.mp3", "text": "Слова с вопросом что? называют предметы, явления и места. Это неодушевлённые существительные: земля, песня, город, степь, небо."}, {"id": "rus4k-k1noun", "n": 3, "file": "rus4k-k1noun-3.mp3", "text": "Существительные изменяются по числам. Одно: степь, река, поле. Много: степи, реки, поля. У слов в единственном числе и во множественном числе разные окончания. Теперь практика!"}, {"id": "rus4k-k1pred", "n": 1, "file": "rus4k-k1pred-1.mp3", "text": "Предложение — это одно или несколько слов, которые выражают законченную мысль. Слова в предложении связаны по смыслу. Например: Казахстан — наш дом."}, {"id": "rus4k-k1pred", "n": 2, "file": "rus4k-k1pred-2.mp3", "text": "Словосочетание — это два или несколько слов, связанных по смыслу. В словосочетании одно слово главное, а другое зависимое. Например, родная земля. Земля — главное слово, родная — зависимое."}, {"id": "rus4k-k1pred", "n": 3, "file": "rus4k-k1pred-3.mp3", "text": "Чтобы найти зависимое слово, задай вопрос от главного слова: земля какая? родная. Любить кого? Родину. Теперь практика!"}, {"id": "rus4k-k1pron", "n": 1, "file": "rus4k-k1pron-1.mp3", "text": "Местоимения — это слова, которые указывают на предмет, на признак или на количество, но не называют их. Вместо имени мы говорим: я, ты, он, она, мы, вы, они."}, {"id": "rus4k-k1pron", "n": 2, "file": "rus4k-k1pron-2.mp3", "text": "Местоимения мой, твой, наш, ваш, свой показывают, кому принадлежит предмет. Мой дом, твой класс, наш город, ваша школа. Они отвечают на вопрос чей?"}, {"id": "rus4k-k1pron", "n": 3, "file": "rus4k-k1pron-3.mp3", "text": "Мы говорим: Мы гордимся нашим флагом. Я люблю свою Родину. Они живут в нашей стране. Теперь практика!"}, {"id": "rus4k-k1rod", "n": 1, "file": "rus4k-k1rod-1.mp3", "text": "Сегодня мы учимся читать слова о Родине с правильным ударением. В русском слове столько слогов, сколько гласных звуков. Один из слогов всегда ударный."}, {"id": "rus4k-k1rod", "n": 2, "file": "rus4k-k1rod-2.mp3", "text": "Ударный слог мы произносим громче и дольше. Слово Родина — ударение на первый слог. Слово Казахстан — на последний. Слово символ — на первый. Слово государство — на третий."}, {"id": "rus4k-k1rod", "n": 3, "file": "rus4k-k1rod-3.mp3", "text": "Запомни три важных слова: дорожить, ценить, беречь. В каждом из них ударение падает на последний слог. Дорожить, ценить, беречь свою Родину. Теперь практика!"}, {"id": "rus4k-k1symb", "n": 1, "file": "rus4k-k1symb-1.mp3", "text": "У каждого государства есть свои символы. Символы — это рисунки и знаки, которые заменяют слова. Государственные символы Казахстана — герб, флаг и гимн. Каждый гражданин обязан их знать и уважать."}, {"id": "rus4k-k1symb", "n": 2, "file": "rus4k-k1symb-2.mp3", "text": "Флаг Казахстана голубого цвета. Голубой цвет — это небо, мир и единство. На флаге золотое солнце и степной орёл. Солнце означает жизнь, а орёл — свободу и независимость."}, {"id": "rus4k-k1symb", "n": 3, "file": "rus4k-k1symb-3.mp3", "text": "На гербе изображён шанырак — верхняя часть юрты. Шанырак — символ дома и единства народа. Гимн — торжественная песня страны. Его исполняют стоя. Теперь практика!"}, {"id": "rus4k-k1vid", "n": 1, "file": "rus4k-k1vid-1.mp3", "text": "Предложения бывают повествовательные, вопросительные и восклицательные. Повествовательное предложение что-то сообщает. В конце ставим точку."}, {"id": "rus4k-k1vid", "n": 2, "file": "rus4k-k1vid-2.mp3", "text": "Вопросительное предложение задаёт вопрос. В конце ставим вопросительный знак. Например: Где ты отдыхал летом?"}, {"id": "rus4k-k1vid", "n": 3, "file": "rus4k-k1vid-3.mp3", "text": "Восклицательное предложение выражает сильное чувство: радость, гордость, удивление. В конце ставим восклицательный знак. Например: Как красива наша страна! Теперь практика!"}];
+// ударения, чтобы диктор читал правильно
+var L='(^|[^а-яёА-ЯЁ])',R='(?![а-яёА-ЯЁ])';
+var STRESS=[[new RegExp(L+'(П|п)адеж(а|у|е|ом|ей|ам|ах|ами)?'+R,'g'),function(m,a,b,e){return a+b+'аде\u0301ж'+(e||'')}],[new RegExp(L+'(С|с)логов'+R,'g'),function(m,a,b){return a+b+'ло\u0301гов'}]];
+function fix(t){STRESS.forEach(function(p){t=t.replace(p[0],p[1])});return t}
+var $=function(i){return document.getElementById(i)};var BL={};
+['key','voice','model'].forEach(function(k){var v=localStorage.getItem('v4kz_'+k);if(v&&k=='key')$(k).value=v});
+$('key').onchange=function(){localStorage.setItem('v4kz_key',$('key').value.trim())};
+async function loadVoices(){
+  var k=$('key').value.trim();if(!k){alert('Вставьте ключ');return}
+  localStorage.setItem('v4kz_key',k);
+  var r=await fetch('https://api.elevenlabs.io/v1/voices',{headers:{'xi-api-key':k}});
+  if(!r.ok){alert('Ошибка '+r.status+' — проверьте ключ');return}
+  var j=await r.json();var s=$('voice');s.innerHTML='';
+  j.voices.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id;o.textContent=v.name+(v.category?' ('+v.category+')':'');s.appendChild(o)});
+  var sv=localStorage.getItem('v4kz_voice');if(sv)s.value=sv;
+}
+$('voice').onchange=function(){localStorage.setItem('v4kz_voice',$('voice').value)};
+var list=$('list'),last='';
+CLIPS.forEach(function(c,i){
+  if(c.id!==last){last=c.id;var g=document.createElement('div');g.className='grp';g.textContent=c.id;list.appendChild(g)}
+  var d=document.createElement('div');d.className='row';
+  d.innerHTML='<div class="nm">'+c.file+'</div><div class="tx"></div><div class="st" id="s'+i+'">ждёт</div><div><button onclick="gen('+i+')">Озвучить</button><button class="o" onclick="play('+i+')">▶ Слушать</button><button class="g" onclick="dl('+i+')">⬇ Скачать</button></div>';
+  d.querySelector('.tx').textContent=c.text;list.appendChild(d);
+});
+async function gen(i){
+  var k=$('key').value.trim(),v=$('voice').value;if(!k||!v){alert('Нужны ключ и голос');return false}
+  var s=$('s'+i);s.className='st';s.textContent='создаю…';
+  try{var r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+v+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':k,'Content-Type':'application/json'},
+    body:JSON.stringify({text:fix(CLIPS[i].text),model_id:$('model').value,voice_settings:{stability:.5,similarity_boost:.8,speed:parseFloat($('spd').value)}})});
+    if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));
+    BL[i]=await r.blob();s.className='st ok';s.textContent='готово ✓';return true}
+  catch(e){s.className='st er';s.textContent='ошибка: '+e.message;return false}
+}
+async function runAll(){var b=$('all');b.disabled=true;
+  for(var i=0;i<CLIPS.length;i++){if(!BL[i]){var ok=await gen(i);if(!ok)break}$('sum').textContent=' готово '+Object.keys(BL).length+' из '+CLIPS.length}
+  b.disabled=false}
+function play(i){if(!BL[i]){alert('Сначала «Озвучить»');return}new Audio(URL.createObjectURL(BL[i])).play()}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function dl(i){if(!BL[i]){alert('Сначала «Озвучить»');return}save(BL[i],CLIPS[i].file)}
+// простой ZIP без сжатия
+var CT=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=-1;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+async function zipAll(){
+  var ids=Object.keys(BL);if(!ids.length){alert('Пока нечего скачивать');return}
+  var parts=[],cen=[],off=0,enc=new TextEncoder();
+  for(var q=0;q<ids.length;q++){var i=ids[q],u=new Uint8Array(await BL[i].arrayBuffer()),nm=enc.encode(CLIPS[i].file),cr=crc(u);
+    var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cr,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,u);
+    var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,cr,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);off+=30+nm.length+u.length}
+  var cs=0;cen.forEach(function(x){cs+=x.byteLength});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,ids.length,true);e.setUint16(10,ids.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  save(new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'}),'rus4kz-voice.zip')}
+</script></body></html>
