@@ -3,10 +3,10 @@
    • при установке сохраняет оболочку сайта: главная, выбор класса, хабы классов, Дом Барсика, подарок, общие скрипты и стили;
    • страницы, скрипты и стили — «сначала сеть» (если сеть тормозит больше 4 секунд или её нет — берём сохранённое), поэтому обновления сайта приходят сразу;
    • картинки — «сначала сохранённое»; всё, что ребёнок уже открывал, потом открывается без интернета;
-   • аудио и видео НЕ сохраняются (браузер запрашивает их кусками) — без интернета голос Барсика не звучит, остаётся текст;
+   • аудио и видео сами не сохраняются; озвучку отдаём из кэша только если ребёнок включил «Учиться без интернета» (assets/offline.js, кэши «pack-…»), иначе без интернета остаётся текст;
    • чужие адреса (сервер прогресса на Railway, шрифты) не трогаются.
    Чтобы сбросить сохранённое после крупных изменений, поменяйте V. */
-const V = 'bilim-v219';
+const V = 'bilim-v220';
 const SHELL = [
   './', 'index.html', 'grade-picker.html', 'offline.html', 'manifest.webmanifest',
   'assets/pwa/icon-192.png', 'assets/pwa/icon-512.png',
@@ -18,6 +18,14 @@ const SHELL = [
   'assets/album.js', 'assets/album-data.js', 'assets/album.css',
   'grades/grade-1/index.html', 'grades/grade-1-kaz/index.html', 'grades/grade-2/index.html', 'grades/grade-2-kaz/index.html', 'grades/grade-3/index.html', 'grades/grade-3-kaz/index.html', 'grades/grade-4/index.html'
 ];
+
+/* Есть ли сохранённая озвучка (null — ещё проверяем: на всякий случай ведём себя как «есть»). Детям, которые «Без интернета» не включали, запросы озвучки не трогаем. */
+let packMedia = null;
+caches.has('pack-media').then(function(v){ packMedia = v; }, function(){ packMedia = false; });
+self.addEventListener('message', function(e){
+  if (e.data === 'pack-on') packMedia = true;
+  else if (e.data === 'pack-off') packMedia = false;
+});
 
 self.addEventListener('install', function(e){
   e.waitUntil((async function(){
@@ -50,7 +58,7 @@ async function netFirst(req, u){
   try {
     return await Promise.race([net, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('slow')); }, 4000); })]);
   } catch(err){
-    const hit = await cache.match(key, { ignoreSearch: isHtml(req, u) });
+    const hit = await caches.match(key, { ignoreSearch: isHtml(req, u) });   /* ищем во всех кэшах, в том числе в сохранённых пакетах «pack-…» */
     if (hit) return hit;
     try { return await net; } catch(e2){
       if (req.mode === 'navigate'){ const off = await cache.match('offline.html'); if (off) return off; }
@@ -66,10 +74,38 @@ async function cacheFirst(req){
   return res;
 }
 
+/* Ответ на запрос «Range: bytes=a-b» из целого сохранённого файла (так плеер просит озвучку). */
+async function serveRange(req, hit){
+  const rg = req.headers.get('range');
+  const buf = await hit.arrayBuffer();
+  const type = hit.headers.get('Content-Type') || 'audio/mpeg';
+  if (!rg) return new Response(buf, { status: 200, headers: { 'Content-Type': type, 'Content-Length': String(buf.byteLength), 'Accept-Ranges': 'bytes' } });
+  const m = /bytes=(\d*)-(\d*)/.exec(rg);
+  let a = m && m[1] ? parseInt(m[1], 10) : 0;
+  let b = m && m[2] ? parseInt(m[2], 10) : buf.byteLength - 1;
+  if (m && !m[1] && m[2]) { a = Math.max(0, buf.byteLength - parseInt(m[2], 10)); b = buf.byteLength - 1; }
+  if (a >= buf.byteLength || a > b) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + buf.byteLength } });
+  b = Math.min(b, buf.byteLength - 1);
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: { 'Content-Type': type, 'Content-Length': String(b - a + 1), 'Content-Range': 'bytes ' + a + '-' + b + '/' + buf.byteLength, 'Accept-Ranges': 'bytes' } });
+}
+
 self.addEventListener('fetch', function(e){
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  /* озвучка из сохранённого пакета «Без интернета» (assets/offline.js): отдаём из кэша, в том числе кусками (Range).
+     Если в кэше файла нет — ничего не трогаем, браузер идёт в сеть как обычно. */
+  const am = u.pathname.match(/\/(audio\/.+\.mp3)$/i);
+  if (am && packMedia !== false && (u.origin === location.origin || /^media\.bilimaraly\.com$/i.test(u.hostname))){
+    e.respondWith((async function(){
+      try {
+        const hit = await (await caches.open('pack-media')).match(location.origin + '/__media/' + am[1]);
+        if (hit) return await serveRange(req, hit);
+      } catch(err){}
+      return fetch(req);
+    })());
+    return;
+  }
   if (u.origin !== location.origin) return;
   if (req.headers.has('range')) return;
   if (/\.(mp3|mp4|m4a|wav|ogg|webm)$/i.test(u.pathname)) return;
