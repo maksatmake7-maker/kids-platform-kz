@@ -3,7 +3,7 @@
   'use strict';
   var E = window.ChessEngine, TT = window.CHESS_TEXT;
   var BASE = (function(){ var s = document.currentScript; return s ? s.src.replace(/[^\/]*$/, '') : 'assets/'; })();
-  var LANGS = [['ru', 'RU'], ['kz', 'ҚАЗ'], ['en', 'EN'], ['zh', '中文'], ['uz', 'O\'ZB'], ['tg', 'ТҶК'], ['ug', 'Уйғурчә'], ['fr', 'FR'], ['de', 'DE']];
+  var LANGS = [['ru', 'RU'], ['kz', 'ҚАЗ'], ['en', 'EN'], ['zh', '中文'], ['uz', 'O\'ZB'], ['fr', 'FR'], ['de', 'DE']];
   var GLYPH = { 1: '♟', 2: '♞', 3: '♝', 4: '♜', 5: '♛', 6: '♚' };
   var LET = ' PNBRQK';
   var KEY = 'bilim_chess_v1';

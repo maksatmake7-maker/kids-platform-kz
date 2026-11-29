@@ -1,3 +1,5 @@
+/* Таджикский и уйгурский из меню убраны: если ребёнок раньше выбрал их, возвращаем русский. */
+try{ var _l0=localStorage.getItem('bilim_lang_v1'); if(_l0==='tg'||_l0==='ug') localStorage.setItem('bilim_lang_v1','ru'); }catch(e){}
 /* подгружаем «исправитель произношения» (см → сантиметров, стоит → находится) на каждой странице: assets/ru-speech.js */
 (function(){ if(window.RUSPEECH) return; try { var c = document.currentScript; if(!c || !c.src) return; var s = document.createElement('script'); s.src = c.src.replace(/(?:games|assets)\/[^\/?#]*(?:[?#].*)?$/, 'assets/ru-speech.js'); document.head.appendChild(s); } catch(e){} })();
 /* ===== Білім Аралы — переводы (RU / KZ / EN / ZH) =====
