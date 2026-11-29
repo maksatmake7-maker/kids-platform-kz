@@ -56,7 +56,7 @@
     else if (state === 'work') t = '⏳ ' + pct + '%';
     else if (state === 'part') t = '◐ сохранено частично';
     else t = 'не сохранено';
-    el.innerHTML = '<b style="min-width:110px">' + q.q + ' четверть</b><span style="color:#445">' + q.lessons + ' ур. · ' + mb(q.bytes) + '</span><span style="margin-left:auto;font-weight:800">' + t + '</span>';
+    el.innerHTML = '<b style="min-width:110px">' + (q.label || (q.q + ' четверть')) + '</b><span style="color:#445">' + q.lessons + ' ур. · ' + mb(q.bytes) + '</span><span style="margin-left:auto;font-weight:800">' + t + '</span>';
   }
   function foot(html){ $('off-foot').innerHTML = html; }
 
