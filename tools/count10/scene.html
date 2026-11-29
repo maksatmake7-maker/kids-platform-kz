@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Барсик и десять шариков — сцена (кадр по времени)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html,body{margin:0;background:#000;}
+  #stage{position:relative;width:1280px;height:720px;overflow:hidden;
+    background:linear-gradient(180deg,#5FC3F4 0%,#77CBF7 21%,#8ED5FF 42%,#A8E0FB 62%,#BAE7FC 78%,#C0EAFF 100%);}
+  .abs{position:absolute;left:0;top:0;}
+  .cloud{position:absolute;background:#F9FDFF;border-radius:999px;will-change:transform;}
+  #bsk{position:absolute;left:103px;top:174px;width:400px;}
+  #bsk .bs{width:400px;}
+  #badge{position:absolute;left:0;top:0;width:1280px;height:200px;pointer-events:none;}
+  #pill{position:absolute;top:76px;height:88px;box-sizing:border-box;padding:0 32px;display:flex;align-items:center;
+    background:#FFE18B;border:5px solid #354A65;border-radius:30px;
+    font:800 54px/1 'Nunito',sans-serif;color:#2F4472;white-space:nowrap;}
+  #cap{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);box-sizing:border-box;height:66px;padding:0 30px;
+    display:flex;align-items:center;justify-content:center;white-space:nowrap;
+    background:rgba(32,52,58,.80);border-radius:22px;color:#fff;font:800 36px/1 'Nunito',sans-serif;}
+  #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="clouds" class="abs"></div>
+  <svg id="bg" class="abs" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+  <svg id="balloons" class="abs" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+  <div id="bsk"></div>
+  <svg id="badge" viewBox="0 0 1280 200"><text id="bdig" x="75" y="168" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="196"
+      fill="#fff" stroke="#2F4B7C" stroke-width="15" stroke-linejoin="round" paint-order="stroke"></text></svg>
+  <div id="pill"></div>
+  <svg id="ring" class="abs" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+  <svg id="fx" class="abs" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+  <div id="cap"></div>
+  <div id="fade"></div>
+</div>
+
+<script src="../../assets/barsik.js"></script>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){ var e=document.createElementNS(NS,n); for(var k in (a||{})) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+function clamp(x,a,b){ return Math.max(a,Math.min(b,x)); }
+function c01(x){ return clamp(x,0,1); }
+function easeOutBack(u){ var c1=1.9,c3=c1+1; return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2); }
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+var PAL=['#E5483F','#FF8A20','#FFC928','#4CC26A','#2EB5C9','#3F7FE0','#7C61BE','#EC60A9','#9BD33C','#F2774B'];
+var ANCHOR={x:600,y:637};
+var WORDS_KZ=['нөл','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз','он'];
+
+/* ---------- фон: небо задано в CSS; облака, гирлянда, холмы, цветочки ---------- */
+var CLOUDS=[
+  {w:227,h:72,y:77, x0:1005,v:14.3},{w:207,h:66,y:102,x0:1245,v:13.3},{w:191,h:61,y:236,x0:617, v:11.9},
+  {w:140,h:45,y:325,x0:712, v:16.9},{w:209,h:66,y:266,x0:943, v:11.0},{w:184,h:59,y:321,x0:1150,v:11.5}];
+var cloudEls=CLOUDS.map(function(c){ var d=document.createElement('div'); d.className='cloud';
+  d.style.width=c.w+'px'; d.style.height=c.h+'px'; d.style.top=c.y+'px'; document.getElementById('clouds').appendChild(d); return d; });
+
+(function buildBg(){
+  var s=document.getElementById('bg');
+  /* гирлянда: верёвка и 16 флажков (флажки висят на своей кривой, как в оригинале) */
+  el('path',{d:'M-10,17 C100,36 250,52 420,47 C560,43 680,20 790,-6',fill:'none',stroke:'#6B4C37','stroke-width':3.6,'stroke-linecap':'round'},s);
+  el('path',{d:'M1150,-10 C1200,2 1240,12 1290,6',fill:'none',stroke:'#6B4C37','stroke-width':3.6,'stroke-linecap':'round'},s);
+  var T=[10,15,22,30,37,42,50,55,57,50,42,35,30,24,17,10];
+  for(var i=0;i<16;i++){ var x=40+76.3*i, y=T[i];
+    el('path',{d:'M'+(x-22)+','+y+' L'+(x+22)+','+y+' L'+x+','+(y+52)+' Z',fill:PAL[i%10]},s); }
+  /* холмы */
+  el('path',{d:'M0,600 C120,590 260,560 400,566 C520,572 600,602 700,598 C820,594 930,531 1060,530 C1160,530 1230,562 1280,582 L1280,720 L0,720 Z',fill:'#8ED06C'},s);
+  el('path',{d:'M0,648 C150,632 280,614 400,616 C560,620 700,660 880,662 C980,664 1040,660 1100,656 C1180,650 1230,640 1280,634 L1280,720 L0,720 Z',fill:'#6DBF51'},s);
+  el('path',{d:'M0,688 C250,700 480,712 700,712 C900,712 1090,716 1280,690 L1280,720 L0,720 Z',fill:'#57AC44'},s);
+  var dots=[[65,682,'#fff'],[136,665,'#FFD54A'],[250,698,'#F28CB1'],[338,692,'#fff'],[436,685,'#FFD54A'],[520,694,'#F28CB1'],
+    [628,679,'#fff'],[718,672,'#FFD54A'],[808,636,'#F28CB1'],[905,694,'#fff'],[992,629,'#FFD54A'],[1082,686,'#F28CB1'],[1162,633,'#fff'],[1275,625,'#FFD54A']];
+  dots.forEach(function(d){ el('circle',{cx:d[0],cy:d[1],r:5,fill:d[2]},s); });
+})();
+
+/* ---------- Барсик (настоящий рисунок из assets/barsik.js) ---------- */
+var bsk=Barsik.mount(document.getElementById('bsk'),{state:'wave',outfit:false});
+var bsNode=bsk.el, curState='wave', curTalk=false;
+
+/* ---------- шарики ---------- */
+var P1=[[692,205],[792,212],[898,192],[1012,208],[1122,205],[741,395],[841,410],[950,395],[1065,402],[1172,385]];
+var P2=[[690,210],[805,225],[908,205],[1006,215],[1110,198],[742,385],[855,405],[968,395],[1075,405],[1170,390]];
+var gB=document.getElementById('balloons');
+function mkBalloon(color,label,idx){
+  var g=el('g',{},gB);
+  var str=el('path',{fill:'none',stroke:'#fff','stroke-width':2.4,'stroke-opacity':.9},g);
+  var body=el('g',{},g);
+  el('path',{d:'M-8,82 L0,64 L8,82 Z',fill:color},body);
+  el('ellipse',{cx:0,cy:0,rx:52,ry:66,fill:color},body);
+  el('ellipse',{cx:-22,cy:-26,rx:11,ry:21,fill:'#fff','fill-opacity':.34,transform:'rotate(24 -22 -26)'},body);
+  var txt=null;
+  if(label!==null){ txt=el('text',{x:0,y:19,'text-anchor':'middle','font-family':"'Baloo 2',sans-serif",'font-weight':800,'font-size':56,fill:'#fff',
+    stroke:'rgba(40,40,80,.35)','stroke-width':3.5,'paint-order':'stroke','stroke-linejoin':'round'},body); txt.textContent=label; }
+  return {g:g,str:str,body:body,txt:txt,color:color,idx:idx};
+}
+var R1=[],R2=[];
+for(var i=0;i<10;i++) R1.push(mkBalloon(PAL[i],String(i+1),i));
+var R2COL=[PAL[3],PAL[4],PAL[5],PAL[6],PAL[7],PAL[8],PAL[9],'#E5483F','#FF8A20','#FFC928'];
+for(var j=0;j<10;j++) R2.push(mkBalloon(R2COL[j],String(j+1),j));
+
+/* пунктирный овал «ни одного шарика» */
+var gFx=document.getElementById('fx');
+var empty=el('ellipse',{cx:900,cy:296,rx:60,ry:75,fill:'none',stroke:'#fff','stroke-width':4.5,'stroke-dasharray':'11 10','stroke-linecap':'round'},gFx);
+var windG=el('g',{},gFx), conG=el('g',{},gFx);
+var WS=[]; (function(){ var r=mulberry(7); for(var i=0;i<9;i++){ var p=el('path',{fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-linecap':'round','stroke-opacity':.7},windG);
+  WS.push({p:p,y:70+r()*480,off:r()*1500,len:90+r()*110,sp:800+r()*500}); } })();
+
+/* ---------- таймер-кольцо с вопросом ---------- */
+var gR=document.getElementById('ring'), RC={x:320,y:90};
+var ringG=el('g',{},gR);
+el('circle',{cx:RC.x,cy:RC.y,r:68.5,fill:'#fff',stroke:'#D6E1F4','stroke-width':15},ringG);
+var arc=el('path',{fill:'none',stroke:'#FFB400','stroke-width':15,'stroke-linecap':'round'},ringG);
+var qt=el('text',{x:RC.x,y:RC.y+32,'text-anchor':'middle','font-family':"'Baloo 2',sans-serif",'font-weight':800,'font-size':92,fill:'#2B4A7C'},ringG); qt.textContent='?';
+
+/* ---------- конфетти ---------- */
+var CONF=[]; (function(){ var cols=['#E5483F','#FF8A20','#FFC928','#4CC26A','#2EB5C9','#3F7FE0','#7C61BE','#EC60A9'];
+  var r=mulberry(11);
+  for(var n=0;n<2;n++){ for(var i=0;i<110;i++){
+    var burst=i<45;
+    var o={burst:burst,col:cols[(r()*cols.length)|0],w:11+r()*7,h:6+r()*5,rot0:r()*360,vr:(r()-.5)*900,u:r(),x0:r()*1280,vx:(r()-.5)*70,vy:150+r()*170,bx:(r()-.5)*40,bvx:(r()-.5)*520,bvy:-(120+r()*470),set:n};
+    o.e=el('rect',{x:-o.w/2,y:-o.h/2,width:o.w,height:o.h,fill:o.col,rx:1.5},conG); CONF.push(o); } } })();
+
+/* ---------- таймлайн ---------- */
+var TL=null;
+function curCaption(t){ for(var i=0;i<TL.captions.length;i++){ var c=TL.captions[i]; if(t>=c.t0&&t<c.t1) return c; } return null; }
+function seg(list,t){ for(var i=list.length-1;i>=0;i--){ if(t>=list[i][0]&&t<list[i][1]) return list[i]; } return null; }
+function stateAt(t){ var s=TL.states; var cur=s[0]; for(var i=0;i<s.length;i++){ if(t>=s[i].t0) cur=s[i]; } return cur; }
+
+/* значение и момент последней смены числа в уголке */
+function badgeAt(t){
+  var ev=TL.badge; /* [{t, n}] по возрастанию; n=null — убрать */
+  var cur=null; for(var i=0;i<ev.length;i++){ if(t>=ev[i].t) cur=ev[i]; else break; }
+  return cur;
+}
+
+var capEl=document.getElementById('cap'), pillEl=document.getElementById('pill'), bdig=document.getElementById('bdig'), fadeEl=document.getElementById('fade');
+var lastCapText=null, lastBadgeN=undefined;
+
+function setCaption(c,t){
+  if(!c){ capEl.style.opacity=0; return; }
+  if(c.text!==lastCapText){ capEl.textContent=c.text; lastCapText=c.text; capEl.style.fontSize='36px';
+    var w=capEl.getBoundingClientRect().width; if(w>1200) capEl.style.fontSize=(36*1200/w).toFixed(1)+'px'; }
+  var a=Math.min(1,(t-c.t0)/0.14,(c.t1-t)/0.14); capEl.style.opacity=clamp(a,0,1); capEl.style.display='flex';
+}
+
+function setBadge(t){
+  var b=badgeAt(t);
+  if(!b||b.n===null){ bdig.textContent=''; pillEl.style.display='none'; return; }
+  var since=t-b.t;
+  var n=b.n;
+  bdig.textContent=String(n);
+  var s=since<0.3? (1+0.35*(1-easeOutBack(c01(since/0.3)))) : 1;
+  var tl=bdig.getComputedTextLength?bdig.getComputedTextLength():120;
+  bdig.setAttribute('transform','translate(75 150) scale('+s+') translate(-75 -150)');
+  var left=75+tl+48; pillEl.style.display='flex'; pillEl.textContent=WORDS_KZ[n]; pillEl.style.left=left+'px';
+  pillEl.style.opacity=since<0.35? clamp(since/0.35,0,1):1;
+  pillEl.style.transform='scale('+(since<0.3? (1.15-0.15*c01(since/0.3)) : 1)+')'; pillEl.style.transformOrigin='left center';
+}
+
+function winEnv(t,a,b,r){ return clamp(Math.min((t-a)/r,(b-t)/r),0,1); }
+
+function placeBalloon(B,base,t,o){
+  /* o: {ta, mode:'inflate'|'pop', tl (улёт), labelT (появление цифры), phase, wind} */
+  var s=0;
+  if(t>=o.ta){ var d=o.mode==='inflate'?1.6:0.42; s=easeOutBack(c01((t-o.ta)/d)); if(o.mode==='inflate') s=Math.max(0,s); }
+  var visible=s>0.001;
+  var u=0, leaving=false; if(o.tl!==null&&o.tl!==undefined&&t>=o.tl){ u=(t-o.tl)/1.5; leaving=true; if(u>=1) visible=false; }
+  if(!visible){ B.g.setAttribute('visibility','hidden'); return; }
+  B.g.setAttribute('visibility','visible');
+  var ph=o.phase;
+  var w=o.wind||0;
+  var dx=6*Math.sin(t*1.9+ph)+w*(26+12*Math.sin(t*7+ph));
+  var dy=7*Math.sin(t*1.6+ph*1.7)-w*(8+6*Math.sin(t*6+ph));
+  var rot=3*Math.sin(t*1.5+ph)+w*(13+7*Math.sin(t*8+ph));
+  if(leaving){ dx+=u*150+22*Math.sin(u*5+ph); dy-=780*u*u+60*u; rot+=u*24; }
+  var x=base[0]+dx, y=base[1]+dy;
+  var sc=s*(leaving?1:1);
+  B.body.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+rot.toFixed(2)+') scale('+sc.toFixed(3)+')');
+  var rr=rot*Math.PI/180, kx=x-78*Math.sin(rr)*sc, ky=y+78*Math.cos(rr)*sc;
+  var sa=leaving?clamp(1-u*3.2,0,1):1;
+  B.str.setAttribute('stroke-opacity',(0.9*sa*c01(s*2.2)).toFixed(3));
+  var cx=(kx+ANCHOR.x)/2+w*30*Math.sin(t*9+ph), cy=(ky+ANCHOR.y)/2;
+  B.str.setAttribute('d','M'+kx.toFixed(1)+','+ky.toFixed(1)+' Q'+cx.toFixed(1)+','+cy.toFixed(1)+' '+ANCHOR.x+','+ANCHOR.y);
+  if(B.txt){ var dl=(o.labelT===null||o.labelT===undefined)?-1:o.labelT; var ls=dl>=0&&t>=dl? 1:0;
+    var pop=dl>=0? 1+0.3*(1-easeOutBack(c01((t-dl)/0.3))):1;
+    B.txt.setAttribute('opacity',ls); B.txt.setAttribute('transform','scale('+pop.toFixed(3)+')'); }
+}
+var base=[0,0];
+
+function syncAnims(t,stateSince,talkSince){
+  var list=document.getAnimations();
+  for(var i=0;i<list.length;i++){ var a=list[i]; a.pause();
+    var n=a.animationName||''; var t0;
+    if(n==='bsBreath'||n==='bsHead'||n==='bsTail'||n==='bsEar'||n==='bsBlink') t0=0;
+    else if(n==='bsOpen'||n==='bsClosed'||n==='bsNod') t0=talkSince;
+    else if(n==='bsJump'||n==='bsWave'||n==='bsSpark'||n==='bsQ') t0=stateSince;
+    else { if(a.__t0===undefined) a.__t0=t; t0=a.__t0; }
+    a.currentTime=Math.max(0,(t-t0))*1000; }
+}
+
+function render(t){
+  if(!TL) return;
+  var T=TL;
+  /* облака */
+  for(var i=0;i<CLOUDS.length;i++){ var c=CLOUDS[i]; var span=1280+c.w+60; var x=(((c.x0-c.v*t+c.w+10)%span)+span)%span-c.w-10; cloudEls[i].style.transform='translateX('+x.toFixed(1)+'px)'; }
+
+  /* Барсик: состояние и речь */
+  var st=stateAt(t); var stateSince=st.t0; if(st.state!==curState){ bsNode.setAttribute('data-state',st.state); curState=st.state; }
+  var tk=seg(T.talk,t); var talkSince=tk?tk[0]:0; var want=!!tk; if(want!==curTalk){ bsNode.classList.toggle('bs-talk',want); curTalk=want; }
+
+  /* шарики, раунд 1 */
+  var wind=winEnv(t,T.wind[0],T.wind[1],0.35);
+  for(var k=0;k<10;k++){
+    base=P1[k];
+    var ta=(k===0)?T.inflate1:(T.count_up[k]-0.12);
+    var tl=T.leave1[k]; /* момент улёта шарика k+1 */
+    placeBalloon(R1[k],P1[k],t,{ta:ta,mode:k===0?'inflate':'pop',tl:tl,labelT:T.count_up[k]-0.05,phase:k*1.31,wind:wind});
+  }
+  /* раунд 2 */
+  for(var m=0;m<10;m++){
+    base=P2[m];
+    var ta2, lab=null;
+    if(m<7){ ta2=T.round2_appear[m]; if(t>=T.round2_numbers) lab=T.round2_numbers+0.12*m; }
+    else { ta2=T.recap_t0+0.15*m-0.1; lab=ta2; }
+    placeBalloon(R2[m],P2[m],t,{ta:ta2,mode:'pop',tl:null,labelT:lab,phase:m*1.7+0.5,wind:0});
+  }
+  /* пунктир */
+  var ev=T.empty; var ea=(t>=ev[0]&&t<ev[1])?clamp(Math.min((t-ev[0])/0.3,(ev[1]-t)/0.3),0,1):0;
+  empty.setAttribute('stroke-opacity',(ea*(0.78+0.22*Math.sin(t*4))).toFixed(3)); empty.setAttribute('visibility',ea>0?'visible':'hidden');
+  /* ветер */
+  for(var q=0;q<WS.length;q++){ var W=WS[q]; var vis=t>=T.wind[0]-0.1&&t<=T.wind[1]+0.1;
+    if(!vis){ W.p.setAttribute('visibility','hidden'); continue; }
+    var xx=-300+((t-T.wind[0])*W.sp+W.off)%1700; var yy=W.y+8*Math.sin(t*5+q);
+    W.p.setAttribute('visibility','visible');
+    W.p.setAttribute('d','M'+xx+','+yy+' q'+W.len*0.25+',-12 '+W.len*0.5+',0 t'+W.len*0.5+',0');
+    W.p.setAttribute('stroke-opacity',(0.75*winEnv(t,T.wind[0],T.wind[1],0.4)).toFixed(3)); }
+  /* кольцо-таймер */
+  var rg=T.ring; if(t>=rg[0]&&t<rg[1]+0.2){
+    var pr=c01((t-rg[0])/(rg[1]-rg[0])); var pin=easeOutBack(c01((t-rg[0])/0.4)); var pout=c01((rg[1]+0.2-t)/0.2);
+    ringG.setAttribute('visibility','visible'); ringG.setAttribute('opacity',pout.toFixed(3));
+    ringG.setAttribute('transform','translate('+RC.x+' '+RC.y+') scale('+Math.max(0,pin).toFixed(3)+') translate('+(-RC.x)+' '+(-RC.y)+')');
+    var ang=pr*Math.PI*2, R=68.5, sx=RC.x, sy=RC.y-R, ex=RC.x+R*Math.sin(ang), ey=RC.y-R*Math.cos(ang);
+    arc.setAttribute('d', pr<=0.002? '' : 'M'+sx+','+sy+' A'+R+','+R+' 0 '+(ang>Math.PI?1:0)+' 1 '+ex.toFixed(2)+','+ey.toFixed(2)); }
+  else ringG.setAttribute('visibility','hidden');
+  /* конфетти */
+  for(var z=0;z<CONF.length;z++){ var o=CONF[z]; var iv=T.confetti[o.set]; var ts=iv[0]+o.u*(iv[1]-iv[0])*0.85; var dt=t-ts;
+    if(dt<0||t>iv[1]+0.9){ o.e.setAttribute('visibility','hidden'); continue; }
+    var px,py;
+    if(o.burst){ px=300+o.bx+o.bvx*dt; py=330+o.bvy*dt+0.5*520*dt*dt; }
+    else { px=o.x0+o.vx*dt+14*Math.sin(dt*3+o.u*9); py=-24+o.vy*dt; }
+    if(py>760||py<-60||px<-40||px>1320){ o.e.setAttribute('visibility','hidden'); continue; }
+    o.e.setAttribute('visibility','visible'); o.e.setAttribute('transform','translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+(o.rot0+o.vr*dt).toFixed(1)+') scale(1 '+Math.cos(dt*6+o.u*7).toFixed(2)+')'); }
+  /* уголок с числом, подпись */
+  setBadge(t); setCaption(curCaption(t),t);
+  /* затухание в конце */
+  var f=T.fade; fadeEl.style.opacity=f?c01((t-f[0])/(f[1]-f[0])).toFixed(3):0;
+  syncAnims(t,stateSince,talkSince);
+}
+
+window.__load=function(tl){ TL=tl; window.__ready=true; };
+window.__render=render;
+fetch(new URLSearchParams(location.search).get('tl')||'timeline.provisional.json').then(function(r){return r.json();}).then(function(j){
+  var pre=document.fonts?Promise.all([document.fonts.load("800 36px Nunito","әғқңөұүһіӘҒҚҢӨҰҮҺІ 0123"),document.fonts.load("800 36px Nunito","Привет"),document.fonts.load("800 196px 'Baloo 2'","0123456789"),document.fonts.ready]):Promise.resolve();
+  pre.then(function(){ TL=j; window.__ready=true; });
+});
+})();
+</script>
+</body>
+</html>
