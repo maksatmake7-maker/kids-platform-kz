@@ -1,0 +1,56 @@
+# Заливка аудио и видео в хранилище — СРАЗУ НАСТОЯЩАЯ (без пробного режима и без галочек).
+# Запуск: GitHub → Actions → «Залить озвучку в хранилище (настоящая)» → Run workflow → зелёная кнопка.
+# Файлы только добавляются и обновляются по размеру, ничего не удаляется.
+# Секреты те же, что у сценария «Залить аудио и видео в хранилище»:
+#   MEDIA_ENDPOINT, MEDIA_BUCKET, MEDIA_ACCESS_KEY_ID, MEDIA_SECRET_ACCESS_KEY
+name: Залить озвучку в хранилище (настоящая)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.MEDIA_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.MEDIA_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: ${{ secrets.MEDIA_ENDPOINT }}
+      BUCKET: ${{ secrets.MEDIA_BUCKET }}
+    steps:
+      - name: Забрать аудио и видео из репозитория
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/audio
+            assets/video
+
+      - name: Проверить, что секреты заданы
+        run: |
+          for v in ENDPOINT BUCKET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::Не задан секрет для $v"; exit 1; fi
+          done
+
+      - name: Залить аудио
+        run: |
+          set -e
+          aws s3 sync assets/audio "s3://$BUCKET/audio" --endpoint-url "$ENDPOINT" --size-only --cache-control public,max-age=86400 --only-show-errors
+
+      - name: Залить видео (только mp4)
+        run: |
+          set -e
+          aws s3 sync assets/video "s3://$BUCKET/video" --endpoint-url "$ENDPOINT" --size-only --cache-control public,max-age=86400 --exclude "*" --include "*.mp4" --only-show-errors
+
+      - name: Сверка
+        run: |
+          set -e
+          echo "В репозитории: аудио $(find assets/audio -type f -name '*.mp3' | wc -l), видео $(find assets/video -type f -name '*.mp4' | wc -l)"
+          echo "В хранилище, audio:"
+          aws s3 ls "s3://$BUCKET/audio/" --recursive --summarize --endpoint-url "$ENDPOINT" | tail -2
+          echo "В хранилище, video:"
+          aws s3 ls "s3://$BUCKET/video/" --recursive --summarize --endpoint-url "$ENDPOINT" | tail -2
+          echo "Проверочный файл (должен быть в списке):"
+          aws s3 ls "s3://$BUCKET/audio/films/math4-cfa-1.mp3" --endpoint-url "$ENDPOINT"
