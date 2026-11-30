@@ -95,3 +95,12 @@ os.makedirs('offline', exist_ok=True)
 json.dump(out, open(f'offline/{PID}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for q in out['quarters']:
     print(q['q'], 'четверть:', q['lessons'], 'уроков,', len(q['files']), 'файлов,', len(q['audio']), 'озвучек,', round(q['bytes'] / 1048576, 1), 'МБ')
+
+# общий список пакетов для экрана «Без интернета» (offline-manager.html)
+_ix = []
+for _f in sorted(os.listdir('offline')):
+    if _f.endswith('.json') and _f != 'index.json':
+        _m = json.load(open('offline/' + _f, encoding='utf-8')); _ix.append({'id': _m['id'], 'title': _m['title']})
+_first = ['math-4-ru', 'rus-4-ru', 'rus-4-kz', 'lit-4-ru', 'eng-4-ru']
+_ix.sort(key=lambda p: (_first.index(p['id']) if p['id'] in _first else 50, p['id']))
+json.dump({'packs': _ix}, open('offline/index.json', 'w', encoding='utf-8'), ensure_ascii=False)
