@@ -10,6 +10,7 @@ PACKS = {   # id: (папка предмета, шаблон id фильмов, 
     'math-4-ru': ('grades/grade-4/math', r'math4-[a-z0-9]+', 'Математика, 4 класс'),
     'rus-4-ru': ('grades/grade-4/russian', r'rus4-[a-z0-9]+', 'Русский язык, 4 класс'),
     'rus-4-kz': ('grades/grade-4-kaz/rusyaz', r'rus4k-[a-z0-9]+', 'Русский язык, 4 класс (каз. отделение)'),
+    'logic': ('logic', None, 'Задачи на логику, 1–11 классы'),
 }
 PID = sys.argv[1] if len(sys.argv) > 1 else 'math-4-ru'
 SUBJ, FILM, TITLE = PACKS[PID]
@@ -17,6 +18,23 @@ EXTRA = ['assets/ru-speech.js']          # minifilm.js подгружает ег
 def rel(base_dir, ref):
     p = os.path.normpath(os.path.join(base_dir, ref.split('?')[0].split('#')[0]))
     return p.replace(os.sep, '/')
+if PID == 'logic':   # одна страница + скрипты и данные задач: единый блок
+    def add_one(path, bucket, seen):
+        if path in seen: return
+        if not os.path.exists(path): sys.exit('НЕТ ФАЙЛА: ' + path)
+        seen.add(path); bucket.append({'u': path, 's': os.path.getsize(path)})
+    files, seen = [], set(); add_one('logic/index.html', files, seen)
+    html = open('logic/index.html', encoding='utf-8').read()
+    for ref in re.findall(r'(?:src|href)="([^"]+)"', html):
+        if re.match(r'(https?:)?//', ref) or ref.startswith('#') or ref.endswith('.html'): continue
+        if ref.split('?')[0].endswith(('.js', '.css')): add_one(rel('logic', ref), files, seen)
+    tasks = sum(len(re.findall(r'"id":', open(f, encoding='utf-8').read())) for f in [x['u'] for x in files] if f.startswith('assets/logic-data/'))
+    h = hashlib.sha1(json.dumps(files, sort_keys=True).encode()).hexdigest()[:10]
+    out = {'id': PID, 'title': TITLE, 'quarters': [{'label': 'Все задачи', 'unit': 'задач', 'q': 1, 'lessons': tasks, 'version': h, 'files': files, 'audio': [], 'bytes': sum(x['s'] for x in files)}]}
+    os.makedirs('offline', exist_ok=True)
+    json.dump(out, open(f'offline/{PID}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('логика:', tasks, 'задач,', len(files), 'файлов,', round(out['quarters'][0]['bytes'] / 1048576, 2), 'МБ')
+    sys.exit(0)
 idx = open(f'{SUBJ}/index.html', encoding='utf-8').read()
 heads = [(m.start(), int(m.group(1))) for m in re.finditer(r'data-i18n="q(\d)_heading"', idx)]
 LABEL = None

@@ -38,7 +38,7 @@
     '<div id="off-note" style="margin:6px 0;font-size:14px;line-height:1.35">Сохраним уроки на этом устройстве, и они откроются без интернета. Лучше включать при Wi-Fi.</div>' +
     '<div id="off-list"></div>' +
     '<div id="off-foot" style="margin-top:6px;font-size:13px"></div>';
-  var anchor = document.querySelector('.lead') || document.querySelector('h1') || document.body.firstChild;
+  var anchor = document.querySelector('[data-offline-slot]') || document.querySelector('.lead') || document.querySelector('h1') || document.body.firstChild;
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling); else document.body.appendChild(box);
 
   function row(q){
@@ -56,7 +56,7 @@
     else if (state === 'work') t = '⏳ ' + pct + '%';
     else if (state === 'part') t = '◐ сохранено частично';
     else t = 'не сохранено';
-    el.innerHTML = '<b style="min-width:110px">' + (q.label || (q.q + ' четверть')) + '</b><span style="color:#445">' + q.lessons + ' ур. · ' + mb(q.bytes) + '</span><span style="margin-left:auto;font-weight:800">' + t + '</span>';
+    el.innerHTML = '<b style="min-width:110px">' + (q.label || (q.q + ' четверть')) + '</b><span style="color:#445">' + q.lessons + ' ' + (q.unit || 'ур.') + ' · ' + mb(q.bytes) + '</span><span style="margin-left:auto;font-weight:800">' + t + '</span>';
   }
   function foot(html){ $('off-foot').innerHTML = html; }
 
