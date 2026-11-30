@@ -11,7 +11,7 @@
   var $ = function(s){ return document.querySelector(s); };
   function st(){ try { return JSON.parse(localStorage.getItem(KEY)) || {solved:{}}; } catch(e){ return {solved:{}}; } }
   function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
-  function norm(x){ return String(x).trim().toLowerCase().replace(/ё/g,'е').replace(/,/g,'.').replace(/\s+/g,' '); }
+  function norm(x){ return String(x).trim().toLowerCase().replace(/ё/g,'е').replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s+/g,' '); }
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var root;
   function plural(n){ var a=n%10,b=n%100; return b>10&&b<20?'задач':a===1?'задача':a>1&&a<5?'задачи':'задач'; }
