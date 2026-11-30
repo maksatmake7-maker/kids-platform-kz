@@ -1,0 +1,27 @@
+/* «Задачи на логику» — страница и движок (assets/logic.js) */
+.lg{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:6px 18px 40px;color:var(--ink,#1D3557)}
+.lg h2{font-size:clamp(1.6rem,3.6vw,2.3rem);color:var(--txt);text-shadow:0 2px 0 var(--txs);margin:14px 0 6px;text-align:center}
+.lg .lead{color:var(--txt);font-weight:700;text-shadow:0 1px 3px var(--txs);margin:0 auto 16px;max-width:36em;text-align:center}
+.lg .back{display:inline-block;margin:8px 0;color:var(--txt);font-weight:800;text-decoration:none;text-shadow:0 1px 3px var(--txs);cursor:pointer;background:none;border:0;font:inherit}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.lg-tile{background:#fff;border:3px solid var(--c,#5EC3E8);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;box-shadow:0 5px 0 rgba(29,53,87,.12);transition:transform .2s}
+.lg-tile:hover,.lg-tile:focus-visible{transform:translateY(-4px)}
+.lg-tile b{display:block;font-family:'Baloo 2',sans-serif;font-size:2rem;line-height:1}
+.lg-tile span{display:block;font-size:.82rem;font-weight:700;color:#5C7690;margin-top:4px}
+.lg-tile.soon{opacity:.6;cursor:default}.lg-tile.soon:hover{transform:none}
+.lg-card{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(29,53,87,.14);margin-bottom:14px}
+.lg-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lg-btn{display:inline-block;border:0;border-radius:999px;background:var(--coral,#FF6B5B);color:#fff;font:800 1rem 'Baloo 2',sans-serif;padding:10px 22px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.lg-btn.alt{background:#EAF3FB;color:var(--ink,#1D3557);box-shadow:none}
+.lg-btn:disabled{opacity:.5;cursor:default}
+.lg-bar{height:10px;border-radius:6px;background:#E6EEF6;overflow:hidden;margin:8px 0}
+.lg-bar i{display:block;height:100%;background:var(--meadow,#3FB088);width:0}
+.lg-q{font-size:1.2rem;font-weight:700;line-height:1.5;margin:6px 0 14px}
+.lg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.lg-opt{border:3px solid #DCE6F2;background:#fff;border-radius:14px;padding:12px;font:700 1.05rem Nunito,sans-serif;cursor:pointer;color:inherit}
+.lg-opt.sel{border-color:#5EC3E8;background:#EAF7FD}.lg-opt.ok{border-color:#3FB088;background:#E5F7EE}.lg-opt.bad{border-color:#E8584A;background:#FDECEA}
+.lg-in{font:700 1.2rem Nunito,sans-serif;padding:10px 14px;border:3px solid #DCE6F2;border-radius:14px;width:min(100%,260px);margin-right:8px}
+.lg-fb{margin:12px 0;padding:10px 14px;border-radius:12px;font-weight:700;display:none}
+.lg-fb.ok{display:block;background:#E5F7EE;color:#1E6B4A}.lg-fb.bad{display:block;background:#FDECEA;color:#9B2C22}.lg-fb.hint{display:block;background:#FFF6D6;color:#7A5B00}
+.lg-meta{font-size:.82rem;font-weight:800;color:#5C7690;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
