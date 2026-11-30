@@ -17,6 +17,7 @@ PACKS = {   # id: (папка предмета, шаблон id фильмов, 
     'poz-4-ru': ('grades/grade-4/poznanie', r'poz4-[a-z0-9_-]+', 'Познание мира, 4 класс'),
     'fiz-4-ru': ('grades/grade-4/fizra', r'fiz4-[a-z0-9_-]+', 'Физическая культура, 4 класс'),
     'tru-4-ru': ('grades/grade-4/trud', r'tru4-[a-z0-9_-]+', 'Трудовое обучение, 4 класс'),
+    'lit-4-ru': ('grades/grade-4/literature', r'lit4-[a-z0-9]+', 'Литературное чтение, 4 класс'),
     'logic': ('logic', None, 'Задачи на логику, 1–11 классы'),
 }
 PID = sys.argv[1] if len(sys.argv) > 1 else 'math-4-ru'
