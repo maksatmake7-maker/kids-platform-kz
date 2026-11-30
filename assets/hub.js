@@ -61,7 +61,7 @@
         '<rect x="82" y="80" width="17" height="24" rx="3" fill="#7A3B2E"/><circle cx="95" cy="93" r="1.6" fill="#FFC93C"/>' +
         '<rect x="58" y="74" width="16" height="15" fill="#CFE6FA" stroke="#7A3B2E" stroke-width="2"/><path d="M66 74 V89 M58 81.5 H74" stroke="#7A3B2E" stroke-width="1.4"/>' +
         '<rect x="106" y="74" width="16" height="15" fill="#CFE6FA" stroke="#7A3B2E" stroke-width="2"/><path d="M114 74 V89 M106 81.5 H122" stroke="#7A3B2E" stroke-width="1.4"/>' +
-        '<circle cx="90" cy="53" r="6.5" fill="#F8AE3F" stroke="#7A4620" stroke-width="1.6"/><circle cx="87.6" cy="52.4" r="1.1" fill="#3B2A1A"/><circle cx="92.4" cy="52.4" r="1.1" fill="#3B2A1A"/>' +
+        '<circle cx="90" cy="53" r="6.5" fill="#DCCDB7" stroke="#6C5B4B" stroke-width="1.6"/><circle cx="87.6" cy="52.4" r="1.1" fill="#3B2A1A"/><circle cx="92.4" cy="52.4" r="1.1" fill="#3B2A1A"/>' +
         '<g transform="translate(150 84)"><polygon points="0,-9 2.6,-3 9,-2.4 4.2,2 5.6,8.6 0,5.2 -5.6,8.6 -4.2,2 -9,-2.4 -2.6,-3" fill="#FFC93C"><animateTransform attributeName="transform" type="rotate" values="-8;8;-8" dur="3.2s" repeatCount="indefinite"/></polygon></g>';
     },
     read: function(){
