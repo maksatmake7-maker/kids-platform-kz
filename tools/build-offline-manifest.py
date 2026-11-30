@@ -10,6 +10,13 @@ PACKS = {   # id: (папка предмета, шаблон id фильмов, 
     'math-4-ru': ('grades/grade-4/math', r'math4-[a-z0-9]+', 'Математика, 4 класс'),
     'rus-4-ru': ('grades/grade-4/russian', r'rus4-[a-z0-9]+', 'Русский язык, 4 класс'),
     'rus-4-kz': ('grades/grade-4-kaz/rusyaz', r'rus4k-[a-z0-9]+', 'Русский язык, 4 класс (каз. отделение)'),
+    'dig-4-ru': ('grades/grade-4/digital', r'dig4-[a-z0-9_-]+', 'Цифровая грамотность, 4 класс'),
+    'est-4-ru': ('grades/grade-4/estestvo', r'est4-[a-z0-9_-]+', 'Естествознание, 4 класс'),
+    'izo-4-ru': ('grades/grade-4/izo', r'izo4-[a-z0-9_-]+', 'Изобразительное искусство, 4 класс'),
+    'muz-4-ru': ('grades/grade-4/muzyka', r'muz4-[a-z0-9_-]+', 'Музыка, 4 класс'),
+    'poz-4-ru': ('grades/grade-4/poznanie', r'poz4-[a-z0-9_-]+', 'Познание мира, 4 класс'),
+    'fiz-4-ru': ('grades/grade-4/fizra', r'fiz4-[a-z0-9_-]+', 'Физическая культура, 4 класс'),
+    'tru-4-ru': ('grades/grade-4/trud', r'tru4-[a-z0-9_-]+', 'Трудовое обучение, 4 класс'),
     'logic': ('logic', None, 'Задачи на логику, 1–11 классы'),
 }
 PID = sys.argv[1] if len(sys.argv) > 1 else 'math-4-ru'
