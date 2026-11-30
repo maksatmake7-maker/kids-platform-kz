@@ -143,7 +143,7 @@
     var on = lsGet(KEY_ON, false), cb = $('off-on');
     cb.checked = !!on; $('off-onl').textContent = on ? 'Включено' : 'Включить';
     var total = 0; m.quarters.forEach(function(q){ total += q.bytes; });
-    $('off-note').textContent = 'Сохраним уроки этого предмета (' + mb(total) + ') на этом устройстве, и они откроются без интернета, но только в «Білім Аралы». Лучше включать при Wi-Fi.';
+    $('off-note').textContent = 'Сохраним ' + (PACK === 'logic' ? 'задачи' : 'уроки этого предмета') + ' (' + mb(total) + ') на этом устройстве, и они откроются без интернета, но только в «Білім Аралы». Лучше включать при Wi-Fi.';
     cb.onchange = function(){
       lsSet(KEY_ON, cb.checked); $('off-onl').textContent = cb.checked ? 'Включено' : 'Включить';
       if (cb.checked) runAll(); else { stop = true; foot('Новые уроки сохраняться не будут. Уже сохранённое остаётся.'); setTimeout(refresh, 400); }
