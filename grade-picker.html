@@ -78,6 +78,10 @@
   .gp{padding-inline:14px;}
 }
 
+.logic-banner{display:flex;align-items:center;gap:14px;max-width:860px;margin:26px auto 0;padding:14px 20px;border-radius:18px;background:#fff;border:3px solid #C77DD9;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 rgba(29,53,87,.12);text-align:left;position:relative;z-index:2;transition:transform .2s}
+.logic-banner:hover,.logic-banner:focus-visible{transform:translateY(-3px)}
+.logic-banner .lb-i{font-size:2.2rem}.logic-banner b{display:block;font-family:'Baloo 2',sans-serif;font-size:1.3rem}.logic-banner small{display:block;font-weight:700;color:#5C7690}
+.logic-banner .lb-go{margin-left:auto;font-weight:800;color:#C77DD9;white-space:nowrap}
 /* порталы в другие миры: 5–8 и 9–11 */
 .beyond{margin:30px auto 4px; max-width:860px; text-align:left;}
 .beyond-h{display:flex; align-items:center; gap:12px; color:var(--txt); font-weight:800; text-shadow:0 1px 3px var(--txs); margin:0 0 12px; font-size:.95rem; letter-spacing:.02em;}
@@ -144,6 +148,8 @@
     </a>
     <div class="walker" id="walker" aria-hidden="true"></div>
   </div>
+
+  <a class="logic-banner" href="logic/index.html"><span class="lb-i">🧩</span><span><b>Задачи на логику</b><small>Для каждого класса, от лёгких к сложным</small></span><span class="lb-go">Решать →</span></a>
 
   <section class="beyond" aria-labelledby="beyond-h">
     <h3 class="beyond-h" id="beyond-h" data-bw="h"></h3>
