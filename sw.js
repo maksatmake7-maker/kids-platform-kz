@@ -6,9 +6,9 @@
    • аудио и видео сами не сохраняются; озвучку отдаём из кэша только если ребёнок включил «Учиться без интернета» (assets/offline.js, кэши «pack-…»), иначе без интернета остаётся текст;
    • чужие адреса (сервер прогресса на Railway, шрифты) не трогаются.
    Чтобы сбросить сохранённое после крупных изменений, поменяйте V. */
-const V = 'bilim-v220';
+const V = 'bilim-v221';
 const SHELL = [
-  './', 'index.html', 'grade-picker.html', 'offline.html', 'manifest.webmanifest',
+  './', 'index.html', 'grade-picker.html', 'offline.html', 'offline-manager.html', 'assets/offline-manager.js', 'manifest.webmanifest',
   'assets/pwa/icon-192.png', 'assets/pwa/icon-512.png',
   'assets/media-base.js', 'assets/chess-promo.js', 'chess.html', 'assets/chess.js', 'assets/chess-engine.js', 'assets/chess-worker.js', 'assets/chess-text.js', 'assets/stats.js', 'assets/i18n.js', 'assets/ui-i18n.js', 'assets/ui-en.js', 'assets/emoji-fix.js', 'assets/styles.css', 'assets/world.css', 'assets/world.js', 'assets/progress.js', 'assets/barsik.js', 'assets/slides-barsik.js',
   'assets/auth.js', 'assets/rewards.js', 'assets/explain.js', 'assets/ru-speech.js', 'assets/quick.js', 'assets/island.js', 'assets/quest.js', 'assets/quest-data.js', 'assets/quest.css', 'quest/index.html', 'assets/pwa.js',

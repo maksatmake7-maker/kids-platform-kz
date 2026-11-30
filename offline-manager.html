@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="assets/media-base.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Без интернета — Білім Аралы</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FF;color:#12235E;font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.45}
+header{background:#12235E;padding:12px 18px}header a{color:#fff;font:800 20px 'Baloo 2',sans-serif;text-decoration:none}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+h1{font:800 30px 'Baloo 2',sans-serif;margin:6px 0 4px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 rgba(18,35,94,.1)}
+.how{margin:0;padding-left:22px}.how li{margin:4px 0}
+.pk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E3E9FA}.pk:first-child{border:0}
+.pk-t{flex:1;min-width:0}.pk-t b{display:block}.pk-t span{font-size:14px;color:#556}
+.pk-s{font-weight:800;font-size:14px;min-width:120px;text-align:right}
+button{font:800 15px Nunito,sans-serif;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;color:#fff;background:#3B6CF6}
+button.go{background:#1F9D63}button.bad{background:#fff;color:#B3261E;border:2px solid #B3261E}button.stop{background:#F2A516;color:#12235E}
+button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#msg,#quota{font-size:14px;color:#445;margin-top:8px}
+@media(max-width:560px){.pk{flex-wrap:wrap}.pk-s{text-align:left;min-width:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html">🐆 Білім Аралы</a></header>
+<div class="wrap">
+  <h1>📶 Учиться без интернета</h1>
+  <div class="card">
+    <ol class="how">
+      <li>Подключитесь к Wi-Fi.</li>
+      <li>Нажмите «Сохранить» у нужных предметов или «Сохранить всё».</li>
+      <li>Дождитесь галочки «сохранено». Теперь уроки откроются без интернета.</li>
+    </ol>
+    <div style="margin-top:10px;font-size:14px;color:#445">Уроки сохраняются внутри «Білім Аралы» на этом устройстве и открываются только через сайт, отдельных файлов нет. Если сайт добавлен на главный экран телефона, сохранённое держится надёжнее.</div>
+  </div>
+  <div class="card">
+    <div id="sum" style="font-weight:800">Загружаем список…</div>
+    <div class="bar"><button class="go" id="all-add">Сохранить всё</button><button class="bad" id="all-del">Удалить всё</button><button class="stop" id="stop" hidden>Остановить</button></div>
+    <div id="msg"></div><div id="quota"></div>
+  </div>
+  <div class="card" id="list"></div>
+  <a href="grade-picker.html" style="color:#3B6CF6;font-weight:800">← К выбору класса</a>
+</div>
+<script src="assets/offline-manager.js"></script>
+</body>
+</html>

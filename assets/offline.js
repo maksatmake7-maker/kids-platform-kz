@@ -130,8 +130,13 @@
   }
   async function wipe(){
     stop = true;
-    try { await caches.delete(CACHE_PAGES); await caches.delete(CACHE_MEDIA); } catch(e){}
-    tell('pack-off');
+    try {
+      await caches.delete(CACHE_PAGES);
+      /* озвучка лежит в общем кэше «pack-media»: убираем только файлы этого пакета, чужие остаются */
+      var cm = await caches.open(CACHE_MEDIA);
+      if (man) for (var qi = 0; qi < man.quarters.length; qi++) for (var ai = 0; ai < man.quarters[qi].audio.length; ai++) await cm.delete(mediaKey(man.quarters[qi].audio[ai].u));
+      if (!(await cm.keys()).length) { await caches.delete(CACHE_MEDIA); tell('pack-off'); }
+    } catch(e){}
     lsSet(KEY_DONE, {}); lsSet(KEY_ON, false);
     $('off-on').checked = false; $('off-onl').textContent = 'Включить';
     await refresh();
