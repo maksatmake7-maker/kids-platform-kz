@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 PACKS = {   # id: (папка предмета, шаблон id фильмов, название, файл результата)
     'math-4-ru': ('grades/grade-4/math', r'math4-[a-z0-9]+', 'Математика, 4 класс'),
+    'math-3-ru': ('grades/grade-3/math', r'math3-[a-z0-9]+', 'Математика, 3 класс'),
     'rus-4-ru': ('grades/grade-4/russian', r'rus4-[a-z0-9]+', 'Русский язык, 4 класс'),
     'rus-4-kz': ('grades/grade-4-kaz/rusyaz', r'rus4k-[a-z0-9]+', 'Русский язык, 4 класс (каз. отделение)'),
     'dig-4-ru': ('grades/grade-4/digital', r'dig4-[a-z0-9_-]+', 'Цифровая грамотность, 4 класс'),
