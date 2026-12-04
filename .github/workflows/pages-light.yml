@@ -1,0 +1,48 @@
+# Лёгкая выкладка сайта на GitHub Pages — БЕЗ аудио и mp4-видео (они раздаются из хранилища media.bilimaraly.com).
+# Зачем: вместе с аудио сайт весит около 2 ГБ, а GitHub Pages принимает до 1 ГБ — выкладка обрывается по времени
+# («Timeout reached»). Без аудио и видео сайт весит около 0,3 ГБ и выкладывается за 1–2 минуты.
+# Файлы в репозитории НЕ удаляются: они просто не попадают в выкладку.
+# ВКЛЮЧАЕТСЯ только после двух шагов владельца (см. описание PR):
+#   1) убедиться, что всё аудио и видео уже в хранилище;
+#   2) Settings → Pages → Build and deployment → Source: «GitHub Actions».
+name: Выкладка сайта (лёгкая, без аудио и видео)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Убрать аудио и mp4 из выкладки (они в хранилище)
+        run: |
+          rm -rf assets/audio
+          find assets/video -type f -name '*.mp4' -delete
+          rm -rf .git
+          du -sh .
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
