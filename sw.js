@@ -6,7 +6,7 @@
    • аудио и видео сами не сохраняются; озвучку отдаём из кэша только если ребёнок включил «Учиться без интернета» (assets/offline.js, кэши «pack-…»), иначе без интернета остаётся текст;
    • чужие адреса (сервер прогресса на Railway, шрифты) не трогаются.
    Чтобы сбросить сохранённое после крупных изменений, поменяйте V. */
-const V = 'bilim-v295';
+const V = 'bilim-v296';
 const SHELL = [
   './', 'index.html', 'grade-picker.html', 'offline.html', 'offline-manager.html', 'assets/offline-manager.js', 'manifest.webmanifest',
   'assets/pwa/icon-192.png', 'assets/pwa/icon-512.png',
