@@ -10,7 +10,7 @@
       svg:h.svg('<rect width="160" height="22" fill="#1F9D63"/>'+w(80,15,"Вопрос с Does",{s:8.5,d:.2})+w(80,38,"Does he swim? · Does she play?",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
     { say:"Короткий ответ с Does: Yes, he does. Или: No, he doesn't. Yes, she does. No, it doesn't.",
       svg:h.svg('<rect width="160" height="22" fill="#8A4FD6"/>'+w(80,15,"Ответы с Does",{s:8.5,d:.2})+w(80,38,"Yes, he does. · No, he doesn't.",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
-    { say:"После does глагол остаётся без s: He swims in summer, но Does he swim? Нужен только один s: в does.",
+    { say:"После does глагол остаётся без s: He swims in summer, но Does he swim? Окончание s ставим один раз: в слове does.",
       svg:h.svg('<rect width="160" height="22" fill="#E88A1F"/>'+w(80,15,"Без лишнего s",{s:8.5,d:.2})+w(80,38,"He swims. → Does he swim?",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 }
   ] });
 })();
