@@ -4,7 +4,7 @@
 "use strict";
 function $(id){return document.getElementById(id)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
-function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^а-яәіңғүұқөһ0-9]/g,'')}
+function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^а-яәіңғүұқөһa-z0-9]/g,'')}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function fb(){return el('div','fb')}
 function show(f,ok,t){f.className='fb show '+(ok?'ok':'no');f.innerHTML=t}
