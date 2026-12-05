@@ -1,0 +1,16 @@
+(function(){
+  var h = MF.h, Y='#FFD21F';
+  function w(x,y,t,o){ o=o||{}; o.c=o.c||'#fff'; return h.text(x,y,t,o); }
+  MF.register('eng3-m2-check', { lang:'ru-RU', v:3, scenes:[
+    { say:"Повторяем команды: Stand up! Sit down! Open your book! Close your book! Please — пожалуйста.",
+      svg:h.svg('<rect width="160" height="22" fill="#3B6CF6"/>'+w(80,15,"Команды",{s:8.5,d:.2})+w(80,38,"Stand up! · Open your book!",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
+    { say:"Повторяем вещи: pen, pencil, ruler, rubber, book, notebook, bag, desk. Перед ними a или an.",
+      svg:h.svg('<rect width="160" height="22" fill="#E8554E"/>'+w(80,15,"Вещи",{s:8.5,d:.2})+w(80,38,"a pen · an apple · a desk",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
+    { say:"Повторяем вопросы: What's this? This is, that is, these are, those are.",
+      svg:h.svg('<rect width="160" height="22" fill="#1F9D63"/>'+w(80,15,"Что это?",{s:8.5,d:.2})+w(80,38,"What's this? · These are books.",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
+    { say:"Повторяем: I've got a pen. I haven't got a ruler. Где лежит? in, on, under.",
+      svg:h.svg('<rect width="160" height="22" fill="#8A4FD6"/>'+w(80,15,"Есть и где",{s:8.5,d:.2})+w(80,38,"I've got · in · on · under",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 },
+    { say:"Повторяем числа 11–20 и There is, There are: There are fifteen desks. There is a board.",
+      svg:h.svg('<rect width="160" height="22" fill="#E88A1F"/>'+w(80,15,"Числа и There are",{s:8.5,d:.2})+w(80,38,"11–20 · There is · There are",{s:7.5,c:'#FFD21F',d:0.8}),'board'), dur:9 }
+  ] });
+})();
