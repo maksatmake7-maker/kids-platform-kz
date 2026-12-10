@@ -62,11 +62,11 @@ function run(P){
       var W=Wz.items[i],st=Wz.steps[part],OP=function(k){return (W.opts&&W.opts[k])||Wz.steps[k].opts},TT=function(k){return (W.titles&&W.titles[k])||Wz.steps[k].title};holder.innerHTML='';
       holder.appendChild(el('div','q',(Wz.noun||'Слово')+' №'+(i+1)+' из '+Wz.items.length+': «'+W.w+'»'));
       var done=el('div');holder.appendChild(done);
-      for(var p=0;p<part;p++){var lab=OP(p).filter(function(o){return o[0]===W.a[p]})[0][1];done.appendChild(el('div','small','✔ '+TT(p)+' '+lab))}
+      for(var p=0;p<part;p++){var lab=OP(p).filter(function(o){return String(o[0])===String(W.a[p])})[0][1];done.appendChild(el('div','small','✔ '+TT(p)+' '+lab))}
       holder.appendChild(el('h3','',TT(part)));
       var ob=el('div','opts'),f=fb();
       OP(part).forEach(function(o){var b=el('button','opt',o[1]);b.onclick=function(){
-        var ok=o[0]===W.a[part];if(!tried)note(st.skill,ok);
+        var ok=String(o[0])===String(W.a[part]);if(!tried)note(st.skill,ok);
         if(ok){b.className='opt good';tried=false;setTimeout(function(){part++;if(part>=Wz.steps.length){i++;nextWord()}else draw()},650)}
         else{b.className='opt bad';tried=true;show(f,false,st.miss+' Попробуй ещё раз.')}};ob.appendChild(b)});
       holder.appendChild(ob);holder.appendChild(f);holder.appendChild(hintBlock(st.hint1[Math.min(i,st.hint1.length-1)]||st.hint1[0],st.hint2));
