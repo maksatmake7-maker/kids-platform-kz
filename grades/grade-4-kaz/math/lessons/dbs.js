@@ -13,7 +13,7 @@ RusLesson.run({
  "intro": {
   "title": "Қос теңсіздіктерді шешу",
   "goal": "қос теңсіздіктің барлық натурал шешімін табу және оларды сан сәулесінде көрсету.",
-  "html": "<div class=\"rule\"><b>Есіңде сақта:</b> шешімдері a < x < b — натуральные числа от a + 1 до b − 1. Их количество b − a − 1 (если оно не меньше нуля).</div><table class=\"t\"><tr><th>Теңсіздік</th><th>Шешімдер</th><th>Неше</th></tr><tr><td class=\"l\">4 < x < 8</td><td>5, 6, 7</td><td>3</td></tr><tr><td class=\"l\">5 < x < 7</td><td>6</td><td>1</td></tr><tr><td class=\"l\">6 < x < 7</td><td>жоқ</td><td>0</td></tr></table>"
+  "html": "<div class=\"rule\"><b>Есіңде сақта:</b> шешімдері a < x < b — a + 1-ден b − 1-ге дейінгі натурал сандар. Олардың саны b − a − 1 (егер ол нөлден кіші болмаса).</div><table class=\"t\"><tr><th>Теңсіздік</th><th>Шешімдер</th><th>Неше</th></tr><tr><td class=\"l\">4 < x < 8</td><td>5, 6, 7</td><td>3</td></tr><tr><td class=\"l\">5 < x < 7</td><td>6</td><td>1</td></tr><tr><td class=\"l\">6 < x < 7</td><td>жоқ</td><td>0</td></tr></table>"
  },
  "wizard": {
   "tab": "Екі қадам",
