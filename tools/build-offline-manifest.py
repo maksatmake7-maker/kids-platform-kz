@@ -59,6 +59,7 @@ PACKS = {   # id: (папка предмета, шаблон id фильмов, 
     'eng-4-ru': ('grades/grade-4/english', r'eng4-[a-z0-9_-]+', 'Английский язык, 4 класс'),
     'kaz-4-ru': ('grades/grade-4/kazakh', r'kaz4-[a-z0-9_-]+', 'Казахский язык, 4 класс'),
     'kaz-4-kz': ('grades/grade-4-kaz/kazakh', r'kaz4k-[a-z0-9_-]+', 'Қазақ тілі, 4 сынып'),
+    'adeb-4-kz': ('grades/grade-4-kaz/adebiet', r'adeb4k-[a-z0-9_-]+', 'Әдебиеттік оқу, 4 сынып'),
     'samo-4-ru': ('grades/grade-4/samopoznanie', r'samo4-[a-z0-9_-]+', 'Самопознание, 4 класс'),
     'logic': ('logic', None, 'Задачи на логику, 1–11 классы'),
 }
