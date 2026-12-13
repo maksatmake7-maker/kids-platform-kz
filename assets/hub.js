@@ -115,6 +115,13 @@
         '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M76 28 Q90 18 104 28"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></path><path d="M82 34 Q90 28 98 34"><animate attributeName="opacity" values="1;.25;1" dur="2s" begin=".3s" repeatCount="indefinite"/></path></g><circle cx="90" cy="39" r="2.2" fill="#fff"/>' +
         '<rect x="132" y="86" width="14" height="9" rx="4.5" fill="#EAF3FB" stroke="#B9C9DB" stroke-width="1.5"/><rect x="36" y="88" width="20" height="8" rx="2" fill="#FFC93C"/><g fill="#fff" opacity=".8"><rect x="39" y="90" width="3" height="3"/><rect x="44" y="90" width="3" height="3"/><rect x="49" y="90" width="3" height="3"/></g>';
     },
+    proj: function(){
+      return '<rect x="44" y="40" width="92" height="64" rx="7" fill="#FFF6DD" stroke="#C99A4B" stroke-width="3"/>' +
+        '<rect x="54" y="50" width="34" height="24" rx="3" fill="#5EC3E8"/><path d="M58 70 L68 58 L75 66 L80 61 L86 70Z" fill="#fff" opacity=".85"/>' +
+        '<g stroke="#C99A4B" stroke-width="3" stroke-linecap="round"><path d="M96 54H126"/><path d="M96 64H122"/><path d="M54 84H126"/><path d="M54 93H110"/></g>' +
+        '<circle cx="90" cy="38" r="5" fill="#EF4B4B"/><circle cx="90" cy="38" r="1.8" fill="#fff"/>' +
+        '<g transform="translate(138 44) rotate(24)"><rect x="-4" y="-18" width="8" height="30" rx="2" fill="#FFC93C"/><path d="M-4 12 L0 20 L4 12Z" fill="#F2C9A0"/><rect x="-4" y="-18" width="8" height="6" rx="2" fill="#EF6F8F"/></g>';
+    },
     samo: function(){
       return '<path d="M90 100 C54 76 50 46 72 40 C82 37 90 44 90 52 C90 44 98 37 108 40 C130 46 126 76 90 100Z" fill="#EF6F8F" stroke="#B93F5F" stroke-width="2.5" stroke-linejoin="round"/>' +
         '<path d="M70 50 Q74 44 80 44" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>' +
