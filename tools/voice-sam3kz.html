@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Озвучка: Өзін-өзі тану, 3 сынып (казахское отделение) — ElevenLabs</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;background:#F4F7FF;color:#24324A;margin:0;padding:16px;max-width:900px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #3b6cf622}
+label{display:block;font-weight:600;margin:8px 0 3px}input,select{width:100%;padding:9px;border:1px solid #c9d3ee;border-radius:8px;font-size:15px;box-sizing:border-box}
+button{background:#3B6CF6;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer;margin:3px 4px 3px 0}
+button.g{background:#1F9D63}button.o{background:#F2A516;color:#24324A}button:disabled{opacity:.5}
+.row{border-top:1px solid #e3e9fa;padding:10px 0}.row:first-child{border:0}.nm{font-weight:700;color:#3B6CF6}.tx{margin:4px 0}
+.st{font-size:13px;color:#667}.ok{color:#1F9D63}.er{color:#d33}.grp{margin-top:14px;font-weight:700;font-size:17px}
+</style></head><body>
+<h1>Озвучка уроков — Өзін-өзі тану, 3 сынып (казахское отделение)</h1>
+<div class="st">Все фразы по отдельности. Нажмите «Озвучить всё» — ElevenLabs создаст каждый файл, потом «Скачать всё одним архивом».</div>
+<div class="card">
+<label>Ключ ElevenLabs (API key) — хранится только в вашем браузере</label>
+<input id="key" type="password" placeholder="sk_...">
+<label>Голос</label>
+<select id="voice"><option value="">— нажмите «Загрузить мои голоса» —</option></select>
+<button class="o" onclick="loadVoices()">Загрузить мои голоса</button>
+<label>Модель (по умолчанию Eleven v4 — как в 1 классе)</label>
+<input id="model" list="ml" value="eleven_v4"><datalist id="ml"><option value="eleven_v4"><option value="eleven_v3"><option value="eleven_multilingual_v2"></datalist>
+<label>Скорость речи: <span id="spv">1.0</span> (меньше — спокойнее)</label>
+<input id="spd" type="range" min="0.7" max="1.2" step="0.05" value="1.0" oninput="spv.textContent=this.value">
+<div style="margin-top:10px"><button class="g" id="all" onclick="runAll()">▶ Озвучить всё</button><button id="zip" onclick="zipAll()">⬇ Скачать всё архивом</button><span id="sum" class="st"></span></div>
+</div>
+<div id="list" class="card"></div>
+<script>
+var CLIPS=[{"id":"sam3k-qundylyq","n":1,"file":"sam3k-qundylyq-1.mp3","text":"Жалпыадамзаттық құндылықтарды зерттейміз. Біздің мақсатымыз — жалпыадамзаттық құндылықтарды атап, олардың өмірдегі мәнін түсіндіруді үйрену."},{"id":"sam3k-qundylyq","n":2,"file":"sam3k-qundylyq-2.mp3","text":"Бұл Абай бойынша адамға зиян. Мысалы: өтірік; мақтаншақтық."},{"id":"sam3k-qundylyq","n":3,"file":"sam3k-qundylyq-3.mp3","text":"Бұл Абай бойынша адамға пайдалы. Мысалы: рақым; еңбек."},{"id":"sam3k-qundylyq","n":4,"file":"sam3k-qundylyq-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-mura","n":1,"file":"sam3k-mura-1.mp3","text":"Халықтың мәдени мұрасы. Біздің мақсатымыз — дана адамдардың қасиеттері мен ізгі әдет-ғұрыптар туралы айтуды үйрену."},{"id":"sam3k-mura","n":2,"file":"sam3k-mura-2.mp3","text":"Бұл үлкенге құрмет. Мысалы: автобуста орын беру; сөмкесін көтерісу."},{"id":"sam3k-mura","n":3,"file":"sam3k-mura-3.mp3","text":"Бұл үлкенге құрметсіздік. Мысалы: үлкеннің сөзін бөлу; оларды байқамау."},{"id":"sam3k-mura","n":4,"file":"sam3k-mura-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-kitap","n":1,"file":"sam3k-kitap-1.mp3","text":"Кітап — білім қайнары. Біздің мақсатымыз — кітаптың не үйрететінін және неге «жанның азығы» екенін түсіндіруді үйрену."},{"id":"sam3k-kitap","n":2,"file":"sam3k-kitap-2.mp3","text":"Бұл кітапты сақтайды. Мысалы: ұқыпты парақтау; бетбелгі пайдалану."},{"id":"sam3k-kitap","n":3,"file":"sam3k-kitap-3.mp3","text":"Бұл кітапқа зиян. Мысалы: беттеріне сурет салу; парақтарын жыртып алу."},{"id":"sam3k-kitap","n":4,"file":"sam3k-kitap-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-oku","n":1,"file":"sam3k-oku-1.mp3","text":"Оқу — менің еңбегім. Біздің мақсатымыз — оқу — еңбек екенін түсіндіруді және қиындықты жеңу жолдарын атауды үйрену."},{"id":"sam3k-oku","n":2,"file":"sam3k-oku-2.mp3","text":"Бұл оқуға көмектеседі. Мысалы: сабаққа дайындалу; көмек сұрау."},{"id":"sam3k-oku","n":3,"file":"sam3k-oku-3.mp3","text":"Бұл оқуға кедергі. Мысалы: сабақтан қалу; қорқып, үндемеу."},{"id":"sam3k-oku","n":4,"file":"sam3k-oku-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-otbasy","n":1,"file":"sam3k-otbasy-1.mp3","text":"Отбасындағы қарым-қатынас мәдениеті. Біздің мақсатымыз — отбасында тату-тәтті өмір сүруге көмектесетін қасиеттерді атауды үйрену."},{"id":"sam3k-otbasy","n":2,"file":"sam3k-otbasy-2.mp3","text":"Бұл отбасын нығайтады. Мысалы: үй шаруасына көмектесу; «рахмет» айту."},{"id":"sam3k-otbasy","n":3,"file":"sam3k-otbasy-3.mp3","text":"Бұл отбасына зиян. Мысалы: үлкенге дөрекілік жасау; ата-анаға құлақ аспау."},{"id":"sam3k-otbasy","n":4,"file":"sam3k-otbasy-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-mektep","n":1,"file":"sam3k-mektep-1.mp3","text":"Бастаудың басы: отбасы — алғашқы мектеп. Біздің мақсатымыз — отбасының адамға не үйрететінін және ата-анадан нені үйренетінімізді айтуды үйрену."},{"id":"sam3k-mektep","n":2,"file":"sam3k-mektep-2.mp3","text":"Бұл отбасынан үйренеміз. Мысалы: «рахмет» айту; еңбек ету."},{"id":"sam3k-mektep","n":3,"file":"sam3k-mektep-3.mp3","text":"Бұл отбасы үйретпейді. Мысалы: әлсізді ренжіту; алдау."},{"id":"sam3k-mektep","n":4,"file":"sam3k-mektep-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-tusinu","n":1,"file":"sam3k-tusinu-1.mp3","text":"Өзіңді және өзгені түсіну. Біздің мақсатымыз — өзгені түсіну не екенін түсіндіруді және оған көмектесетін қасиеттерді атауды үйрену."},{"id":"sam3k-tusinu","n":2,"file":"sam3k-tusinu-2.mp3","text":"Бұл түсінуге көмектеседі. Мысалы: мұқият тыңдау; қайта сұрау."},{"id":"sam3k-tusinu","n":3,"file":"sam3k-tusinu-3.mp3","text":"Бұл түсінуге кедергі. Мысалы: сөзін бөлу; бірден ренжу."},{"id":"sam3k-tusinu","n":4,"file":"sam3k-tusinu-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-suiyspen","n":1,"file":"sam3k-suiyspen-1.mp3","text":"Бәрі сүйіспеншіліктен басталады. Біздің мақсатымыз — сүйіспеншілік адамды бақытты ететінін түсіндіруді және «Тірі су» астарлы әңгімесін айтуды үйрену."},{"id":"sam3k-suiyspen","n":2,"file":"sam3k-suiyspen-2.mp3","text":"Бұл сүйіспеншіліктің көрінісі. Мысалы: жақындарға қамқор болу; басқаға көмектесу."},{"id":"sam3k-suiyspen","n":3,"file":"sam3k-suiyspen-3.mp3","text":"Бұл сүйіспеншілікке жат. Мысалы: ренжіту; елемеу."},{"id":"sam3k-suiyspen","n":4,"file":"sam3k-suiyspen-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-optimist","n":1,"file":"sam3k-optimist-1.mp3","text":"Көңілділік және оптимизм. Біздің мақсатымыз — оптимист пен пессимистің айырмашылығын түсіндіруді және қиын жағдайдан жақсы жағын табуды үйрену."},{"id":"sam3k-optimist","n":2,"file":"sam3k-optimist-2.mp3","text":"Бұл оптимистің сөзі. Мысалы: «Екіні түзетемін!»; «Ауырғанда кітап оқимын»."},{"id":"sam3k-optimist","n":3,"file":"sam3k-optimist-3.mp3","text":"Бұл пессимистің сөзі. Мысалы: «Бәрі құрыды!»; «Мен байғұс, бақытсызбын»."},{"id":"sam3k-optimist","n":4,"file":"sam3k-optimist-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-izgi","n":1,"file":"sam3k-izgi-1.mp3","text":"Ізгі ниет туралы. Біздің мақсатымыз — ізгі ниеттің не екенін түсіндіруді және жаман ойларды жақсы ойларға ауыстыруды үйрену."},{"id":"sam3k-izgi","n":2,"file":"sam3k-izgi-2.mp3","text":"Бұл ізгі ниеттің белгісі. Мысалы: өзгеге жақсылық тілеу; күлімдеу."},{"id":"sam3k-izgi","n":3,"file":"sam3k-izgi-3.mp3","text":"Бұл ізгі ниетке жат. Мысалы: ашулы көзбен қарау; сыбырласу."},{"id":"sam3k-izgi","n":4,"file":"sam3k-izgi-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-zhomart","n":1,"file":"sam3k-zhomart-1.mp3","text":"Жомарттық және кеңпейілділік. Біздің мақсатымыз — жомарттық пен сараңдықты ажыратуды және «беретін адам жүректі толтырады» сөзін түсіндіруді үйрену."},{"id":"sam3k-zhomart","n":2,"file":"sam3k-zhomart-2.mp3","text":"Бұл кеңпейіл адамның қасиеті. Мысалы: қайырымдылық; мейірімділік."},{"id":"sam3k-zhomart","n":3,"file":"sam3k-zhomart-3.mp3","text":"Бұл өзімшіл адамның қасиеті. Мысалы: сараңдық; немқұрайдылық."},{"id":"sam3k-zhomart","n":4,"file":"sam3k-zhomart-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-patriot","n":1,"file":"sam3k-patriot-1.mp3","text":"Өз елінің патриоты болу. Біздің мақсатымыз — патриот кім екенін түсіндіруді және Толағай туралы аңызды айтуды үйрену."},{"id":"sam3k-patriot","n":2,"file":"sam3k-patriot-2.mp3","text":"Бұл патриоттың қылығы. Мысалы: туған жер табиғатын сақтау; адал еңбек ету."},{"id":"sam3k-patriot","n":3,"file":"sam3k-patriot-3.mp3","text":"Бұл патриотқа жат. Мысалы: қоқыс тастау; Отанға бей-жай қарау."},{"id":"sam3k-patriot","n":4,"file":"sam3k-patriot-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-izgilik","n":1,"file":"sam3k-izgilik-1.mp3","text":"Сүйіспеншілік пен ізгілік жолы. Біздің мақсатымыз — ізгі істерді атауды және мейірім сыртқы сұлулықтан маңыздырақ екенін түсіндіруді үйрену."},{"id":"sam3k-izgilik","n":2,"file":"sam3k-izgilik-2.mp3","text":"Бұл ізгі іс. Мысалы: көршіге көмектесу; бөлісу."},{"id":"sam3k-izgilik","n":3,"file":"sam3k-izgilik-3.mp3","text":"Бұл ізгі іс емес. Мысалы: әлсізге күлу; мазақ ету."},{"id":"sam3k-izgilik","n":4,"file":"sam3k-izgilik-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-tabigat","n":1,"file":"sam3k-tabigat-1.mp3","text":"Табиғатпен үйлесімде. Біздің мақсатымыз — табиғатпен үйлесімде қалай өмір сүруді түсіндіруді және оны сақтауға мысал келтіруді үйрену."},{"id":"sam3k-tabigat","n":2,"file":"sam3k-tabigat-2.mp3","text":"Бұл табиғатты сақтайды. Мысалы: қоқысты өзіңмен алып кету; бұтақты сындырмау."},{"id":"sam3k-tabigat","n":3,"file":"sam3k-tabigat-3.mp3","text":"Бұл табиғатқа зиян. Мысалы: илеуді бұзу; орманда от жағу."},{"id":"sam3k-tabigat","n":4,"file":"sam3k-tabigat-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-densaulyq","n":1,"file":"sam3k-densaulyq-1.mp3","text":"Денсаулық құпиялары. Біздің мақсатымыз — салауатты өмір салтының ережелерін атауды және денсаулықты қалай сақтауды түсіндіруді үйрену."},{"id":"sam3k-densaulyq","n":2,"file":"sam3k-densaulyq-2.mp3","text":"Бұл денсаулыққа пайдалы. Мысалы: таңғы жаттығу; қолды жуу."},{"id":"sam3k-densaulyq","n":3,"file":"sam3k-densaulyq-3.mp3","text":"Бұл денсаулыққа зиян. Мысалы: тым көп тәтті жеу; бетін жумау."},{"id":"sam3k-densaulyq","n":4,"file":"sam3k-densaulyq-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-zher","n":1,"file":"sam3k-zher-1.mp3","text":"Жер — біздің ортақ үйіміз. Біздің мақсатымыз — Жер — ортақ үй екенін түсіндіруді және адамдардың тату-тәтті өмір сүру жолдарын атауды үйрену."},{"id":"sam3k-zher","n":2,"file":"sam3k-zher-2.mp3","text":"Бұл ортақ үйге қажет. Мысалы: достық; еңбек."},{"id":"sam3k-zher","n":3,"file":"sam3k-zher-3.mp3","text":"Бұл ортақ үйге қажет емес. Мысалы: араздық; соғыс."},{"id":"sam3k-zher","n":4,"file":"sam3k-zher-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-mereke","n":1,"file":"sam3k-mereke-1.mp3","text":"Балалық шақ мерекесі. Біздің мақсатымыз — жыл бойы не үйренгенімізді айтуды және мерекеде қамқорлық қажет адамдарды ұмытпауды үйрену."},{"id":"sam3k-mereke","n":2,"file":"sam3k-mereke-2.mp3","text":"Бұл мерекеге қажет. Мысалы: ізгі әндер; қамқорлық."},{"id":"sam3k-mereke","n":3,"file":"sam3k-mereke-3.mp3","text":"Бұл мерекеге қажет емес. Мысалы: ұрыс; бей-жайлық."},{"id":"sam3k-mereke","n":4,"file":"sam3k-mereke-4.mp3","text":"Енді — жаттығу!"},{"id":"sam3k-qoryt","n":1,"file":"sam3k-qoryt-1.mp3","text":"Қорытынды сабақ. Біздің мақсатымыз — курстағы ең бастысын қайталауды үйрену."},{"id":"sam3k-qoryt","n":2,"file":"sam3k-qoryt-2.mp3","text":"Бұл ізгілікке жатады. Мысалы: қамқор болу; жомарттық."},{"id":"sam3k-qoryt","n":3,"file":"sam3k-qoryt-3.mp3","text":"Бұл ізгілікке жат. Мысалы: сараңдық; қоқыс тастау."},{"id":"sam3k-qoryt","n":4,"file":"sam3k-qoryt-4.mp3","text":"Енді — жаттығу!"}];
+// ударения, чтобы диктор читал правильно
+var L='(^|[^а-яёА-ЯЁ])',R='(?![а-яёА-ЯЁ])';
+var STRESS=[];
+function fix(t){STRESS.forEach(function(p){t=t.replace(p[0],p[1])});return t}
+var $=function(i){return document.getElementById(i)};var BL={};
+['key','voice','model'].forEach(function(k){var v=localStorage.getItem('v4_'+k);if(v&&k=='key')$(k).value=v});
+$('key').onchange=function(){localStorage.setItem('v4_key',$('key').value.trim())};
+async function loadVoices(){
+  var k=$('key').value.trim();if(!k){alert('Вставьте ключ');return}
+  localStorage.setItem('v4_key',k);
+  var r=await fetch('https://api.elevenlabs.io/v1/voices',{headers:{'xi-api-key':k}});
+  if(!r.ok){alert('Ошибка '+r.status+' — проверьте ключ');return}
+  var j=await r.json();var s=$('voice');s.innerHTML='';
+  j.voices.forEach(function(v){var o=document.createElement('option');o.value=v.voice_id;o.textContent=v.name+(v.category?' ('+v.category+')':'');s.appendChild(o)});
+  var sv=localStorage.getItem('v4_voice');if(sv)s.value=sv;
+}
+$('voice').onchange=function(){localStorage.setItem('v4_voice',$('voice').value)};
+var list=$('list'),last='';
+CLIPS.forEach(function(c,i){
+  if(c.id!==last){last=c.id;var g=document.createElement('div');g.className='grp';g.textContent=c.id;list.appendChild(g)}
+  var d=document.createElement('div');d.className='row';
+  d.innerHTML='<div class="nm">'+c.file+'</div><div class="tx"></div><div class="st" id="s'+i+'">ждёт</div><div><button onclick="gen('+i+')">Озвучить</button><button class="o" onclick="play('+i+')">▶ Слушать</button><button class="g" onclick="dl('+i+')">⬇ Скачать</button></div>';
+  d.querySelector('.tx').textContent=c.text;list.appendChild(d);
+});
+async function gen(i){
+  var k=$('key').value.trim(),v=$('voice').value;if(!k||!v){alert('Нужны ключ и голос');return false}
+  var s=$('s'+i);s.className='st';s.textContent='создаю…';
+  try{var r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+v+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':k,'Content-Type':'application/json'},
+    body:JSON.stringify({text:fix(CLIPS[i].text),model_id:$('model').value,voice_settings:{stability:.5,similarity_boost:.8,speed:parseFloat($('spd').value)}})});
+    if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));
+    BL[i]=await r.blob();s.className='st ok';s.textContent='готово ✓';return true}
+  catch(e){s.className='st er';s.textContent='ошибка: '+e.message;return false}
+}
+async function runAll(){var b=$('all');b.disabled=true;
+  for(var i=0;i<CLIPS.length;i++){if(!BL[i]){var ok=await gen(i);if(!ok)break}$('sum').textContent=' готово '+Object.keys(BL).length+' из '+CLIPS.length}
+  b.disabled=false}
+function play(i){if(!BL[i]){alert('Сначала «Озвучить»');return}new Audio(URL.createObjectURL(BL[i])).play()}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function dl(i){if(!BL[i]){alert('Сначала «Озвучить»');return}save(BL[i],CLIPS[i].file)}
+// простой ZIP без сжатия
+var CT=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=-1;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+async function zipAll(){
+  var ids=Object.keys(BL);if(!ids.length){alert('Пока нечего скачивать');return}
+  var parts=[],cen=[],off=0,enc=new TextEncoder();
+  for(var q=0;q<ids.length;q++){var i=ids[q],u=new Uint8Array(await BL[i].arrayBuffer()),nm=enc.encode(CLIPS[i].file),cr=crc(u);
+    var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cr,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,u);
+    var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,cr,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);off+=30+nm.length+u.length}
+  var cs=0;cen.forEach(function(x){cs+=x.byteLength});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,ids.length,true);e.setUint16(10,ids.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  save(new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'}),'sam3-voice.zip')}
+</script></body></html>
