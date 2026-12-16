@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment3.outputs.page_url || steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,5 +44,32 @@ jobs:
         with:
           path: .
 
+      # GitHub иногда не сразу «видит» только что загруженный архив (Found 0 artifacts).
+      # Поэтому: короткая пауза и до трёх попыток выкладки подряд.
+      - name: Пауза перед выкладкой
+        run: sleep 20
+
       - id: deployment
+        name: Выкладка (попытка 1)
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Пауза перед попыткой 2
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - id: deployment2
+        name: Выкладка (попытка 2)
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Пауза перед попыткой 3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 90
+
+      - id: deployment3
+        name: Выкладка (попытка 3)
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
