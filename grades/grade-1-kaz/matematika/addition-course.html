@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Сложение — Білім Аралы</title>
+<title>Курс: Қосу — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -183,12 +183,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Сложение</h1>
-      <p class="ac-sub">5 уроков · числа до 10 · с играми и проверкой</p>
-      <p class="ac-note">🧪 Образец нового формата курса — скажи, что думаешь</p>
+      <h1>Курс: Қосу</h1>
+      <p class="ac-sub">5 сабақ · 10-ға дейінгі сандар · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -197,7 +197,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -211,14 +211,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -227,12 +227,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -257,7 +257,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -298,7 +298,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -359,7 +359,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -375,12 +375,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -389,7 +389,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -410,30 +410,30 @@ function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); 
 const GENS = {
   sumPics(){
     const a = rnd(1, 5), b = rnd(1, 5), s = a + b;
-    return { html: '<div class="ac-qpics"><div class="ac-tray">' + apples(a, 'red', 42) + '</div><span class="ac-sign">+</span><div class="ac-tray">' + apples(b, 'green', 42) + '</div></div><div class="ac-qtxt">Сколько всего яблок?</div>',
+    return { html: '<div class="ac-qpics"><div class="ac-tray">' + apples(a, 'red', 42) + '</div><span class="ac-sign">+</span><div class="ac-tray">' + apples(b, 'green', 42) + '</div></div><div class="ac-qtxt">Барлығы неше алма?</div>',
       opts: nums(s, 2, 10), ans: s,
-      hint: 'Сосчитай все яблоки вместе: <b>' + a + ' + ' + b + ' = ' + s + '</b>.' };
+      hint: 'Барлық алманы бірге сана: <b>' + a + ' + ' + b + ' = ' + s + '</b>.' };
   },
   num(){
     const a = rnd(0, 9), b = rnd(0, 10 - a), s = a + b;
     return { html: '<div class="ac-bigeq">' + a + ' + ' + b + ' = ?</div>', opts: nums(s, 0, 10), ans: s,
-      hint: 'Начни с ' + a + ' и прибавь ' + b + ': получится <b>' + s + '</b>.' };
+      hint: a + ' санына ' + b + ' қосамыз: шығады <b>' + s + '</b>.' };
   },
   comps(){
     const a = rnd(1, 9), b = rnd(1, 10 - a), s = a + b;
-    const names = ['слагаемое', 'сумма'];
+    const names = ['қосылғыш', 'қосынды'];
     const askSum = Math.random() < .5;
     const target = askSum ? s : a;
-    const right = askSum ? 'сумма' : 'слагаемое';
-    return { html: '<div class="ac-bigeq"><span class="ac-red">' + a + '</span> + <span class="ac-grn">' + b + '</span> = <b>' + s + '</b></div><div class="ac-qtxt">Как называется число <b>' + target + '</b>?</div>',
-      opts: shuffle(['слагаемое', 'сумма']), ans: right, wide: true,
-      hint: 'Числа, которые складывают, — <b>слагаемые</b>. Результат сложения — <b>сумма</b>.' };
+    const right = askSum ? 'қосынды' : 'қосылғыш';
+    return { html: '<div class="ac-bigeq"><span class="ac-red">' + a + '</span> + <span class="ac-grn">' + b + '</span> = <b>' + s + '</b></div><div class="ac-qtxt">Бұл сан қалай аталады: <b>' + target + '</b>?</div>',
+      opts: shuffle(['қосылғыш', 'қосынды']), ans: right, wide: true,
+      hint: 'Қосылатын сандар — <b>қосылғыштар</b>. Қосудың нәтижесі — <b>қосынды</b>.' };
   },
   line(){
     const a = rnd(0, 7), b = rnd(2, Math.min(5, 12 - a)), s = a + b;
-    return { html: '<div class="ac-qtxt">Заяц стоит на числе <span class="ac-red">' + a + '</span> и делает <span class="ac-red">' + b + '</span> ' + (b < 5 ? 'прыжка' : 'прыжков') + ' вправо. На каком числе он остановится?</div>' + staticLine(a, 0),
+    return { html: '<div class="ac-qtxt">Қоян <span class="ac-red">' + a + '</span> санында тұр және оңға <span class="ac-red">' + b + '</span> ' + (b < 5 ? 'секіріс' : 'секіріс') + ' жасайды. Ол қай санда тоқтайды?</div>' + staticLine(a, 0),
       opts: nums(s, 0, 12), ans: s,
-      hint: 'Считаем прыжки по одному: ' + Array.from({ length: b }, (_, k) => a + k + 1).join(', ') + '. Заяц на <b>' + s + '</b>.' };
+      hint: 'Секірістерді бір-бірлеп санаймыз: ' + Array.from({ length: b }, (_, k) => a + k + 1).join(', ') + '. Қоян мына санда: <b>' + s + '</b>.' };
   },
   comp(){
     const n = rnd(3, 10), k = rnd(1, n - 1), r = n - k;
@@ -441,7 +441,7 @@ const GENS = {
     for (let i = 0; i < r; i++) d += '<span class="ac-dot r" style="display:inline-block;width:22px;height:22px;margin:2px;background:#fff;border:2px dashed #B8C4D2"></span>';
     return { html: '<div class="ac-qpics">' + d + '</div><div class="ac-bigeq">' + n + ' = ' + k + ' + ?</div>',
       opts: nums(r, 1, 9), ans: r,
-      hint: 'Всего ' + n + ', уже есть ' + k + '. Недостающие кружки (пустые) — <b>' + r + '</b>. Проверь: ' + k + ' + ' + r + ' = ' + n + '.' };
+      hint: 'Барлығы ' + n + ', бар: ' + k + '. Жетіспейтін (бос) дөңгелектер — <b>' + r + '</b>. Тексер: ' + k + ' + ' + r + ' = ' + n + '.' };
   },
   odd(){
     const n = rnd(4, 9);
@@ -449,9 +449,9 @@ const GENS = {
     let ka = rnd(1, n - 1), badSum = Math.random() < .5 ? n + 1 : n - 1;
     ka = Math.min(ka, badSum - 1); if (ka < 1) ka = 1;
     const bad = ka + ' + ' + (badSum - ka);
-    return { html: '<div class="ac-qtxt">Какая сумма <b>НЕ</b> равна ' + n + '?</div>',
+    return { html: '<div class="ac-qtxt">Қай қосынды <b>өзгеше</b>? Қалғандарының қосындысы: ' + n + '</div>',
       opts: shuffle(good.concat([bad])), ans: bad, wide: true,
-      hint: 'Сложи каждую пару. Все дают ' + n + ', кроме <b>' + bad + ' = ' + badSum + '</b>.' };
+      hint: 'Әр жұпты қос. Бәрінің қосындысы ' + n + ', тек біреуінен басқа: <b>' + bad + ' = ' + badSum + '</b>.' };
   },
   comm(){
     let a = rnd(2, 8), b = rnd(2, 9 - a + 1); if (a === b) b = a === 8 ? 2 : a + 1;
@@ -459,19 +459,19 @@ const GENS = {
     const s = a + b;
     if (Math.random() < .5){
       return { html: '<div class="ac-bigeq">' + a + ' + ' + b + ' = ' + b + ' + ?</div>', opts: nums(a, 0, 10), ans: a,
-        hint: 'Слагаемые поменяли местами, сумма та же: <b>' + b + ' + ' + a + ' = ' + s + '</b>.' };
+        hint: 'Қосылғыштардың орнын ауыстырды, қосынды сол күйінде: <b>' + b + ' + ' + a + ' = ' + s + '</b>.' };
     }
     const right = b + ' + ' + a;
     const wrong = shuffle([(a + 1) + ' + ' + b, a + ' + ' + (b + 2), (a + 2) + ' + ' + (b > 1 ? b - 1 : b + 3)]).filter(x => { const p = x.split(' + '); return +p[0] + +p[1] !== s; });
     const opts = shuffle([right].concat(wrong.slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Какой пример даёт ту же сумму, что <span class="ac-red">' + a + ' + ' + b + '</span>?</div>', opts: opts, ans: right, wide: true,
-      hint: 'Если поменять слагаемые местами, сумма не изменится: <b>' + a + ' + ' + b + ' = ' + b + ' + ' + a + ' = ' + s + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай мысалдың қосындысы мынамен бірдей: <span class="ac-red">' + a + ' + ' + b + '</span>?</div>', opts: opts, ans: right, wide: true,
+      hint: 'Қосылғыштардың орнын ауыстырсаң, қосынды өзгермейді: <b>' + a + ' + ' + b + ' = ' + b + ' + ' + a + ' = ' + s + '</b>.' };
   },
   zeroOne(){
     const a = rnd(1, 9), t = pick(['0', '0r', '1']);
-    if (t === '0') return { html: '<div class="ac-bigeq">' + a + ' + 0 = ?</div>', opts: nums(a, 0, 10), ans: a, hint: 'Прибавить ноль — ничего не прибавить. Число не меняется: <b>' + a + '</b>.' };
-    if (t === '0r') return { html: '<div class="ac-bigeq">0 + ' + a + ' = ?</div>', opts: nums(a, 0, 10), ans: a, hint: 'И когда ноль стоит первым, число не меняется: <b>' + a + '</b>.' };
-    return { html: '<div class="ac-bigeq">' + a + ' + 1 = ?</div>', opts: nums(a + 1, 0, 10), ans: a + 1, hint: 'Прибавить 1 — назвать следующее число при счёте: после ' + a + ' идёт <b>' + (a + 1) + '</b>.' };
+    if (t === '0') return { html: '<div class="ac-bigeq">' + a + ' + 0 = ?</div>', opts: nums(a, 0, 10), ans: a, hint: 'Нөлді қосу — ештеңе қоспау. Сан өзгермейді: <b>' + a + '</b>.' };
+    if (t === '0r') return { html: '<div class="ac-bigeq">0 + ' + a + ' = ?</div>', opts: nums(a, 0, 10), ans: a, hint: 'Нөл бірінші тұрса да, сан өзгермейді: <b>' + a + '</b>.' };
+    return { html: '<div class="ac-bigeq">' + a + ' + 1 = ?</div>', opts: nums(a + 1, 0, 10), ans: a + 1, hint: '1 қосу — санағанда келесі санды атау: ' + a + ' санынан кейін <b>' + (a + 1) + '</b> келеді.' };
   }
 };
 
@@ -482,7 +482,7 @@ SCENES.video = window.LessonVideoScene;
 /* --- Урок 1: объединяем яблоки --- */
 SCENES.join = function(stage, st, ctx){
   let a = 3, b = 2, busy = false, merged = false;
-  stage.innerHTML = '<svg class="ac-join" viewBox="0 55 640 195" aria-label="Две корзины с яблоками"></svg><div class="ac-eq" id="j-eq"></div><div class="ac-actions"><button class="ac-btn" id="j-go">Объединить ➜</button></div>';
+  stage.innerHTML = '<svg class="ac-join" viewBox="0 55 640 195" aria-label="Алмалы екі себет"></svg><div class="ac-eq" id="j-eq"></div><div class="ac-actions"><button class="ac-btn" id="j-go">Біріктіру ➜</button></div>';
   const svg = $('.ac-join', stage), eq = $('#j-eq', stage), go = $('#j-go', stage);
   const TOP = 150, CL = 130, CR = 510, CB = 320;
   const smallPos = (i, n, cx) => { const row = i < 3 ? 0 : 1, cnt = row === 0 ? Math.min(n, 3) : n - 3, col = row === 0 ? i : i - 3; return [cx + (col - (cnt - 1) / 2) * 40, TOP - 12 - row * 30]; };
@@ -494,7 +494,7 @@ SCENES.join = function(stage, st, ctx){
     s += basketSVG(CL, 150, TOP, 76) + basketSVG(CR, 150, TOP, 76) + basketSVG(CB, 200, TOP, 76);
     svg.innerHTML = s;
     eq.innerHTML = '<span class="n1">' + a + '</span> + <span class="n2">' + b + '</span> = ?';
-    merged = false; go.textContent = 'Объединить ➜';
+    merged = false; go.textContent = 'Біріктіру ➜';
   }
   draw();
   go.addEventListener('click', async function(){
@@ -507,8 +507,8 @@ SCENES.join = function(stage, st, ctx){
     await sleep(1500 + n * 90);
     if (!ctx.alive()) return;
     eq.innerHTML = '<span class="n1">' + a + '</span> + <span class="n2">' + b + '</span> = <b>' + n + '</b>';
-    ctx.fb('Всего ' + n + ' — мы сложили ' + a + ' и ' + b + '.', 'ok');
-    merged = true; busy = false; go.disabled = false; go.textContent = 'Ещё раз, с другими числами ↻';
+    ctx.fb('Барлығы ' + n + ' — қостық: ' + a + ' және ' + b + '.', 'ok');
+    merged = true; busy = false; go.disabled = false; go.textContent = 'Басқа сандармен тағы бір рет ↻';
     ctx.done();
   });
 };
@@ -518,13 +518,13 @@ SCENES.builder = function(stage, st, ctx){
   let a = 1, b = 1, T = 7, solved = false;
   stage.innerHTML = '<div class="ac-goal" id="b-goal"></div><div class="ac-frame" id="b-frame"></div>' +
     '<div class="ac-eq" id="b-eq"></div>' +
-    '<div class="ac-steprow"><div class="ac-stp"><span class="ac-red">Красные</span><button id="a-minus" aria-label="красных меньше">−</button><span class="v" id="a-v"></span><button id="a-plus" aria-label="красных больше">+</button></div>' +
-    '<div class="ac-stp"><span style="color:#B07F00">Жёлтые</span><button id="b-minus" aria-label="жёлтых меньше">−</button><span class="v" id="b-v"></span><button id="b-plus" aria-label="жёлтых больше">+</button></div></div>' +
-    '<div class="ac-actions"><button class="ac-btn" id="b-check">Проверить</button><button class="ac-btn ac-alt" id="b-more" style="display:none">Ещё одна цель ↻</button></div>';
+    '<div class="ac-steprow"><div class="ac-stp"><span class="ac-red">Қызылдар</span><button id="a-minus" aria-label="қызыл кем">−</button><span class="v" id="a-v"></span><button id="a-plus" aria-label="қызыл көп">+</button></div>' +
+    '<div class="ac-stp"><span style="color:#B07F00">Сарылар</span><button id="b-minus" aria-label="сары кем">−</button><span class="v" id="b-v"></span><button id="b-plus" aria-label="сары көп">+</button></div></div>' +
+    '<div class="ac-actions"><button class="ac-btn" id="b-check">Тексеру</button><button class="ac-btn ac-alt" id="b-more" style="display:none">Тағы бір мақсат ↻</button></div>';
   const fr = $('#b-frame', stage);
   function newTarget(){ T = rnd(4, 10); a = 1; b = 1; solved = false; $('#b-more', stage).style.display = 'none'; $('#b-check', stage).disabled = false; ctx.fb('', 'info'); paint(); }
   function paint(){
-    $('#b-goal', stage).innerHTML = 'Составь так, чтобы всего было <span class="ac-red" style="font-size:1.5rem">' + T + '</span>';
+    $('#b-goal', stage).innerHTML = 'Барлығы мынау болатындай құр: <span class="ac-red" style="font-size:1.5rem">' + T + '</span>';
     let h = ''; for (let i = 0; i < 10; i++) h += '<div class="ac-cell ' + (i < a ? 'a' : i < a + b ? 'b' : '') + '"></div>';
     fr.innerHTML = h;
     $('#b-eq', stage).innerHTML = '<span class="n1">' + a + '</span> + <span style="color:#B07F00">' + b + '</span> = <b>' + (a + b) + '</b>';
@@ -539,9 +539,9 @@ SCENES.builder = function(stage, st, ctx){
   $('#b-check', stage).onclick = function(){
     if (a + b === T){
       solved = true; paint(); this.disabled = true; $('#b-more', stage).style.display = '';
-      ctx.fb('Верно! ' + a + ' + ' + b + ' = ' + T + ' ✓', 'ok'); ctx.done();
+      ctx.fb('Дұрыс! ' + a + ' + ' + b + ' = ' + T + ' ✓', 'ok'); ctx.done();
     } else {
-      ctx.miss(); ctx.fb('Пока всего ' + (a + b) + ', а нужно ' + T + (a + b < T ? '. Добавь!' : '. Убери немного!'), 'bad');
+      ctx.miss(); ctx.fb('Әзірге барлығы ' + (a + b) + ', ал керегі ' + T + (a + b < T ? '. Қос!' : '. Біраз алып таста!'), 'bad');
     }
   };
   $('#b-more', stage).onclick = newTarget;
@@ -551,18 +551,18 @@ SCENES.builder = function(stage, st, ctx){
 /* --- Урок 1: названия чисел --- */
 SCENES.parts = function(stage, st, ctx){
   let a, b, seen;
-  stage.innerHTML = '<div class="ac-chips" id="p-chips"></div><div class="ac-chipname" id="p-name">Нажми на число 👆</div><div class="ac-actions"><button class="ac-btn ac-alt" id="p-more">Другой пример ↻</button></div>';
-  const NAMES = [['слагаемое', 'Это <b>слагаемое</b> — число, которое прибавляем.'], ['слагаемое', 'Это тоже <b>слагаемое</b>. Слагаемых в сложении два.'], ['сумма', 'Это <b>сумма</b> — результат сложения, ответ.']];
+  stage.innerHTML = '<div class="ac-chips" id="p-chips"></div><div class="ac-chipname" id="p-name">Санды бас 👆</div><div class="ac-actions"><button class="ac-btn ac-alt" id="p-more">Басқа мысал ↻</button></div>';
+  const NAMES = [['қосылғыш', 'Бұл — <b>қосылғыш</b>, біз қосатын сан.'], ['қосылғыш', 'Бұл да <b>қосылғыш</b>. Қосуда екі қосылғыш болады.'], ['қосынды', 'Бұл — <b>қосынды</b>, қосудың нәтижесі, жауап.']];
   function newEx(){
     a = rnd(1, 6); b = rnd(1, Math.min(6, 10 - a)); seen = {};
     $('#p-chips', stage).innerHTML =
       '<button class="ac-chip k0" data-k="0">' + a + '</button><span class="ac-op">+</span><button class="ac-chip k1" data-k="1">' + b + '</button><span class="ac-op">=</span><button class="ac-chip k2" data-k="2">' + (a + b) + '</button>';
-    $('#p-name', stage).innerHTML = 'Нажми на число 👆';
+    $('#p-name', stage).innerHTML = 'Санды бас 👆';
     $$('.ac-chip', stage).forEach(function(c){
       c.onclick = function(){
         const k = +c.dataset.k; seen[k] = 1; c.classList.add('on');
         $('#p-name', stage).innerHTML = NAMES[k][1];
-        if (Object.keys(seen).length === 3){ ctx.fb('Теперь ты знаешь, как называются все числа ✓', 'ok'); ctx.done(); }
+        if (Object.keys(seen).length === 3){ ctx.fb('Енді барлық сандардың қалай аталатынын білесің ✓', 'ok'); ctx.done(); }
       };
     });
   }
@@ -576,9 +576,9 @@ SCENES.nlDemo = function(stage, st, ctx){
   let a = 2, b = 3, busy = false;
   const L = Line(12);
   stage.innerHTML = L.html +
-    '<div class="ac-steprow"><div class="ac-stp">Старт<button id="d-a-minus">−</button><span class="v" id="d-av"></span><button id="d-a-plus">+</button></div>' +
-    '<div class="ac-stp">Прыжков<button id="d-b-minus">−</button><span class="v" id="d-bv"></span><button id="d-b-plus">+</button></div></div>' +
-    '<div class="ac-eq" id="d-eq"></div><div class="ac-actions"><button class="ac-btn" id="d-go">Прыгай! 🐰</button></div>';
+    '<div class="ac-steprow"><div class="ac-stp">Бастау<button id="d-a-minus">−</button><span class="v" id="d-av"></span><button id="d-a-plus">+</button></div>' +
+    '<div class="ac-stp">Секіріс<button id="d-b-minus">−</button><span class="v" id="d-bv"></span><button id="d-b-plus">+</button></div></div>' +
+    '<div class="ac-eq" id="d-eq"></div><div class="ac-actions"><button class="ac-btn" id="d-go">Секір! 🐰</button></div>';
   const root = stage;
   function reset(){
     $$('.ac-nlnum', root).forEach(n => n.classList.remove('on')); $('.nl-arcs', root).innerHTML = '';
@@ -595,7 +595,7 @@ SCENES.nlDemo = function(stage, st, ctx){
     const ok = await runHops(root, L, a, b, ctx.alive);
     if (!ok) return;
     $('#d-eq', root).innerHTML = '<span class="n1">' + a + '</span> + <span class="n2">' + b + '</span> = <b>' + (a + b) + '</b>';
-    ctx.fb('Заяц прыгнул ' + b + ' раза вправо и попал на ' + (a + b) + '.', 'ok');
+    ctx.fb('Қоян секірді: ' + b + ' рет оңға және мына санға түсті: ' + (a + b) + '.', 'ok');
     busy = false; this.disabled = false; reset(); $('#d-eq', root).innerHTML = '<span class="n1">' + a + '</span> + <span class="n2">' + b + '</span> = <b>' + (a + b) + '</b>';
     ctx.done();
   };
@@ -612,8 +612,8 @@ SCENES.nlPredict = function(stage, st, ctx){
     a = rnd(0, 7); b = rnd(2, Math.min(5, 12 - a)); busy = false;
     $$('.ac-nlnum', root).forEach(n => { n.classList.remove('on', 'bad', 'good'); n.classList.add('click'); });
     $('.nl-arcs', root).innerHTML = ''; placeHare(root, L, a); lightNum(root, a);
-    $('#n-cnt', root).textContent = 'Задача ' + (round + 1) + ' из ' + ROUNDS;
-    $('#n-q', root).innerHTML = 'Заяц на числе <span class="ac-red">' + a + '</span>. Он прыгает на <span class="ac-red">' + b + '</span> вправо. Нажми на число, где он окажется.';
+    $('#n-cnt', root).textContent = 'Есеп ' + (round + 1) + ' / ' + ROUNDS;
+    $('#n-q', root).innerHTML = 'Қоян мына санда тұр: <span class="ac-red">' + a + '</span>. Ол оңға <span class="ac-red">' + b + '</span> секіреді. Ол түсетін санды бас.';
     $('#n-hint', root).style.display = 'none'; ctx.fb('', 'info');
   }
   $$('.ac-nlnum', root).forEach(function(g){
@@ -624,10 +624,10 @@ SCENES.nlPredict = function(stage, st, ctx){
         await runHops(root, L, a, b, ctx.alive); if (!ctx.alive()) return;
         ctx.fb(pick(PRAISE) + ' ' + a + ' + ' + b + ' = ' + s, 'ok');
         round++; await sleep(1300); if (!ctx.alive()) return;
-        if (round >= ROUNDS){ $$('.ac-nlnum', root).forEach(x => x.classList.remove('click')); ctx.fb('Три задачи решены! 🎉', 'ok'); ctx.done(); } else newRound();
+        if (round >= ROUNDS){ $$('.ac-nlnum', root).forEach(x => x.classList.remove('click')); ctx.fb('Үш есеп шешілді! 🎉', 'ok'); ctx.done(); } else newRound();
       } else {
-        g.classList.add('bad'); ctx.miss(); ctx.fb('Не совсем. Посмотри на прыжки!', 'bad');
-        const h = $('#n-hint', root); h.style.display = ''; h.innerHTML = 'Считаем прыжки по одному: ' + Array.from({ length: b }, (_, k) => a + k + 1).join(', ') + '. Зайцу нужно на <b>' + s + '</b>.';
+        g.classList.add('bad'); ctx.miss(); ctx.fb('Дәл емес. Секірістерге қара!', 'bad');
+        const h = $('#n-hint', root); h.style.display = ''; h.innerHTML = 'Секірістерді бір-бірлеп санаймыз: ' + Array.from({ length: b }, (_, k) => a + k + 1).join(', ') + '. Қоянға мына сан керек: <b>' + s + '</b>.';
       }
     });
   });
@@ -637,12 +637,12 @@ SCENES.nlPredict = function(stage, st, ctx){
 /* --- Урок 2: досчитывание --- */
 SCENES.countOn = function(stage, st, ctx){
   let a = 3, b = 6;
-  stage.innerHTML = '<div class="ac-bigeq" id="c-eq"></div><div class="ac-count" id="c-row"></div><div class="ac-chipname" id="c-txt"></div><div class="ac-actions"><button class="ac-btn" id="c-go">Досчитать ▶</button><button class="ac-btn ac-alt" id="c-more">Другой пример ↻</button></div>';
+  stage.innerHTML = '<div class="ac-bigeq" id="c-eq"></div><div class="ac-count" id="c-row"></div><div class="ac-chipname" id="c-txt"></div><div class="ac-actions"><button class="ac-btn" id="c-go">Санап шығу ▶</button><button class="ac-btn ac-alt" id="c-more">Басқа мысал ↻</button></div>';
   let busy = false;
   function show(){
     $('#c-eq', stage).innerHTML = '<span class="ac-grn">' + a + '</span> + <span class="ac-red">' + b + '</span> = ?';
     $('#c-row', stage).innerHTML = '<span class="ac-big">' + b + '</span>';
-    $('#c-txt', stage).innerHTML = 'Начинаем с большего числа — <b>' + b + '</b>, а потом прибавляем по одному ' + a + ' раза.';
+    $('#c-txt', stage).innerHTML = 'Үлкен саннан бастаймыз — <b>' + b + '</b>, содан кейін бір-бірлеп қосамыз: ' + a + ' рет.';
   }
   show();
   $('#c-go', stage).onclick = async function(){
@@ -651,11 +651,11 @@ SCENES.countOn = function(stage, st, ctx){
     for (let k = 1; k <= a; k++){
       await sleep(750); if (!ctx.alive()) return;
       row.insertAdjacentHTML('beforeend', '<span class="ac-sign">›</span><span class="ac-pop">' + (b + k) + '</span>');
-      $('#c-txt', stage).innerHTML = 'Прибавили ' + k + ' из ' + a + ' — это <b>' + (b + k) + '</b>.';
+      $('#c-txt', stage).innerHTML = 'Қостық: ' + k + ' / ' + a + ': <b>' + (b + k) + '</b>.';
     }
     await sleep(500);
     $('#c-eq', stage).innerHTML = '<span class="ac-grn">' + a + '</span> + <span class="ac-red">' + b + '</span> = <b>' + (a + b) + '</b>';
-    ctx.fb('Так считать быстрее: большее число — в уме, меньшее — по шагам.', 'ok'); busy = false;
+    ctx.fb('Осылай санау тезірек: үлкен санды ойша аламыз, кішісін қадамдап қосамыз.', 'ok'); busy = false;
   };
   $('#c-more', stage).onclick = function(){ if (busy) return; b = rnd(5, 8); a = rnd(2, Math.min(3, 10 - b)); show(); ctx.fb('', 'info'); };
 };
@@ -664,7 +664,7 @@ SCENES.countOn = function(stage, st, ctx){
 SCENES.house = function(stage, st, ctx){
   let N = 6, Lc = 3; const seen = {};
   stage.innerHTML = '<div class="ac-actions" id="h-chips" style="margin-top:0"></div><div class="ac-house"><div class="ac-roof"><span id="h-n"></span></div><div class="ac-hbody"><div class="ac-win" id="h-l"></div><div class="ac-win" id="h-r"></div></div></div>' +
-    '<div class="ac-eq" id="h-eq"></div><div class="ac-steprow"><div class="ac-stp">В левом окошке<button id="h-m">−</button><span class="v" id="h-v"></span><button id="h-p">+</button></div></div><div class="ac-qcount" id="h-seen"></div>';
+    '<div class="ac-eq" id="h-eq"></div><div class="ac-steprow"><div class="ac-stp">Сол жақ терезеде<button id="h-m">−</button><span class="v" id="h-v"></span><button id="h-p">+</button></div></div><div class="ac-qcount" id="h-seen"></div>';
   let chips = ''; for (let n = 3; n <= 10; n++) chips += '<button class="ac-tab" data-n="' + n + '">' + n + '</button>';
   $('#h-chips', stage).innerHTML = chips;
   function paint(){
@@ -675,7 +675,7 @@ SCENES.house = function(stage, st, ctx){
     $('#h-eq', stage).innerHTML = N + ' = <span class="ac-red">' + Lc + '</span> + <span style="color:#B07F00">' + (N - Lc) + '</span>';
     $('#h-v', stage).textContent = Lc; $('#h-m', stage).disabled = Lc <= 0; $('#h-p', stage).disabled = Lc >= N;
     seen[N + ':' + Lc] = 1; const cnt = Object.keys(seen).length;
-    $('#h-seen', stage).textContent = cnt >= 4 ? 'Отлично, составов найдено много! ✓' : 'Попробуй разные варианты: ' + cnt + ' из 4';
+    $('#h-seen', stage).textContent = cnt >= 4 ? 'Тамаша, көп құрам табылды! ✓' : 'Әртүрлі нұсқаларды байқап көр: ' + cnt + ' / 4';
     if (cnt >= 4) ctx.done();
   }
   $$('#h-chips .ac-tab', stage).forEach(t => t.onclick = () => { N = +t.dataset.n; Lc = Math.min(Lc, N); paint(); });
@@ -696,7 +696,7 @@ SCENES.allpairs = function(stage, st, ctx){
       h += '<div class="ac-pair" style="animation-delay:' + (k * 70) + 'ms"><span class="dots">' + d + '</span><span>' + k + ' + ' + (N - k) + ' = ' + N + '</span></div>';
     }
     $('#ap-list', stage).innerHTML = h;
-    $('#ap-note', stage).innerHTML = 'Заметь: <b>' + 1 + ' + ' + (N - 1) + '</b> и <b>' + (N - 1) + ' + ' + 1 + '</b> — те же числа, только в другом порядке.';
+    $('#ap-note', stage).innerHTML = 'Байқа: <b>' + 1 + ' + ' + (N - 1) + '</b> және <b>' + (N - 1) + ' + ' + 1 + '</b> — сол сандар, тек басқа ретпен.';
   }
   $$('#ap-chips .ac-tab', stage).forEach(t => t.onclick = () => show(+t.dataset.n));
   show(5);
@@ -706,7 +706,7 @@ SCENES.allpairs = function(stage, st, ctx){
 SCENES.swap = function(stage, st, ctx){
   let a, b, swapped = false, busy = false;
   stage.innerHTML = '<div class="ac-swap"><div class="ac-grp" id="s-g1" style="left:3%"></div><span class="ac-plus">+</span><div class="ac-grp" id="s-g2" style="left:56%"></div></div>' +
-    '<div class="ac-eq" id="s-eq"></div><div class="ac-actions"><button class="ac-btn" id="s-go">Поменять местами ⇄</button></div>';
+    '<div class="ac-eq" id="s-eq"></div><div class="ac-actions"><button class="ac-btn" id="s-go">Орнын ауыстыру ⇄</button></div>';
   function newEx(){
     a = rnd(2, 6); do { b = rnd(2, 6); } while (b === a || a + b > 10);
     swapped = false;
@@ -714,7 +714,7 @@ SCENES.swap = function(stage, st, ctx){
     $('#s-g1', stage).style.left = '3%'; $('#s-g2', stage).style.left = '56%';
     $('#s-g1', stage).innerHTML = apples(a, 'red', 42); $('#s-g2', stage).innerHTML = apples(b, 'green', 42);
     $('#s-eq', stage).innerHTML = '<span class="n1">' + a + '</span> + <span class="n2">' + b + '</span> = <b>' + (a + b) + '</b>';
-    $('#s-go', stage).textContent = 'Поменять местами ⇄';
+    $('#s-go', stage).textContent = 'Орнын ауыстыру ⇄';
     void stage.offsetWidth; $('#s-g1', stage).style.transition = ''; $('#s-g2', stage).style.transition = '';
   }
   newEx();
@@ -725,27 +725,27 @@ SCENES.swap = function(stage, st, ctx){
     $('#s-g1', stage).style.left = '56%'; $('#s-g2', stage).style.left = '3%';
     await sleep(1000); if (!ctx.alive()) return;
     $('#s-eq', stage).innerHTML = '<span class="n2">' + b + '</span> + <span class="n1">' + a + '</span> = <b>' + (a + b) + '</b>';
-    ctx.fb('Поменяли слагаемые местами — а сумма осталась ' + (a + b) + '!', 'ok');
-    swapped = true; busy = false; this.disabled = false; this.textContent = 'Другие числа ↻'; ctx.done();
+    ctx.fb('Қосылғыштардың орнын ауыстырдық — ал қосынды қалды: ' + (a + b) + '!', 'ok');
+    swapped = true; busy = false; this.disabled = false; this.textContent = 'Басқа сандар ↻'; ctx.done();
   };
 };
 
 /* --- Урок 4: плюс ноль и плюс один --- */
 SCENES.zeroOne = function(stage, st, ctx){
   let tab = '0', a = 4; const seen = {};
-  stage.innerHTML = '<div class="ac-tabs"><button class="ac-tab" data-t="0">+ 0</button><button class="ac-tab" data-t="1">+ 1</button></div><div id="z-body"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="z-more">Другое число ↻</button></div>';
+  stage.innerHTML = '<div class="ac-tabs"><button class="ac-tab" data-t="0">+ 0</button><button class="ac-tab" data-t="1">+ 1</button></div><div id="z-body"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="z-more">Басқа сан ↻</button></div>';
   function paint(){
     seen[tab] = 1;
     $$('.ac-tab', stage).forEach(t => t.classList.toggle('on', t.dataset.t === tab));
     const body = $('#z-body', stage);
     if (tab === '0'){
       body.innerHTML = '<div class="ac-row"><div class="ac-tray">' + apples(a, 'red', 42) + '</div><span class="ac-sign">+</span><div class="ac-tray empty">0</div><span class="ac-sign">=</span><div class="ac-tray">' + apples(a, 'red', 42) + '</div></div>' +
-        '<div class="ac-eq"><span class="n1">' + a + '</span> + 0 = <b>' + a + '</b></div><div class="ac-chipname">Прибавили <b>ноль</b> — то есть ничего. Число <b>не изменилось</b>.</div>';
+        '<div class="ac-eq"><span class="n1">' + a + '</span> + 0 = <b>' + a + '</b></div><div class="ac-chipname"><b>Нөлді</b> қостық — яғни ештеңе қоспадық. Сан <b>өзгермеді</b>.</div>';
     } else {
       body.innerHTML = '<div class="ac-row"><div class="ac-tray">' + apples(a, 'red', 42) + '</div><span class="ac-sign">+</span><div class="ac-tray">' + apples(1, 'green', 42) + '</div><span class="ac-sign">=</span><div class="ac-tray">' + apples(a, 'red', 42) + '<span class="ac-pop" style="border:none;background:none;padding:0">' + appleInline('green', 42) + '</span></div></div>' +
-        '<div class="ac-eq"><span class="n1">' + a + '</span> + 1 = <b>' + (a + 1) + '</b></div><div class="ac-chipname">Прибавить <b>1</b> — значит назвать <b>следующее число</b>: после ' + a + ' идёт ' + (a + 1) + '.</div>';
+        '<div class="ac-eq"><span class="n1">' + a + '</span> + 1 = <b>' + (a + 1) + '</b></div><div class="ac-chipname"><b>1</b> қосу — <b>келесі санды</b> атау деген сөз: ' + a + ' санынан кейін ' + (a + 1) + ' келеді.</div>';
     }
-    if (seen['0'] && seen['1']){ ctx.fb('Теперь ты знаешь два особых случая ✓', 'ok'); ctx.done(); }
+    if (seen['0'] && seen['1']){ ctx.fb('Енді екі ерекше жағдайды білесің ✓', 'ok'); ctx.done(); }
   }
   $$('.ac-tab', stage).forEach(t => t.onclick = () => { tab = t.dataset.t; paint(); });
   $('#z-more', stage).onclick = () => { let n; do { n = rnd(1, 9); } while (n === a); a = n; paint(); };
@@ -758,12 +758,12 @@ function tableHTML(){
   for (let j = 0; j <= 10; j++) h += '<div class="ac-tc ac-th">' + j + '</div>';
   for (let i = 0; i <= 10; i++){
     h += '<div class="ac-tc ac-th rowh">' + i + '</div>';
-    for (let j = 0; j <= 10; j++) h += (i + j <= 10) ? '<button class="ac-tc ac-cellbtn" data-i="' + i + '" data-j="' + j + '" aria-label="' + i + ' плюс ' + j + '">' + (i + j) + '</button>' : '<div class="ac-tc ac-void"></div>';
+    for (let j = 0; j <= 10; j++) h += (i + j <= 10) ? '<button class="ac-tc ac-cellbtn" data-i="' + i + '" data-j="' + j + '" aria-label="' + i + ' қосу ' + j + '">' + (i + j) + '</button>' : '<div class="ac-tc ac-void"></div>';
   }
   return h + '</div>';
 }
 SCENES.table = function(stage, st, ctx){
-  stage.innerHTML = tableHTML() + '<div class="ac-eq" id="t-eq" style="font-size:1.8rem"></div><div class="ac-chipname" id="t-note">Нажимай на клетки: строка — первое слагаемое, столбец — второе.</div>';
+  stage.innerHTML = tableHTML() + '<div class="ac-eq" id="t-eq" style="font-size:1.8rem"></div><div class="ac-chipname" id="t-note">Тор көздерін бас: жол — бірінші қосылғыш, баған — екінші.</div>';
   const seen = {};
   $$('.ac-cellbtn', stage).forEach(function(c){
     c.onclick = function(){
@@ -773,15 +773,15 @@ SCENES.table = function(stage, st, ctx){
       c.classList.add('cur');
       const m = $('.ac-cellbtn[data-i="' + j + '"][data-j="' + i + '"]', stage); if (m && m !== c) m.classList.add('mirror');
       $('#t-eq', stage).innerHTML = '<span class="n1">' + i + '</span> + <span class="n2">' + j + '</span> = <b>' + (i + j) + '</b>';
-      $('#t-note', stage).innerHTML = i === j ? 'Одинаковые слагаемые: ' + i + ' + ' + j + ' = ' + (i + j) + '.' : 'Зелёная клетка — <b>' + j + ' + ' + i + '</b>: слагаемые поменяли местами, а сумма та же.';
-      seen[i + ':' + j] = 1; if (Object.keys(seen).length >= 4){ ctx.fb('Таблица изучена ✓', 'ok'); ctx.done(); }
+      $('#t-note', stage).innerHTML = i === j ? 'Бірдей қосылғыштар: ' + i + ' + ' + j + ' = ' + (i + j) + '.' : 'Жасыл тор көзі — <b>' + j + ' + ' + i + '</b>: қосылғыштардың орнын ауыстырдық, ал қосынды сол күйінде.';
+      seen[i + ':' + j] = 1; if (Object.keys(seen).length >= 4){ ctx.fb('Кесте зерттелді ✓', 'ok'); ctx.done(); }
     };
   });
 };
 SCENES.findsum = function(stage, st, ctx){
   const N = rnd(6, 10); let found = 0; const need = N + 1;
-  stage.innerHTML = '<div class="ac-goal">Найди в таблице <b>все</b> клетки с числом <span class="ac-red" style="font-size:1.6rem">' + N + '</span></div>' + tableHTML() + '<div class="ac-qcount" id="f-cnt"></div>';
-  const upd = () => { $('#f-cnt', stage).textContent = 'Найдено: ' + found + ' из ' + need; };
+  stage.innerHTML = '<div class="ac-goal">Кестеден мына санды қамтитын <b>барлық</b> тор көздерін тап: <span class="ac-red" style="font-size:1.6rem">' + N + '</span></div>' + tableHTML() + '<div class="ac-qcount" id="f-cnt"></div>';
+  const upd = () => { $('#f-cnt', stage).textContent = 'Табылды: ' + found + ' / ' + need; };
   upd();
   $$('.ac-cellbtn', stage).forEach(function(c){
     c.onclick = function(){
@@ -789,16 +789,16 @@ SCENES.findsum = function(stage, st, ctx){
       const i = +c.dataset.i, j = +c.dataset.j;
       if (i + j === N){
         c.classList.add('found'); found++; upd();
-        if (found === need){ ctx.fb('Все примеры с суммой ' + N + ' — на одной косой линии! Это ' + N + ' = 0 + ' + N + ', 1 + ' + (N - 1) + ' … ' + N + ' + 0.', 'ok'); ctx.done(); }
+        if (found === need){ ctx.fb('Қосындысы мынау болатын барлық мысал ' + N + ' — бір көлбеу сызықта! Бұл ' + N + ' = 0 + ' + N + ', 1 + ' + (N - 1) + ' … ' + N + ' + 0.', 'ok'); ctx.done(); }
       } else {
-        c.classList.add('flash'); ctx.miss(); ctx.fb('Здесь сумма ' + (i + j) + ', а ищем ' + N + '.', 'bad');
+        c.classList.add('flash'); ctx.miss(); ctx.fb('Мұнда қосынды ' + (i + j) + ', ал біз іздейміз: ' + N + '.', 'bad');
         setTimeout(() => c.classList.remove('flash'), 700);
       }
     };
   });
 };
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — примеры каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="addition.html">Тренажёр «Сложение» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — мысалдар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="addition.html">«Қосу» тренажёрі →</a></div></div>';
 };
 
 /* --- общий исполнитель вопросов --- */
@@ -806,9 +806,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = q.wide ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -819,7 +819,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -831,77 +831,77 @@ SCENES.quiz = function(stage, st, ctx){
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'l1', icon: '🍎', title: 'Что такое сложение?', goal: 'Объединять группы и читать запись 3 + 2 = 5',
+  { id: 'l1', icon: '🍎', title: 'Қосу деген не?', goal: 'Топтарды біріктіру және 3 + 2 = 5 жазбасын оқу',
     steps: [
-      { id: 'l1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что такое сложение?',
+      { id: 'l1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қосу деген не?',
         src: '../../../assets/video/grade1-math-addition-l1.mp4', poster: '../../../assets/video/grade1-math-addition-l1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'l1s1', scene: 'join', gate: true, title: 'Объединяем яблоки',
-        text: 'Привет! Я Барсик. У меня в одной корзине яблоки, и в другой тоже. Когда мы <b>объединяем</b> две группы в одну, мы выполняем <b>сложение</b>. Нажми на кнопку «Объединить»!' },
-      { id: 'l1s2', scene: 'builder', gate: true, title: 'Собираем числа',
-        text: 'Теперь решаешь ты! Нажимай «плюс» и «минус», чтобы собрать нужное число. Красные кружки — первое число, жёлтые — второе. Все вместе они заполняют рамку.' },
-      { id: 'l1s3', scene: 'parts', gate: true, title: 'Как называются числа',
-        text: 'У каждого числа в записи сложения есть своё имя. Числа, которые складывают, — <b>слагаемые</b>. Результат — <b>сумма</b>. Нажми на каждое число, и я подскажу.' },
-      { id: 'l1s4', scene: 'quiz', gate: true, count: 4, gens: ['sumPics'], title: 'Сколько всего?',
-        text: 'Проверим! Сосчитай все яблоки вместе и выбери ответ. Если ошибёшься — я подскажу.' },
-      { id: 'l1s5', scene: 'quiz', gate: true, count: 5, gens: ['num', 'comps'], title: 'Примеры и названия',
-        text: 'Последняя проверка урока: примеры на сложение и названия чисел.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'l1s1', scene: 'join', gate: true, title: 'Алмаларды біріктіреміз',
+        text: 'Сәлем! Мен — Барсик. Бір себетте алмалар бар, екіншісінде де. Екі топты біреуіне <b>біріктіргенде</b>, біз <b>қосуды</b> орындаймыз. «Біріктіру» түймесін бас!' },
+      { id: 'l1s2', scene: 'builder', gate: true, title: 'Сандарды жинаймыз',
+        text: 'Енді сенің кезегің! «Плюс» және «минус» түймелерін басып, қажетті санды құр. Қызыл дөңгелектер — бірінші сан, сары дөңгелектер — екінші. Бәрі бірге жақтауды толтырады.' },
+      { id: 'l1s3', scene: 'parts', gate: true, title: 'Сандар қалай аталады',
+        text: 'Қосу жазбасындағы әр санның өз аты бар. Қосылатын сандар — <b>қосылғыштар</b>. Нәтиже — <b>қосынды</b>. Әр санды бас, мен айтып беремін.' },
+      { id: 'l1s4', scene: 'quiz', gate: true, count: 4, gens: ['sumPics'], title: 'Барлығы неше?',
+        text: 'Тексерейік! Барлық алманы бірге сана да, жауапты таңда. Қателессең — мен көмектесемін.' },
+      { id: 'l1s5', scene: 'quiz', gate: true, count: 5, gens: ['num', 'comps'], title: 'Мысалдар мен атаулар',
+        text: 'Сабақтың соңғы тексеруі: қосуға мысалдар және сандардың аттары.' }
     ] },
-  { id: 'l2', icon: '🐰', title: 'Сложение на числовом луче', goal: 'Прибавлять прыжками вправо по числовому лучу',
+  { id: 'l2', icon: '🐰', title: 'Сан түзуіндегі қосу', goal: 'Сан түзуінде оңға секіріп қосу',
     steps: [
-      { id: 'l2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сложение на числовом луче',
+      { id: 'l2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сан түзуіндегі қосу',
         src: '../../../assets/video/grade1-math-addition-l2.mp4', poster: '../../../assets/video/grade1-math-addition-l2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'l2s1', scene: 'nlDemo', gate: true, title: 'Заяц прыгает по лучу',
-        text: 'Числовой луч — это линия, на которой числа стоят по порядку. Прибавить — значит прыгнуть вправо. Выбери, где стоит заяц и сколько прыжков сделать, и нажми «Прыгай»!' },
-      { id: 'l2s2', scene: 'nlPredict', gate: true, title: 'Куда он приземлится?',
-        text: 'Теперь попробуй угадать! Я скажу, где стоит заяц и сколько прыжков он сделает. Нажми на число, где он окажется.' },
-      { id: 'l2s3', scene: 'countOn', title: 'Хитрость: досчитываем',
-        text: 'Есть хитрость, как складывать быстрее. Начни с большего числа и досчитай меньшее по одному шагу. Нажми «Досчитать» и смотри!' },
-      { id: 'l2s4', scene: 'quiz', gate: true, count: 5, gens: ['line', 'num'], title: 'Проверяем себя',
-        text: 'Проверим, как ты прыгаешь по лучу! Отвечай на вопросы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'l2s1', scene: 'nlDemo', gate: true, title: 'Қоян түзуде секіреді',
+        text: 'Сан түзуі — сандар ретімен тұратын сызық. Қосу — оңға секіру деген сөз. Қоян қай жерде тұрғанын және қанша секіру керегін таңда да, «Секір» түймесін бас!' },
+      { id: 'l2s2', scene: 'nlPredict', gate: true, title: 'Қайда қонады?',
+        text: 'Енді болжап көр! Мен қоян қай жерде тұрғанын және қанша секіретінін айтамын. Ол түсетін санды бас.' },
+      { id: 'l2s3', scene: 'countOn', title: 'Айла: санап толықтыру',
+        text: 'Тезірек қосудың айласы бар. Үлкен саннан баста да, кішісін бір қадамнан санап толықтыр. «Санап шығу» түймесін бас та, қара!' },
+      { id: 'l2s4', scene: 'quiz', gate: true, count: 5, gens: ['line', 'num'], title: 'Өзімізді тексереміз',
+        text: 'Сан түзуінде қалай секіретініңді тексерейік! Сұрақтарға жауап бер.' }
     ] },
-  { id: 'l3', icon: '🏠', title: 'Состав числа', goal: 'Знать, из каких чисел состоит число до 10',
+  { id: 'l3', icon: '🏠', title: 'Санның құрамы', goal: '10-ға дейінгі санның қандай сандардан тұратынын білу',
     steps: [
-      { id: 'l3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Состав числа',
+      { id: 'l3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Санның құрамы',
         src: '../../../assets/video/grade1-math-addition-l3.mp4', poster: '../../../assets/video/grade1-math-addition-l3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'l3s1', scene: 'house', gate: true, title: 'Домик числа',
-        text: 'У каждого числа есть домик с двумя окошками. Все кружки живут в этих окошках. Меняй, сколько кружков в левом окошке, — в правом будет столько, сколько осталось. Это и есть <b>состав числа</b>.' },
-      { id: 'l3s2', scene: 'allpairs', title: 'Все способы',
-        text: 'Посмотри, как выглядят все способы разложить число на две части. Выбери число сверху.' },
-      { id: 'l3s3', scene: 'quiz', gate: true, count: 5, gens: ['comp'], title: 'Сколько не хватает?',
-        text: 'Всего кружков столько, сколько написано. Часть уже закрашена. Сколько ещё нужно?' },
-      { id: 'l3s4', scene: 'quiz', gate: true, count: 4, gens: ['odd', 'comp'], title: 'Найди лишнее',
-        text: 'Последние задания урока. Смотри внимательно: одно из равенств может быть неверным!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'l3s1', scene: 'house', gate: true, title: 'Санның үйшігі',
+        text: 'Әр санның екі терезесі бар үйшігі бар. Барлық дөңгелектер осы терезелерде тұрады. Сол жақ терезедегі дөңгелектер санын өзгерт — оң жақта қалғаны болады. Бұл — <b>санның құрамы</b>.' },
+      { id: 'l3s2', scene: 'allpairs', title: 'Барлық тәсіл',
+        text: 'Санды екі бөлікке бөлудің барлық тәсілін қара. Жоғарыдан санды таңда.' },
+      { id: 'l3s3', scene: 'quiz', gate: true, count: 5, gens: ['comp'], title: 'Қанша жетіспейді?',
+        text: 'Барлық дөңгелек жазылған санша. Бір бөлігі боялып қойған. Тағы қанша керек?' },
+      { id: 'l3s4', scene: 'quiz', gate: true, count: 4, gens: ['odd', 'comp'], title: 'Артығын тап',
+        text: 'Сабақтың соңғы тапсырмалары. Мұқият қара: теңдіктердің бірі қате болуы мүмкін!' }
     ] },
-  { id: 'l4', icon: '🔄', title: 'Свойства сложения', goal: 'Менять слагаемые местами, прибавлять 0 и 1',
+  { id: 'l4', icon: '🔄', title: 'Қосу қасиеттері', goal: 'Қосылғыштардың орнын ауыстыру, 0 және 1 қосу',
     steps: [
-      { id: 'l4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Свойства сложения',
+      { id: 'l4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қосу қасиеттері',
         src: '../../../assets/video/grade1-math-addition-l4.mp4', poster: '../../../assets/video/grade1-math-addition-l4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'l4s1', scene: 'swap', gate: true, title: 'От перемены мест…',
-        text: 'Что будет, если поменять слагаемые местами? Нажми на кнопку и посмотри, как изменится сумма.' },
-      { id: 'l4s2', scene: 'zeroOne', gate: true, title: 'Плюс ноль и плюс один',
-        text: 'Есть два особых случая. Что будет, если прибавить ноль? А если прибавить один? Переключай вкладки!' },
-      { id: 'l4s3', scene: 'quiz', gate: true, count: 4, gens: ['comm'], title: 'Меняем местами',
-        text: 'Используй правило: от перемены мест слагаемых сумма не меняется.' },
-      { id: 'l4s4', scene: 'quiz', gate: true, count: 4, gens: ['zeroOne'], title: 'Ноль и единица',
-        text: 'Теперь про прибавление нуля и единицы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'l4s1', scene: 'swap', gate: true, title: 'Орын ауысқаннан…',
+        text: 'Қосылғыштардың орнын ауыстырсақ не болады? Түймені бас та, қосынды қалай өзгеретінін қара.' },
+      { id: 'l4s2', scene: 'zeroOne', gate: true, title: 'Плюс нөл және плюс бір',
+        text: 'Екі ерекше жағдай бар. Нөлді қоссақ не болады? Ал бірді қоссақ? Қойындыларды ауыстыр!' },
+      { id: 'l4s3', scene: 'quiz', gate: true, count: 4, gens: ['comm'], title: 'Орнын ауыстырамыз',
+        text: 'Ережені қолдан: қосылғыштардың орны ауысқаннан қосынды өзгермейді.' },
+      { id: 'l4s4', scene: 'quiz', gate: true, count: 4, gens: ['zeroOne'], title: 'Нөл және бір',
+        text: 'Енді нөл мен бірді қосу туралы.' }
     ] },
-  { id: 'l5', icon: '🧮', title: 'Таблица сложения', goal: 'Находить суммы в таблице и запоминать их',
+  { id: 'l5', icon: '🧮', title: 'Қосу кестесі', goal: 'Кестеден қосындыларды табу және есте сақтау',
     steps: [
-      { id: 'l5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Таблица сложения',
+      { id: 'l5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қосу кестесі',
         src: '../../../assets/video/grade1-math-addition-l5.mp4', poster: '../../../assets/video/grade1-math-addition-l5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'l5s1', scene: 'table', gate: true, title: 'Волшебная таблица',
-        text: 'Это таблица сложения. Строка — первое слагаемое, столбец — второе, а в клетке — сумма. Нажимай на клетки и смотри, что подсвечивается.' },
-      { id: 'l5s2', scene: 'findsum', gate: true, title: 'Охота за суммой',
-        text: 'Задание: найди в таблице все клетки с загаданным числом. Какую картинку они образуют? Подсказка: ищи их на одной косой линии.' },
-      { id: 'l5s3', scene: 'quiz', gate: true, count: 8, gens: ['num'], title: 'Быстрые примеры',
-        text: 'Решай примеры. Таблица тебе поможет, но лучше вспомнить ответ самостоятельно!' },
-      { id: 'l5s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь, что такое сложение, умеешь прыгать по числовому лучу, раскладывать числа на части, помнишь свойства и таблицу. Дальше — тренировка без конца!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'l5s1', scene: 'table', gate: true, title: 'Сиқырлы кесте',
+        text: 'Бұл — қосу кестесі. Жол — бірінші қосылғыш, баған — екінші, ал тор көзінде — қосынды. Тор көздерін бас та, нені жарықтандыратынын қара.' },
+      { id: 'l5s2', scene: 'findsum', gate: true, title: 'Қосындыны аулау',
+        text: 'Тапсырма: кестеден жасырылған санды қамтитын барлық тор көздерін тап. Олар қандай сурет құрайды? Кеңес: оларды бір көлбеу сызықтан іздеп көр.' },
+      { id: 'l5s3', scene: 'quiz', gate: true, count: 8, gens: ['num'], title: 'Жылдам мысалдар',
+        text: 'Мысалдарды шеш. Кесте көмектеседі, бірақ жауапты өзің есіңе түсірген жақсы!' },
+      { id: 'l5s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен қосу деген не екенін білесің, сан түзуінде секіруді, сандарды бөліктерге бөлуді білесің, қасиеттері мен кестесін есте сақтайсың. Әрі қарай — шексіз жаттығу!' }
     ] }
 ];
 
@@ -915,11 +915,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -932,15 +932,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -965,7 +965,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -975,10 +975,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

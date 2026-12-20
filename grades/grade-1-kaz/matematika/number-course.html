@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Числа и счёт — Білім Аралы</title>
+<title>Курс: Сандар және санау — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -235,12 +235,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Числа и счёт</h1>
-      <p class="ac-sub">4 урока · числа от 0 до 10, счёт вперёд и назад · видео, игры и проверка</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Сандар және санау</h1>
+      <p class="ac-sub">4 сабақ · 0-ден 10-ға дейінгі сандар, алға және артқа санау · бейне, ойындар және тексеру</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 4</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -249,7 +249,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -263,14 +263,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -279,12 +279,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -309,7 +309,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -350,7 +350,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -411,7 +411,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -427,12 +427,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -441,7 +441,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -459,12 +459,12 @@ function loadAuto(){ try { return localStorage.getItem(KEY + '_auto') === '1'; }
 function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); } catch(e){} }
 
 /* ================= вспомогательное для счёта ================= */
-const WORDS = ['ноль', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
-const ORD = ['', 'первый', 'второй', 'третий', 'четвёртый', 'пятый', 'шестой', 'седьмой', 'восьмой', 'девятый', 'десятый'];
-const INSTR = ['', 'первым', 'вторым', 'третьим', 'четвёртым', 'пятым', 'шестым', 'седьмым', 'восьмым', 'девятым', 'десятым'];
-const ORDSHORT = ['', '1-й', '2-й', '3-й', '4-й', '5-й', '6-й', '7-й', '8-й', '9-й', '10-й'];
+const WORDS = ['нөл', 'бір', 'екі', 'үш', 'төрт', 'бес', 'алты', 'жеті', 'сегіз', 'тоғыз', 'он'];
+const ORD = ['', 'бірінші', 'екінші', 'үшінші', 'төртінші', 'бесінші', 'алтыншы', 'жетінші', 'сегізінші', 'тоғызыншы', 'оныншы'];
+const INSTR = ['', 'бірінші', 'екінші', 'үшінші', 'төртінші', 'бесінші', 'алтыншы', 'жетінші', 'сегізінші', 'тоғызыншы', 'оныншы'];
+const ORDSHORT = ['', '1-ші', '2-ші', '3-ші', '4-ші', '5-ші', '6-шы', '7-ші', '8-ші', '9-шы', '10-шы'];
 const BCOL = ['#FF6B5B', '#FFC93C', '#4CC38A', '#4DA3FF', '#B284F2', '#FF8FB1', '#FF9F1C', '#2EC4B6'];
-const PEOPLE = [['Мила', 'ней'], ['Айдар', 'ним'], ['Дана', 'ней'], ['Арман', 'ним'], ['Лена', 'ней'], ['Тимур', 'ним']];
+const PEOPLE = [['Мила', 'оның алдында тұр'], ['Айдар', 'оның алдында тұр'], ['Дана', 'оның алдында тұр'], ['Арман', 'оның алдында тұр'], ['Лена', 'оның алдында тұр'], ['Тимур', 'оның алдында тұр']];
 function balloonSVG(color, mark){
   return '<svg viewBox="0 0 46 68" aria-hidden="true"><path d="M23 46 C22 54 26 58 22 66" stroke="#8B95A3" stroke-width="1.5" fill="none"/>' +
     '<ellipse cx="23" cy="22" rx="18" ry="21" fill="' + color + '"/><path d="M19 43 L23 48 L27 43Z" fill="' + color + '"/>' +
@@ -487,57 +487,57 @@ function range(a, n, d){ return Array.from({ length: n }, (_, k) => a + k * (d |
 const GENS = {
   countPics(){
     const n = rnd(3, 9), col = pick(['red', 'green']);
-    return { html: '<div class="ac-qpics"><div class="ac-tray">' + apples(n, col, 38) + '</div></div><div class="ac-qtxt">Сколько здесь яблок?</div>',
-      opts: nums(n, 0, 10), ans: n, hint: 'Считаем по порядку: ' + range(1, n).join(', ') + '. Последнее число — ответ: <b>' + n + '</b>.' };
+    return { html: '<div class="ac-qpics"><div class="ac-tray">' + apples(n, col, 38) + '</div></div><div class="ac-qtxt">Мұнда неше алма бар?</div>',
+      opts: nums(n, 0, 10), ans: n, hint: 'Ретімен санаймыз: ' + range(1, n).join(', ') + '. Соңғы сан — жауап: <b>' + n + '</b>.' };
   },
   wordToNum(){
     const k = rnd(0, 10);
-    return { html: '<div class="ac-qtxt">Какой цифрой записывается число?</div><div class="ac-bigeq" style="font-size:2.4rem;color:#E8453C">' + WORDS[k] + '</div>',
-      opts: nums(k, 0, 10), ans: k, hint: 'Слово «' + WORDS[k] + '» — это число <b>' + k + '</b>.' };
+    return { html: '<div class="ac-qtxt">Сан қандай цифрмен жазылады?</div><div class="ac-bigeq" style="font-size:2.4rem;color:#E8453C">' + WORDS[k] + '</div>',
+      opts: nums(k, 0, 10), ans: k, hint: '«' + WORDS[k] + '» сөзі — бұл сан <b>' + k + '</b>.' };
   },
   numToWord(){
     const k = rnd(0, 10), set = [k];
     shuffle(range(0, 11).filter(x => x !== k)).slice(0, 3).forEach(x => set.push(x));
-    return { html: '<div class="ac-qtxt">Как читается число?</div><div class="ac-bigeq">' + k + '</div>',
-      opts: shuffle(set).map(x => WORDS[x]), ans: WORDS[k], hint: 'Число ' + k + ' читается: <b>' + WORDS[k] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Сан қалай оқылады?</div><div class="ac-bigeq">' + k + '</div>',
+      opts: shuffle(set).map(x => WORDS[x]), ans: WORDS[k], hint: 'Сан ' + k + ' оқылады: <b>' + WORDS[k] + '</b>.' };
   },
   missing(){
     const s = rnd(0, 6), arr = range(s, 5), bi = rnd(0, 4);
-    return { html: '<div class="ac-qtxt">Какое число потерялось?</div>' + seqHTML(arr, bi), opts: nums(arr[bi], 0, 10), ans: arr[bi],
-      hint: 'Числа идут по порядку, каждое следующее на 1 больше: ' + arr.join(', ') + '. Потерялось <b>' + arr[bi] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қандай сан түсіп қалды?</div>' + seqHTML(arr, bi), opts: nums(arr[bi], 0, 10), ans: arr[bi],
+      hint: 'Сандар ретімен тұрады, әр келесісі 1-ге артық: ' + arr.join(', ') + '. Түсіп қалғаны <b>' + arr[bi] + '</b>.' };
   },
   nextprev(){
     const t = pick(['next', 'prev', 'between']);
-    if (t === 'next'){ const k = rnd(0, 9); return { html: '<div class="ac-qtxt">Какое число стоит сразу <b>после</b> числа ' + k + '?</div><div class="ac-bigeq">' + k + ', ?</div>', opts: nums(k + 1, 0, 10), ans: k + 1, hint: 'После ' + k + ' идёт число на 1 больше: <b>' + (k + 1) + '</b>.' }; }
-    if (t === 'prev'){ const k = rnd(1, 10); return { html: '<div class="ac-qtxt">Какое число стоит сразу <b>перед</b> числом ' + k + '?</div><div class="ac-bigeq">?, ' + k + '</div>', opts: nums(k - 1, 0, 10), ans: k - 1, hint: 'Перед ' + k + ' стоит число на 1 меньше: <b>' + (k - 1) + '</b>.' }; }
-    const a = rnd(0, 8); return { html: '<div class="ac-qtxt">Какое число стоит <b>между</b> числами ' + a + ' и ' + (a + 2) + '?</div><div class="ac-bigeq">' + a + ', ?, ' + (a + 2) + '</div>', opts: nums(a + 1, 0, 10), ans: a + 1, hint: 'Считаем: ' + a + ', ' + (a + 1) + ', ' + (a + 2) + '. Между ними <b>' + (a + 1) + '</b>.' };
+    if (t === 'next'){ const k = rnd(0, 9); return { html: '<div class="ac-qtxt">Мына саннан <b>кейін</b> бірден қандай сан тұр: ' + k + '?</div><div class="ac-bigeq">' + k + ', ?</div>', opts: nums(k + 1, 0, 10), ans: k + 1, hint: k + ' санынан кейін 1-ге артық сан келеді: <b>' + (k + 1) + '</b>.' }; }
+    if (t === 'prev'){ const k = rnd(1, 10); return { html: '<div class="ac-qtxt">Мына санның <b>алдында</b> бірден қандай сан тұр: ' + k + '?</div><div class="ac-bigeq">?, ' + k + '</div>', opts: nums(k - 1, 0, 10), ans: k - 1, hint: k + ' санының алдында 1-ге кем сан тұрады: <b>' + (k - 1) + '</b>.' }; }
+    const a = rnd(0, 8); return { html: '<div class="ac-qtxt">Мына сандардың <b>арасында</b> қандай сан тұр: ' + a + ' және ' + (a + 2) + '?</div><div class="ac-bigeq">' + a + ', ?, ' + (a + 2) + '</div>', opts: nums(a + 1, 0, 10), ans: a + 1, hint: 'Санаймыз: ' + a + ', ' + (a + 1) + ', ' + (a + 2) + '. Олардың арасында <b>' + (a + 1) + '</b>.' };
   },
   backMissing(){
     const s = rnd(4, 10), arr = range(s, 5, -1), bi = rnd(0, 4);
-    return { html: '<div class="ac-qtxt">Считаем назад. Какое число потерялось?</div>' + seqHTML(arr, bi), opts: nums(arr[bi], 0, 10), ans: arr[bi],
-      hint: 'Считаем назад, каждое следующее число на 1 меньше: ' + arr.join(', ') + '. Потерялось <b>' + arr[bi] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Артқа санаймыз. Қандай сан түсіп қалды?</div>' + seqHTML(arr, bi), opts: nums(arr[bi], 0, 10), ans: arr[bi],
+      hint: 'Артқа санағанда әр келесі сан 1-ге кем: ' + arr.join(', ') + '. Түсіп қалғаны <b>' + arr[bi] + '</b>.' };
   },
   backNext(){
     const k = rnd(1, 10);
-    return { html: '<div class="ac-qtxt">Считаем в обратном порядке. Какое число назовём следующим?</div><div class="ac-bigeq">' + k + ', ?</div>', opts: nums(k - 1, 0, 10), ans: k - 1,
-      hint: 'Когда считают назад, число становится на 1 меньше: после ' + k + ' идёт <b>' + (k - 1) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Кері ретпен санаймыз. Келесіде қандай санды атаймыз?</div><div class="ac-bigeq">' + k + ', ?</div>', opts: nums(k - 1, 0, 10), ans: k - 1,
+      hint: 'Артқа санағанда сан 1-ге кеміп отырады: ' + k + ' санынан кейін <b>' + (k - 1) + '</b>.' };
   },
   ordPic(){
     const n = rnd(5, 8), k = rnd(1, n); let h = '<div class="nc-balls">';
     for (let i = 1; i <= n; i++) h += '<span class="nc-ball" style="cursor:default">' + balloonSVG(BCOL[(i - 1) % BCOL.length], i === k) + '</span>';
-    return { html: '<div class="ac-qtxt">Каким по счёту стоит шарик со звёздочкой? Считаем слева направо.</div>' + h + '</div>', opts: nums(k, 1, n), ans: k,
-      hint: 'Считаем слева направо: ' + range(1, k).join(', ') + '. Шарик со звёздочкой — ' + ORD[k] + ' (<b>' + k + '</b>).' };
+    return { html: '<div class="ac-qtxt">Жұлдызшасы бар шар нешінші орында тұр? Солдан оңға санаймыз.</div>' + h + '</div>', opts: nums(k, 1, n), ans: k,
+      hint: 'Солдан оңға санаймыз: ' + range(1, k).join(', ') + '. Жұлдызшасы бар шар — ' + ORD[k] + ' (<b>' + k + '</b>).' };
   },
   ordBefore(){
     const n = rnd(4, 8), k = rnd(2, n), p = pick(PEOPLE);
-    return { html: '<div class="ac-qtxt" style="max-width:520px;margin:6px auto 14px">В очереди ' + n + ' ' + pl(n, ['человек', 'человека', 'человек']) + '. ' + p[0] + ' стоит ' + INSTR[k] + ' по счёту. Сколько человек стоит перед ' + p[1] + '?</div>',
-      opts: nums(k - 1, 0, 8), ans: k - 1, hint: 'Перед ' + p[1] + ' стоят те, кто с 1-го до ' + (k - 1) + '-го места. Это <b>' + (k - 1) + '</b>.' };
+    return { html: '<div class="ac-qtxt" style="max-width:520px;margin:6px auto 14px">Кезекте ' + n + ' ' + pl(n, ['адам', 'адам', 'адам']) + '. ' + p[0] + ' ' + INSTR[k] + ' орында тұр. Қанша адам ' + p[1] + '?</div>',
+      opts: nums(k - 1, 0, 8), ans: k - 1, hint: 'Оның алдында 1-орыннан ' + (k - 1) + '-орынға дейін тұрады. Бұл — <b>' + (k - 1) + '</b>.' };
   },
   ordWord(){
     const seq = shuffle(range(1, 9)).slice(0, 5), k = rnd(1, 5), ans = seq[k - 1];
     const set = [ans].concat(shuffle(seq.filter(x => x !== ans)).slice(0, 3));
-    return { html: '<div class="ac-qtxt">Какое число стоит <b>' + INSTR[k] + '</b> по счёту?</div>' + '<div class="nc-seq">' + seq.map(v => '<span class="nc-cell">' + v + '</span>').join('') + '</div>',
-      opts: shuffle(set), ans: ans, hint: 'Считаем слева направо: ' + seq.slice(0, k).map((v, i) => ORD[i + 1] + ' — ' + v).join(', ') + '. Ответ: <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай сан <b>' + INSTR[k] + '</b> тұр?</div>' + '<div class="nc-seq">' + seq.map(v => '<span class="nc-cell">' + v + '</span>').join('') + '</div>',
+      opts: shuffle(set), ans: ans, hint: 'Солдан оңға санаймыз: ' + seq.slice(0, k).map((v, i) => ORD[i + 1] + ' — ' + v).join(', ') + '. Жауабы: <b>' + ans + '</b>.' };
   },
 };
 
@@ -549,20 +549,20 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 /* --- Урок 1: считаем рассыпанные яблоки --- */
 SCENES.countTap = function(stage, st, ctx){
   let n = 6, cnt = 0, finished = false;
-  stage.innerHTML = '<div class="nc-items" id="c-items"></div><div class="ac-eq" id="c-eq"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="c-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="nc-items" id="c-items"></div><div class="ac-eq" id="c-eq"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="c-more" style="display:none">Тағы бір рет ↻</button></div>';
   const items = $('#c-items', stage), eq = $('#c-eq', stage), more = $('#c-more', stage);
   function fresh(){
     let m; do { m = rnd(4, 9); } while (m === n && finished);
     n = m; cnt = 0; finished = false; more.style.display = 'none';
     const col = pick(['red', 'green']); let h = '';
-    for (let i = 0; i < n; i++) h += '<button class="nc-it" data-i="' + i + '" aria-label="яблоко">' + appleInline(col, 46) + '</button>';
-    items.innerHTML = h; eq.textContent = 'Нажимай на яблоки по очереди 👆'; eq.style.fontSize = '1.3rem'; ctx.fb('', 'info');
+    for (let i = 0; i < n; i++) h += '<button class="nc-it" data-i="' + i + '" aria-label="алма">' + appleInline(col, 46) + '</button>';
+    items.innerHTML = h; eq.textContent = 'Алмаларды кезекпен бас 👆'; eq.style.fontSize = '1.3rem'; ctx.fb('', 'info');
     $$('.nc-it', items).forEach(b => b.onclick = function(){
       if (b.classList.contains('counted')) return;
       cnt++; b.classList.add('counted'); b.insertAdjacentHTML('beforeend', '<span class="nc-badge">' + cnt + '</span>');
       eq.style.fontSize = ''; eq.textContent = cnt;
       if (cnt === n){
-        finished = true; ctx.fb('Последнее число — ' + n + '. Значит, всего яблок: ' + n + '.', 'ok');
+        finished = true; ctx.fb('Соңғы сан — ' + n + '. Демек, барлығы алма: ' + n + '.', 'ok');
         more.style.display = ''; ctx.done();
       }
     });
@@ -573,7 +573,7 @@ SCENES.countTap = function(stage, st, ctx){
 /* --- Урок 1: цифры 0–10 --- */
 SCENES.digits = function(stage, st, ctx){
   const seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-chips" id="d-chips"></div><div class="nc-show" id="d-show"><div class="ac-qtxt" style="margin-top:34px">Нажми на цифру 👆</div></div>';
+  stage.innerHTML = '<div class="nc-chips" id="d-chips"></div><div class="nc-show" id="d-show"><div class="ac-qtxt" style="margin-top:34px">Цифрды бас 👆</div></div>';
   const chips = $('#d-chips', stage), show = $('#d-show', stage);
   chips.innerHTML = range(0, 11).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
@@ -582,49 +582,49 @@ SCENES.digits = function(stage, st, ctx){
     if (!seen[k]){ seen[k] = 1; nSeen++; }
     $$('.nc-chip', chips).forEach(x => { if (seen[+x.dataset.k] && x !== b) x.classList.add('seen'); });
     let d = ''; for (let i = 0; i < k; i++) d += '<i' + (i >= 5 ? ' class="y"' : '') + ' style="animation-delay:' + (i * 50) + 'ms"></i>';
-    const note = k === 0 ? 'Ноль — это когда ничего нет.' : k === 10 ? 'Десять пишется двумя цифрами: 1 и 0.' : '';
+    const note = k === 0 ? 'Нөл — ештеңе жоқ болғанда.' : k === 10 ? 'Он екі цифрмен жазылады: 1 және 0.' : '';
     show.innerHTML = '<div class="big">' + k + '</div><div class="wd">' + WORDS[k] + '</div>' + (k ? '<div class="nc-dots">' + d + '</div>' : '') + (note ? '<div class="ac-qtxt" style="margin:4px 0">' + note + '</div>' : '');
-    if (nSeen >= 6){ ctx.fb('Посмотрено цифр: ' + nSeen + ' из 11. Можно идти дальше или рассмотреть остальные.', 'ok'); ctx.done(); }
-    else ctx.fb('Посмотрено цифр: ' + nSeen + '. Нужно хотя бы 6.', 'info');
+    if (nSeen >= 6){ ctx.fb('Қаралған цифр: ' + nSeen + ' / 11. Әрі қарай жүруге немесе қалғандарын қарауға болады.', 'ok'); ctx.done(); }
+    else ctx.fb('Қаралған цифр: ' + nSeen + '. Кемінде 6 керек.', 'info');
   });
 };
 
 /* --- Урок 2: лесенка чисел --- */
 SCENES.ladder = function(stage, st, ctx){
   const seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-chips" id="s-chips"></div><div class="ac-qtxt" id="s-txt" style="min-height:3.2em;max-width:480px;margin:6px auto">Нажми на любое число 👆</div>';
+  stage.innerHTML = '<div class="nc-chips" id="s-chips"></div><div class="ac-qtxt" id="s-txt" style="min-height:3.2em;max-width:480px;margin:6px auto">Кез келген санды бас 👆</div>';
   const chips = $('#s-chips', stage), txt = $('#s-txt', stage);
   chips.innerHTML = range(0, 11).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
     const k = +b.dataset.k;
     $$('.nc-chip', chips).forEach(x => { const v = +x.dataset.k; x.className = 'nc-chip' + (v === k ? ' cur' : v === k - 1 ? ' prev' : v === k + 1 ? ' next' : ''); });
     if (!seen[k]){ seen[k] = 1; nSeen++; }
-    let t = k === 0 ? 'Ноль — самое первое число. Перед ним ничего нет. После нуля стоит <b>1</b>.' :
-      k === 10 ? 'Перед числом <b>10</b> стоит <b>9</b>. Это последнее число на нашей лесенке.' :
-      'Перед числом <b>' + k + '</b> стоит <b>' + (k - 1) + '</b>: оно на 1 меньше. После него стоит <b>' + (k + 1) + '</b>: оно на 1 больше.';
+    let t = k === 0 ? 'Нөл — ең бірінші сан. Оның алдында ештеңе жоқ. Нөлден кейін <b>1</b> тұр.' :
+      k === 10 ? '<b>10</b> санының алдында <b>9</b> тұр. Бұл біздің баспалдақтағы соңғы сан.' :
+      '<b>' + k + '</b> санының алдында <b>' + (k - 1) + '</b> тұр: ол 1-ге кем. Одан кейін <b>' + (k + 1) + '</b> тұр: ол 1-ге артық.';
     txt.innerHTML = t;
-    if (nSeen >= 4){ ctx.fb('Хорошо! Каждое следующее число на 1 больше.', 'ok'); ctx.done(); }
+    if (nSeen >= 4){ ctx.fb('Жарайсың! Әр келесі сан 1-ге артық.', 'ok'); ctx.done(); }
   });
 };
 
 /* --- Уроки 2 и 3: расставить числа по порядку --- */
 SCENES.arrange = function(stage, st, ctx){
   const desc = !!st.desc; let target = [], rest = [], placed = [], locked = false, firstDone = false;
-  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Твой ряд:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Сенің қатарың:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Тағы бір рет ↻</button></div>';
   const tiles = $('#a-tiles', stage), row = $('#a-row', stage), more = $('#a-more', stage);
   function fresh(){
     const set = shuffle(range(0, 11)).slice(0, 5); target = set.slice().sort((a, b) => desc ? b - a : a - b); rest = target.slice(); placed = []; locked = false; more.style.display = 'none';
-    $('#a-goal', stage).innerHTML = desc ? 'Нажимай на числа от <b>большего</b> к <b>меньшему</b>' : 'Нажимай на числа от <b>меньшего</b> к <b>большему</b>';
+    $('#a-goal', stage).innerHTML = desc ? 'Сандарды <b>үлкеннен</b> <b>кішіге</b> қарай бас' : 'Сандарды <b>кішіден</b> <b>үлкенге</b> қарай бас';
     tiles.innerHTML = set.map(v => '<button class="nc-tile" data-v="' + v + '">' + v + '</button>').join(''); ctx.fb('', 'info');
     paintRow();
     $$('.nc-tile', tiles).forEach(b => b.onclick = function(){
       if (locked) return; const v = +b.dataset.v;
       if (v === rest[0]){
         b.disabled = true; placed.push(v); rest.shift(); paintRow();
-        if (!rest.length){ locked = true; ctx.fb('Все числа стоят по порядку: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
+        if (!rest.length){ locked = true; ctx.fb('Барлық сан ретімен тұр: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
       } else {
         ctx.miss(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-        ctx.fb(desc ? 'Сейчас нужно самое большое из оставшихся чисел.' : 'Сейчас нужно самое маленькое из оставшихся чисел.', 'bad');
+        ctx.fb(desc ? 'Қазір қалған сандардың ең үлкені керек.' : 'Қазір қалған сандардың ең кішісі керек.', 'bad');
       }
     });
   }
@@ -635,13 +635,13 @@ SCENES.arrange = function(stage, st, ctx){
 /* --- Урок 3: ракета и обратный отсчёт --- */
 SCENES.countdown = function(stage, st, ctx){
   let busy = false;
-  stage.innerHTML = '<svg class="nc-rocket" viewBox="0 -110 200 380" aria-label="Ракета"><rect x="0" y="252" width="200" height="14" rx="7" fill="#9DB9D8"/>' +
+  stage.innerHTML = '<svg class="nc-rocket" viewBox="0 -110 200 380" aria-label="Зымыран"><rect x="0" y="252" width="200" height="14" rx="7" fill="#9DB9D8"/>' +
     '<g class="nc-rk" id="r-rk"><g id="r-fire" style="opacity:0"><path d="M84 190 Q100 258 116 190Z" fill="#FFB020"/><path d="M92 190 Q100 232 108 190Z" fill="#FF5A36"/></g>' +
     '<path d="M72 188 L48 224 L74 206Z" fill="#E8453C"/><path d="M128 188 L152 224 L126 206Z" fill="#E8453C"/>' +
     '<path d="M100 28 C132 62 132 150 126 192 L74 192 C68 150 68 62 100 28Z" fill="#fff" stroke="#1D3557" stroke-width="4"/>' +
     '<path d="M100 28 C113 41 121 56 125 72 L75 72 C79 56 87 41 100 28Z" fill="#E8453C"/>' +
     '<circle cx="100" cy="112" r="16" fill="#CDEBFF" stroke="#1D3557" stroke-width="4"/><rect x="80" y="168" width="40" height="8" rx="4" fill="#1D3557" opacity=".15"/></g></svg>' +
-    '<div class="nc-count" id="r-num"></div><div class="ac-actions"><button class="ac-btn ac-go" id="r-go">Пуск! 🚀</button></div>';
+    '<div class="nc-count" id="r-num"></div><div class="ac-actions"><button class="ac-btn ac-go" id="r-go">Ұшыр! 🚀</button></div>';
   const rk = $('#r-rk', stage), num = $('#r-num', stage), fire = $('#r-fire', stage), go = $('#r-go', stage);
   go.onclick = async function(){
     if (busy) return; busy = true; go.disabled = true;
@@ -649,26 +649,26 @@ SCENES.countdown = function(stage, st, ctx){
     for (let k = 10; k >= 0; k--){
       num.textContent = k; num.style.transform = 'scale(1.25)'; await sleep(120); if (!ctx.alive()) return; num.style.transform = ''; await sleep(480); if (!ctx.alive()) return;
     }
-    num.textContent = 'Старт!'; rk.classList.remove('shake'); fire.style.opacity = 1;
+    num.textContent = 'Бастау!'; rk.classList.remove('shake'); fire.style.opacity = 1;
     void rk.getBoundingClientRect(); rk.style.transition = 'transform 1.6s cubic-bezier(.5,0,.9,.4)'; rk.style.transform = 'translateY(-150px)';
     await sleep(1700); if (!ctx.alive()) return;
-    ctx.fb('Считали назад: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 — и старт!', 'ok');
-    busy = false; go.disabled = false; go.textContent = 'Ещё раз ↻'; ctx.done();
+    ctx.fb('Артқа санадық: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 — және бастадық!', 'ok');
+    busy = false; go.disabled = false; go.textContent = 'Тағы бір рет ↻'; ctx.done();
   };
 };
 
 /* --- Урок 4: порядковый счёт на шариках --- */
 SCENES.ordinal = function(stage, st, ctx){
   const N = 7, seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-balls" id="o-balls"></div><div class="ac-qtxt" id="o-txt" style="min-height:4.2em;max-width:500px;margin:8px auto">Всего шариков: <b>' + N + '</b>. Нажми на любой шарик 👆</div>';
+  stage.innerHTML = '<div class="nc-balls" id="o-balls"></div><div class="ac-qtxt" id="o-txt" style="min-height:4.2em;max-width:500px;margin:8px auto">Барлық шар: <b>' + N + '</b>. Кез келген шарды бас 👆</div>';
   const balls = $('#o-balls', stage), txt = $('#o-txt', stage);
-  balls.innerHTML = range(1, N).map(k => '<button class="nc-ball" data-k="' + k + '" aria-label="шарик ' + k + '">' + balloonSVG(BCOL[(k - 1) % BCOL.length]) + '<span class="nc-bnum">' + ORDSHORT[k] + '</span></button>').join('');
+  balls.innerHTML = range(1, N).map(k => '<button class="nc-ball" data-k="' + k + '" aria-label="шар ' + k + '">' + balloonSVG(BCOL[(k - 1) % BCOL.length]) + '<span class="nc-bnum">' + ORDSHORT[k] + '</span></button>').join('');
   $$('.nc-ball', balls).forEach(b => b.onclick = function(){
     const k = +b.dataset.k;
     $$('.nc-ball', balls).forEach(x => x.classList.toggle('dim', +x.dataset.k > k));
     if (!seen[k]){ seen[k] = 1; nSeen++; }
-    txt.innerHTML = 'Этот шарик <b>' + ORD[k] + '</b> по счёту. Чтобы дойти до него, считаем: ' + range(1, k).join(', ') + '.<br>А всего шариков по-прежнему <b>' + N + '</b>.';
-    if (nSeen >= 4){ ctx.fb('Хорошо! «Сколько» — число, «какой по счёту» — первый, второй, третий…', 'ok'); ctx.done(); }
+    txt.innerHTML = 'Бұл шар — <b>' + ORD[k] + '</b> орында. Оған жету үшін санаймыз: ' + range(1, k).join(', ') + '.<br>Ал барлық шар әлі де <b>' + N + '</b>.';
+    if (nSeen >= 4){ ctx.fb('Жарайсың! «Неше» — сан, «неше-нші» — бірінші, екінші, үшінші…', 'ok'); ctx.done(); }
   });
 };
 
@@ -677,12 +677,12 @@ SCENES.ordTap = function(stage, st, ctx){
   const N = 8, TOTAL = 5; let round = 0, k = 0, locked = false, last = 0;
   stage.innerHTML = '<div class="ac-qcount" id="t-cnt"></div><div class="ac-qtxt" id="t-ask" style="font-size:1.35rem"></div><div class="nc-balls" id="t-balls"></div>';
   const balls = $('#t-balls', stage), ask = $('#t-ask', stage);
-  balls.innerHTML = range(1, N).map(i => '<button class="nc-ball" data-i="' + i + '" aria-label="шарик">' + balloonSVG(BCOL[(i - 1) % BCOL.length]) + '</button>').join('');
+  balls.innerHTML = range(1, N).map(i => '<button class="nc-ball" data-i="' + i + '" aria-label="шар">' + balloonSVG(BCOL[(i - 1) % BCOL.length]) + '</button>').join('');
   function next(){
-    if (round >= TOTAL){ ask.innerHTML = 'Все шарики найдены! 🎈'; $('#t-cnt', stage).textContent = ''; ctx.done(); return; }
+    if (round >= TOTAL){ ask.innerHTML = 'Барлық шар табылды! 🎈'; $('#t-cnt', stage).textContent = ''; ctx.done(); return; }
     do { k = rnd(1, N); } while (k === last); last = k; locked = false;
-    $('#t-cnt', stage).textContent = 'Задание ' + (round + 1) + ' из ' + TOTAL;
-    ask.innerHTML = 'Нажми на <b style="color:#E8453C">' + ORD[k] + '</b> шарик. Считаем слева направо.';
+    $('#t-cnt', stage).textContent = 'Тапсырма ' + (round + 1) + ' / ' + TOTAL;
+    ask.innerHTML = 'Мына шарды бас: <b style="color:#E8453C">' + ORD[k] + '</b>. Солдан оңға санаймыз.';
     $$('.nc-ball', balls).forEach(b => { b.disabled = false; b.className = 'nc-ball'; b.style.visibility = ''; });
     ctx.fb('', 'info');
   }
@@ -693,7 +693,7 @@ SCENES.ordTap = function(stage, st, ctx){
       setTimeout(() => { if (ctx.alive()) next(); }, 1000);
     } else {
       ctx.miss(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-      ctx.fb('Это ' + ORD[i] + ' шарик. Считаем слева направо: ' + range(1, k).join(', ') + '.', 'bad');
+      ctx.fb('Бұл — ' + ORD[i] + ' шар. Солдан оңға санаймыз: ' + range(1, k).join(', ') + '.', 'bad');
     }
   });
   next();
@@ -701,7 +701,7 @@ SCENES.ordTap = function(stage, st, ctx){
 
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="count.html">Тренажёр «Счёт» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="count.html">«Санау» тренажёрі →</a></div></div>';
 };
 
 /* --- общий исполнитель вопросов --- */
@@ -709,9 +709,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = q.wide ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -722,7 +722,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -734,65 +734,65 @@ SCENES.quiz = function(stage, st, ctx){
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'n1', icon: '🔢', title: 'Считаем предметы и цифры', goal: 'Считать предметы и узнавать цифры от 0 до 10',
+  { id: 'n1', icon: '🔢', title: 'Заттарды және цифрларды санаймыз', goal: 'Заттарды санау және 0-ден 10-ға дейінгі цифрларды тану',
     steps: [
-      { id: 'n1s1', scene: 'countTap', gate: true, title: 'Сколько яблок?',
-        text: 'Привет! Это Барсик. Я рассыпал яблоки и хочу узнать, сколько их. Нажимай на каждое яблоко по очереди, а я буду называть числа. Последнее число и есть ответ!' },
-      { id: 'n1v', scene: 'video', gate: true, silent: true, title: 'Видео: Барсик и десять шариков', hint: 'Нажми ▶ и считай вместе с Барсиком',
+      { id: 'n1s1', scene: 'countTap', gate: true, title: 'Неше алма?',
+        text: 'Сәлем! Бұл — Барсик. Мен алмаларды шашып жібердім, енді неше екенін білгім келеді. Әр алманы кезекпен бас, мен сандарды атаймын. Соңғы сан — жауап!' },
+      { id: 'n1v', scene: 'video', gate: true, silent: true, title: 'Бейне: Барсик және он шар', hint: '▶ басып, Барсикпен бірге сана',
         src: '../../../assets/video/grade1-math-count10.mp4', poster: '../../../assets/video/grade1-math-count10.jpg',
-        text: 'Посмотри видео: Барсик надувает шарики, а мы считаем до десяти и обратно. Когда досмотришь, нажми «Дальше», и тебя ждут задания.' },
-      { id: 'n1s2', scene: 'quiz', gate: true, count: 4, gens: ['countPics'], title: 'Считаем на картинках',
-        text: 'Теперь посчитай яблоки на картинках и выбери верный ответ.' },
-      { id: 'n1s3', scene: 'digits', gate: true, title: 'Цифры от нуля до десяти',
-        text: 'Числа записывают цифрами. Нажимай на цифры и смотри, сколько предметов им соответствует. Ноль значит, что предметов нет совсем.' },
-      { id: 'n1s4', scene: 'quiz', gate: true, count: 5, gens: ['wordToNum', 'numToWord'], title: 'Читаем и записываем',
-        text: 'Проверим! Найди нужную цифру по слову или прочитай число.' }
+        text: 'Бейнені қара: Барсик шар үрлейді, ал біз ондыққа дейін және кері санаймыз. Қарап болған соң «Әрі қарай» түймесін бас, тапсырмалар күтіп тұр.' },
+      { id: 'n1s2', scene: 'quiz', gate: true, count: 4, gens: ['countPics'], title: 'Суреттердегі алмаларды санаймыз',
+        text: 'Енді суреттердегі алмаларды сана да, дұрыс жауапты таңда.' },
+      { id: 'n1s3', scene: 'digits', gate: true, title: 'Нөлден онға дейінгі цифрлар',
+        text: 'Сандарды цифрлармен жазады. Цифрларды бас та, оларға қанша зат сәйкес келетінін қара. Нөл — заттар мүлде жоқ деген сөз.' },
+      { id: 'n1s4', scene: 'quiz', gate: true, count: 5, gens: ['wordToNum', 'numToWord'], title: 'Оқимыз және жазамыз',
+        text: 'Тексерейік! Қажетті цифрды сөз бойынша тап немесе санды оқы.' }
     ] },
-  { id: 'n2', icon: '👣', title: 'Какое число следующее?', goal: 'Находить число перед, после и между, расставлять числа по порядку',
+  { id: 'n2', icon: '👣', title: 'Қандай сан келесі?', goal: 'Алдындағы, кейінгі және арасындағы санды табу, сандарды ретімен қою',
     steps: [
-      { id: 'n2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Какое число следующее?',
+      { id: 'n2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қандай сан келесі?',
         src: '../../../assets/video/grade1-math-number-n2.mp4', poster: '../../../assets/video/grade1-math-number-n2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'n2s1', scene: 'ladder', gate: true, title: 'Лесенка чисел',
-        text: 'Числа стоят по порядку, как ступеньки. Нажми на любое число, и я покажу, какое число стоит перед ним, а какое после.' },
-      { id: 'n2s2', scene: 'quiz', gate: true, count: 5, gens: ['missing'], title: 'Какое число потерялось?',
-        text: 'Одно число в ряду потерялось. Подумай, какое должно стоять на этом месте, и выбери ответ.' },
-      { id: 'n2s3', scene: 'quiz', gate: true, count: 5, gens: ['nextprev'], title: 'Перед, после и между',
-        text: 'Теперь вопросы про соседей: какое число стоит перед, после или между.' },
-      { id: 'n2s4', scene: 'arrange', gate: true, title: 'Расставь по порядку',
-        text: 'Расставь числа от меньшего к большему. Нажимай на числа по очереди: сначала самое маленькое.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'n2s1', scene: 'ladder', gate: true, title: 'Сандар баспалдағы',
+        text: 'Сандар баспалдақ тәрізді ретімен тұрады. Кез келген санды бас, мен оның алдында қандай сан, кейін қандай сан тұрғанын көрсетемін.' },
+      { id: 'n2s2', scene: 'quiz', gate: true, count: 5, gens: ['missing'], title: 'Қандай сан түсіп қалды?',
+        text: 'Қатардағы бір сан түсіп қалды. Бұл орында қандай сан тұруы керегін ойла да, жауапты таңда.' },
+      { id: 'n2s3', scene: 'quiz', gate: true, count: 5, gens: ['nextprev'], title: 'Алдында, кейін және арасында',
+        text: 'Енді көршілер туралы сұрақтар: қандай сан алдында, кейін немесе арасында тұр.' },
+      { id: 'n2s4', scene: 'arrange', gate: true, title: 'Ретімен қой',
+        text: 'Сандарды кішіден үлкенге қарай орналастыр. Сандарды кезекпен бас: алдымен ең кішісі.' }
     ] },
-  { id: 'n3', icon: '🚀', title: 'Считаем назад', goal: 'Считать в обратном порядке от 10 до 0',
+  { id: 'n3', icon: '🚀', title: 'Артқа санаймыз', goal: '10-нан 0-ге дейін кері санау',
     steps: [
-      { id: 'n3v', scene: 'video', gate: true, silent: true, title: 'Видео: Барсик и ракета', hint: 'Нажми ▶ и считай назад вместе с Барсиком',
+      { id: 'n3v', scene: 'video', gate: true, silent: true, title: 'Бейне: Барсик және зымыран', hint: '▶ басып, Барсикпен бірге артқа сана',
         src: '../../../assets/video/grade1-math-countdown.mp4', poster: '../../../assets/video/grade1-math-countdown.jpg',
-        text: 'Посмотри видео: Барсик строит ракету и считает назад от десяти до нуля. Потом считай вместе с ним.' },
-      { id: 'n3s1', scene: 'countdown', gate: true, title: 'Ракета готова к старту',
-        text: 'Ракета готовится к полёту! Перед стартом всегда считают назад: десять, девять, восемь и так до нуля. Нажми «Пуск» и считай вместе со мной.' },
-      { id: 'n3s2', scene: 'quiz', gate: true, count: 5, gens: ['backMissing'], title: 'Какое число потерялось?',
-        text: 'Считаем назад. В ряду потерялось число. Каждое следующее число на 1 меньше предыдущего.' },
-      { id: 'n3s3', scene: 'quiz', gate: true, count: 5, gens: ['backNext'], title: 'Что дальше?',
-        text: 'Какое число назовём следующим, если считаем в обратном порядке? Выбери ответ.' },
-      { id: 'n3s4', scene: 'arrange', desc: true, gate: true, title: 'От большего к меньшему',
-        text: 'Теперь наоборот: нажимай на числа от самого большого к самому маленькому.' },
-      { id: 'n3s5', scene: 'quiz', gate: true, count: 6, gens: ['missing', 'backMissing', 'nextprev', 'backNext'], title: 'Вперёд и назад',
-        text: 'Последняя проверка урока: считаем и вперёд, и назад.' }
+        text: 'Бейнені қара: Барсик зымыран жасап, оннан нөлге дейін артқа санайды. Содан кейін онымен бірге сана.' },
+      { id: 'n3s1', scene: 'countdown', gate: true, title: 'Зымыран ұшуға дайын',
+        text: 'Зымыран ұшуға дайындалып жатыр! Ұшар алдында әрқашан артқа санайды: он, тоғыз, сегіз және нөлге дейін. «Ұшыр» түймесін бас та, менімен бірге сана.' },
+      { id: 'n3s2', scene: 'quiz', gate: true, count: 5, gens: ['backMissing'], title: 'Қандай сан түсіп қалды?',
+        text: 'Артқа санаймыз. Қатарда сан түсіп қалды. Әр келесі сан алдыңғыдан 1-ге кем.' },
+      { id: 'n3s3', scene: 'quiz', gate: true, count: 5, gens: ['backNext'], title: 'Әрі қарай не?',
+        text: 'Кері ретпен санасақ, келесіде қандай санды атаймыз? Жауапты таңда.' },
+      { id: 'n3s4', scene: 'arrange', desc: true, gate: true, title: 'Үлкеннен кішіге',
+        text: 'Енді керісінше: сандарды ең үлкенінен ең кішісіне қарай бас.' },
+      { id: 'n3s5', scene: 'quiz', gate: true, count: 6, gens: ['missing', 'backMissing', 'nextprev', 'backNext'], title: 'Алға және артқа',
+        text: 'Сабақтың соңғы тексеруі: алға да, артқа да санаймыз.' }
     ] },
-  { id: 'n4', icon: '🎈', title: 'Порядковый счёт', goal: 'Отличать «сколько» от «каким по счёту»: первый, второй, третий…',
+  { id: 'n4', icon: '🎈', title: 'Реттік санау', goal: '«Неше» мен «неше-нші» сұрақтарын ажырату: бірінші, екінші, үшінші…',
     steps: [
-      { id: 'n4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Порядковый счёт',
+      { id: 'n4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Реттік санау',
         src: '../../../assets/video/grade1-math-number-n4.mp4', poster: '../../../assets/video/grade1-math-number-n4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'n4s1', scene: 'ordinal', gate: true, title: 'Какой по счёту?',
-        text: 'Можно спросить «сколько?», и тогда ответ число: семь. А можно спросить «какой по счёту?», и тогда говорят: первый, второй, третий. Нажми на шарик, и я скажу, каким он стоит по счёту.' },
-      { id: 'n4s2', scene: 'ordTap', gate: true, title: 'Найди шарик по номеру',
-        text: 'Я называю номер, а ты находишь шарик. Считай слева направо: первый, второй, третий…' },
-      { id: 'n4s3', scene: 'quiz', gate: true, count: 5, gens: ['ordPic', 'ordWord', 'ordBefore'], title: 'Проверяем порядковый счёт',
-        text: 'Проверим! Здесь нужно понять, каким по счёту стоит предмет, и сколько предметов стоит перед ним.' },
-      { id: 'n4s4', scene: 'quiz', gate: true, count: 6, gens: ['missing', 'backMissing', 'nextprev', 'backNext'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: счёт вперёд и назад, соседи числа.' },
-      { id: 'n4s5', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты умеешь считать предметы, знаешь цифры от нуля до десяти, называешь соседей числа, считаешь назад и знаешь порядковый счёт. Дальше — тренировка без конца в игре «Счёт». Играй, и я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'n4s1', scene: 'ordinal', gate: true, title: 'Неше-нші?',
+        text: '«Неше?» деп сұрауға болады, сонда жауап — сан: жеті. Ал «неше-нші?» деп сұрасақ, былай айтады: бірінші, екінші, үшінші. Шарды бас, мен оның нешінші екенін айтамын.' },
+      { id: 'n4s2', scene: 'ordTap', gate: true, title: 'Шарды нөмірі бойынша тап',
+        text: 'Мен нөмірді атаймын, ал сен шарды табасың. Солдан оңға сана: бірінші, екінші, үшінші…' },
+      { id: 'n4s3', scene: 'quiz', gate: true, count: 5, gens: ['ordPic', 'ordWord', 'ordBefore'], title: 'Реттік санауды тексереміз',
+        text: 'Тексерейік! Мұнда заттың нешінші орында тұрғанын және оның алдында неше зат тұрғанын түсіну керек.' },
+      { id: 'n4s4', scene: 'quiz', gate: true, count: 6, gens: ['missing', 'backMissing', 'nextprev', 'backNext'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: алға және артқа санау, санның көршілері.' },
+      { id: 'n4s5', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен заттарды санауды, нөлден оннан дейінгі цифрларды, санның көршілерін атауды, артқа санауды және реттік санауды білесің. Әрі қарай — «Санау» ойынында шексіз жаттығу. Ойна, мен жанымда боламын!' }
     ] }
 ];
 
@@ -806,11 +806,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -823,15 +823,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -856,7 +856,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -866,10 +866,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Равенства и уравнения — Білім Аралы</title>
+<title>Курс: Теңдіктер мен теңдеулер — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -280,12 +280,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Равенства и уравнения</h1>
-      <p class="ac-sub">5 уроков · верные равенства, неравенства, уравнения, связь сложения и вычитания, буква вместо числа · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Теңдіктер мен теңдеулер</h1>
+      <p class="ac-sub">5 сабақ · дұрыс теңдіктер, теңсіздіктер, теңдеулер, қосу мен азайтудың байланысы · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -294,7 +294,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -308,14 +308,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -324,12 +324,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -354,7 +354,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -395,7 +395,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -456,7 +456,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -472,12 +472,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -486,7 +486,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -510,27 +510,27 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 /* --- общая сцена «разложи по группам»: rounds = [{ q, boxes: [{id, label}], items: [{box, html}] }] --- */
 function runSort(stage, ctx, rounds){
   let ri = 0, sel = null, left = 0, locked = false;
-  stage.innerHTML = '<div class="ac-qcount" id="so-cnt"></div><div class="ac-qtxt" id="so-q"></div><div class="nc-pool" id="so-pool"></div><div class="so-boxes" id="so-boxes"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="so-more" style="display:none">Дальше ›</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="so-cnt"></div><div class="ac-qtxt" id="so-q"></div><div class="nc-pool" id="so-pool"></div><div class="so-boxes" id="so-boxes"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="so-more" style="display:none">Әрі қарай ›</button></div>';
   const pool = $('#so-pool', stage), boxes = $('#so-boxes', stage), more = $('#so-more', stage);
   function fresh(){
     const R = rounds[ri]; sel = null; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#so-cnt', stage).textContent = 'Задание ' + (ri + 1) + ' из ' + rounds.length;
+    $('#so-cnt', stage).textContent = 'Тапсырма ' + (ri + 1) + ' / ' + rounds.length;
     $('#so-q', stage).innerHTML = R.q;
     pool.innerHTML = ''; boxes.innerHTML = ''; left = R.items.length;
     R.boxes.forEach(function(bx){
       const d = document.createElement('div'); d.className = 'so-box'; d.dataset.id = bx.id; d.innerHTML = '<span class="lb">' + bx.label + '</span><div class="in"></div>';
       d.onclick = function(){
         if (locked) return;
-        if (!sel){ ctx.fb('Сначала нажми на предмет, потом на нужную группу.', 'info'); return; }
+        if (!sel){ ctx.fb('Алдымен затты бас, содан кейін қажетті топты бас.', 'info'); return; }
         if (sel.dataset.box === bx.id){
           const it = sel; sel = null; it.classList.remove('sel'); it.classList.add('placed'); d.querySelector('.in').appendChild(it); left--;
-          if (left === 0){ locked = true; ctx.fb(R.done || 'Всё разложено верно!', 'ok'); if (ri >= rounds.length - 1) ctx.done(); else more.style.display = ''; } else ctx.fb('Верно! Ещё предметов: ' + left + '.', 'ok');
-        } else { ctx.miss(); d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 400); ctx.fb(R.wrong || 'Подумай: этот предмет не подходит к этой группе.', 'bad'); }
+          if (left === 0){ locked = true; ctx.fb(R.done || 'Бәрі дұрыс орналасты!', 'ok'); if (ri >= rounds.length - 1) ctx.done(); else more.style.display = ''; } else ctx.fb('Дұрыс! Тағы заттар: ' + left + '.', 'ok');
+        } else { ctx.miss(); d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 400); ctx.fb(R.wrong || 'Ойла: бұл зат бұл топқа сәйкес келмейді.', 'bad'); }
       };
       boxes.appendChild(d);
     });
     shuffle(R.items).forEach(function(it){
-      const b = document.createElement('button'); b.className = 'nc-pk'; b.dataset.box = it.box; b.setAttribute('aria-label', 'предмет'); b.innerHTML = it.html;
+      const b = document.createElement('button'); b.className = 'nc-pk'; b.dataset.box = it.box; b.setAttribute('aria-label', 'зат'); b.innerHTML = it.html;
       b.onclick = function(){ if (locked || b.classList.contains('placed')) return; $$('.nc-pk.sel', pool).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; };
       pool.appendChild(b);
     });
@@ -540,7 +540,7 @@ function runSort(stage, ctx, rounds){
 }
 
 
-const BX = '<span class="eq-box" aria-label="неизвестное число"></span>';
+const BX = '<span class="eq-box" aria-label="белгісіз сан"></span>';
 const LETTERS = ['a', 'b', 'c', 'm', 'n', 'x'];
 const big = h => '<div class="ac-bigeq">' + h + '</div>';
 
@@ -557,76 +557,76 @@ function oneEq(){
 const GENS = {
   eqTrue(){
     const e = oneEq();
-    return { html: '<div class="ac-qtxt">Верное это равенство или неверное?</div>' + big(e.text), opts: ['Верное', 'Неверное'], ans: e.ok ? 'Верное' : 'Неверное',
-      hint: 'Сосчитай левую часть: <b>' + e.expr + ' = ' + e.real + '</b>. ' + (e.ok ? 'Справа тоже ' + e.real + ', значит, равенство верное.' : 'Справа записано другое число, значит, равенство неверное.') };
+    return { html: '<div class="ac-qtxt">Бұл теңдік дұрыс па, бұрыс па?</div>' + big(e.text), opts: ['Дұрыс', 'Бұрыс'], ans: e.ok ? 'Дұрыс' : 'Бұрыс',
+      hint: 'Сол жақ бөлікті есепте: <b>' + e.expr + ' = ' + e.real + '</b>. ' + (e.ok ? 'Оң жақта да ' + e.real + ', демек, теңдік дұрыс.' : 'Оң жақта басқа сан жазылған, демек, теңдік бұрыс.') };
   },
   eqNe(){
     const e = oneEq();
-    return { html: '<div class="ac-qtxt">Какой знак нужно поставить: «=» (равно) или «≠» (не равно)?</div>' + big(e.expr + ' <span class="nc-sign">?</span> ' + (e.ok ? e.real : e.text.split('= ')[1])), opts: ['=', '≠'], ans: e.ok ? '=' : '≠',
-      hint: 'Сосчитай: <b>' + e.expr + ' = ' + e.real + '</b>. ' + (e.ok ? 'Справа то же число, ставим «=».' : 'Справа другое число, ставим «≠».') };
+    return { html: '<div class="ac-qtxt">Қандай белгі қою керек: «=» (тең) немесе «≠» (тең емес)?</div>' + big(e.expr + ' <span class="nc-sign">?</span> ' + (e.ok ? e.real : e.text.split('= ')[1])), opts: ['=', '≠'], ans: e.ok ? '=' : '≠',
+      hint: 'Есепте: <b>' + e.expr + ' = ' + e.real + '</b>. ' + (e.ok ? 'Оң жақта сол сан, «=» қоямыз.' : 'Оң жақта басқа сан, «≠» қоямыз.') };
   },
   cmpExpr(){
     const mk = () => { const add = Math.random() < .6; if (add){ const a = rnd(1, 8), b = rnd(1, 9 - a); return { t: a + ' + ' + b, v: a + b }; } const a = rnd(3, 10), b = rnd(1, a - 1); return { t: a + ' − ' + b, v: a - b }; };
     const p = mk(); let q = Math.random() < .3 ? { t: String(p.v + pick([-1, 0, 1, 2])), v: 0 } : mk(); if (!q.v) q.v = +q.t;
     if (q.v < 0) { q = { t: String(p.v), v: p.v }; }
     const r = p.v > q.v ? '>' : p.v < q.v ? '<' : '=';
-    return { html: '<div class="ac-qtxt">Сравни и поставь знак</div>' + big(p.t + ' <span class="nc-sign">?</span> ' + q.t), opts: ['>', '<', '='], ans: r,
-      hint: 'Сначала найди значения: ' + p.t + ' = <b>' + p.v + '</b>, ' + q.t + ' = <b>' + q.v + '</b>. ' + (r === '=' ? 'Они равны.' : r === '>' ? 'Слева больше.' : 'Слева меньше.') };
+    return { html: '<div class="ac-qtxt">Салыстырып, белгі қой</div>' + big(p.t + ' <span class="nc-sign">?</span> ' + q.t), opts: ['>', '<', '='], ans: r,
+      hint: 'Алдымен мәндерін тап: ' + p.t + ' = <b>' + p.v + '</b>, ' + q.t + ' = <b>' + q.v + '</b>. ' + (r === '=' ? 'Олар тең.' : r === '>' ? 'Сол жақ үлкен.' : 'Сол жақ кіші.') };
   },
   recName(){
     const a = rnd(2, 6), b = rnd(1, 3), c = a + b;
     const bank = [
-      [a + ' + ' + b, 'выражение', 'В записи нет знака сравнения: это просто выражение.'],
-      [(c + 1) + ' − ' + b, 'выражение', 'В записи нет знака сравнения: это просто выражение.'],
-      [a + ' + ' + b + ' = ' + c, 'равенство', 'В записи знак «=», а неизвестного числа нет. Это равенство.'],
-      [c + ' − ' + b + ' = ' + a, 'равенство', 'В записи знак «=», а неизвестного числа нет. Это равенство.'],
-      [c + ' &gt; ' + a, 'неравенство', 'В записи знак «&gt;» или «&lt;» или «≠». Это неравенство.'],
-      [a + ' + ' + b + ' &lt; ' + (c + 2), 'неравенство', 'В записи знак «&gt;» или «&lt;» или «≠». Это неравенство.'],
-      [a + ' ≠ ' + c, 'неравенство', 'В записи знак «&gt;» или «&lt;» или «≠». Это неравенство.'],
-      [BX + ' + ' + b + ' = ' + c, 'уравнение', 'В записи есть знак «=» и неизвестное число. Это уравнение.'],
-      [c + ' − ' + BX + ' = ' + a, 'уравнение', 'В записи есть знак «=» и неизвестное число. Это уравнение.']
+      [a + ' + ' + b, 'өрнек', 'Жазбада салыстыру белгісі жоқ: бұл жай өрнек.'],
+      [(c + 1) + ' − ' + b, 'өрнек', 'Жазбада салыстыру белгісі жоқ: бұл жай өрнек.'],
+      [a + ' + ' + b + ' = ' + c, 'теңдік', 'Жазбада «=» белгісі бар, ал белгісіз сан жоқ. Бұл — теңдік.'],
+      [c + ' − ' + b + ' = ' + a, 'теңдік', 'Жазбада «=» белгісі бар, ал белгісіз сан жоқ. Бұл — теңдік.'],
+      [c + ' &gt; ' + a, 'теңсіздік', 'Жазбада «&gt;» немесе «&lt;» немесе «≠» белгісі бар. Бұл — теңсіздік.'],
+      [a + ' + ' + b + ' &lt; ' + (c + 2), 'теңсіздік', 'Жазбада «&gt;» немесе «&lt;» немесе «≠» белгісі бар. Бұл — теңсіздік.'],
+      [a + ' ≠ ' + c, 'теңсіздік', 'Жазбада «&gt;» немесе «&lt;» немесе «≠» белгісі бар. Бұл — теңсіздік.'],
+      [BX + ' + ' + b + ' = ' + c, 'теңдеу', 'Жазбада «=» белгісі және белгісіз сан бар. Бұл — теңдеу.'],
+      [c + ' − ' + BX + ' = ' + a, 'теңдеу', 'Жазбада «=» белгісі және белгісіз сан бар. Бұл — теңдеу.']
     ];
     const q = pick(bank);
-    return { html: '<div class="ac-qtxt">Как называется эта запись?</div>' + big(q[0]), opts: shuffle(['выражение', 'равенство', 'неравенство', 'уравнение']), ans: q[1], hint: q[2] };
+    return { html: '<div class="ac-qtxt">Бұл жазба қалай аталады?</div>' + big(q[0]), opts: shuffle(['өрнек', 'теңдік', 'теңсіздік', 'теңдеу']), ans: q[1], hint: q[2] };
   },
   solveBox(){
     const t = pick(['a+x', 'x+b', 'c-x', 'x-a']); let a, b, c, x, txt, hint;
-    if (t === 'a+x'){ a = rnd(1, 8); x = rnd(1, 9 - a); c = a + x; txt = a + ' + ' + BX + ' = ' + c; hint = 'Подбери число: ' + a + ' + ? = ' + c + '. Или вычти: ' + c + ' − ' + a + ' = <b>' + x + '</b>.'; }
-    else if (t === 'x+b'){ b = rnd(1, 8); x = rnd(1, 9 - b); c = x + b; txt = BX + ' + ' + b + ' = ' + c; hint = 'Подбери число: ? + ' + b + ' = ' + c + '. Или вычти: ' + c + ' − ' + b + ' = <b>' + x + '</b>.'; }
-    else if (t === 'c-x'){ c = rnd(4, 10); x = rnd(1, c - 1); a = c - x; txt = c + ' − ' + BX + ' = ' + a; hint = 'Из ' + c + ' вычли число и осталось ' + a + '. Значит, вычли ' + c + ' − ' + a + ' = <b>' + x + '</b>.'; }
-    else { a = rnd(1, 7); b = rnd(1, 10 - a); x = a + b; txt = BX + ' − ' + a + ' = ' + b; hint = 'Вычли ' + a + ' и осталось ' + b + '. Значит, было ' + a + ' + ' + b + ' = <b>' + x + '</b>.'; }
-    return { html: '<div class="ac-qtxt">Найди неизвестное число</div>' + big(txt), opts: nums(x, 0, 10), ans: x, hint: hint };
+    if (t === 'a+x'){ a = rnd(1, 8); x = rnd(1, 9 - a); c = a + x; txt = a + ' + ' + BX + ' = ' + c; hint = 'Санды таңда: ' + a + ' + ? = ' + c + '. Немесе азайт: ' + c + ' − ' + a + ' = <b>' + x + '</b>.'; }
+    else if (t === 'x+b'){ b = rnd(1, 8); x = rnd(1, 9 - b); c = x + b; txt = BX + ' + ' + b + ' = ' + c; hint = 'Санды таңда: ? + ' + b + ' = ' + c + '. Немесе азайт: ' + c + ' − ' + b + ' = <b>' + x + '</b>.'; }
+    else if (t === 'c-x'){ c = rnd(4, 10); x = rnd(1, c - 1); a = c - x; txt = c + ' − ' + BX + ' = ' + a; hint = c + ' санынан бірнешесін алдық, қалғаны ' + a + '. Демек, азайтқанымыз: ' + c + ' − ' + a + ' = <b>' + x + '</b>.'; }
+    else { a = rnd(1, 7); b = rnd(1, 10 - a); x = a + b; txt = BX + ' − ' + a + ' = ' + b; hint = 'Азайтқанымыз: ' + a + ', қалғаны: ' + b + '. Демек, болғаны: ' + a + ' + ' + b + ' = <b>' + x + '</b>.'; }
+    return { html: '<div class="ac-qtxt">Белгісіз санды тап</div>' + big(txt), opts: nums(x, 0, 10), ans: x, hint: hint };
   },
   linkQ(){
     const a = rnd(1, 8), b = rnd(1, 9 - a), c = a + b, t = pick(['c-a', 'c-b', 'a+b', 'sub']);
-    if (t === 'c-a') return { html: '<div class="ac-qtxt">Известно: <b>' + a + ' + ' + b + ' = ' + c + '</b>. Чему равно ' + c + ' − ' + a + '?</div>', opts: nums(b, 0, 10), ans: b, hint: 'Сложение и вычитание связаны. Если ' + a + ' + ' + b + ' = ' + c + ', то ' + c + ' − ' + a + ' = <b>' + b + '</b>.' };
-    if (t === 'c-b') return { html: '<div class="ac-qtxt">Известно: <b>' + a + ' + ' + b + ' = ' + c + '</b>. Чему равно ' + c + ' − ' + b + '?</div>', opts: nums(a, 0, 10), ans: a, hint: 'Если ' + a + ' + ' + b + ' = ' + c + ', то ' + c + ' − ' + b + ' = <b>' + a + '</b>.' };
-    if (t === 'a+b') return { html: '<div class="ac-qtxt">Известно: <b>' + c + ' − ' + a + ' = ' + b + '</b>. Чему равно ' + a + ' + ' + b + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Вычитание проверяют сложением. Если ' + c + ' − ' + a + ' = ' + b + ', то ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
-    return { html: '<div class="ac-qtxt">Известно: <b>' + c + ' − ' + b + ' = ' + a + '</b>. Чему равно ' + a + ' + ' + b + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Если ' + c + ' − ' + b + ' = ' + a + ', то ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
+    if (t === 'c-a') return { html: '<div class="ac-qtxt">Белгілі: <b>' + a + ' + ' + b + ' = ' + c + '</b>. Неге тең: ' + c + ' − ' + a + '?</div>', opts: nums(b, 0, 10), ans: b, hint: 'Қосу мен азайту байланысты. Егер ' + a + ' + ' + b + ' = ' + c + ', онда ' + c + ' − ' + a + ' = <b>' + b + '</b>.' };
+    if (t === 'c-b') return { html: '<div class="ac-qtxt">Белгілі: <b>' + a + ' + ' + b + ' = ' + c + '</b>. Неге тең: ' + c + ' − ' + b + '?</div>', opts: nums(a, 0, 10), ans: a, hint: 'Егер ' + a + ' + ' + b + ' = ' + c + ', онда ' + c + ' − ' + b + ' = <b>' + a + '</b>.' };
+    if (t === 'a+b') return { html: '<div class="ac-qtxt">Белгілі: <b>' + c + ' − ' + a + ' = ' + b + '</b>. Неге тең: ' + a + ' + ' + b + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Азайтуды қосумен тексереді. Егер ' + c + ' − ' + a + ' = ' + b + ', онда ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
+    return { html: '<div class="ac-qtxt">Белгілі: <b>' + c + ' − ' + b + ' = ' + a + '</b>. Неге тең: ' + a + ' + ' + b + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Егер ' + c + ' − ' + b + ' = ' + a + ', онда ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
   },
   famSelect(){
     const a = rnd(1, 8), b = rnd(1, 9 - a), c = a + b, t = pick([0, 1]);
     const good = t ? c + ' − ' + a + ' = ' + b : c + ' − ' + b + ' = ' + a;
     const bad = shuffle([c + ' + ' + a + ' = ' + b, (b + 1) + ' − ' + a + ' = ' + c, a + ' − ' + b + ' = ' + c, c + ' − ' + (c - a + 1) + ' = ' + a, (c + 1) + ' − ' + a + ' = ' + b].filter(s => s !== good)).slice(0, 3);
-    return { html: '<div class="ac-qtxt">Какое равенство получится из <b>' + a + ' + ' + b + ' = ' + c + '</b>?</div>', opts: shuffle(bad.concat([good])), ans: good,
-      hint: 'Из суммы вычитают одно слагаемое — получается другое: <b>' + good + '</b>.' };
+    return { html: '<div class="ac-qtxt">Мынадан қандай теңдік шығады: <b>' + a + ' + ' + b + ' = ' + c + '</b>?</div>', opts: shuffle(bad.concat([good])), ans: good,
+      hint: 'Қосындыдан бір қосылғышты азайтқанда екіншісі шығады: <b>' + good + '</b>.' };
   },
   letterVal(){
     const L = pick(LETTERS), add = Math.random() < .55; let v, e;
-    if (add){ const k = rnd(1, 6), a = rnd(1, 9 - k); v = a + k; e = L + ' + ' + k; return { html: '<div class="ac-qtxt">Найди значение выражения <b>' + e + '</b>, если <b>' + L + ' = ' + a + '</b></div>', opts: nums(v, 0, 10), ans: v, hint: 'Вместо буквы ' + L + ' подставь ' + a + ': <b>' + a + ' + ' + k + ' = ' + v + '</b>.' }; }
+    if (add){ const k = rnd(1, 6), a = rnd(1, 9 - k); v = a + k; e = L + ' + ' + k; return { html: '<div class="ac-qtxt">Өрнектің мәнін тап: <b>' + e + '</b>, егер <b>' + L + ' = ' + a + '</b></div>', opts: nums(v, 0, 10), ans: v, hint: 'Әріптің орнына ' + L + ' қой: ' + a + ': <b>' + a + ' + ' + k + ' = ' + v + '</b>.' }; }
     const k = rnd(1, 6), a = rnd(k + 1, 10); v = a - k; e = L + ' − ' + k;
-    return { html: '<div class="ac-qtxt">Найди значение выражения <b>' + e + '</b>, если <b>' + L + ' = ' + a + '</b></div>', opts: nums(v, 0, 10), ans: v, hint: 'Вместо буквы ' + L + ' подставь ' + a + ': <b>' + a + ' − ' + k + ' = ' + v + '</b>.' };
+    return { html: '<div class="ac-qtxt">Өрнектің мәнін тап: <b>' + e + '</b>, егер <b>' + L + ' = ' + a + '</b></div>', opts: nums(v, 0, 10), ans: v, hint: 'Әріптің орнына ' + L + ' қой: ' + a + ': <b>' + a + ' − ' + k + ' = ' + v + '</b>.' };
   },
   zeroProp(){
     const a = rnd(1, 9), add = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">Правило: <b>a ' + (add ? '+' : '−') + ' 0 = a</b>. Чему равно значение выражения?</div>' + big(a + (add ? ' + ' : ' − ') + '0 = ?'), opts: nums(a, 0, 10), ans: a,
-      hint: (add ? 'Если прибавить ноль, число не меняется' : 'Если вычесть ноль, число не меняется') + ': <b>' + a + (add ? ' + ' : ' − ') + '0 = ' + a + '</b>.' };
+    return { html: '<div class="ac-qtxt">Ереже: <b>a ' + (add ? '+' : '−') + ' 0 = a</b>. Өрнектің мәні неге тең?</div>' + big(a + (add ? ' + ' : ' − ') + '0 = ?'), opts: nums(a, 0, 10), ans: a,
+      hint: (add ? 'Нөлді қоссаң, сан өзгермейді' : 'Нөлді азайтсаң, сан өзгермейді') + ': <b>' + a + (add ? ' + ' : ' − ') + '0 = ' + a + '</b>.' };
   },
   letterEq(){
     const a = rnd(1, 8), b = rnd(1, 9 - a), c = a + b, L = pick([['a', 'b', 'c'], ['m', 'n', 'k']]);
     const t = pick([0, 1]);
-    if (t) return { html: '<div class="ac-qtxt">Известно: <b>' + L[0] + ' + ' + L[1] + ' = ' + L[2] + '</b>, где ' + L[0] + ' = ' + a + ', ' + L[1] + ' = ' + b + '. Чему равно ' + L[2] + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Подставь числа: ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
-    return { html: '<div class="ac-qtxt">Известно: <b>' + L[2] + ' − ' + L[0] + ' = ' + L[1] + '</b>, где ' + L[2] + ' = ' + c + ', ' + L[0] + ' = ' + a + '. Чему равно ' + L[1] + '?</div>', opts: nums(b, 0, 10), ans: b, hint: 'Подставь числа: ' + c + ' − ' + a + ' = <b>' + b + '</b>.' };
+    if (t) return { html: '<div class="ac-qtxt">Белгілі: <b>' + L[0] + ' + ' + L[1] + ' = ' + L[2] + '</b>, мұнда ' + L[0] + ' = ' + a + ', ' + L[1] + ' = ' + b + '. Неге тең: ' + L[2] + '?</div>', opts: nums(c, 0, 10), ans: c, hint: 'Сандарды қой: ' + a + ' + ' + b + ' = <b>' + c + '</b>.' };
+    return { html: '<div class="ac-qtxt">Белгілі: <b>' + L[2] + ' − ' + L[0] + ' = ' + L[1] + '</b>, мұнда ' + L[2] + ' = ' + c + ', ' + L[0] + ' = ' + a + '. Неге тең: ' + L[1] + '?</div>', opts: nums(b, 0, 10), ans: b, hint: 'Сандарды қой: ' + c + ' − ' + a + ' = <b>' + b + '</b>.' };
   }
 };
 
@@ -639,7 +639,7 @@ SCENES.eqSort = function(stage, st, ctx){
   const rounds = [0, 1].map(function(){
     const items = []; const seen = {};
     while (items.length < 6){ const e = oneEq(); if (seen[e.text]) continue; if (items.filter(x => x.box === (e.ok ? 'ok' : 'no')).length >= 3) continue; seen[e.text] = 1; items.push({ box: e.ok ? 'ok' : 'no', html: '<span class="eq-pk">' + e.text + '</span>' }); }
-    return { q: 'Выбери равенство, потом нажми на нужную группу: верное или неверное.', boxes: [{ id: 'ok', label: 'Верные ✓' }, { id: 'no', label: 'Неверные ✗' }], items: items, wrong: 'Сосчитай левую часть и сравни с числом справа.', done: 'Все равенства разложены!' };
+    return { q: 'Теңдікті таңда да, қажетті топты бас: дұрыс немесе бұрыс.', boxes: [{ id: 'ok', label: 'Дұрыс ✓' }, { id: 'no', label: 'Бұрыс ✗' }], items: items, wrong: 'Сол жақ бөлікті есепте де, оң жақтағы санмен салыстыр.', done: 'Барлық теңдік орналасты!' };
   });
   runSort(stage, ctx, rounds);
 };
@@ -648,11 +648,11 @@ SCENES.eqSort = function(stage, st, ctx){
 SCENES.boxPick = function(stage, st, ctx){
   let ri = 0, locked = false;
   const R = [[3, 'a+x', 4], [7, 'x+b', 2], [9, 'c-x', 4], [5, 'x+b', 3]].slice(0, 3);
-  stage.innerHTML = '<div class="ac-qcount" id="bp-cnt"></div><div class="ac-qtxt">Нажимай на числа внизу и подставляй в окошко, пока равенство не станет верным.</div><div id="bp-eq"></div><div class="nc-chips" id="bp-chips"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="bp-more" style="display:none">Дальше ›</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="bp-cnt"></div><div class="ac-qtxt">Төмендегі сандарды бас та, терезеге қой, теңдік дұрыс болғанша.</div><div id="bp-eq"></div><div class="nc-chips" id="bp-chips"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="bp-more" style="display:none">Әрі қарай ›</button></div>';
   const eqEl = $('#bp-eq', stage), chips = $('#bp-chips', stage), more = $('#bp-more', stage);
   function fresh(){
     const r = R[ri]; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#bp-cnt', stage).textContent = 'Задание ' + (ri + 1) + ' из ' + R.length;
+    $('#bp-cnt', stage).textContent = 'Тапсырма ' + (ri + 1) + ' / ' + R.length;
     const c = r[0], t = r[1], x = r[2]; let L, Rr, a, b;
     if (t === 'a+x'){ a = c - x; L = [a + ' + ', ''] ; Rr = ' = ' + c; }
     else if (t === 'x+b'){ b = c - x; L = ['', ' + ' + b]; Rr = ' = ' + c; }
@@ -663,8 +663,8 @@ SCENES.boxPick = function(stage, st, ctx){
       if (locked) return; const v = +b2.dataset.v, slot = $('#bp-slot', stage); slot.textContent = v; slot.classList.add('filled');
       const ok = (t === 'a+x' && a + v === c) || (t === 'x+b' && v + b === c) || (t === 'c-x' && c - v === c - x);
       if (ok){ locked = true; slot.classList.add('good'); const full = t === 'a+x' ? a + ' + ' + v + ' = ' + c : t === 'x+b' ? v + ' + ' + b + ' = ' + c : c + ' − ' + v + ' = ' + (c - x);
-        ctx.fb('Проверка: ' + full + '. Верно! Ты нашёл неизвестное число.', 'ok'); if (ri >= R.length - 1) ctx.done(); else more.style.display = ''; }
-      else { ctx.miss(); slot.classList.add('bad'); setTimeout(() => slot.classList.remove('bad'), 400); ctx.fb('Равенство получилось неверным. Попробуй другое число.', 'bad'); }
+        ctx.fb('Тексеру: ' + full + '. Дұрыс! Белгісіз санды таптың.', 'ok'); if (ri >= R.length - 1) ctx.done(); else more.style.display = ''; }
+      else { ctx.miss(); slot.classList.add('bad'); setTimeout(() => slot.classList.remove('bad'), 400); ctx.fb('Теңдік бұрыс шықты. Басқа санды байқап көр.', 'bad'); }
     });
   }
   more.onclick = function(){ ri++; fresh(); };
@@ -674,82 +674,82 @@ SCENES.boxPick = function(stage, st, ctx){
 /* --- Урок 5: буква вместо числа --- */
 SCENES.letterBox = function(stage, st, ctx){
   const seen = {}; let n = 0, v = 3;
-  stage.innerHTML = '<div class="ac-qtxt">Буква — это число, которое мы пока не знаем. Выбери, чему равна буква <b>a</b>, и посмотри, что получится.</div><div class="nc-chips" id="lb-chips"></div><div class="ac-bigeq" id="lb-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="lb-txt" style="min-height:2.6em"></div>';
+  stage.innerHTML = '<div class="ac-qtxt">Әріп — біз әзірге білмейтін сан. <b>a</b> әрпі неге тең екенін таңда да, не шығатынын қара.</div><div class="nc-chips" id="lb-chips"></div><div class="ac-bigeq" id="lb-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="lb-txt" style="min-height:2.6em"></div>';
   const chips = $('#lb-chips', stage);
   chips.innerHTML = range(1, 7).map(x => '<button class="nc-chip" data-v="' + x + '">a = ' + x + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
     const x = +b.dataset.v; $$('.nc-chip', chips).forEach(q => q.classList.remove('cur')); b.classList.add('cur');
     if (!seen[x]){ seen[x] = 1; n++; }
     $('#lb-eq', stage).innerHTML = 'a + 2 = ' + x + ' + 2 = <span class="ac-red">' + (x + 2) + '</span>';
-    $('#lb-txt', stage).innerHTML = 'Когда a = ' + x + ', значение выражения <b>a + 2</b> равно <b>' + (x + 2) + '</b>.';
-    if (n >= 4){ ctx.fb('Буква может означать разные числа. От этого меняется и значение выражения.', 'ok'); ctx.done(); } else ctx.fb('Попробуй ещё: выбрано разных чисел ' + n + ' из 4.', 'info');
+    $('#lb-txt', stage).innerHTML = 'Егер a = ' + x + ', онда <b>a + 2</b> өрнегінің мәні <b>' + (x + 2) + '</b>.';
+    if (n >= 4){ ctx.fb('Әріп әртүрлі санды білдіре алады. Сондықтан өрнектің мәні де өзгереді.', 'ok'); ctx.done(); } else ctx.fb('Тағы байқап көр: таңдалған әртүрлі сан ' + n + ' / 4.', 'info');
   });
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'e1', icon: '⚖️', title: 'Верные и неверные равенства', goal: 'Отличать верное равенство от неверного',
+  { id: 'e1', icon: '⚖️', title: 'Дұрыс және бұрыс теңдіктер', goal: 'Дұрыс теңдікті бұрыстан ажырату',
     steps: [
-      { id: 'e1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Верные и неверные равенства',
+      { id: 'e1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дұрыс және бұрыс теңдіктер',
         src: '../../../assets/video/grade1-math-eq-e1.mp4', poster: '../../../assets/video/grade1-math-eq-e1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e1s1', scene: 'eqSort', gate: true, title: 'Верно или нет?',
-        text: 'Привет! Это Барсик. Запись со знаком «равно» называется равенством. Равенство бывает верным, а бывает неверным. Сосчитай левую часть и сравни с правой.' },
-      { id: 'e1s2', scene: 'quiz', gate: true, count: 6, gens: ['eqTrue'], title: 'Верное или неверное?',
-        text: 'Найди значение слева и сравни его с числом справа. Если числа одинаковые, равенство верное.' },
-      { id: 'e1s3', scene: 'quiz', gate: true, count: 5, gens: ['eqNe'], title: 'Равно или не равно?',
-        say: 'Знак равно показывает, что числа одинаковые. Знак не равно показывает, что числа разные. Поставь нужный знак.',
-        text: 'Знак «=» значит «равно». Знак «≠» значит «не равно». Поставь нужный знак.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e1s1', scene: 'eqSort', gate: true, title: 'Дұрыс па, жоқ па?',
+        text: 'Сәлем! Бұл — Барсик. «Тең» белгісі бар жазба теңдік деп аталады. Теңдік дұрыс болуы да, бұрыс болуы да мүмкін. Сол жақ бөлікті есепте де, оң жағымен салыстыр.' },
+      { id: 'e1s2', scene: 'quiz', gate: true, count: 6, gens: ['eqTrue'], title: 'Дұрыс па, бұрыс па?',
+        text: 'Сол жақтағы мәнді тап та, оң жақтағы санмен салыстыр. Сандар бірдей болса, теңдік дұрыс.' },
+      { id: 'e1s3', scene: 'quiz', gate: true, count: 5, gens: ['eqNe'], title: 'Тең бе, тең емес пе?',
+        say: '«Тең» белгісі сандардың бірдей екенін көрсетеді. «Тең емес» белгісі сандардың әртүрлі екенін көрсетеді. Қажетті белгіні қой.',
+        text: '«=» белгісі «тең» дегенді білдіреді. «≠» белгісі «тең емес» дегенді білдіреді. Қажетті белгіні қой.' }
     ] },
-  { id: 'e2', icon: '🔤', title: 'Равенство, неравенство, уравнение', goal: 'Различать выражение, равенство, неравенство и уравнение',
+  { id: 'e2', icon: '🔤', title: 'Теңдік, теңсіздік, теңдеу', goal: 'Өрнекті, теңдікті, теңсіздікті және теңдеуді ажырату',
     steps: [
-      { id: 'e2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Равенство, неравенство, уравнение',
+      { id: 'e2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Теңдік, теңсіздік, теңдеу',
         src: '../../../assets/video/grade1-math-eq-e2.mp4', poster: '../../../assets/video/grade1-math-eq-e2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e2s1', scene: 'quiz', gate: true, count: 6, gens: ['cmpExpr'], title: 'Сравниваем выражения',
-        text: 'Найди значения обоих выражений и сравни их. Если слева больше, ставь «больше», если меньше, ставь «меньше», если одинаково, ставь «равно».' },
-      { id: 'e2s2', scene: 'quiz', gate: true, count: 8, gens: ['recName'], title: 'Как называется запись?',
-        say: 'Выражение — это числа со знаком плюс или минус. Равенство — запись со знаком равно. Неравенство — запись со знаком больше, меньше или не равно. Уравнение — равенство, в котором есть неизвестное число в окошке.',
-        text: 'Выражение — это числа со знаком плюс или минус. Равенство — со знаком «=». Неравенство — со знаком «больше», «меньше» или «не равно». Уравнение — равенство, в котором есть неизвестное число в окошке.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e2s1', scene: 'quiz', gate: true, count: 6, gens: ['cmpExpr'], title: 'Өрнектерді салыстырамыз',
+        text: 'Екі өрнектің де мәнін тап та, салыстыр. Сол жақ үлкен болса, «көп» қой, кіші болса, «аз» қой, бірдей болса, «тең» қой.' },
+      { id: 'e2s2', scene: 'quiz', gate: true, count: 8, gens: ['recName'], title: 'Жазба қалай аталады?',
+        say: 'Өрнек — қосу немесе азайту белгісі бар сандар. Теңдік — «тең» белгісі бар жазба. Теңсіздік — «көп», «аз» немесе «тең емес» белгісі бар жазба. Теңдеу — терезесінде белгісіз саны бар теңдік.',
+        text: 'Өрнек — қосу немесе азайту белгісі бар сандар. Теңдік — «=» белгісі бар жазба. Теңсіздік — «көп», «аз» немесе «тең емес» белгісі бар жазба. Теңдеу — белгісіз саны бар теңдік.' }
     ] },
-  { id: 'e3', icon: '🔍', title: 'Уравнения: ищем неизвестное', goal: 'Решать уравнения подбором и с помощью вычитания',
+  { id: 'e3', icon: '🔍', title: 'Теңдеулер: белгісізді іздейміз', goal: 'Теңдеулерді таңдау арқылы және азайту арқылы шешу',
     steps: [
-      { id: 'e3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Уравнения: ищем неизвестное',
+      { id: 'e3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Теңдеулер: белгісізді іздейміз',
         src: '../../../assets/video/grade1-math-eq-e3.mp4', poster: '../../../assets/video/grade1-math-eq-e3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e3s1', scene: 'boxPick', gate: true, title: 'Подбери число в окошко',
-        text: 'В уравнении спрятано неизвестное число — окошко. Подставляй числа, пока равенство не станет верным. Этот способ называется подбором.' },
-      { id: 'e3s2', scene: 'quiz', gate: true, count: 6, gens: ['solveBox'], title: 'Найди неизвестное',
-        text: 'Можно подбирать число, а можно подумать: какое число надо прибавить или вычесть, чтобы получился нужный результат.' },
-      { id: 'e3s3', scene: 'quiz', gate: true, count: 6, gens: ['solveBox'], title: 'Ещё уравнения',
-        text: 'Решай уравнения и всегда проверяй: подставь число в окошко, и равенство должно стать верным.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e3s1', scene: 'boxPick', gate: true, title: 'Терезеге сан таңда',
+        text: 'Теңдеуде белгісіз сан — терезе жасырылған. Теңдік дұрыс болғанша, сандарды қой. Бұл тәсіл таңдау деп аталады.' },
+      { id: 'e3s2', scene: 'quiz', gate: true, count: 6, gens: ['solveBox'], title: 'Белгісізді тап',
+        text: 'Санды таңдауға болады, ал ойлануға да болады: қажетті нәтиже шығу үшін қандай санды қосу немесе азайту керек.' },
+      { id: 'e3s3', scene: 'quiz', gate: true, count: 6, gens: ['solveBox'], title: 'Тағы теңдеулер',
+        text: 'Теңдеулерді шеш те, әрқашан тексер: санды терезеге қой, теңдік дұрыс болуы керек.' }
     ] },
-  { id: 'e4', icon: '🔗', title: 'Сложение и вычитание дружат', goal: 'Использовать связь сложения и вычитания',
+  { id: 'e4', icon: '🔗', title: 'Қосу мен азайту — достар', goal: 'Қосу мен азайтудың байланысын қолдану',
     steps: [
-      { id: 'e4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сложение и вычитание дружат',
+      { id: 'e4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қосу мен азайту — достар',
         src: '../../../assets/video/grade1-math-eq-e4.mp4', poster: '../../../assets/video/grade1-math-eq-e4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e4s1', scene: 'quiz', gate: true, count: 6, gens: ['linkQ'], title: 'Одно число — три записи',
-        text: 'Из одного сложения получаются два вычитания. Если 3 + 4 = 7, то 7 − 3 = 4 и 7 − 4 = 3. Пользуйся этим, когда ищешь неизвестное число.' },
-      { id: 'e4s2', scene: 'quiz', gate: true, count: 5, gens: ['famSelect'], title: 'Найди пару',
-        text: 'Выбери равенство, которое получается из данного, если поменять числа местами по правилу.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e4s1', scene: 'quiz', gate: true, count: 6, gens: ['linkQ'], title: 'Бір сан — үш жазба',
+        text: 'Бір қосудан екі азайту шығады. Егер 3 + 4 = 7 болса, онда 7 − 3 = 4 және 7 − 4 = 3. Белгісіз санды іздегенде осыны пайдалан.' },
+      { id: 'e4s2', scene: 'quiz', gate: true, count: 5, gens: ['famSelect'], title: 'Жұбын тап',
+        text: 'Берілген теңдіктен ережеге сай сандардың орнын ауыстырғанда шығатын теңдікті таңда.' }
     ] },
-  { id: 'e5', icon: '🔠', title: 'Буква вместо числа', goal: 'Находить значение выражения с буквой',
+  { id: 'e5', icon: '🔠', title: 'Сан орнындағы әріп', goal: 'Әріпті өрнектің мәнін табу',
     steps: [
-      { id: 'e5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Буква вместо числа',
+      { id: 'e5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сан орнындағы әріп',
         src: '../../../assets/video/grade1-math-eq-e5.mp4', poster: '../../../assets/video/grade1-math-eq-e5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e5s1', scene: 'letterBox', gate: true, title: 'Что такое a',
-        text: 'Математики часто обозначают число буквой. Буква может быть разным числом, поэтому значение выражения может меняться.' },
-      { id: 'e5s2', scene: 'quiz', gate: true, count: 6, gens: ['letterVal'], title: 'Подставь число',
-        text: 'Чтобы найти значение выражения с буквой, поставь вместо буквы число и посчитай.' },
-      { id: 'e5s3', scene: 'quiz', gate: true, count: 6, gens: ['zeroProp', 'letterEq'], title: 'Правила с буквами',
-        say: 'Если прибавить ноль или вычесть ноль, число не меняется: а плюс ноль равно а, и а минус ноль равно а. А ещё можно записать связь сложения и вычитания буквами.',
-        text: 'Если прибавить ноль или вычесть ноль, число не меняется: a + 0 = a и a − 0 = a. А ещё можно записать связь сложения и вычитания буквами.' },
-      { id: 'e5s4', scene: 'quiz', gate: true, count: 8, gens: ['eqTrue', 'recName', 'solveBox', 'linkQ', 'letterVal', 'zeroProp'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: равенства, уравнения, связь сложения и вычитания и буквы.' },
-      { id: 'e5s5', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты отличаешь верные равенства от неверных, знаешь, что такое неравенство и уравнение, умеешь искать неизвестное число и подставлять числа вместо букв. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e5s1', scene: 'letterBox', gate: true, title: 'a деген не',
+        text: 'Математиктер санды жиі әріппен белгілейді. Әріп әртүрлі сан бола алады, сондықтан өрнектің мәні өзгеруі мүмкін.' },
+      { id: 'e5s2', scene: 'quiz', gate: true, count: 6, gens: ['letterVal'], title: 'Санды қой',
+        text: 'Әріпі бар өрнектің мәнін табу үшін, әріптің орнына санды қойып, есепте.' },
+      { id: 'e5s3', scene: 'quiz', gate: true, count: 6, gens: ['zeroProp', 'letterEq'], title: 'Әріптермен ережелер',
+        say: 'Нөлді қоссаң немесе азайтсаң, сан өзгермейді: а плюс нөл тең а, ал а минус нөл тең а. Сондай-ақ қосу мен азайтудың байланысын әріптермен жазуға болады.',
+        text: 'Нөлді қоссаң немесе азайтсаң, сан өзгермейді: a + 0 = a және a − 0 = a. Сондай-ақ қосу мен азайтудың байланысын әріптермен жазуға болады.' },
+      { id: 'e5s4', scene: 'quiz', gate: true, count: 8, gens: ['eqTrue', 'recName', 'solveBox', 'linkQ', 'letterVal', 'zeroProp'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: теңдіктер, теңдеулер, қосу мен азайтудың байланысы және әріптер.' },
+      { id: 'e5s5', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен дұрыс теңдіктерді бұрыстан ажыратасың, теңсіздік пен теңдеу деген не екенін білесің, белгісіз санды іздеуді және әріптің орнына сан қоюды білесің. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -758,9 +758,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -772,7 +772,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -783,7 +783,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="subtract.html">Тренажёр «Вычитание» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="subtract.html">«Азайту» тренажёрі →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -796,11 +796,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -813,15 +813,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -846,7 +846,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -856,10 +856,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
