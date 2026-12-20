@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Мир вокруг нас — Білім Аралы</title>
+<title>Курс: Айналамыздағы әлем — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -283,15 +283,15 @@
 
   <!-- ===== КАРТА КУРСА ===== -->
   <section id="ac-v-map">
-    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Естествознание</a>
+    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Жаратылыстану</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Мир вокруг нас</h1>
-      <p class="ac-sub">6 уроков · свет, тепло, звуки, магнит, электричество, Земля, космос и время · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Айналамыздағы әлем</h1>
+      <p class="ac-sub">6 сабақ: жарық, жылу, дыбыстар, магнит, электр, Жер, ғарыш және уақыт · ойындар мен тексерумен</p>
+      <p class="ac-note">1-сынып бағдарламасы бойынша курс (№399 бұйрық). Әр сабақта: түсіндіру, ойын және тексеру.</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 6</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -300,7 +300,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -314,14 +314,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -330,12 +330,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -360,7 +360,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -401,7 +401,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -462,7 +462,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -478,12 +478,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -492,7 +492,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -513,18 +513,18 @@ function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); 
 function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 const emo = e => '<span class="es-opt-em">' + e + '</span>';
 /* пары значок–название–вид */
-const LIGHT = [['☀️', 'Солнце', 'nat'], ['🌙', 'Луна', 'nat'], ['⚡', 'Молния', 'nat'], ['💡', 'Лампочка', 'art'], ['🕯️', 'Свеча', 'art'], ['🔦', 'Фонарик', 'art']];
-const HEAT = [['🔥', 'Костёр', 'hot'], ['🕯️', 'Свеча', 'hot'], ['☀️', 'Солнце', 'hot'], ['❄️', 'Снежинка', 'cold'], ['<svg viewBox="0 0 64 64" width="1em" height="1em" aria-hidden="true"><rect x="8" y="10" width="48" height="46" rx="10" fill="#BEE8FF" stroke="#5EC3F0" stroke-width="4"/><path d="M16 20 L28 20 L16 32 Z" fill="#fff" opacity=".85"/><circle cx="44" cy="44" r="4" fill="#fff" opacity=".7"/></svg>', 'Лёд', 'cold'], ['🌙', 'Ночь', 'cold']];
-const SOUND = [['🐕', 'Собака', 'nat'], ['🐦', 'Птица', 'nat'], ['⛈️', 'Гром', 'nat'], ['🔔', 'Колокольчик', 'art'], ['📻', 'Радио', 'art'], ['🎺', 'Труба', 'art']];
-const MAG = [['🔩', 'Болт', 1], ['🔧', 'Гаечный ключ', 1], ['⚙️', 'Шестерёнка', 1], ['🔨', 'Молоток', 1], ['📎', 'Скрепка', 1], ['📖', 'Книга', 0], ['🍎', 'Яблоко', 0], ['🎈', 'Шарик', 0], ['🍌', 'Банан', 0], ['✏️', 'Карандаш', 0]];
-const ELEC = [['💡', 'Лампочка', 1], ['📺', 'Телевизор', 1], ['💻', 'Ноутбук', 1], ['📱', 'Телефон', 1], ['🔦', 'Фонарик', 1], ['📖', 'Книга', 0], ['⚽', 'Мяч', 0], ['✏️', 'Карандаш', 0], ['🌳', 'Дерево', 0], ['🍎', 'Яблоко', 0]];
-const SAFE = [['Трогать розетку и провода', 0], ['Вставлять в розетку гвоздь или ключ', 0], ['Брать электроприборы мокрыми руками', 0], ['Играть с проводами', 0], ['Позвать взрослого, если прибор сломался', 1], ['Не трогать розетки и держаться от них подальше', 1]];
-const ROUND = [['🌍', 'Глобус', 1], ['⚽', 'Футбольный мяч', 1], ['🍊', 'Апельсин', 1], ['🏀', 'Баскетбольный мяч', 1], ['📖', 'Книга', 0], ['🎲', 'Кубик', 0], ['📏', 'Линейка', 0], ['📐', 'Угольник', 0]];
-const ST = [['🚀', 'Ракета', 'space', 'Ракета летит в космос.'], ['🔭', 'Телескоп', 'space', 'В телескоп смотрят на звёзды и планеты.'], ['🛰️', 'Спутник', 'space', 'Спутник летает в космосе вокруг Земли.'], ['⏰', 'Часы', 'time', 'Часы показывают время.'], ['📅', 'Календарь', 'time', 'По календарю узнают день, неделю и месяц.'], ['⏳', 'Песочные часы', 'time', 'Песочные часы отмеряют время песком.']];
+const LIGHT = [['☀️', 'Күн', 'nat'], ['🌙', 'Ай', 'nat'], ['⚡', 'Найзағай', 'nat'], ['💡', 'Шам', 'art'], ['🕯️', 'Шырақ', 'art'], ['🔦', 'Қол шам', 'art']];
+const HEAT = [['🔥', 'Алау', 'hot'], ['🕯️', 'Шырақ', 'hot'], ['☀️', 'Күн', 'hot'], ['❄️', 'Қар ұшқыны', 'cold'], ['<svg viewBox="0 0 64 64" width="1em" height="1em" aria-hidden="true"><rect x="8" y="10" width="48" height="46" rx="10" fill="#BEE8FF" stroke="#5EC3F0" stroke-width="4"/><path d="M16 20 L28 20 L16 32 Z" fill="#fff" opacity=".85"/><circle cx="44" cy="44" r="4" fill="#fff" opacity=".7"/></svg>', 'Мұз', 'cold'], ['🌙', 'Түн', 'cold']];
+const SOUND = [['🐕', 'Ит', 'nat'], ['🐦', 'Құс', 'nat'], ['⛈️', 'Күн күркіреуі', 'nat'], ['🔔', 'Қоңырау', 'art'], ['📻', 'Радио', 'art'], ['🎺', 'Керней', 'art']];
+const MAG = [['🔩', 'Болт', 1], ['🔧', 'Гайка кілті', 1], ['⚙️', 'Тісті доңғалақ', 1], ['🔨', 'Балға', 1], ['📎', 'Қапсырма', 1], ['📖', 'Кітап', 0], ['🍎', 'Алма', 0], ['🎈', 'Шар', 0], ['🍌', 'Банан', 0], ['✏️', 'Қарындаш', 0]];
+const ELEC = [['💡', 'Шам', 1], ['📺', 'Теледидар', 1], ['💻', 'Ноутбук', 1], ['📱', 'Телефон', 1], ['🔦', 'Қол шам', 1], ['📖', 'Кітап', 0], ['⚽', 'Доп', 0], ['✏️', 'Қарындаш', 0], ['🌳', 'Ағаш', 0], ['🍎', 'Алма', 0]];
+const SAFE = [['Розеткаға және сымдарға тиісу', 0], ['Розеткаға шеге немесе кілт сұғу', 0], ['Электр құралдарын дымқыл қолмен ұстау', 0], ['Сымдармен ойнау', 0], ['Құрал бұзылса, ересек адамды шақыру', 1], ['Розеткаларға тиіспеу және олардан алыс болу', 1]];
+const ROUND = [['🌍', 'Глобус', 1], ['⚽', 'Футбол добы', 1], ['🍊', 'Апельсин', 1], ['🏀', 'Баскетбол добы', 1], ['📖', 'Кітап', 0], ['🎲', 'Текше', 0], ['📏', 'Сызғыш', 0], ['📐', 'Бұрыштама', 0]];
+const ST = [['🚀', 'Зымыран', 'space', 'Зымыран ғарышқа ұшады.'], ['🔭', 'Телескоп', 'space', 'Телескоппен жұлдыздар мен планеталарды қарайды.'], ['🛰️', 'Серік', 'space', 'Серік Жерді айнала ғарышта ұшады.'], ['⏰', 'Сағат', 'time', 'Сағат уақытты көрсетеді.'], ['📅', 'Күнтізбе', 'time', 'Күнтізбе арқылы күнді, аптаны және айды біледі.'], ['⏳', 'Құм сағат', 'time', 'Құм сағат уақытты құммен өлшейді.']];
 const KIND = {
-  light: { nat: ['Естественный', 'Естественный источник света создала природа.'], art: ['Искусственный', 'Искусственный источник света сделал человек.'] },
-  heat: { hot: ['Тёплое', 'Это греет: рядом с ним тепло.'], cold: ['Холодное', 'Это холодное: рядом с ним холодно.'] },
-  sound: { nat: ['Естественный', 'Естественный источник звука — это природа и животные.'], art: ['Искусственный', 'Искусственный источник звука сделал человек.'] }
+  light: { nat: ['Табиғи', 'Табиғи жарық көзін табиғат жаратқан.'], art: ['Жасанды', 'Жасанды жарық көзін адам жасаған.'] },
+  heat: { hot: ['Жылы', 'Бұл жылытады: оның жанында жылы.'], cold: ['Суық', 'Бұл суық: оның жанында салқын.'] },
+  sound: { nat: ['Табиғи', 'Табиғи дыбыс көзі — табиғат пен жануарлар.'], art: ['Жасанды', 'Жасанды дыбыс көзін адам жасаған.'] }
 };
 
 /* ================= генераторы вопросов ================= */
@@ -537,39 +537,39 @@ function kindQ(set, kindKey, q, labels){
 function yn(set, q, yesTxt, noTxt){
   return function(){
     const it = pick(set), y = !!it[2];
-    return { html: '<div class="ac-qtxt">' + q + '</div><div class="es-card"><div class="em">' + it[0] + '</div><div class="nm">' + it[1] + '</div></div>', opts: ['Да', 'Нет'], ans: y ? 'Да' : 'Нет', hint: y ? it[1] + ': ' + yesTxt : it[1] + ': ' + noTxt };
+    return { html: '<div class="ac-qtxt">' + q + '</div><div class="es-card"><div class="em">' + it[0] + '</div><div class="nm">' + it[1] + '</div></div>', opts: ['Иә', 'Жоқ'], ans: y ? 'Иә' : 'Жоқ', hint: y ? it[1] + ': ' + yesTxt : it[1] + ': ' + noTxt };
   };
 }
 const GENS = {
-  lightKind: kindQ(LIGHT, 'light', 'Этот источник света естественный или искусственный?', ['Естественный', 'Искусственный']),
-  heatKind: kindQ(HEAT, 'heat', 'Это тёплое или холодное?', ['Тёплое', 'Холодное']),
-  soundKind: kindQ(SOUND, 'sound', 'Этот источник звука естественный или искусственный?', ['Естественный', 'Искусственный']),
-  magnetYN: yn(MAG, 'Притянет ли это магнит?', 'притянется, потому что сделано из железа.', 'не притянется: оно не из железа.'),
+  lightKind: kindQ(LIGHT, 'light', 'Бұл жарық көзі табиғи ма, әлде жасанды ма?', ['Табиғи', 'Жасанды']),
+  heatKind: kindQ(HEAT, 'heat', 'Бұл жылы ма, әлде суық па?', ['Жылы', 'Суық']),
+  soundKind: kindQ(SOUND, 'sound', 'Бұл дыбыс көзі табиғи ма, әлде жасанды ма?', ['Табиғи', 'Жасанды']),
+  magnetYN: yn(MAG, 'Магнит мұны тартады ма?', 'темірден жасалған, сондықтан тартылады.', 'тартылмайды: ол темірден емес.'),
   magnetWho(){
     const y = pick(MAG.filter(x => x[2])), o = shuffle([y].concat(shuffle(MAG.filter(x => !x[2])).slice(0, 3))).map(x => x[0] + ' ' + x[1]);
-    return { html: '<div class="ac-qtxt">Что притянет магнит?</div><div class="es-mag">🧲</div>', opts: o, ans: y[0] + ' ' + y[1], wide: true, hint: y[1] + ' сделан(о) из железа, поэтому магнит притянет его. Остальные предметы не железные.' };
+    return { html: '<div class="ac-qtxt">Магнит нені тартады?</div><div class="es-mag">🧲</div>', opts: o, ans: y[0] + ' ' + y[1], wide: true, hint: y[1] + ' темірден жасалған, сондықтан магнит оны тартады. Қалған заттар темір емес.' };
   },
-  elecYN: yn(ELEC, 'Работает ли это от электричества?', 'работает от электричества.', 'не работает от электричества.'),
+  elecYN: yn(ELEC, 'Бұл электрмен жұмыс істей ме?', 'электрмен жұмыс істейді.', 'электрмен жұмыс істемейді.'),
   elecSafe(){
     const s = pick(SAFE);
-    return { html: '<div class="ac-qtxt">Можно или нельзя?</div><div class="es-card"><div class="em">⚡</div><div class="nm">' + s[0] + '</div></div>', opts: ['Можно', 'Нельзя'], ans: s[1] ? 'Можно' : 'Нельзя',
-      hint: s[1] ? 'Так безопасно. С электричеством лучше быть осторожным и звать взрослых.' : 'Это очень опасно! Электричество может ударить током. Розетки и провода трогать нельзя.' };
+    return { html: '<div class="ac-qtxt">Болады ма, болмайды ма?</div><div class="es-card"><div class="em">⚡</div><div class="nm">' + s[0] + '</div></div>', opts: ['Болады', 'Болмайды'], ans: s[1] ? 'Болады' : 'Болмайды',
+      hint: s[1] ? 'Бұлай қауіпсіз. Электрмен сақ болып, ересектерді шақырған жөн.' : 'Бұл өте қауіпті! Электр тоғы соғуы мүмкін. Розеткаларға және сымдарға тиюге болмайды.' };
   },
-  earthRound: yn(ROUND, 'Это круглое, как Земля?', 'круглое, как Земля.', 'не круглое, а Земля круглая.'),
+  earthRound: yn(ROUND, 'Бұл Жер сияқты дөңгелек пе?', 'Жер сияқты дөңгелек.', 'дөңгелек емес, ал Жер дөңгелек.'),
   spaceTime(){
     const it = pick(ST);
-    return { html: '<div class="ac-qtxt">Для чего нужен этот прибор?</div><div class="es-card"><div class="em">' + it[0] + '</div><div class="nm">' + it[1] + '</div></div>', opts: ['Изучать космос', 'Измерять время'], ans: it[2] === 'space' ? 'Изучать космос' : 'Измерять время', hint: it[3] };
+    return { html: '<div class="ac-qtxt">Бұл құрал не үшін керек?</div><div class="es-card"><div class="em">' + it[0] + '</div><div class="nm">' + it[1] + '</div></div>', opts: ['Ғарышты зерттеу', 'Уақытты өлшеу'], ans: it[2] === 'space' ? 'Ғарышты зерттеу' : 'Уақытты өлшеу', hint: it[3] };
   },
   spaceWho(){
     const sp = Math.random() < .5, right = pick(ST.filter(x => (x[2] === 'space') === sp)), o = shuffle([right].concat(shuffle(ST.filter(x => (x[2] === 'space') !== sp)).slice(0, 1)).concat(shuffle(ST.filter(x => (x[2] === 'space') === sp && x !== right)).slice(0, 2)));
-    return { html: '<div class="ac-qtxt">' + (sp ? 'Что помогает изучать <b>космос</b>?' : 'Чем можно измерить <b>время</b>?') + '</div>', opts: shuffle(o).map(x => x[0] + ' ' + x[1]).filter((v, i, a) => a.indexOf(v) === i), ans: right[0] + ' ' + right[1], wide: true, hint: right[3] };
+    return { html: '<div class="ac-qtxt">' + (sp ? '<b>Ғарышты</b> зерттеуге не көмектеседі?' : '<b>Уақытты</b> немен өлшеуге болады?') + '</div>', opts: shuffle(o).map(x => x[0] + ' ' + x[1]).filter((v, i, a) => a.indexOf(v) === i), ans: right[0] + ' ' + right[1], wide: true, hint: right[3] };
   }
 };
 /* spaceWho: среди вариантов должен быть ровно один верный — сделаем строго */
 GENS.spaceWho = function(){
   const sp = Math.random() < .5, mine = ST.filter(x => (x[2] === 'space') === sp), other = ST.filter(x => (x[2] === 'space') !== sp);
   const right = pick(mine), o = shuffle([right].concat(shuffle(other).slice(0, 3)));
-  return { html: '<div class="ac-qtxt">' + (sp ? 'Что помогает изучать <b>космос</b>?' : 'Чем можно измерить <b>время</b>?') + '</div>', opts: o.map(x => x[0] + ' ' + x[1]), ans: right[0] + ' ' + right[1], wide: true, hint: right[3] };
+  return { html: '<div class="ac-qtxt">' + (sp ? '<b>Ғарышты</b> зерттеуге не көмектеседі?' : '<b>Уақытты</b> немен өлшеуге болады?') + '</div>', opts: o.map(x => x[0] + ' ' + x[1]), ans: right[0] + ' ' + right[1], wide: true, hint: right[3] };
 };
 
 /* ================= сцены ================= */
@@ -577,117 +577,117 @@ const SCENES = {};
 SCENES.video = window.LessonVideoScene;
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = (o.top || '') + '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на картинку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = (o.top || '') + '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Суретті бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card; if (o.onPick) o.onPick(k, it, b, stage);
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
 const cardOf = (it, txt) => '<div class="em">' + it[0] + '</div><div class="nm">' + it[1] + '</div><div class="tx">' + txt + '</div>';
-SCENES.lightTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Естественный свет даёт природа, искусственный — человек.', items: LIGHT.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'nat' ? 'Естественный источник света: его создала природа.' : 'Искусственный источник света: его сделал человек.') })) });
-SCENES.heatTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Костёр, свеча и Солнце греют, а снег и лёд холодные.', items: HEAT.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'hot' ? 'Это тёплое: оно греет, рядом с ним тепло.' : 'Это холодное: рядом с ним холодно.') })) });
-SCENES.soundTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Звуки есть в природе и есть звуки, которые делает человек.', items: SOUND.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'nat' ? 'Естественный источник звука: звук идёт от природы или животного.' : 'Искусственный источник звука: его сделал человек.') })) });
-SCENES.elecTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Помни: розетки и провода трогать нельзя!', items: ELEC.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] ? 'Работает от электричества. Но розетки и провода трогать нельзя — это опасно!' : 'Это не работает от электричества.') })) });
-SCENES.earthTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Земля круглая, как мяч. Глобус — её модель.', items: ROUND.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] ? (it[1] === 'Глобус' ? 'Глобус — это модель Земли. Земля круглая, как шар.' : 'Круглое, как Земля.') : 'Это не круглое, не похоже на Землю.') })) });
-SCENES.spaceTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Космос изучают приборами, а время измеряют часами и календарём.', items: ST.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[3] + (it[2] === 'space' ? ' Этот прибор — для космоса.' : ' Этот прибор — для времени.')) })) });
+SCENES.lightTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Табиғи жарықты табиғат береді, жасанды жарықты — адам.', items: LIGHT.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'nat' ? 'Табиғи жарық көзі: оны табиғат жаратқан.' : 'Жасанды жарық көзі: оны адам жасаған.') })) });
+SCENES.heatTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Алау, шырақ және Күн жылытады, ал қар мен мұз суық.', items: HEAT.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'hot' ? 'Бұл жылы: ол жылытады, оның жанында жылы.' : 'Бұл суық: оның жанында салқын.') })) });
+SCENES.soundTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Табиғатта дыбыстар бар, сондай-ақ адам шығаратын дыбыстар бар.', items: SOUND.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] === 'nat' ? 'Табиғи дыбыс көзі: дыбыс табиғаттан немесе жануардан шығады.' : 'Жасанды дыбыс көзі: оны адам жасаған.') })) });
+SCENES.elecTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Есіңде болсын: розеткаларға және сымдарға тиюге болмайды!', items: ELEC.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] ? 'Электрмен жұмыс істейді. Бірақ розеткаларға және сымдарға тиюге болмайды — бұл қауіпті!' : 'Бұл электрмен жұмыс істемейді.') })) });
+SCENES.earthTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Жер доп сияқты дөңгелек. Глобус — оның макеті.', items: ROUND.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[2] ? (it[1] === 'Глобус' ? 'Глобус — Жердің макеті. Жер шар тәрізді дөңгелек.' : 'Жер сияқты дөңгелек.') : 'Бұл дөңгелек емес, Жерге ұқсамайды.') })) });
+SCENES.spaceTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Ғарышты құралдармен зерттейді, ал уақытты сағатпен және күнтізбемен өлшейді.', items: ST.map(it => ({ k: it[1], b: it[0], small: it[1], card: cardOf(it, it[3] + (it[2] === 'space' ? ' Бұл құрал — ғарыш үшін.' : ' Бұл құрал — уақыт үшін.')) })) });
 /* --- магнит: пробуем притянуть --- */
 SCENES.magnetTry = function(stage, st, ctx){
   const seen = {}, items = shuffle(MAG).slice(0, 8);
-  stage.innerHTML = '<div class="es-mag">🧲</div><div class="es-pick" id="m-p" style="margin-top:20px"></div><div class="es-card" id="m-c" style="min-height:90px"><div class="tx">Нажми на предмет, и магнит попробует его притянуть.</div></div>';
-  $('#m-p', stage).innerHTML = items.map((it, i) => '<button class="es-pb" data-i="' + i + '" aria-label="предмет">' + it[0] + '<small>' + it[1] + '</small></button>').join('');
+  stage.innerHTML = '<div class="es-mag">🧲</div><div class="es-pick" id="m-p" style="margin-top:20px"></div><div class="es-card" id="m-c" style="min-height:90px"><div class="tx">Затты бас, магнит оны тартып көреді.</div></div>';
+  $('#m-p', stage).innerHTML = items.map((it, i) => '<button class="es-pb" data-i="' + i + '" aria-label="зат">' + it[0] + '<small>' + it[1] + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const it = items[+b.dataset.i]; seen[it[1]] = 1;
-    if (it[2]){ b.classList.add('pull'); setTimeout(() => b.classList.remove('pull'), 1400); $('#m-c', stage).innerHTML = cardOf(it, 'Магнит притянул! Он сделан из железа.'); }
-    else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#m-c', stage).innerHTML = cardOf(it, 'Не притянулся. Он не из железа.'); }
+    if (it[2]){ b.classList.add('pull'); setTimeout(() => b.classList.remove('pull'), 1400); $('#m-c', stage).innerHTML = cardOf(it, 'Магнит тартты! Ол темірден жасалған.'); }
+    else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#m-c', stage).innerHTML = cardOf(it, 'Тартылмады. Ол темірден емес.'); }
     b.classList.add('seen');
     const n = Object.keys(seen).length;
-    if (n >= 6){ ctx.fb('Магнит притягивает только железные предметы.', 'ok'); ctx.done(); } else ctx.fb('Попробовано: ' + n + '. Нужно хотя бы 6.', 'info');
+    if (n >= 6){ ctx.fb('Магнит тек темір заттарды тартады.', 'ok'); ctx.done(); } else ctx.fb('Сыналды: ' + n + '. Кемінде 6.', 'info');
   });
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'm1', icon: '☀️', title: 'Свет', goal: 'Различать естественные и искусственные источники света',
+  { id: 'm1', icon: '☀️', title: 'Жарық', goal: 'Табиғи және жасанды жарық көздерін ажырату',
     steps: [
-      { id: 'm1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Свет',
+      { id: 'm1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жарық',
         src: '../../../assets/video/grade1-estestvo-mir-m1.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm1s1', scene: 'lightTap', gate: true, title: 'Источники света',
-        text: 'Привет! Это Барсик. Сегодня узнаем о мире вокруг нас. Свет даёт Солнце, лампа и свеча. Есть естественные источники света: Солнце, Луна, молния. Их создала природа. И есть искусственные: лампочка, свеча, фонарик. Их сделал человек. Нажимай на картинки.' },
-      { id: 'm1s2', scene: 'quiz', gate: true, count: 6, gens: ['lightKind'], title: 'Естественный или искусственный?',
-        text: 'Определи, кто создал этот источник света: природа или человек.' },
-      { id: 'm1s3', scene: 'quiz', gate: true, count: 6, gens: ['lightKind'], title: 'Ещё немного света',
-        text: 'Закрепим. Выбери, какой это источник света.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm1s1', scene: 'lightTap', gate: true, title: 'Жарық көздері',
+        text: 'Сәлем! Бұл — Барсик. Бүгін айналамыздағы әлем туралы білеміз. Жарықты Күн, шам және шырақ береді. Табиғи жарық көздері бар: Күн, Ай, найзағай. Оларды табиғат жаратқан. Ал жасанды жарық көздері: шам, шырақ, қол шам. Оларды адам жасаған. Суреттерді бас.' },
+      { id: 'm1s2', scene: 'quiz', gate: true, count: 6, gens: ['lightKind'], title: 'Табиғи ма, жасанды ма?',
+        text: 'Бұл жарық көзін кім жаратқанын анықта: табиғат па, әлде адам ба.' },
+      { id: 'm1s3', scene: 'quiz', gate: true, count: 6, gens: ['lightKind'], title: 'Жарық туралы тағы біраз',
+        text: 'Бекітейік. Бұл қандай жарық көзі екенін таңда.' }
     ] },
-  { id: 'm2', icon: '🔥', title: 'Тепло и холод', goal: 'Различать тёплое и холодное',
+  { id: 'm2', icon: '🔥', title: 'Жылу және суық', goal: 'Жылы мен суықты ажырату',
     steps: [
-      { id: 'm2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Тепло и холод',
+      { id: 'm2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жылу және суық',
         src: '../../../assets/video/grade1-estestvo-mir-m2.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm2s1', scene: 'heatTap', gate: true, title: 'Тёплое и холодное',
-        text: 'Одни предметы тёплые, другие холодные. Костёр, свеча и Солнце дают тепло. Снежинки, лёд и ночь холодные. Нажимай на картинки.' },
-      { id: 'm2s2', scene: 'quiz', gate: true, count: 6, gens: ['heatKind'], title: 'Тёплое или холодное?',
-        text: 'Подумай, греет это или холодит.' },
-      { id: 'm2s3', scene: 'quiz', gate: true, count: 6, gens: ['heatKind'], title: 'Ещё немного тепла',
-        text: 'Ещё раз проверим, что ты запомнил про тёплое и холодное.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm2s1', scene: 'heatTap', gate: true, title: 'Жылы және суық',
+        text: 'Кейбір заттар жылы, кейбіреулері суық. Алау, шырақ және Күн жылу береді. Қар ұшқындары, мұз және түн суық. Суреттерді бас.' },
+      { id: 'm2s2', scene: 'quiz', gate: true, count: 6, gens: ['heatKind'], title: 'Жылы ма, суық па?',
+        text: 'Бұл жылытады ма, әлде салқындатады ма, ойлан.' },
+      { id: 'm2s3', scene: 'quiz', gate: true, count: 6, gens: ['heatKind'], title: 'Жылу туралы тағы біраз',
+        text: 'Жылы мен суық туралы не есіңде қалғанын тағы бір тексерейік.' }
     ] },
-  { id: 'm3', icon: '🔔', title: 'Звуки', goal: 'Различать естественные и искусственные источники звука',
+  { id: 'm3', icon: '🔔', title: 'Дыбыстар', goal: 'Табиғи және жасанды дыбыс көздерін ажырату',
     steps: [
-      { id: 'm3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Звуки',
+      { id: 'm3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дыбыстар',
         src: '../../../assets/video/grade1-estestvo-mir-m3.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm3s1', scene: 'soundTap', gate: true, title: 'Источники звука',
-        text: 'Вокруг нас много звуков. Лает собака, поёт птица, гремит гром. Это естественные источники звука. А колокольчик, радио и труба звучат, потому что их сделал человек. Это искусственные. Нажимай на картинки.' },
-      { id: 'm3s2', scene: 'quiz', gate: true, count: 6, gens: ['soundKind'], title: 'Естественный или искусственный?',
-        text: 'Решай, откуда этот звук: от природы или от того, что сделал человек.' },
-      { id: 'm3s3', scene: 'quiz', gate: true, count: 6, gens: ['soundKind'], title: 'Ещё немного звуков',
-        text: 'Послушай про себя и ответь ещё раз.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm3s1', scene: 'soundTap', gate: true, title: 'Дыбыс көздері',
+        text: 'Айналамызда дыбыс көп. Ит үреді, құс сайрайды, күн күркірейді. Бұл — табиғи дыбыс көздері. Ал қоңырау, радио және керней дыбыстайды, себебі оларды адам жасаған. Бұл — жасанды дыбыс көздері. Суреттерді бас.' },
+      { id: 'm3s2', scene: 'quiz', gate: true, count: 6, gens: ['soundKind'], title: 'Табиғи ма, жасанды ма?',
+        text: 'Бұл дыбыс қайдан шыққанын шеш: табиғаттан ба, әлде адам жасаған нәрседен бе.' },
+      { id: 'm3s3', scene: 'quiz', gate: true, count: 6, gens: ['soundKind'], title: 'Дыбыстар туралы тағы біраз',
+        text: 'Ішіңнен тыңдап, тағы жауап бер.' }
     ] },
-  { id: 'm4', icon: '🧲', title: 'Магнит', goal: 'Знать, что магнит притягивает железные предметы',
+  { id: 'm4', icon: '🧲', title: 'Магнит', goal: 'Магниттің темір заттарды тартатынын білу',
     steps: [
-      { id: 'm4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Магнит',
+      { id: 'm4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Магнит',
         src: '../../../assets/video/grade1-estestvo-mir-m4.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm4s1', scene: 'magnetTry', gate: true, title: 'Что притянет магнит?',
-        text: 'Магнит умеет притягивать некоторые предметы. Пробуй притянуть разные предметы и смотри, что получится.' },
-      { id: 'm4s2', scene: 'quiz', gate: true, count: 6, gens: ['magnetYN'], title: 'Притянет или нет?',
-        text: 'Магнит притягивает железные предметы. Выбери, притянет ли он этот предмет.' },
-      { id: 'm4s3', scene: 'quiz', gate: true, count: 6, gens: ['magnetWho'], title: 'Что притянет магнит?',
-        text: 'Среди предметов найди тот, что сделан из железа и потому притянется к магниту.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm4s1', scene: 'magnetTry', gate: true, title: 'Магнит нені тартады?',
+        text: 'Магнит кейбір заттарды тарта алады. Әртүрлі заттарды тартып көр да, не болатынын қара.' },
+      { id: 'm4s2', scene: 'quiz', gate: true, count: 6, gens: ['magnetYN'], title: 'Тартады ма, жоқ па?',
+        text: 'Магнит темір заттарды тартады. Бұл затты тартатынын таңда.' },
+      { id: 'm4s3', scene: 'quiz', gate: true, count: 6, gens: ['magnetWho'], title: 'Магнит нені тартады?',
+        text: 'Заттардың ішінен темірден жасалғанын тап — сондықтан ол магнитке тартылады.' }
     ] },
-  { id: 'm5', icon: '⚡', title: 'Электричество', goal: 'Знать, что работает от электричества, и правила безопасности',
+  { id: 'm5', icon: '⚡', title: 'Электр', goal: 'Электрмен не жұмыс істейтінін және қауіпсіздік ережелерін білу',
     steps: [
-      { id: 'm5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Электричество',
+      { id: 'm5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Электр',
         src: '../../../assets/video/grade1-estestvo-mir-m5.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm5s1', scene: 'elecTap', gate: true, title: 'Что работает от электричества',
-        text: 'Электричество заставляет работать лампочку, телевизор и компьютер. Но электричество опасно. Розетки и провода трогать нельзя. Нажимай на картинки.' },
-      { id: 'm5s2', scene: 'quiz', gate: true, count: 6, gens: ['elecYN'], title: 'Работает от электричества?',
-        text: 'Реши, работает ли этот предмет от электричества.' },
-      { id: 'm5s3', scene: 'quiz', gate: true, count: 6, gens: ['elecSafe'], title: 'Безопасно ли это?',
-        text: 'Правила безопасности: не трогай розетки и провода, не вставляй в розетки предметы, зови взрослых. Реши, можно так делать или нельзя.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm5s1', scene: 'elecTap', gate: true, title: 'Электрмен не жұмыс істейді',
+        text: 'Электр шамды, теледидарды және компьютерді жұмыс істетеді. Бірақ электр қауіпті. Розеткаларға және сымдарға тиюге болмайды. Суреттерді бас.' },
+      { id: 'm5s2', scene: 'quiz', gate: true, count: 6, gens: ['elecYN'], title: 'Электрмен жұмыс істей ме?',
+        text: 'Бұл зат электрмен жұмыс істейтінін шеш.' },
+      { id: 'm5s3', scene: 'quiz', gate: true, count: 6, gens: ['elecSafe'], title: 'Бұл қауіпсіз бе?',
+        text: 'Қауіпсіздік ережелері: розеткаларға және сымдарға тиіспе, розеткаға зат сұқпа, ересектерді шақыр. Бұлай істеуге болатынын немесе болмайтынын шеш.' }
     ] },
-  { id: 'm6', icon: '🌍', title: 'Земля, космос и время', goal: 'Знать, что Земля круглая, и приборы для космоса и времени',
+  { id: 'm6', icon: '🌍', title: 'Жер, ғарыш және уақыт', goal: 'Жердің дөңгелек екенін, ғарыш пен уақыт құралдарын білу',
     steps: [
-      { id: 'm6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Земля, космос и время',
+      { id: 'm6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жер, ғарыш және уақыт',
         src: '../../../assets/video/grade1-estestvo-mir-m6.mp4', poster: '../../../assets/video/grade1-estestvo-mir-m6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm6s1', scene: 'earthTap', gate: true, title: 'Какая Земля?',
-        text: 'Земля круглая, как шар. Глобус — это маленькая модель Земли. Нажимай на предметы и смотри, какие из них круглые, как Земля.' },
-      { id: 'm6s2', scene: 'quiz', gate: true, count: 6, gens: ['earthRound'], title: 'Круглое, как Земля?',
-        text: 'Выбери, круглый ли этот предмет, как Земля.' },
-      { id: 'm6s3', scene: 'spaceTap', gate: true, title: 'Космос и время',
-        text: 'Космос изучают с помощью ракеты, телескопа и спутника. А время измеряют часами, календарём и песочными часами. Нажимай на приборы.' },
-      { id: 'm6s4', scene: 'quiz', gate: true, count: 6, gens: ['spaceTime', 'spaceWho'], title: 'Космос или время?',
-        text: 'Реши, для чего нужен каждый прибор.' },
-      { id: 'm6s5', scene: 'quiz', gate: true, count: 10, gens: ['lightKind', 'heatKind', 'soundKind', 'magnetYN', 'magnetWho', 'elecYN', 'elecSafe', 'earthRound', 'spaceTime', 'spaceWho'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: свет, тепло, звук, магнит, электричество, Земля, космос и время.' },
-      { id: 'm6s6', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь про свет, тепло, звук, магнит и электричество, про форму Земли и про приборы для космоса и времени. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm6s1', scene: 'earthTap', gate: true, title: 'Жер қандай?',
+        text: 'Жер шар тәрізді дөңгелек. Глобус — Жердің кішкентай макеті. Заттарды басып, олардың қайсысы Жер сияқты дөңгелек екенін қара.' },
+      { id: 'm6s2', scene: 'quiz', gate: true, count: 6, gens: ['earthRound'], title: 'Жер сияқты дөңгелек пе?',
+        text: 'Бұл зат Жер сияқты дөңгелек пе, соны таңда.' },
+      { id: 'm6s3', scene: 'spaceTap', gate: true, title: 'Ғарыш және уақыт',
+        text: 'Ғарышты зымыранның, телескоптың және серіктің көмегімен зерттейді. Ал уақытты сағатпен, күнтізбемен және құм сағатпен өлшейді. Құралдарды бас.' },
+      { id: 'm6s4', scene: 'quiz', gate: true, count: 6, gens: ['spaceTime', 'spaceWho'], title: 'Ғарыш па, уақыт па?',
+        text: 'Әрбір құрал не үшін керек екенін шеш.' },
+      { id: 'm6s5', scene: 'quiz', gate: true, count: 10, gens: ['lightKind', 'heatKind', 'soundKind', 'magnetYN', 'magnetWho', 'elecYN', 'elecSafe', 'earthRound', 'spaceTime', 'spaceWho'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: жарық, жылу, дыбыс, магнит, электр, Жер, ғарыш және уақыт.' },
+      { id: 'm6s6', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен жарық, жылу, дыбыс, магнит және электр туралы, Жердің пішіні туралы және ғарыш пен уақыт құралдары туралы білесің. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -696,9 +696,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -710,7 +710,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -721,7 +721,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по естествознанию →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Жаратылыстану бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -734,11 +734,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -751,15 +751,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -784,7 +784,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -794,10 +794,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

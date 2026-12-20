@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Живая природа — Білім Аралы</title>
+<title>Курс: Тірі табиғат — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -285,15 +285,15 @@
 
   <!-- ===== КАРТА КУРСА ===== -->
   <section id="ac-v-map">
-    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Естествознание</a>
+    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Жаратылыстану</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Живая природа</h1>
-      <p class="ac-sub">8 уроков · тело человека, что нужно для роста, части растения, что нужно растениям, животные, животные зимой, зачем изучать природу, опыты и сравнения · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Тірі табиғат</h1>
+      <p class="ac-sub">8 сабақ: адам денесі, өсу үшін не керек, өсімдік бөліктері, өсімдіктерге не керек, жануарлар, қыстағы жануарлар, табиғатты не үшін зерттейміз, тәжірибелер және салыстыру · ойындар мен тексерумен</p>
+      <p class="ac-note">1-сынып бағдарламасы бойынша курс (№399 бұйрық). Әр сабақта: түсіндіру, ойын және тексеру.</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 8</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -302,7 +302,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -316,14 +316,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -332,12 +332,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -362,7 +362,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -403,7 +403,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -464,7 +464,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -480,12 +480,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -494,7 +494,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -515,14 +515,14 @@ function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); 
 function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 const emo = e => '<span class="es-opt-em">' + e + '</span>';
 /* тело: ключ → [значок, часть, чем (тв. п.), для чего, что делает] */
-const BODY = { eye: ['👁️', 'Глаз', 'Глазами', 'видеть', 'нужен', 'Глазами мы видим цвета, предметы и людей.'], ear: ['👂', 'Ухо', 'Ушами', 'слышать', 'нужно', 'Ушами мы слышим музыку, голоса и шум.'], nose: ['👃', 'Нос', 'Носом', 'чувствовать запахи', 'нужен', 'Носом мы чувствуем запахи: цветов, еды и дыма.'], mouth: ['👄', 'Рот', 'Ртом', 'есть и говорить', 'нужен', 'Ртом мы едим, пьём, говорим и чувствуем вкус.'], hand: ['✋', 'Рука', 'Руками', 'брать и трогать', 'нужна', 'Руками мы берём предметы и трогаем их, чтобы узнать, какие они.'], leg: ['🦶', 'Нога', 'Ногами', 'ходить и бегать', 'нужна', 'Ногами мы ходим, бегаем и прыгаем.'] };
-const BDO = { eye: 'видим', ear: 'слышим', nose: 'чувствуем запахи', mouth: 'едим', hand: 'берём предметы', leg: 'ходим' };
+const BODY = { eye: ['👁️', 'Көз', 'Көзбен', 'көру', 'керек', 'Көзбен біз түстерді, заттарды және адамдарды көреміз.'], ear: ['👂', 'Құлақ', 'Құлақпен', 'есту', 'керек', 'Құлақпен біз музыканы, дауыстар мен шуды естиміз.'], nose: ['👃', 'Мұрын', 'Мұрынмен', 'иіс сезу', 'керек', 'Мұрынмен біз гүлдің, тағамның және түтіннің иісін сеземіз.'], mouth: ['👄', 'Ауыз', 'Ауызбен', 'жеу және сөйлеу', 'керек', 'Ауызбен біз жейміз, ішеміз, сөйлейміз және дәмін сеземіз.'], hand: ['✋', 'Қол', 'Қолмен', 'ұстау және сипау', 'керек', 'Қолмен біз заттарды алып, олардың қандай екенін білу үшін сипаймыз.'], leg: ['🦶', 'Аяқ', 'Аяқпен', 'жүру және жүгіру', 'керек', 'Аяқпен біз жүреміз, жүгіреміз және секіреміз.'] };
+const BDO = { eye: 'көреміз', ear: 'естиміз', nose: 'иіс сеземіз', mouth: 'жейміз', hand: 'ұстаймыз', leg: 'жүреміз' };
 const BK = Object.keys(BODY);
 /* потребности человека */
-const NEEDS = [['🍎', 'Яблоко', 'food'], ['🥛', 'Молоко', 'food'], ['😴', 'Сон', 'rest'], ['🛏️', 'Кровать', 'rest'], ['🎮', 'Игровая приставка', 'not'], ['🧸', 'Игрушка', 'not'], ['⚽', 'Мяч', 'not'], ['🚗', 'Машина', 'not'], ['🎈', 'Шарик', 'not'], ['🎩', 'Шляпа', 'not']];
-const NCAT = { food: 'Питание', rest: 'Отдых', not: 'Не нужно' };
+const NEEDS = [['🍎', 'Алма', 'food'], ['🥛', 'Сүт', 'food'], ['😴', 'Ұйқы', 'rest'], ['🛏️', 'Төсек', 'rest'], ['🎮', 'Ойын приставкасы', 'not'], ['🧸', 'Ойыншық', 'not'], ['⚽', 'Доп', 'not'], ['🚗', 'Машина', 'not'], ['🎈', 'Шар', 'not'], ['🎩', 'Қалпақ', 'not']];
+const NCAT = { food: 'Тамақтану', rest: 'Демалыс', not: 'Керек емес' };
 /* растения */
-const PL = { root: ['Корень', 'Корень держит растение в земле и берёт из земли воду.'], stem: ['Стебель', 'Стебель держит листья и цветки. По нему вода идёт вверх.'], leaf: ['Лист', 'Листья дышат и помогают растению расти на свету.'], flower: ['Цветок', 'Цветок — самая красивая часть. Из цветка потом появляется плод.'], fruit: ['Плод', 'В плоде спрятаны семена.'], seed: ['Семя', 'Из семени вырастает новое растение.'] };
+const PL = { root: ['Тамыр', 'Тамыр өсімдікті жерде ұстап тұрады және жерден су алады.'], stem: ['Сабақ', 'Сабақ жапырақтар мен гүлдерді ұстап тұрады. Ол арқылы су жоғары көтеріледі.'], leaf: ['Жапырақ', 'Жапырақтар тыныс алады және өсімдіктің жарықта өсуіне көмектеседі.'], flower: ['Гүл', 'Гүл — ең әдемі бөлік. Гүлден кейін жеміс пайда болады.'], fruit: ['Жеміс', 'Жемістің ішінде тұқымдар жасырылған.'], seed: ['Тұқым', 'Тұқымнан жаңа өсімдік өседі.'] };
 const PK = Object.keys(PL);
 const CTR = { root: [110, 196, 36], stem: [110, 112, 24], leaf: [80, 106, 28], flower: [110, 42, 30], fruit: [158, 84, 24], seed: [190, 140, 22] };
 function plantSvg(hl){
@@ -537,78 +537,78 @@ function plantSvg(hl){
   if (hl){ const c = CTR[hl]; s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="none" stroke="#fff" stroke-width="9"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="none" stroke="#E8453C" stroke-width="5" stroke-dasharray="9 6"/>'; }
   return s + '</svg>';
 }
-const NEEDP = { water: ['💧', 'Вода', 'Без воды растение вянет.'], sun: ['☀️', 'Свет', 'Свет нужен листьям, чтобы растение росло.'], warmth: ['🌡️', 'Тепло', 'В тепле растение растёт, а на морозе замерзает.'] };
-const NOTP = [['🍬', 'Конфета'], ['🧸', 'Игрушка'], ['📱', 'Телефон'], ['🎮', 'Игровая приставка'], ['👟', 'Кроссовки'], ['⚽', 'Мяч'], ['🚗', 'Машина']];
-const LACK = { water: ['Земля сухая, листья висят и вянут.', 'Вода'], light: ['Растение стоит в тёмном шкафу, стебель бледный и тонкий.', 'Свет'], warmth: ['На улице мороз, растение замёрзло.', 'Тепло'] };
-const PLANTS = [['🌾', 'Пшеница', 1], ['🥕', 'Морковь', 1], ['🍅', 'Помидор', 1], ['🥔', 'Картофель', 1], ['🌻', 'Подсолнух', 1], ['🌲', 'Ель', 0], ['🌵', 'Кактус', 0], ['🌿', 'Трава', 0], ['🍀', 'Клевер', 0], ['🌼', 'Ромашка', 0]];
+const NEEDP = { water: ['💧', 'Су', 'Сусыз өсімдік солады.'], sun: ['☀️', 'Жарық', 'Өсімдіктің өсуі үшін жапырақтарға жарық керек.'], warmth: ['🌡️', 'Жылу', 'Жылуда өсімдік өседі, ал аязда қатып қалады.'] };
+const NOTP = [['🍬', 'Кәмпит'], ['🧸', 'Ойыншық'], ['📱', 'Телефон'], ['🎮', 'Ойын приставкасы'], ['👟', 'Кроссовка'], ['⚽', 'Доп'], ['🚗', 'Машина']];
+const LACK = { water: ['Жер құрғақ, жапырақтар салбырап, солып тұр.', 'Су'], light: ['Өсімдік қараңғы шкафта тұр, сабағы бозарып, жіңішке.', 'Жарық'], warmth: ['Далада аяз, өсімдік қатып қалды.', 'Жылу'] };
+const PLANTS = [['🌾', 'Бидай', 1], ['🥕', 'Сәбіз', 1], ['🍅', 'Қызанақ', 1], ['🥔', 'Картоп', 1], ['🌻', 'Күнбағыс', 1], ['🌲', 'Шырша', 0], ['🌵', 'Кактус', 0], ['🌿', 'Шөп', 0], ['🍀', 'Беде', 0], ['🌼', 'Түймедақ', 0]];
 /* животные */
-const AN = [['🦁', 'Лев', 'wild'], ['🐺', 'Волк', 'wild'], ['🦊', 'Лиса', 'wild'], ['🐻', 'Медведь', 'wild'], ['🦌', 'Олень', 'wild'], ['🐄', 'Корова', 'dom'], ['🐑', 'Овца', 'dom'], ['🐔', 'Курица', 'dom'], ['🐕', 'Собака', 'dom'], ['🐈', 'Кошка', 'dom']];
-const MOVE = [['🐦', 'Птица', 'Летает'], ['✈️', 'Самолёт', 'Летает'], ['🦋', 'Бабочка', 'Летает'], ['🐟', 'Рыба', 'Плавает'], ['⛵', 'Лодка', 'Плавает'], ['🚗', 'Машина', 'Движется по земле'], ['🐕', 'Собака', 'Движется по земле'], ['⚽', 'Мяч', 'Движется по земле'], ['🚲', 'Велосипед', 'Движется по земле']];
-const MKINDS = ['Летает', 'Плавает', 'Движется по земле'];
-const WIN = { migration: ['Улетает в тёплые края', '✈️', 'Птицы улетают в тёплые края, где зимой есть корм.'], foodstore: ['Делает запасы', '🌰', 'Эти животные осенью собирают корм и прячут его на зиму.'], hibernate: ['Спит всю зиму', '😴', 'Эти животные зимой засыпают в своём убежище и спят до весны.'] };
-const WAN = [['🦢', 'Лебедь', 'migration'], ['🦆', 'Утка', 'migration'], ['🐦', 'Птица', 'migration'], ['🐿️', 'Белка', 'foodstore'], ['🐹', 'Хомяк', 'foodstore'], ['🐻', 'Медведь', 'hibernate'], ['🦔', 'Ёж', 'hibernate'], ['🦇', 'Летучая мышь', 'hibernate']];
+const AN = [['🦁', 'Арыстан', 'wild'], ['🐺', 'Қасқыр', 'wild'], ['🦊', 'Түлкі', 'wild'], ['🐻', 'Аю', 'wild'], ['🦌', 'Бұғы', 'wild'], ['🐄', 'Сиыр', 'dom'], ['🐑', 'Қой', 'dom'], ['🐔', 'Тауық', 'dom'], ['🐕', 'Ит', 'dom'], ['🐈', 'Мысық', 'dom']];
+const MOVE = [['🐦', 'Құс', 'Ұшады'], ['✈️', 'Ұшақ', 'Ұшады'], ['🦋', 'Көбелек', 'Ұшады'], ['🐟', 'Балық', 'Жүзеді'], ['⛵', 'Қайық', 'Жүзеді'], ['🚗', 'Машина', 'Жерде жүреді'], ['🐕', 'Ит', 'Жерде жүреді'], ['⚽', 'Доп', 'Жерде жүреді'], ['🚲', 'Велосипед', 'Жерде жүреді']];
+const MKINDS = ['Ұшады', 'Жүзеді', 'Жерде жүреді'];
+const WIN = { migration: ['Жылы жаққа ұшып кетеді', '✈️', 'Құстар қыста азық бар жылы жаққа ұшып кетеді.'], foodstore: ['Қор жасайды', '🌰', 'Бұл жануарлар күзде азық жинап, қысқа жасырады.'], hibernate: ['Қыс бойы ұйықтайды', '😴', 'Бұл жануарлар қыста өз мекенінде ұйықтап, көктемге дейін жатады.'] };
+const WAN = [['🦢', 'Аққу', 'migration'], ['🦆', 'Үйрек', 'migration'], ['🐦', 'Құс', 'migration'], ['🐿️', 'Тиін', 'foodstore'], ['🐹', 'Хомяк', 'foodstore'], ['🐻', 'Аю', 'hibernate'], ['🦔', 'Кірпі', 'hibernate'], ['🦇', 'Жарқанат', 'hibernate']];
 const WK = Object.keys(WIN);
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   bodyDo(){
     const k = pick(BK), o = shuffle([k].concat(shuffle(BK.filter(x => x !== k)).slice(0, 3))).map(x => BODY[x][2]);
-    return { html: '<div class="ac-qtxt">Чем мы <b>' + BDO[k] + '</b>?</div><div class="es-card" style="min-height:0"><div class="em">' + BODY[k][0] + '</div></div>', opts: o, ans: BODY[k][2], hint: BODY[k][5] };
+    return { html: '<div class="ac-qtxt">Немен <b>' + BDO[k] + '</b>?</div><div class="es-card" style="min-height:0"><div class="em">' + BODY[k][0] + '</div></div>', opts: o, ans: BODY[k][2], hint: BODY[k][5] };
   },
   partDo(){
     const k = pick(BK), o = shuffle([k].concat(shuffle(BK.filter(x => x !== k)).slice(0, 3))).map(x => BODY[x][3]);
-    return { html: '<div class="ac-qtxt">Для чего ' + BODY[k][4] + ' <b>' + BODY[k][1].toLowerCase() + '</b>?</div><div class="es-card" style="min-height:0"><div class="em">' + BODY[k][0] + '</div></div>', opts: o, ans: BODY[k][3], wide: true, hint: BODY[k][5] };
+    return { html: '<div class="ac-qtxt"><b>' + BODY[k][1].toLowerCase() + '</b> не үшін керек?</div><div class="es-card" style="min-height:0"><div class="em">' + BODY[k][0] + '</div></div>', opts: o, ans: BODY[k][3], wide: true, hint: BODY[k][5] };
   },
   needYN(){
     const n = pick(NEEDS), yes = n[2] !== 'not';
-    return { html: '<div class="ac-qtxt">Нужно ли это ребёнку, чтобы расти?</div><div class="es-card"><div class="em">' + n[0] + '</div><div class="nm">' + n[1] + '</div></div>', opts: ['Да', 'Нет'], ans: yes ? 'Да' : 'Нет',
-      hint: yes ? n[1] + ' — это ' + NCAT[n[2]].toLowerCase() + '. Питание и отдых нужны, чтобы расти и быть здоровым.' : n[1] + ' — это весело, но для роста не нужно. Чтобы расти, нужны питание и отдых.' };
+    return { html: '<div class="ac-qtxt">Бұл баланың өсуіне керек пе?</div><div class="es-card"><div class="em">' + n[0] + '</div><div class="nm">' + n[1] + '</div></div>', opts: ['Иә', 'Жоқ'], ans: yes ? 'Иә' : 'Жоқ',
+      hint: yes ? n[1] + ' — бұл ' + NCAT[n[2]].toLowerCase() + '. Өсу және сау болу үшін тамақтану мен демалыс керек.' : n[1] + ' — көңілді, бірақ өсуге керек емес. Өсу үшін тамақтану мен демалыс керек.' };
   },
   needGroup(){
     const n = pick(NEEDS);
-    return { html: '<div class="ac-qtxt">К чему это относится?</div><div class="es-card"><div class="em">' + n[0] + '</div><div class="nm">' + n[1] + '</div></div>', opts: ['Питание', 'Отдых', 'Не нужно'], ans: NCAT[n[2]],
-      hint: n[2] === 'food' ? n[1] + ' — это питание. Еда даёт силы для роста.' : n[2] === 'rest' ? n[1] + ' — это отдых. Во сне и отдыхе тело растёт и набирается сил.' : n[1] + ' не относится ни к питанию, ни к отдыху, и для роста не нужно.' };
+    return { html: '<div class="ac-qtxt">Бұл неге жатады?</div><div class="es-card"><div class="em">' + n[0] + '</div><div class="nm">' + n[1] + '</div></div>', opts: ['Тамақтану', 'Демалыс', 'Керек емес'], ans: NCAT[n[2]],
+      hint: n[2] === 'food' ? n[1] + ' — бұл тамақтану. Тамақ өсуге күш береді.' : n[2] === 'rest' ? n[1] + ' — бұл демалыс. Ұйқы мен демалыста дене өсіп, күш жинайды.' : n[1] + ' тамақтануға да, демалысқа да жатпайды, өсуге керек емес.' };
   },
   plantName(){
     const k = pick(PK), o = shuffle([k].concat(shuffle(PK.filter(x => x !== k)).slice(0, 3))).map(x => PL[x][0]);
-    return { html: '<div class="ac-qtxt">Как называется эта часть растения?</div><div class="es-plant">' + plantSvg(k) + '</div>', opts: o, ans: PL[k][0], hint: '<b>' + PL[k][0] + '</b>. ' + PL[k][1] };
+    return { html: '<div class="ac-qtxt">Өсімдіктің бұл бөлігі қалай аталады?</div><div class="es-plant">' + plantSvg(k) + '</div>', opts: o, ans: PL[k][0], hint: '<b>' + PL[k][0] + '</b>. ' + PL[k][1] };
   },
   plantFact(){
-    const Q = [['Какая часть растения находится под землёй?', 'root'], ['Какая часть держит листья и цветки?', 'stem'], ['Какая часть растения самая яркая и красивая?', 'flower'], ['Что вырастает из цветка, а внутри прячутся семена?', 'fruit'], ['Из чего вырастает новое растение?', 'seed'], ['Какие части растения дышат и ловят свет?', 'leaf']];
+    const Q = [['Өсімдіктің қай бөлігі жер астында?', 'root'], ['Қай бөлік жапырақтар мен гүлдерді ұстап тұрады?', 'stem'], ['Өсімдіктің қай бөлігі ең жарқын әрі әдемі?', 'flower'], ['Гүлден не өседі, ал оның ішінде тұқымдар жасырылған?', 'fruit'], ['Жаңа өсімдік неден өседі?', 'seed'], ['Өсімдіктің қай бөліктері тыныс алады және жарық ұстайды?', 'leaf']];
     const q = pick(Q), k = q[1], o = shuffle([k].concat(shuffle(PK.filter(x => x !== k)).slice(0, 3))).map(x => PL[x][0]);
     return { html: '<div class="ac-qtxt">' + q[0] + '</div>', opts: o, ans: PL[k][0], hint: '<b>' + PL[k][0] + '</b>. ' + PL[k][1] };
   },
   plantNeedYN(){
     const nd = Math.random() < .45, it = nd ? pick(Object.keys(NEEDP)) : null, x = nd ? NEEDP[it] : pick(NOTP);
-    return { html: '<div class="ac-qtxt">Нужно ли это растению, чтобы расти?</div><div class="es-card"><div class="em">' + x[0] + '</div><div class="nm">' + x[1] + '</div></div>', opts: ['Да', 'Нет'], ans: nd ? 'Да' : 'Нет',
-      hint: nd ? x[2] : 'Растению нужны только вода, свет и тепло. ' + x[1] + ' ему не нужно.' };
+    return { html: '<div class="ac-qtxt">Бұл өсімдіктің өсуіне керек пе?</div><div class="es-card"><div class="em">' + x[0] + '</div><div class="nm">' + x[1] + '</div></div>', opts: ['Иә', 'Жоқ'], ans: nd ? 'Иә' : 'Жоқ',
+      hint: nd ? x[2] : 'Өсімдікке тек су, жарық және жылу керек. ' + x[1] + ' оған керек емес.' };
   },
   plantLack(){
     const k = pick(Object.keys(LACK));
-    return { html: '<div class="ac-qtxt">Растению плохо. Чего ему не хватает?</div><div class="es-card"><div class="em">🥀</div><div class="tx" style="font-size:1.1rem">' + LACK[k][0] + '</div></div>', opts: ['Вода', 'Свет', 'Тепло'], ans: LACK[k][1],
-      hint: k === 'water' ? 'Земля сухая — растению не хватает воды.' : k === 'light' ? 'В темноте растение тянется и бледнеет — ему не хватает света.' : 'Мороз вредит растению — ему не хватает тепла.' };
+    return { html: '<div class="ac-qtxt">Өсімдікке жаман. Оған не жетіспейді?</div><div class="es-card"><div class="em">🥀</div><div class="tx" style="font-size:1.1rem">' + LACK[k][0] + '</div></div>', opts: ['Су', 'Жарық', 'Жылу'], ans: LACK[k][1],
+      hint: k === 'water' ? 'Жер құрғақ — өсімдікке су жетпейді.' : k === 'light' ? 'Қараңғыда өсімдік созылып, бозарады — оған жарық жетпейді.' : 'Аяз өсімдікке зиян — оған жылу жетіспейді.' };
   },
   plantWC(){
     const p = pick(PLANTS);
-    return { html: '<div class="ac-qtxt">Это растение дикорастущее или культурное?</div><div class="es-card"><div class="em">' + p[0] + '</div><div class="nm">' + p[1] + '</div></div>', opts: ['Дикорастущее', 'Культурное'], ans: p[2] ? 'Культурное' : 'Дикорастущее',
-      hint: p[2] ? p[1] + ' выращивает человек: сеет и ухаживает. Это культурное растение.' : p[1] + ' растёт сам, без помощи человека. Это дикорастущее растение.' };
+    return { html: '<div class="ac-qtxt">Бұл өсімдік жабайы ма, әлде мәдени ме?</div><div class="es-card"><div class="em">' + p[0] + '</div><div class="nm">' + p[1] + '</div></div>', opts: ['Жабайы', 'Мәдени'], ans: p[2] ? 'Мәдени' : 'Жабайы',
+      hint: p[2] ? p[1] + ' — адам өсіреді: себеді және күтеді. Бұл — мәдени өсімдік.' : p[1] + ' — адамның көмегінсіз өзі өседі. Бұл — жабайы өсімдік.' };
   },
   animalWD(){
     const a = pick(AN), wild = a[2] === 'wild';
-    return { html: '<div class="ac-qtxt">Это животное дикое или домашнее?</div><div class="es-card"><div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div></div>', opts: ['Дикое', 'Домашнее'], ans: wild ? 'Дикое' : 'Домашнее',
-      hint: wild ? a[1] + ' живёт на воле, человек за ним не ухаживает. Это дикое животное.' : a[1] + ' живёт рядом с человеком, он заботится о нём. Это домашнее животное.' };
+    return { html: '<div class="ac-qtxt">Бұл жануар жабайы ма, әлде үй жануары ма?</div><div class="es-card"><div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div></div>', opts: ['Жабайы', 'Үй жануары'], ans: wild ? 'Жабайы' : 'Үй жануары',
+      hint: wild ? a[1] + ' — еркін жерде тұрады, адам оны күтпейді. Бұл — жабайы жануар.' : a[1] + ' — адамның қасында тұрады, адам оған қамқор болады. Бұл — үй жануары.' };
   },
   moveKind(){
     const m = pick(MOVE);
-    return { html: '<div class="ac-qtxt">Как это движется?</div><div class="es-card"><div class="em">' + m[0] + '</div><div class="nm">' + m[1] + '</div></div>', opts: MKINDS, ans: m[2], hint: m[1] + ': ' + m[2].toLowerCase() + '.' };
+    return { html: '<div class="ac-qtxt">Бұл қалай қозғалады?</div><div class="es-card"><div class="em">' + m[0] + '</div><div class="nm">' + m[1] + '</div></div>', opts: MKINDS, ans: m[2], hint: m[1] + ': ' + m[2].toLowerCase() + '.' };
   },
   winterHow(){
     const a = pick(WAN);
-    return { html: '<div class="ac-qtxt">Как это животное готовится к зиме?</div><div class="es-card"><div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div></div>', opts: WK.map(k => WIN[k][0]), ans: WIN[a[2]][0], wide: true, hint: a[1] + ' — ' + WIN[a[2]][0].toLowerCase() + '. ' + WIN[a[2]][2] };
+    return { html: '<div class="ac-qtxt">Бұл жануар қысқа қалай дайындалады?</div><div class="es-card"><div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div></div>', opts: WK.map(k => WIN[k][0]), ans: WIN[a[2]][0], wide: true, hint: a[1] + ' — ' + WIN[a[2]][0].toLowerCase() + '. ' + WIN[a[2]][2] };
   },
   winterWho(){
     const k = pick(WK), right = pick(WAN.filter(a => a[2] === k)), o = shuffle([right].concat(shuffle(WAN.filter(a => a[2] !== k)).slice(0, 3))).map(a => a[0] + ' ' + a[1]);
-    return { html: '<div class="ac-qtxt">Кто из них <b>' + WIN[k][0].toLowerCase() + '</b>?</div><div class="es-card" style="min-height:0"><div class="em">' + WIN[k][1] + '</div></div>', opts: o, ans: right[0] + ' ' + right[1], wide: true, hint: right[1] + ' — ' + WIN[k][0].toLowerCase() + '. ' + WIN[k][2] };
+    return { html: '<div class="ac-qtxt">Олардың қайсысы <b>' + WIN[k][0].toLowerCase() + '</b>?</div><div class="es-card" style="min-height:0"><div class="em">' + WIN[k][1] + '</div></div>', opts: o, ans: right[0] + ' ' + right[1], wide: true, hint: right[1] + ' — ' + WIN[k][0].toLowerCase() + '. ' + WIN[k][2] };
   }
 };
 
@@ -618,119 +618,119 @@ SCENES.video = window.LessonVideoScene;
 /* общая сцена «нажми и узнай»: items [{k, b (значок кнопки), small, card (html)}] */
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = (o.top || '') + '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на картинку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = (o.top || '') + '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Суретті бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card; if (o.onPick) o.onPick(k, stage);
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
-SCENES.bodyTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Здорово! Теперь ты знаешь, для чего нужны части тела.', items: BK.map(k => ({ k: k, b: BODY[k][0], small: BODY[k][1], card: '<div class="em">' + BODY[k][0] + '</div><div class="nm">' + BODY[k][1] + '</div><div class="tx">' + BODY[k][5] + '</div>' })) });
-SCENES.needTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 3, done: 'Запомни: чтобы расти, нужны питание и отдых.', items: [
-  { k: 'food', b: '🍎', small: 'Питание', card: '<div class="em">🍎🥛</div><div class="nm">Питание</div><div class="tx">Еда и питьё дают силы. Без них ребёнок не вырастет.</div>' },
-  { k: 'rest', b: '😴', small: 'Отдых', card: '<div class="em">😴🛏️</div><div class="nm">Отдых и сон</div><div class="tx">Пока мы спим и отдыхаем, тело растёт и набирается сил.</div>' },
-  { k: 'not', b: '🎮', small: 'Не нужно', card: '<div class="em">🎮🧸⚽</div><div class="nm">Это не нужно для роста</div><div class="tx">Игры и игрушки — это весело, но расти от них мы не станем.</div>' }] });
-SCENES.plantTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Теперь ты знаешь все части растения!', top: '<div class="es-plant" id="pl">' + plantSvg(null) + '</div>',
+SCENES.bodyTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Керемет! Енді мүшелердің не үшін керек екенін білесің.', items: BK.map(k => ({ k: k, b: BODY[k][0], small: BODY[k][1], card: '<div class="em">' + BODY[k][0] + '</div><div class="nm">' + BODY[k][1] + '</div><div class="tx">' + BODY[k][5] + '</div>' })) });
+SCENES.needTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 3, done: 'Есіңде болсын: өсу үшін тамақтану мен демалыс керек.', items: [
+  { k: 'food', b: '🍎', small: 'Тамақтану', card: '<div class="em">🍎🥛</div><div class="nm">Тамақтану</div><div class="tx">Тамақ пен сусын күш береді. Оларсыз бала өспейді.</div>' },
+  { k: 'rest', b: '😴', small: 'Демалыс', card: '<div class="em">😴🛏️</div><div class="nm">Демалыс және ұйқы</div><div class="tx">Біз ұйықтап, демалғанда дене өседі және күш жинайды.</div>' },
+  { k: 'not', b: '🎮', small: 'Керек емес', card: '<div class="em">🎮🧸⚽</div><div class="nm">Бұл өсуге керек емес</div><div class="tx">Ойындар мен ойыншықтар — көңілді, бірақ олардан біз өспейміз.</div>' }] });
+SCENES.plantTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Енді сен өсімдіктің барлық бөлігін білесің!', top: '<div class="es-plant" id="pl">' + plantSvg(null) + '</div>',
   onPick: (k, stg) => { $('#pl', stg).innerHTML = plantSvg(k); },
   items: PK.map(k => ({ k: k, b: '', small: PL[k][0], card: '<div class="nm">' + PL[k][0] + '</div><div class="tx">' + PL[k][1] + '</div>' })) });
-SCENES.animalTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Дикие живут на воле, домашние — рядом с человеком.', items: AN.map(a => ({ k: a[1], b: a[0], card: '<div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div><div class="tx">' + (a[2] === 'wild' ? 'Дикое животное: живёт на воле, человек за ним не ухаживает.' : 'Домашнее животное: живёт рядом с человеком, он о нём заботится.') + '</div>' })) });
-SCENES.winterTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 3, done: 'Одни улетают, другие запасаются, третьи спят.', items: WK.map(k => ({ k: k, b: WIN[k][1], small: WIN[k][0], card: '<div class="em">' + WAN.filter(a => a[2] === k).map(a => a[0]).join('') + '</div><div class="nm">' + WIN[k][0] + '</div><div class="tx">' + WIN[k][2] + ' Например: ' + WAN.filter(a => a[2] === k).map(a => a[1].toLowerCase()).join(', ') + '.</div>' })) });
+SCENES.animalTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Жабайылар еркін жерде, үй жануарлары адамның қасында тұрады.', items: AN.map(a => ({ k: a[1], b: a[0], card: '<div class="em">' + a[0] + '</div><div class="nm">' + a[1] + '</div><div class="tx">' + (a[2] === 'wild' ? 'Жабайы жануар: еркін жерде тұрады, адам оны күтпейді.' : 'Үй жануары: адамның қасында тұрады, адам оған қамқор болады.') + '</div>' })) });
+SCENES.winterTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 3, done: 'Бірі ұшып кетеді, бірі қор жинайды, үшіншісі ұйықтайды.', items: WK.map(k => ({ k: k, b: WIN[k][1], small: WIN[k][0], card: '<div class="em">' + WAN.filter(a => a[2] === k).map(a => a[0]).join('') + '</div><div class="nm">' + WIN[k][0] + '</div><div class="tx">' + WIN[k][2] + ' Мысалы: ' + WAN.filter(a => a[2] === k).map(a => a[1].toLowerCase()).join(', ') + '.</div>' })) });
 
 /* --- Урок 4: чем растение растёт --- */
 SCENES.plantGrow = function(stage, st, ctx){
   const have = {}; const STAGE = ['🌰', '🌱', '🌿', '🌻'];
-  stage.innerHTML = '<div class="es-bigem" id="g-em">🌰</div><div class="es-btns" id="g-b"></div><div class="es-card" id="g-c" style="min-height:90px"><div class="tx">Семечко ждёт. Дай ему всё, что нужно, чтобы вырасти.</div></div>';
+  stage.innerHTML = '<div class="es-bigem" id="g-em">🌰</div><div class="es-btns" id="g-b"></div><div class="es-card" id="g-c" style="min-height:90px"><div class="tx">Тұқым күтіп тұр. Оған өсу үшін қажеттінің бәрін бер.</div></div>';
   $('#g-b', stage).innerHTML = Object.keys(NEEDP).map(k => '<button class="es-nb" data-k="' + k + '">' + NEEDP[k][0] + ' ' + NEEDP[k][1] + '</button>').join('');
   $$('.es-nb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k; have[k] = 1; b.classList.add('seen'); b.disabled = true;
     const n = Object.keys(have).length;
     $('#g-em', stage).textContent = STAGE[n]; $('#g-c', stage).innerHTML = '<div class="nm">' + NEEDP[k][1] + '</div><div class="tx">' + NEEDP[k][2] + '</div>';
-    if (n >= 3){ ctx.fb('Семечко выросло в цветок! Растению нужны вода, свет и тепло.', 'ok'); ctx.done(); } else ctx.fb('Дано: ' + n + ' из 3.', 'info');
+    if (n >= 3){ ctx.fb('Тұқым гүлге айналды! Өсімдікке су, жарық және жылу керек.', 'ok'); ctx.done(); } else ctx.fb('Берілді: ' + n + ' / 3.', 'info');
   });
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'e1', icon: '👀', title: 'Тело и органы чувств', goal: 'Знать части тела и для чего они нужны',
+  { id: 'e1', icon: '👀', title: 'Дене және сезім мүшелері', goal: 'Дене мүшелерін және олардың не үшін керек екенін білу',
     steps: [
-      { id: 'e1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Тело и органы чувств',
+      { id: 'e1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дене және сезім мүшелері',
         src: '../../../assets/video/grade1-estestvo-estestvo-e1.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e1s1', scene: 'bodyTap', gate: true, title: 'Части тела',
-        text: 'Привет! Это Барсик. Сегодня узнаем про живую природу. Начнём с себя. У человека есть глаза, уши, нос, рот, руки и ноги. Нажимай на картинки и узнавай, для чего они нужны.' },
-      { id: 'e1s2', scene: 'quiz', gate: true, count: 6, gens: ['bodyDo'], title: 'Чем мы это делаем?',
-        text: 'Подумай, какой частью тела мы это делаем. Выбери нужный ответ.' },
-      { id: 'e1s3', scene: 'quiz', gate: true, count: 6, gens: ['partDo'], title: 'Для чего это нужно?',
-        text: 'Теперь наоборот. Посмотри на часть тела и выбери, для чего она нужна.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e1s1', scene: 'bodyTap', gate: true, title: 'Дене мүшелері',
+        text: 'Сәлем! Бұл — Барсик. Бүгін тірі табиғат туралы білеміз. Өзімізден бастайық. Адамның көзі, құлағы, мұрыны, ауызы, қолдары мен аяқтары бар. Суреттерді басып, олардың не үшін керек екенін біл.' },
+      { id: 'e1s2', scene: 'quiz', gate: true, count: 6, gens: ['bodyDo'], title: 'Мұны немен істейміз?',
+        text: 'Мұны дененің қай мүшесімен істейтініңді ойла. Дұрыс жауапты таңда.' },
+      { id: 'e1s3', scene: 'quiz', gate: true, count: 6, gens: ['partDo'], title: 'Бұл не үшін керек?',
+        text: 'Енді керісінше. Дене мүшесіне қарап, оның не үшін керек екенін таңда.' }
     ] },
-  { id: 'e2', icon: '🍎', title: 'Что нужно, чтобы расти', goal: 'Знать, что для роста нужны питание и отдых',
+  { id: 'e2', icon: '🍎', title: 'Өсу үшін не керек', goal: 'Өсу үшін тамақтану мен демалыс керек екенін білу',
     steps: [
-      { id: 'e2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что нужно, чтобы расти',
+      { id: 'e2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өсу үшін не керек',
         src: '../../../assets/video/grade1-estestvo-estestvo-e2.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e2s1', scene: 'needTap', gate: true, title: 'Питание и отдых',
-        text: 'Чтобы расти и быть здоровым, человеку нужны питание и отдых. Нажимай на картинки и смотри.' },
-      { id: 'e2s2', scene: 'quiz', gate: true, count: 6, gens: ['needYN'], title: 'Нужно или нет?',
-        text: 'Решай, нужно ли это ребёнку, чтобы расти.' },
-      { id: 'e2s3', scene: 'quiz', gate: true, count: 6, gens: ['needGroup'], title: 'Питание, отдых или не нужно',
-        text: 'Определи, к чему относится предмет: к питанию, к отдыху, или он не нужен для роста.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e2s1', scene: 'needTap', gate: true, title: 'Тамақтану және демалыс',
+        text: 'Өсу және сау болу үшін адамға тамақтану мен демалыс керек. Суреттерді басып қара.' },
+      { id: 'e2s2', scene: 'quiz', gate: true, count: 6, gens: ['needYN'], title: 'Керек пе, жоқ па?',
+        text: 'Бұл баланың өсуіне керек пе, соны шеш.' },
+      { id: 'e2s3', scene: 'quiz', gate: true, count: 6, gens: ['needGroup'], title: 'Тамақтану, демалыс немесе керек емес',
+        text: 'Зат неге жататынын анықта: тамақтануға, демалысқа немесе ол өсуге керек емес.' }
     ] },
-  { id: 'e3', icon: '🌱', title: 'Части растения', goal: 'Знать корень, стебель, лист, цветок, плод и семя',
+  { id: 'e3', icon: '🌱', title: 'Өсімдік бөліктері', goal: 'Тамыр, сабақ, жапырақ, гүл, жеміс және тұқымды білу',
     steps: [
-      { id: 'e3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Части растения',
+      { id: 'e3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өсімдік бөліктері',
         src: '../../../assets/video/grade1-estestvo-estestvo-e3.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e3s1', scene: 'plantTap', gate: true, title: 'Из чего состоит растение',
-        text: 'У растения есть корень, стебель, листья, цветок, плод и семена. Нажимай на названия, и я покажу эту часть на рисунке.' },
-      { id: 'e3s2', scene: 'quiz', gate: true, count: 6, gens: ['plantName'], title: 'Как называется часть?',
-        text: 'На рисунке часть растения обведена. Выбери, как она называется.' },
-      { id: 'e3s3', scene: 'quiz', gate: true, count: 6, gens: ['plantFact'], title: 'Какая это часть?',
-        text: 'Вспомни, какая часть растения что делает.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e3s1', scene: 'plantTap', gate: true, title: 'Өсімдік неден тұрады',
+        text: 'Өсімдікте тамыр, сабақ, жапырақтар, гүл, жеміс және тұқымдар бар. Атауларды бассаң, мен бұл бөлікті суреттен көрсетемін.' },
+      { id: 'e3s2', scene: 'quiz', gate: true, count: 6, gens: ['plantName'], title: 'Бөліктің аты қалай?',
+        text: 'Суретте өсімдіктің бір бөлігі белгіленген. Оның қалай аталатынын таңда.' },
+      { id: 'e3s3', scene: 'quiz', gate: true, count: 6, gens: ['plantFact'], title: 'Бұл қай бөлік?',
+        text: 'Өсімдіктің қай бөлігі не істейтінін еске түсір.' }
     ] },
-  { id: 'e4', icon: '💧', title: 'Что нужно растениям', goal: 'Знать, что растениям нужны вода, свет и тепло',
+  { id: 'e4', icon: '💧', title: 'Өсімдіктерге не керек', goal: 'Өсімдіктерге су, жарық және жылу керек екенін білу',
     steps: [
-      { id: 'e4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что нужно растениям',
+      { id: 'e4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өсімдіктерге не керек',
         src: '../../../assets/video/grade1-estestvo-estestvo-e4.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e4s1', scene: 'plantGrow', gate: true, title: 'Вырасти, семечко!',
-        text: 'Чтобы семечко выросло, ему нужны вода, свет и тепло. Дай ему всё это по очереди.' },
-      { id: 'e4s2', scene: 'quiz', gate: true, count: 6, gens: ['plantNeedYN'], title: 'Нужно растению или нет?',
-        text: 'Растению нужны только вода, свет и тепло. Выбери, что ему нужно.' },
-      { id: 'e4s3', scene: 'quiz', gate: true, count: 6, gens: ['plantLack'], title: 'Чего не хватает?',
-        text: 'Растению плохо. Прочитай, что случилось, и скажи, чего ему не хватает.' },
-      { id: 'e4s4', scene: 'quiz', gate: true, count: 6, gens: ['plantWC'], title: 'Дикорастущие и культурные',
-        text: 'Дикорастущие растения растут сами. Культурные растения выращивает человек: пшеницу, овощи, подсолнух. Определи, какое это растение.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e4s1', scene: 'plantGrow', gate: true, title: 'Өс, тұқым!',
+        text: 'Тұқым өсуі үшін оған су, жарық және жылу керек. Оған мұның бәрін кезекпен бер.' },
+      { id: 'e4s2', scene: 'quiz', gate: true, count: 6, gens: ['plantNeedYN'], title: 'Өсімдікке керек пе, жоқ па?',
+        text: 'Өсімдікке тек су, жарық және жылу керек. Оған не керек екенін таңда.' },
+      { id: 'e4s3', scene: 'quiz', gate: true, count: 6, gens: ['plantLack'], title: 'Не жетіспейді?',
+        text: 'Өсімдікке жаман. Не болғанын оқып, оған не жетіспейтінін айт.' },
+      { id: 'e4s4', scene: 'quiz', gate: true, count: 6, gens: ['plantWC'], title: 'Жабайы және мәдени өсімдіктер',
+        text: 'Жабайы өсімдіктер өздігінен өседі. Мәдени өсімдіктерді адам өсіреді: бидай, көкөніс, күнбағыс. Бұл қандай өсімдік екенін анықта.' }
     ] },
-  { id: 'e5', icon: '🐾', title: 'Животные', goal: 'Различать диких и домашних животных, знать, как движутся животные',
+  { id: 'e5', icon: '🐾', title: 'Жануарлар', goal: 'Жабайы және үй жануарларын ажырату, жануарлардың қалай қозғалатынын білу',
     steps: [
-      { id: 'e5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Животные',
+      { id: 'e5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жануарлар',
         src: '../../../assets/video/grade1-estestvo-estestvo-e5.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e5s1', scene: 'animalTap', gate: true, title: 'Дикие и домашние',
-        text: 'Животные бывают дикие и домашние. Дикие живут на воле. Домашние живут рядом с человеком, и он о них заботится. Нажимай на животных.' },
-      { id: 'e5s2', scene: 'quiz', gate: true, count: 6, gens: ['animalWD'], title: 'Дикое или домашнее?',
-        text: 'Посмотри на животное и реши: дикое оно или домашнее.' },
-      { id: 'e5s3', scene: 'quiz', gate: true, count: 6, gens: ['moveKind'], title: 'Как движется?',
-        text: 'Одни летают, другие плавают, третьи движутся по земле. Определи, как движется каждый.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e5s1', scene: 'animalTap', gate: true, title: 'Жабайы және үй жануарлары',
+        text: 'Жануарлар жабайы және үй жануары болады. Жабайылары еркін жерде тұрады. Үй жануарлары адамның қасында тұрады, адам оларға қамқор болады. Жануарларды бас.' },
+      { id: 'e5s2', scene: 'quiz', gate: true, count: 6, gens: ['animalWD'], title: 'Жабайы ма, үй жануары ма?',
+        text: 'Жануарға қарап, шеш: жабайы ма, әлде үй жануары ма.' },
+      { id: 'e5s3', scene: 'quiz', gate: true, count: 6, gens: ['moveKind'], title: 'Қалай қозғалады?',
+        text: 'Біреулері ұшады, біреулері жүзеді, үшіншілері жерде жүреді. Әрқайсысының қалай қозғалатынын анықта.' }
     ] },
-  { id: 'e6', icon: '❄️', title: 'Животные зимой', goal: 'Знать, как животные готовятся к зиме',
+  { id: 'e6', icon: '❄️', title: 'Қыстағы жануарлар', goal: 'Жануарлардың қысқа қалай дайындалатынын білу',
     steps: [
-      { id: 'e6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Животные зимой',
+      { id: 'e6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қыстағы жануарлар',
         src: '../../../assets/video/grade1-estestvo-estestvo-e6.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e6s1', scene: 'winterTap', gate: true, title: 'Как пережить зиму',
-        text: 'Зимой холодно и мало еды. Одни птицы улетают в тёплые края. Белки и хомяки делают запасы. А медведи и ежи спят всю зиму. Нажимай и смотри.' },
-      { id: 'e6s2', scene: 'quiz', gate: true, count: 6, gens: ['winterHow'], title: 'Что делает животное?',
-        text: 'Посмотри на животное и выбери, как оно готовится к зиме.' },
-      { id: 'e6s3', scene: 'quiz', gate: true, count: 6, gens: ['winterWho'], title: 'Кто это делает?',
-        text: 'Теперь наоборот. Выбери животное, которое готовится к зиме именно так.' },
-      { id: 'e6s4', scene: 'quiz', gate: true, count: 10, gens: ['bodyDo', 'partDo', 'needYN', 'needGroup', 'plantName', 'plantFact', 'plantNeedYN', 'plantLack', 'plantWC', 'animalWD', 'moveKind', 'winterHow', 'winterWho'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: тело человека, растения и животные.' },
-      { id: 'e6s5', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь, для чего нужны части тела, что нужно человеку и растениям, из каких частей состоит растение и как живут животные. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e6s1', scene: 'winterTap', gate: true, title: 'Қыстан қалай аман шығады',
+        text: 'Қыста суық, азық аз. Кейбір құстар жылы жаққа ұшып кетеді. Тиіндер мен хомяктар қор жасайды. Ал аюлар мен кірпілер қыс бойы ұйықтайды. Бас та қара.' },
+      { id: 'e6s2', scene: 'quiz', gate: true, count: 6, gens: ['winterHow'], title: 'Жануар не істейді?',
+        text: 'Жануарға қарап, оның қысқа қалай дайындалатынын таңда.' },
+      { id: 'e6s3', scene: 'quiz', gate: true, count: 6, gens: ['winterWho'], title: 'Мұны кім істейді?',
+        text: 'Енді керісінше. Қысқа дәл осылай дайындалатын жануарды таңда.' },
+      { id: 'e6s4', scene: 'quiz', gate: true, count: 10, gens: ['bodyDo', 'partDo', 'needYN', 'needGroup', 'plantName', 'plantFact', 'plantNeedYN', 'plantLack', 'plantWC', 'animalWD', 'moveKind', 'winterHow', 'winterWho'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: адам денесі, өсімдіктер және жануарлар.' },
+      { id: 'e6s5', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен дене мүшелерінің не үшін керек екенін, адамға және өсімдіктерге не керек екенін, өсімдіктің қандай бөліктерден тұратынын және жануарлардың қалай өмір сүретінін білесің. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -744,45 +744,45 @@ function qaGen(arr){
     return { html: '<div class="ac-qtxt">' + it.q + '</div>' + (it.e ? '<div class="es-card"><div class="em" style="font-size:3rem;letter-spacing:.1em">' + it.e + '</div></div>' : ''), opts: opts, ans: it.a, wide: it.wide !== false, hint: it.h };
   };
 }
-const GENERIC_WHY = ['Только для развлечения', 'Это не нужно знать', 'Чтобы всё забыть'];
+const GENERIC_WHY = ['Тек көңіл көтеру үшін', 'Мұны білудің қажеті жоқ', 'Бәрін ұмыту үшін'];
 const WHY = [
-  { q: 'Зачем знать, что растениям нужны вода и свет?', a: 'Чтобы правильно ухаживать за растениями', h: 'Зная, что нужно растению, мы можем его вырастить и не погубить.' },
-  { q: 'Зачем смотреть прогноз погоды?', a: 'Чтобы выбрать одежду и спланировать день', h: 'Знание о погоде помогает одеться и подготовиться.' },
-  { q: 'Зачем знать правила обращения с электричеством?', a: 'Чтобы пользоваться приборами безопасно', h: 'Электричество опасно, поэтому правила нужно знать.' },
-  { q: 'Зачем изучать животных?', a: 'Чтобы понимать, как им помочь и как жить рядом с ними', h: 'Мы узнаём, чем питаются животные и как их беречь.' },
-  { q: 'Зачем наблюдать за природой?', a: 'Чтобы замечать изменения и узнавать новое', h: 'Наблюдая, мы узнаём, как всё в природе устроено.' },
-  { q: 'Зачем учёные проводят опыты?', a: 'Чтобы проверить и понять, как всё устроено', h: 'Опыт помогает проверить догадку.' }
+  { q: 'Өсімдіктерге су мен жарық керек екенін не үшін білу керек?', a: 'Өсімдіктерді дұрыс күту үшін', h: 'Өсімдікке не керек екенін білсек, оны өсіріп, құртып алмаймыз.' },
+  { q: 'Ауа райы болжамын не үшін қарайды?', a: 'Киім таңдап, күнді жоспарлау үшін', h: 'Ауа райын білу киіну мен дайындалуға көмектеседі.' },
+  { q: 'Электр тогымен қарым-қатынас ережелерін не үшін білу керек?', a: 'Құралдарды қауіпсіз пайдалану үшін', h: 'Электр қауіпті, сондықтан ережелерді білу керек.' },
+  { q: 'Жануарларды не үшін зерттейміз?', a: 'Оларға қалай көмектесуді және олармен қатар қалай өмір сүруді түсіну үшін', h: 'Біз жануарлардың немен қоректенетінін және оларды қалай қорғау керегін білеміз.' },
+  { q: 'Табиғатты не үшін бақылаймыз?', a: 'Өзгерістерді байқап, жаңа нәрсе білу үшін', h: 'Бақылай отырып, табиғатта бәрінің қалай құрылғанын білеміз.' },
+  { q: 'Ғалымдар тәжірибені не үшін жасайды?', a: 'Бәрінің қалай құрылғанын тексеріп, түсіну үшін', h: 'Тәжірибе болжамды тексеруге көмектеседі.' }
 ].map(x => Object.assign(x, { w: GENERIC_WHY }));
 const OBSQ = [
-  { q: 'Что такое наблюдение?', a: 'Внимательно смотреть и записывать, что видишь', w: ['Быстро посмотреть и забыть', 'Придумать, как должно быть', 'Только слушать'], h: 'Наблюдение — это внимательно смотреть, замечать и записывать.' },
-  { q: 'Чем можно наблюдать за природой?', a: 'Глазами, лупой, термометром', w: ['Только ластиком', 'Только ножницами', 'Ничем'], h: 'Глаза, лупа и термометр помогают наблюдать.' },
-  { q: 'Что измеряет термометр?', e: '🌡️', a: 'Температуру', w: ['Время', 'Длину', 'Вес'], h: 'Термометр показывает, тепло или холодно.' },
-  { q: 'Как сохранить результаты наблюдения?', a: 'Записать в дневник наблюдений', w: ['Выбросить записи', 'Не записывать, а запомнить на всю жизнь'], h: 'Результаты лучше записывать: так их можно сравнить.' },
-  { q: 'Какое явление можно наблюдать каждый день?', a: 'Погоду', w: ['Только ураган', 'Только радугу'], h: 'Погода меняется каждый день.' },
-  { q: 'Для чего нужен дневник погоды?', a: 'Чтобы сравнивать, какими были дни', w: ['Чтобы рисовать на нём', 'Чтобы класть под парту'], h: 'Записи показывают, как менялась погода.' }
+  { q: 'Бақылау деген не?', a: 'Мұқият қарап, көргеніңді жазу', w: ['Тез қарап, ұмыту', 'Қалай болу керегін ойлап табу', 'Тек тыңдау'], h: 'Бақылау — мұқият қарап, байқап, жазу.' },
+  { q: 'Табиғатты немен бақылауға болады?', a: 'Көзбен, лупамен, термометрмен', w: ['Тек өшіргішпен', 'Тек қайшымен', 'Ештеңемен'], h: 'Көз, лупа және термометр бақылауға көмектеседі.' },
+  { q: 'Термометр нені өлшейді?', e: '🌡️', a: 'Температураны', w: ['Уақыт', 'Ұзындықты', 'Салмақты'], h: 'Термометр жылы ма, суық па екенін көрсетеді.' },
+  { q: 'Бақылау нәтижелерін қалай сақтау керек?', a: 'Бақылау күнделігіне жазу', w: ['Жазбаларды лақтырып тастау', 'Жазбай, өмір бойы есте сақтау'], h: 'Нәтижелерді жазған жөн: сонда оларды салыстыруға болады.' },
+  { q: 'Күнде қандай құбылысты бақылауға болады?', a: 'Ауа райын', w: ['Тек дауылды', 'Тек кемпірқосақты'], h: 'Ауа райы күн сайын өзгереді.' },
+  { q: 'Ауа райы күнделігі не үшін керек?', a: 'Күндердің қандай болғанын салыстыру үшін', w: ['Оған сурет салу үшін', 'Партаның астына салу үшін'], h: 'Жазбалар ауа райының қалай өзгергенін көрсетеді.' }
 ];
 const EXPQ = [
-  { q: 'Что такое опыт (эксперимент)?', a: 'Проверка: что произойдёт, если сделать вот так', w: ['Просто игра без цели', 'Рассказ из книги', 'Сон'], h: 'Опыт помогает проверить догадку и увидеть результат.' },
-  { q: 'Что нужно делать во время опыта?', a: 'Смотреть и замечать, что изменилось', w: ['Отвернуться', 'Бросать предметы'], h: 'Мы наблюдаем и замечаем изменения.' },
-  { q: 'Лёд на солнце ...', e: '🧊☀️', a: 'тает', w: ['растёт', 'становится больше'], h: 'Тепло растапливает лёд.' },
-  { q: 'Росток в тёмном шкафу ...', e: '🌱🌑', a: 'становится бледным и слабым', w: ['вырастает самым красивым', 'становится зелёным и сильным'], h: 'Без света растению плохо.' },
-  { q: 'Камень в воде ...', e: '🪨💧', a: 'тонет', w: ['плавает', 'улетает'], h: 'Камень тяжёлый, он опускается на дно.' },
-  { q: 'Деревянная дощечка в воде ...', e: '🪵💧', a: 'плавает', w: ['тонет', 'растворяется'], h: 'Дерево лёгкое, оно держится на воде.' }
+  { q: 'Тәжірибе (эксперимент) деген не?', a: 'Тексеру: былай істесең, не болады', w: ['Мақсатсыз жай ойын', 'Кітаптағы әңгіме', 'Ұйқы'], h: 'Тәжірибе болжамды тексеріп, нәтижені көруге көмектеседі.' },
+  { q: 'Тәжірибе кезінде не істеу керек?', a: 'Қарап, не өзгергенін байқау', w: ['Бұрылып кету', 'Заттарды лақтыру'], h: 'Біз бақылап, өзгерістерді байқаймыз.' },
+  { q: 'Күнде тұрған мұз ...', e: '🧊☀️', a: 'ериді', w: ['өседі', 'үлкейеді'], h: 'Жылу мұзды ерітеді.' },
+  { q: 'Қараңғы шкафтағы көшет ...', e: '🌱🌑', a: 'бозарып, әлсірейді', w: ['ең әдемі болып өседі', 'жасыл әрі күшті болады'], h: 'Жарықсыз өсімдікке жаман.' },
+  { q: 'Судағы тас ...', e: '🪨💧', a: 'батады', w: ['жүзеді', 'ұшып кетеді'], h: 'Тас ауыр, ол түбіне батады.' },
+  { q: 'Судағы ағаш тақтайша ...', e: '🪵💧', a: 'жүзеді', w: ['батады', 'ериді'], h: 'Ағаш жеңіл, ол су бетінде тұрады.' }
 ];
 const CMPQ = [
-  { q: 'Что есть у растений, но нет у животных?', a: 'Корни', w: ['Лапы', 'Глаза', 'Хвост'], h: 'Растение держится в земле корнями.' },
-  { q: 'Кто может ходить, бегать или летать?', a: 'Животные', w: ['Растения', 'Все камни'], h: 'Животные движутся с места на место.' },
-  { q: 'Что нужно и растениям, и животным?', a: 'Вода', w: ['Корм из миски', 'Крылья'], h: 'Без воды не могут жить ни растения, ни животные.' },
-  { q: 'Растёт ли животное?', a: 'Да, как и растение', w: ['Нет, не растёт'], h: 'Животные и растения растут.' },
-  { q: 'Чем питается заяц?', e: '🐰', a: 'Растениями', w: ['Камнями', 'Песком'], h: 'Заяц ест траву и овощи.' },
-  { q: 'Что общее у кошки и ромашки?', e: '🐱🌼', a: 'Они живые: дышат, растут, питаются', w: ['Обе умеют ходить', 'Обе имеют корни'], h: 'Животные и растения — живая природа.' }
+  { q: 'Өсімдіктерде бар, ал жануарларда жоқ нәрсе қайсы?', a: 'Тамырлар', w: ['Табандар', 'Көздер', 'Құйрық'], h: 'Өсімдік жерде тамырларымен ұстап тұрады.' },
+  { q: 'Кім жүре алады, жүгіре алады немесе ұша алады?', a: 'Жануарлар', w: ['Өсімдіктер', 'Барлық тастар'], h: 'Жануарлар бір жерден екінші жерге қозғалады.' },
+  { q: 'Өсімдіктерге де, жануарларға да не керек?', a: 'Су', w: ['Табақтағы жем', 'Қанаттар'], h: 'Сусыз ешбір өсімдік те, жануар да өмір сүре алмайды.' },
+  { q: 'Жануар өсе ме?', a: 'Иә, өсімдік сияқты', w: ['Жоқ, өспейді'], h: 'Жануарлар да, өсімдіктер де өседі.' },
+  { q: 'Қоян немен қоректенеді?', e: '🐰', a: 'Өсімдіктермен', w: ['Тастармен', 'Құммен'], h: 'Қоян шөп пен көкөніс жейді.' },
+  { q: 'Мысық пен түймедақтың ортақ нәрсесі не?', e: '🐱🌼', a: 'Олар тірі: тыныс алады, өседі, қоректенеді', w: ['Екеуі де жүре алады', 'Екеуінде де тамыр бар'], h: 'Жануарлар мен өсімдіктер — тірі табиғат.' }
 ];
 Object.assign(GENS, { whyQ: qaGen(WHY), obsQ: qaGen(OBSQ), expQ: qaGen(EXPQ), cmpQ: qaGen(CMPQ) });
 /* --- дневник погоды --- */
-const WTHR = [['☀️', 'Солнечно'], ['☁️', 'Облачно'], ['🌧️', 'Дождь'], ['❄️', 'Снег']];
-const TEMP = [['🥵', 'Тепло', 15, 99], ['🙂', 'Прохладно', 5, 14], ['🥶', 'Холодно', -50, 4]];
+const WTHR = [['☀️', 'Шуақты'], ['☁️', 'Бұлтты'], ['🌧️', 'Жаңбыр'], ['❄️', 'Қар']];
+const TEMP = [['🥵', 'Жылу', 15, 99], ['🙂', 'Салқын', 5, 14], ['🥶', 'Суық', -50, 4]];
 SCENES.obsWeather = function(stage, st, ctx){
-  const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг']; const data = []; let di = 0, w = null, t = null;
+  const days = ['Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі']; const data = []; let di = 0, w = null, t = null;
   const rows = [];
   for (let i = 0; i < days.length; i++){
     const wi = i < 2 ? i : Math.floor(Math.random() * 4); const kind = WTHR[(i === 0 ? 0 : i === 1 ? 2 : wi)]; const tt = kind[0] === '☀️' ? 18 + Math.floor(Math.random() * 6) : kind[0] === '❄️' ? -6 + Math.floor(Math.random() * 5) : 8 + Math.floor(Math.random() * 6);
@@ -792,29 +792,29 @@ SCENES.obsWeather = function(stage, st, ctx){
   const tcls = d => TEMP.find(x => d.t >= x[2] && d.t <= x[3]);
   function day(){
     const d = data[di]; w = null; t = null;
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">День ' + (di + 1) + ' из ' + data.length + '. Посмотри в окно и на термометр. Запиши в дневник, что увидел.</div>' +
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Күн ' + (di + 1) + ' / ' + data.length + '. Терезеге және термометрге қара. Көргеніңді күнделікке жаз.</div>' +
       '<div class="es-card"><div class="nm">' + d.day + '</div><div class="em" style="font-size:3.6rem">' + d.w[0] + '</div><div class="nm">🌡️ ' + d.t + '°</div></div>' +
-      '<div class="ob-q">Какая погода?</div><div class="ob-tb" id="o-w">' + WTHR.map(x => '<button class="ob-b" data-v="' + x[1] + '">' + x[0] + ' ' + x[1] + '</button>').join('') + '</div>' +
-      '<div class="ob-q">Сколько градусов — это тепло или холодно?</div><div class="ob-tb" id="o-t">' + TEMP.map(x => '<button class="ob-b" data-v="' + x[1] + '">' + x[0] + ' ' + x[1] + '</button>').join('') + '</div><div class="es-card" id="o-f"><div class="tx">Выбери в обеих строках.</div></div>';
+      '<div class="ob-q">Ауа райы қандай?</div><div class="ob-tb" id="o-w">' + WTHR.map(x => '<button class="ob-b" data-v="' + x[1] + '">' + x[0] + ' ' + x[1] + '</button>').join('') + '</div>' +
+      '<div class="ob-q">Неше градус — жылы ма, суық па?</div><div class="ob-tb" id="o-t">' + TEMP.map(x => '<button class="ob-b" data-v="' + x[1] + '">' + x[0] + ' ' + x[1] + '</button>').join('') + '</div><div class="es-card" id="o-f"><div class="tx">Екі қатарда да таңда.</div></div>';
     const chk = () => {
       if (w === null || t === null) return;
-      if (w === d.w[1] && t === tcls(d)[1]){ rows.push([d.day, d.w[0] + ' ' + d.w[1], d.t + '° — ' + tcls(d)[1].toLowerCase()]); di++; if (di >= data.length) summary(); else { ctx.fb('Записано! Следующий день.', 'ok'); setTimeout(() => { if (ctx.alive()) day(); }, st.fast ? 20 : 900); } }
-      else { ctx.miss(); $('#o-f', stage).innerHTML = '<div class="tx">Не совпадает. Посмотри на картинку и на градусы ещё раз.</div>'; w = null; t = null; $$('.ob-b', stage).forEach(b => b.classList.remove('on')); }
+      if (w === d.w[1] && t === tcls(d)[1]){ rows.push([d.day, d.w[0] + ' ' + d.w[1], d.t + '° — ' + tcls(d)[1].toLowerCase()]); di++; if (di >= data.length) summary(); else { ctx.fb('Жазылды! Келесі күн.', 'ok'); setTimeout(() => { if (ctx.alive()) day(); }, st.fast ? 20 : 900); } }
+      else { ctx.miss(); $('#o-f', stage).innerHTML = '<div class="tx">Сәйкес емес. Суретке және градусқа тағы қара.</div>'; w = null; t = null; $$('.ob-b', stage).forEach(b => b.classList.remove('on')); }
     };
     $$('#o-w .ob-b', stage).forEach(b => b.onclick = function(){ w = b.dataset.v; $$('#o-w .ob-b', stage).forEach(x => x.classList.toggle('on', x === b)); chk(); });
     $$('#o-t .ob-b', stage).forEach(b => b.onclick = function(){ t = b.dataset.v; $$('#o-t .ob-b', stage).forEach(x => x.classList.toggle('on', x === b)); chk(); });
   }
   function summary(){
-    const rainy = data.filter(d => d.w[1] === 'Дождь').length, warm = data.reduce((a, d) => d.t > a.t ? d : a, data[0]);
-    const qs = [['Сколько дней был дождь?', String(rainy), ['0', '1', '2', '3', '4'].filter(x => x !== String(rainy)).slice(0, 3)], ['В какой день было теплее всего?', warm.day, days.filter(x => x !== warm.day).slice(0, 3)]];
+    const rainy = data.filter(d => d.w[1] === 'Жаңбыр').length, warm = data.reduce((a, d) => d.t > a.t ? d : a, data[0]);
+    const qs = [['Неше күн жаңбыр болды?', String(rainy), ['0', '1', '2', '3', '4'].filter(x => x !== String(rainy)).slice(0, 3)], ['Қай күні ең жылы болды?', warm.day, days.filter(x => x !== warm.day).slice(0, 3)]];
     let qi = 0; window.__obsQ = qs;
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Дневник готов. Посмотри на таблицу и ответь.</div><table class="ob-tab"><tr><th>День</th><th>Погода</th><th>Температура</th></tr>' + rows.map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table><div id="o-q"></div>';
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Күнделік дайын. Кестеге қарап, жауап бер.</div><table class="ob-tab"><tr><th>Күн</th><th>Ауа райы</th><th>Температура</th></tr>' + rows.map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table><div id="o-q"></div>';
     function ask(){
       const q = qs[qi];
       $('#o-q', stage).innerHTML = '<div class="ac-qtxt">' + q[0] + '</div><div class="ob-tb">' + shuffle([q[1]].concat(q[2])).map(o => '<button class="ob-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>';
       $$('#o-q .ob-b', stage).forEach(b => b.onclick = function(){
-        if (b.dataset.v === q[1]){ qi++; if (qi >= qs.length){ $('#o-q', stage).innerHTML = ''; ctx.fb('Ты провёл наблюдение и сделал выводы из записей!', 'ok'); ctx.done(); } else { ctx.fb('Верно!', 'ok'); ask(); } }
-        else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Посмотри на таблицу ещё раз.', 'bad'); }
+        if (b.dataset.v === q[1]){ qi++; if (qi >= qs.length){ $('#o-q', stage).innerHTML = ''; ctx.fb('Сен бақылау жүргізіп, жазбалардан қорытынды жасадың!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс!', 'ok'); ask(); } }
+        else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Кестеге тағы қара.', 'bad'); }
       });
     }
     ask();
@@ -823,75 +823,75 @@ SCENES.obsWeather = function(stage, st, ctx){
 };
 /* --- опыты: запускаем и объясняем --- */
 const EXPS = [
-  { t: 'Свет и росток', setup: 'Два одинаковых ростка. Один поставили на подоконник, другой убрали в тёмный шкаф. Подождём три дня.', before: ['🌱☀️', '🌱🌑'], after: ['🌿☀️', '🥀🌑'], lab: ['На свету', 'В темноте'], res: 'Через три дня: на свету росток зелёный и сильный, в темноте — бледный и слабый.', a: 'Растению нужен свет', w: ['Растению не нужна вода', 'Растение боится окна'], h: 'Без света росток слабеет: растениям нужен свет.' },
-  { t: 'Лёд и тепло', setup: 'Два кубика льда. Один положили на тёплое блюдце на солнце, другой оставили в морозилке.', before: ['🧊☀️', '🧊❄️'], after: ['💧☀️', '🧊❄️'], lab: ['На солнце', 'В морозилке'], res: 'Через несколько минут: на солнце лёд превратился в воду, в морозилке остался льдом.', a: 'Тепло растапливает лёд', w: ['Лёд сам решил растаять', 'Лёд любит морозилку'], h: 'От тепла лёд тает и становится водой.' },
-  { t: 'Тонет или плавает', setup: 'Опустим в воду камешек и деревянную дощечку.', before: ['🪨💧', '🪵💧'], after: ['🪨⬇️', '🪵〰️'], lab: ['Камешек', 'Дощечка'], res: 'Камешек опустился на дно, а дощечка осталась на поверхности.', a: 'Одни предметы тонут, другие плавают', w: ['Все предметы тонут', 'Все предметы плавают'], h: 'Предметы ведут себя в воде по-разному.' }
+  { t: 'Жарық және көшет', setup: 'Екі бірдей көшет. Біреуін терезе алдына қойды, екіншісін қараңғы шкафқа жасырды. Үш күн күтейік.', before: ['🌱☀️', '🌱🌑'], after: ['🌿☀️', '🥀🌑'], lab: ['Жарықта', 'Қараңғыда'], res: 'Үш күннен кейін: жарықтағы көшет жасыл әрі күшті, қараңғыдағысы — бозарған әрі әлсіз.', a: 'Өсімдікке жарық керек', w: ['Өсімдікке су керек емес', 'Өсімдік терезеден қорқады'], h: 'Жарықсыз көшет әлсірейді: өсімдікке жарық керек.' },
+  { t: 'Мұз және жылу', setup: 'Екі мұз текшесі. Біреуін күнде жылы тәрелкеге қойды, екіншісін мұздатқышта қалдырды.', before: ['🧊☀️', '🧊❄️'], after: ['💧☀️', '🧊❄️'], lab: ['Күнде', 'Мұздатқышта'], res: 'Бірнеше минуттан кейін: күнде мұз суға айналды, мұздатқышта мұз күйінде қалды.', a: 'Жылу мұзды ерітеді', w: ['Мұз өзі еріп кетті', 'Мұз мұздатқышты жақсы көреді'], h: 'Жылудан мұз еріп, суға айналады.' },
+  { t: 'Батады ма, жүзеді ме', setup: 'Суға ұсақ тас пен ағаш тақтайшаны салайық.', before: ['🪨💧', '🪵💧'], after: ['🪨⬇️', '🪵〰️'], lab: ['Ұсақ тас', 'Тақтайша'], res: 'Тас түбіне батты, ал тақтайша бетінде қалды.', a: 'Кейбір заттар батады, кейбірі жүзеді', w: ['Барлық заттар батады', 'Барлық заттар жүзеді'], h: 'Заттар суда әртүрлі әрекет етеді.' }
 ];
 SCENES.expDemo = function(stage, st, ctx){
   let ei = 0;
   function exp(){
     const E = EXPS[ei]; window.__exp = E;
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Опыт ' + (ei + 1) + ' из ' + EXPS.length + ': ' + E.t + '</div><div class="es-card"><div class="tx">' + E.setup + '</div></div><div class="ob-pair" id="x-p">' + E.before.map((b, i) => '<div class="ob-cup"><div class="em" style="font-size:2.6rem">' + b + '</div><div class="tx">' + E.lab[i] + '</div></div>').join('') + '</div><div class="ob-tb"><button class="ob-b on" id="x-go">▶ Запустить опыт</button></div><div id="x-q"></div>';
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Тәжірибе ' + (ei + 1) + ' / ' + EXPS.length + ': ' + E.t + '</div><div class="es-card"><div class="tx">' + E.setup + '</div></div><div class="ob-pair" id="x-p">' + E.before.map((b, i) => '<div class="ob-cup"><div class="em" style="font-size:2.6rem">' + b + '</div><div class="tx">' + E.lab[i] + '</div></div>').join('') + '</div><div class="ob-tb"><button class="ob-b on" id="x-go">▶ Тәжірибені бастау</button></div><div id="x-q"></div>';
     $('#x-go', stage).onclick = function(){
       this.style.display = 'none';
       $('#x-p', stage).innerHTML = E.after.map((b, i) => '<div class="ob-cup ob-res"><div class="em" style="font-size:2.6rem">' + b + '</div><div class="tx">' + E.lab[i] + '</div></div>').join('');
-      $('#x-q', stage).innerHTML = '<div class="es-card"><div class="tx">' + E.res + '</div></div><div class="ac-qtxt">Объясни: почему так получилось?</div><div class="ob-tb ob-col">' + shuffle([E.a].concat(E.w)).map(o => '<button class="ob-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>';
+      $('#x-q', stage).innerHTML = '<div class="es-card"><div class="tx">' + E.res + '</div></div><div class="ac-qtxt">Түсіндір: бұл неге солай болды?</div><div class="ob-tb ob-col">' + shuffle([E.a].concat(E.w)).map(o => '<button class="ob-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>';
       $$('#x-q .ob-b', stage).forEach(b => b.onclick = function(){
-        if (b.dataset.v === E.a){ ei++; if (ei >= EXPS.length){ ctx.fb('Ты объяснил все опыты!', 'ok'); ctx.done(); } else { ctx.fb('Верно! ' + E.h, 'ok'); setTimeout(() => { if (ctx.alive()) exp(); }, st.fast ? 20 : 1700); } }
-        else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Подумай: что изменилось и из-за чего?', 'bad'); }
+        if (b.dataset.v === E.a){ ei++; if (ei >= EXPS.length){ ctx.fb('Сен барлық тәжірибені түсіндірдің!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! ' + E.h, 'ok'); setTimeout(() => { if (ctx.alive()) exp(); }, st.fast ? 20 : 1700); } }
+        else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Не өзгергенін және неден екенін ойла.', 'bad'); }
       });
     };
   }
   exp();
 };
 /* --- сравниваем животных и растения --- */
-const TRAITS = [['Дышит', 'both'], ['Растёт', 'both'], ['Нуждается в воде', 'both'], ['Нуждается в тепле', 'both'], ['Ходит, бегает, летает или плавает', 'animal'], ['Растёт на одном месте', 'plant'], ['Есть корни', 'plant'], ['Ест траву, зёрна или мясо', 'animal']];
-const TLAB = { animal: 'Только у животных', plant: 'Только у растений', both: 'У обоих' };
+const TRAITS = [['Тыныс алады', 'both'], ['Өседі', 'both'], ['Суға мұқтаж', 'both'], ['Жылуға мұқтаж', 'both'], ['Жүреді, жүгіреді, ұшады немесе жүзеді', 'animal'], ['Бір жерде өседі', 'plant'], ['Тамыры бар', 'plant'], ['Шөп, дән немесе ет жейді', 'animal']];
+const TLAB = { animal: 'Тек жануарларда', plant: 'Тек өсімдіктерде', both: 'Екеуінде де' };
 SCENES.cmpSort = function(stage, st, ctx){
   const list = shuffle(TRAITS); let i = 0; const done = [];
   function show(){
     const t = list[i]; window.__trait = t;
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Признак ' + (i + 1) + ' из ' + list.length + '. Кому он подходит?</div><div class="es-card"><div class="em">🐱 🌼</div><div class="nm">' + t[0] + '</div></div><div class="ob-tb ob-col"><button class="ob-b" data-v="animal">🐾 Только у животных</button><button class="ob-b" data-v="plant">🌿 Только у растений</button><button class="ob-b" data-v="both">🐾🌿 У обоих</button></div>';
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Белгі ' + (i + 1) + ' / ' + list.length + '. Бұл кімде бар?</div><div class="es-card"><div class="em">🐱 🌼</div><div class="nm">' + t[0] + '</div></div><div class="ob-tb ob-col"><button class="ob-b" data-v="animal">🐾 Тек жануарларда</button><button class="ob-b" data-v="plant">🌿 Тек өсімдіктерде</button><button class="ob-b" data-v="both">🐾🌿 Екеуінде де</button></div>';
     $$('.ob-b', stage).forEach(b => b.onclick = function(){
-      if (b.dataset.v === t[1]){ done.push(t); i++; if (i >= list.length) fin(); else { ctx.fb('Верно!', 'ok'); setTimeout(() => { if (ctx.alive()) show(); }, st.fast ? 20 : 700); } }
-      else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Подумай: у кошки это есть? А у ромашки?', 'bad'); }
+      if (b.dataset.v === t[1]){ done.push(t); i++; if (i >= list.length) fin(); else { ctx.fb('Дұрыс!', 'ok'); setTimeout(() => { if (ctx.alive()) show(); }, st.fast ? 20 : 700); } }
+      else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); ctx.fb('Мысықта бұл бар ма? Ал түймедақта?', 'bad'); }
     });
   }
   function fin(){
     const col = k => done.filter(x => x[1] === k).map(x => x[0]).join('<br>');
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Вот что получилось: сходства и различия.</div><table class="ob-tab"><tr><th>🐾 Только у животных</th><th>🐾🌿 У обоих (сходство)</th><th>🌿 Только у растений</th></tr><tr><td>' + col('animal') + '</td><td>' + col('both') + '</td><td>' + col('plant') + '</td></tr></table>';
-    ctx.fb('Ты сравнил животных и растения!', 'ok'); ctx.done();
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Мынау болды: ұқсастықтар мен айырмашылықтар.</div><table class="ob-tab"><tr><th>🐾 Тек жануарларда</th><th>🐾🌿 Екеуінде де (ұқсастық)</th><th>🌿 Тек өсімдіктерде</th></tr><tr><td>' + col('animal') + '</td><td>' + col('both') + '</td><td>' + col('plant') + '</td></tr></table>';
+    ctx.fb('Сен жануарлар мен өсімдіктерді салыстырдың!', 'ok'); ctx.done();
   }
   show();
 };
-SCENES.whyTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Природу изучают, чтобы заботиться о ней и жить безопасно!', items: [
-  { k: 'plant', b: '🌱', small: 'Растения', card: '<div class="em">🌱💧</div><div class="nm">Чтобы ухаживать за растениями</div><div class="tx">Узнав, что нужно растению, мы сможем вырастить цветок или овощ.</div>' },
-  { k: 'animal', b: '🐾', small: 'Животные', card: '<div class="em">🐶🐦</div><div class="nm">Чтобы беречь животных</div><div class="tx">Мы узнаём, чем они питаются и как им помочь.</div>' },
-  { k: 'weather', b: '🌦️', small: 'Погода', card: '<div class="em">🌦️🧥</div><div class="nm">Чтобы знать погоду</div><div class="tx">Если мы знаем, какая будет погода, то правильно оденемся.</div>' },
-  { k: 'safe', b: '🛡️', small: 'Безопасность', card: '<div class="em">⚡🔥</div><div class="nm">Чтобы быть в безопасности</div><div class="tx">Огонь, электричество и гроза опасны. Правила помогают их не бояться, а быть осторожными.</div>' },
-  { k: 'new', b: '💡', small: 'Новое', card: '<div class="em">🔬💡</div><div class="nm">Чтобы узнавать новое</div><div class="tx">Люди наблюдают, делают опыты и придумывают полезные вещи.</div>' }] });
+SCENES.whyTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Табиғатты оны қорғау және қауіпсіз өмір сүру үшін зерттейді!', items: [
+  { k: 'plant', b: '🌱', small: 'Өсімдіктер', card: '<div class="em">🌱💧</div><div class="nm">Өсімдіктерді күту үшін</div><div class="tx">Өсімдікке не керек екенін біліп, біз гүл немесе көкөніс өсіре аламыз.</div>' },
+  { k: 'animal', b: '🐾', small: 'Жануарлар', card: '<div class="em">🐶🐦</div><div class="nm">Жануарларды қорғау үшін</div><div class="tx">Біз олардың немен қоректенетінін және оларға қалай көмектесуді білеміз.</div>' },
+  { k: 'weather', b: '🌦️', small: 'Ауа райы', card: '<div class="em">🌦️🧥</div><div class="nm">Ауа райын білу үшін</div><div class="tx">Ауа райы қандай болатынын білсек, дұрыс киінеміз.</div>' },
+  { k: 'safe', b: '🛡️', small: 'Қауіпсіздік', card: '<div class="em">⚡🔥</div><div class="nm">Қауіпсіз болу үшін</div><div class="tx">От, электр және найзағай қауіпті. Ережелер оларға қорықпай, сақ болуға көмектеседі.</div>' },
+  { k: 'new', b: '💡', small: 'Жаңа', card: '<div class="em">🔬💡</div><div class="nm">Жаңа нәрсе білу үшін</div><div class="tx">Адамдар бақылап, тәжірибе жасап, пайдалы заттар ойлап табады.</div>' }] });
 const NEWL = [
-  { id: 'e7', icon: '🔭', title: 'Зачем изучать природу', goal: 'Объяснять, зачем изучать мир вокруг, и проводить наблюдения',
+  { id: 'e7', icon: '🔭', title: 'Табиғатты не үшін зерттейміз', goal: 'Табиғатты не үшін зерттейтінімізді түсіндіру және бақылау жүргізу',
     steps: [
-      { id: 'e7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Зачем изучать природу',
+      { id: 'e7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Табиғатты не үшін зерттейміз',
         src: '../../../assets/video/grade1-estestvo-estestvo-e7.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e7s1', scene: 'whyTap', gate: true, title: 'Зачем изучать природу?', text: 'Зачем людям изучать растения, животных и погоду? Нажимай на картинки и узнаешь.' },
-      { id: 'e7s2', scene: 'quiz', gate: true, count: 6, gens: ['whyQ'], title: 'Зачем это нужно?', text: 'Выбери, зачем нужно знать то, о чём спрашивает вопрос.' },
-      { id: 'e7s3', scene: 'obsWeather', gate: true, title: 'Дневник погоды', text: 'Ты будешь настоящим исследователем. Четыре дня подряд смотри в окно и на термометр и записывай в дневник погоду и температуру.' },
-      { id: 'e7s4', scene: 'quiz', gate: true, count: 6, gens: ['obsQ'], title: 'Как наблюдать', text: 'Вспомни, как правильно проводить наблюдения.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e7s1', scene: 'whyTap', gate: true, title: 'Табиғатты не үшін зерттейміз?', text: 'Адамдар өсімдіктерді, жануарларды және ауа райын не үшін зерттейді? Суреттерді бассаң, білесің.' },
+      { id: 'e7s2', scene: 'quiz', gate: true, count: 6, gens: ['whyQ'], title: 'Бұл не үшін керек?', text: 'Сұрақта айтылғанды не үшін білу керек екенін таңда.' },
+      { id: 'e7s3', scene: 'obsWeather', gate: true, title: 'Ауа райы күнделігі', text: 'Сен нағыз зерттеуші боласың. Төрт күн қатарынан терезеге және термометрге қарап, ауа райы мен температураны күнделікке жаз.' },
+      { id: 'e7s4', scene: 'quiz', gate: true, count: 6, gens: ['obsQ'], title: 'Қалай бақылау керек', text: 'Бақылауды қалай дұрыс жүргізу керегін еске түсір.' }
     ] },
-  { id: 'e8', icon: '🧪', title: 'Опыты и сравнения', goal: 'Объяснять опыт и сравнивать животных и растения',
+  { id: 'e8', icon: '🧪', title: 'Тәжірибелер және салыстыру', goal: 'Тәжірибені түсіндіру және жануарлар мен өсімдіктерді салыстыру',
     steps: [
-      { id: 'e8v0', scene: 'video', gate: true, silent: true, title: 'Видео: Опыты и сравнения',
+      { id: 'e8v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Тәжірибелер және салыстыру',
         src: '../../../assets/video/grade1-estestvo-estestvo-e8.mp4', poster: '../../../assets/video/grade1-estestvo-estestvo-e8.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'e8s1', scene: 'expDemo', gate: true, title: 'Смотрим опыты', text: 'Сейчас ты увидишь три опыта. Сначала посмотри, что мы приготовили. Потом нажми «Запустить опыт», увидь результат и объясни, почему так получилось.' },
-      { id: 'e8s2', scene: 'quiz', gate: true, count: 6, gens: ['expQ'], title: 'Что получится?', text: 'Подумай, что получится в опыте, и выбери ответ.' },
-      { id: 'e8s3', scene: 'cmpSort', gate: true, title: 'Животные и растения', text: 'Давай сравним животных и растения. Выбери, у кого есть этот признак: только у животных, только у растений или у обоих.' },
-      { id: 'e8s4', scene: 'quiz', gate: true, count: 6, gens: ['cmpQ'], title: 'Сходства и различия', text: 'Ответь на вопросы о том, чем похожи и чем отличаются животные и растения.' },
-      { id: 'e8s5', scene: 'quiz', gate: true, count: 10, gens: ['whyQ', 'obsQ', 'expQ', 'cmpQ', 'plantName', 'plantNeedYN', 'animalWD', 'winterHow', 'bodyDo'], title: 'Смешанные задания', text: 'Последняя проверка: зачем изучать природу, наблюдения, опыты и сравнения.' },
-      { id: 'e8s6', scene: 'finale', title: 'Курс пройден!', text: 'Теперь ты знаешь, зачем изучать природу, как проводить наблюдения, как объяснять опыты и сравнивать животных и растения. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'e8s1', scene: 'expDemo', gate: true, title: 'Тәжірибелерді қараймыз', text: 'Қазір сен үш тәжірибені көресің. Алдымен біз не дайындағанымызды қара. Содан кейін «Тәжірибені бастау» түймесін басып, нәтижені көріп, неге солай болғанын түсіндір.' },
+      { id: 'e8s2', scene: 'quiz', gate: true, count: 6, gens: ['expQ'], title: 'Не болады?', text: 'Тәжірибеде не болатынын ойлап, жауапты таңда.' },
+      { id: 'e8s3', scene: 'cmpSort', gate: true, title: 'Жануарлар және өсімдіктер', text: 'Жануарлар мен өсімдіктерді салыстырайық. Бұл белгі кімде бар екенін таңда: тек жануарларда, тек өсімдіктерде немесе екеуінде де.' },
+      { id: 'e8s4', scene: 'quiz', gate: true, count: 6, gens: ['cmpQ'], title: 'Ұқсастықтар мен айырмашылықтар', text: 'Жануарлар мен өсімдіктердің немен ұқсас және немен ерекшеленетіні туралы сұрақтарға жауап бер.' },
+      { id: 'e8s5', scene: 'quiz', gate: true, count: 10, gens: ['whyQ', 'obsQ', 'expQ', 'cmpQ', 'plantName', 'plantNeedYN', 'animalWD', 'winterHow', 'bodyDo'], title: 'Аралас тапсырмалар', text: 'Соңғы тексеру: табиғатты не үшін зерттейміз, бақылаулар, тәжірибелер және салыстырулар.' },
+      { id: 'e8s6', scene: 'finale', title: 'Курс аяқталды!', text: 'Енді сен табиғатты не үшін зерттейтініңді, бақылауды қалай жүргізу керегін, тәжірибені қалай түсіндіру керегін және жануарлар мен өсімдіктерді қалай салыстыру керегін білесің. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 (function(){
@@ -904,9 +904,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -918,7 +918,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -929,7 +929,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по естествознанию →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Жаратылыстану бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -942,11 +942,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -959,15 +959,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -992,7 +992,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1002,10 +1002,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
