@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Половина числа — Білім Аралы</title>
+<title>Курс: Санның жартысы — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -269,12 +269,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Половина числа</h1>
-      <p class="ac-sub">3 урока · деление поровну, половина чисел 2–10 · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Санның жартысы</h1>
+      <p class="ac-sub">3 сабақ · тең бөлу, 2–10 сандарының жартысы · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 3</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -283,7 +283,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -297,14 +297,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -313,12 +313,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -343,7 +343,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -384,7 +384,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -445,7 +445,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -461,12 +461,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -475,7 +475,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -506,42 +506,42 @@ const thingSVG = (k, size) => '<svg viewBox="0 0 40 40" width="' + (size || 38) 
 const things = (n, kind) => '<div class="nc-th-row">' + thingSVG(kind).repeat(n) + '</div>';
 const EVEN = [2, 4, 6, 8, 10];
 const STORY = [
-  { forms: ['конфета', 'конфеты', 'конфет'], gen: 'конфет' },
-  { forms: ['яблоко', 'яблока', 'яблок'], gen: 'яблок' },
-  { forms: ['печенье', 'печенья', 'печений'], gen: 'печений' },
-  { forms: ['шарик', 'шарика', 'шариков'], gen: 'шариков' }
+  { forms: ['кәмпит', 'кәмпит', 'кәмпит'], gen: 'кәмпит' },
+  { forms: ['алма', 'алма', 'алма'], gen: 'алма' },
+  { forms: ['печенье', 'печенье', 'печенье'], gen: 'печенье' },
+  { forms: ['шар', 'шар', 'шар'], gen: 'шар' }
 ];
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   halfPic(){
     const n = pick(EVEN), k = n / 2, kind = pick(KIND_LIST);
-    return { html: '<div class="ac-qtxt">Сколько составляет половина всех предметов?</div>' + things(n, kind), opts: nums(k, 1, 5), ans: k,
-      hint: 'Всего ' + n + '. Если разделить поровну на две части, в каждой будет по ' + k + '. Половина — это <b>' + k + '</b>.' };
+    return { html: '<div class="ac-qtxt">Барлық заттың жартысы неше?</div>' + things(n, kind), opts: nums(k, 1, 5), ans: k,
+      hint: 'Барлығы ' + n + '. Тең екіге бөлсек, әр бөлікте ' + k + ' болады. Жартысы — <b>' + k + '</b>.' };
   },
   isHalf(){
     const n = pick([4, 6, 8, 10]), kind = pick(KIND_LIST), eq = Math.random() < .5; let a = n / 2;
     if (!eq){ do { a = rnd(1, n - 1); } while (a === n / 2); }
     const b = n - a;
-    return { html: '<div class="ac-qtxt">Предметы разделили на две части. Получилась половина?</div><div class="nc-groups"><div class="nc-grp">' + things(a, kind) + '</div><div class="nc-grp">' + things(b, kind) + '</div></div>', opts: ['Да', 'Нет'], ans: eq ? 'Да' : 'Нет',
-      hint: eq ? 'В обеих частях по ' + a + '. Части одинаковые, значит, это половина.' : 'В одной части ' + a + ', в другой ' + b + '. Части разные, поэтому это не половина. Половина — это когда поровну.' };
+    return { html: '<div class="ac-qtxt">Заттарды екі бөлікке бөлді. Жартысы шықты ма?</div><div class="nc-groups"><div class="nc-grp">' + things(a, kind) + '</div><div class="nc-grp">' + things(b, kind) + '</div></div>', opts: ['Иә', 'Жоқ'], ans: eq ? 'Иә' : 'Жоқ',
+      hint: eq ? 'Екі бөлікте де ' + a + ' бар. Бөліктер бірдей, демек, бұл жартысы.' : 'Бір бөлікте ' + a + ', екіншісінде ' + b + '. Бөліктер әртүрлі, сондықтан бұл жартысы емес. Жартысы — тең бөлгенде.' };
   },
   halfNum(){
     const n = pick(EVEN), k = n / 2;
-    return { html: '<div class="ac-qtxt">Найди половину числа</div><div class="ac-bigeq">' + n + '</div>', opts: nums(k, 1, 5), ans: k,
-      hint: 'Подбери число, которое вместе с таким же даёт ' + n + ': <b>' + k + ' + ' + k + ' = ' + n + '</b>. Значит, половина числа ' + n + ' — это ' + k + '.' };
+    return { html: '<div class="ac-qtxt">Санның жартысын тап</div><div class="ac-bigeq">' + n + '</div>', opts: nums(k, 1, 5), ans: k,
+      hint: 'Өзімен бірге қосқанда мына санды беретін санды тап: ' + n + ': <b>' + k + ' + ' + k + ' = ' + n + '</b>. Яғни, ' + n + ' санының жартысы — ' + k + '.' };
   },
   doubleNum(){
     const k = rnd(1, 5), n = 2 * k, set = [];
     [n, k, n + 2, n - 2, k + 1].forEach(x => { if (x >= 1 && x <= 12 && set.indexOf(x) < 0) set.push(x); });
     const four = set.slice(0, 4); if (four.indexOf(n) < 0) four[3] = n;
-    return { html: '<div class="ac-qtxt">Половина числа равна ' + k + '. Какое это число?</div>', opts: shuffle(four), ans: n,
-      hint: 'Половина — это одна из двух одинаковых частей. Две части по ' + k + ' дают <b>' + k + ' + ' + k + ' = ' + n + '</b>.' };
+    return { html: '<div class="ac-qtxt">Санның жартысы: ' + k + '. Бұл қандай сан?</div>', opts: shuffle(four), ans: n,
+      hint: 'Жартысы — екі бірдей бөліктің бірі. Екі бөлік, әрқайсысы ' + k + ' болса, барлығы <b>' + k + ' + ' + k + ' = ' + n + '</b>.' };
   },
   halfStory(){
     const n = pick([4, 6, 8, 10]), k = n / 2, s = pick(STORY), give = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">У Барсика ' + n + ' ' + pl(n, s.forms) + '. Он отдал другу половину. Сколько ' + s.gen + ' ' + (give ? 'он отдал' : 'осталось у Барсика') + '?</div>', opts: nums(k, 1, 5), ans: k,
-      hint: 'Половина от ' + n + ' — это ' + k + '. ' + (give ? 'Барсик отдал <b>' + k + '</b>.' : 'Отдал ' + k + ', значит, осталось тоже <b>' + k + '</b>.') };
+    return { html: '<div class="ac-qtxt">Барсикте ' + n + ' ' + pl(n, s.forms) + ' бар. Ол досына жартысын берді. Қанша ' + s.gen + ' ' + (give ? 'берді' : 'қалды') + '?</div>', opts: nums(k, 1, 5), ans: k,
+      hint: n + ' санының жартысы — ' + k + '. ' + (give ? 'Барсик берді: <b>' + k + '</b>.' : 'Берді: ' + k + ', демек, қалғаны да <b>' + k + '</b>.') };
   }
 };
 
@@ -554,22 +554,22 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 SCENES.share = function(stage, st, ctx){
   let n, kind, placed, rounds = 0, locked = false; const used = {};
   stage.innerHTML = '<div class="ac-qcount" id="s-cnt"></div><div class="ac-qtxt" id="s-q"></div><div class="nc-pool" id="s-pool"></div>' +
-    '<div class="nc-plates"><div class="nc-plate"><span class="lb">Тарелка 1</span><div class="in" id="s-p1"></div></div><div class="nc-plate"><span class="lb">Тарелка 2</span><div class="in" id="s-p2"></div></div></div>' +
-    '<div class="ac-actions"><button class="ac-btn ac-alt" id="s-more" style="display:none">Ещё раз ↻</button></div>';
+    '<div class="nc-plates"><div class="nc-plate"><span class="lb">1-табақ</span><div class="in" id="s-p1"></div></div><div class="nc-plate"><span class="lb">2-табақ</span><div class="in" id="s-p2"></div></div></div>' +
+    '<div class="ac-actions"><button class="ac-btn ac-alt" id="s-more" style="display:none">Тағы бір рет ↻</button></div>';
   const pool = $('#s-pool', stage), p1 = $('#s-p1', stage), p2 = $('#s-p2', stage), more = $('#s-more', stage);
   function fresh(){
     const left = EVEN.filter(x => !used[x]); n = pick(left); used[n] = 1; kind = pick(KIND_LIST); placed = 0; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#s-cnt', stage).textContent = 'Раздача ' + (rounds + 1) + ' из 3';
-    $('#s-q', stage).innerHTML = 'Нажимай на предметы: они по очереди ложатся на две тарелки. Предметов: <b>' + n + '</b>.';
+    $('#s-cnt', stage).textContent = 'Бөлу ' + (rounds + 1) + ' / 3';
+    $('#s-q', stage).innerHTML = 'Заттарды бас: олар кезекпен екі табаққа түседі. Заттар саны: <b>' + n + '</b>.';
     p1.innerHTML = ''; p2.innerHTML = ''; pool.innerHTML = '';
     for (let i = 0; i < n; i++){
-      const b = document.createElement('button'); b.className = 'nc-pk'; b.setAttribute('aria-label', 'предмет'); b.innerHTML = thingSVG(kind);
+      const b = document.createElement('button'); b.className = 'nc-pk'; b.setAttribute('aria-label', 'зат'); b.innerHTML = thingSVG(kind);
       b.onclick = function(){
         if (locked || b.parentNode !== pool) return;
         (placed % 2 === 0 ? p1 : p2).appendChild(b); placed++; b.style.cursor = 'default';
         if (placed === n){
           locked = true; rounds++; const k = n / 2;
-          ctx.fb('На каждой тарелке по ' + k + '. Половина от ' + n + ' — это ' + k + '.', 'ok');
+          ctx.fb('Әр табақта ' + k + ' бар. ' + n + ' санының жартысы — ' + k + '.', 'ok');
           if (rounds >= 3) ctx.done(); else more.style.display = '';
         }
       };
@@ -582,7 +582,7 @@ SCENES.share = function(stage, st, ctx){
 /* --- Урок 2: таблица половин --- */
 SCENES.halfTable = function(stage, st, ctx){
   const seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-chips" id="h-chips"></div><div id="h-fr" style="min-height:96px"></div><div class="ac-bigeq" id="h-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="h-txt" style="min-height:3em;max-width:480px;margin:6px auto">Нажми на число 👆</div>';
+  stage.innerHTML = '<div class="nc-chips" id="h-chips"></div><div id="h-fr" style="min-height:96px"></div><div class="ac-bigeq" id="h-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="h-txt" style="min-height:3em;max-width:480px;margin:6px auto">Санды бас 👆</div>';
   const chips = $('#h-chips', stage);
   chips.innerHTML = EVEN.map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
@@ -591,27 +591,27 @@ SCENES.halfTable = function(stage, st, ctx){
     if (!seen[k]){ seen[k] = 1; nSeen++; }
     $('#h-fr', stage).innerHTML = '<div class="nc-groups"><div class="nc-grp">' + things(h, kind) + '</div><div class="nc-grp">' + things(h, kind) + '</div></div>';
     $('#h-eq', stage).innerHTML = '<span class="ac-red">' + h + '</span> + <span class="ac-red">' + h + '</span> = <span class="ac-grn">' + k + '</span>';
-    $('#h-txt', stage).innerHTML = 'Половина числа <b>' + k + '</b> — это <b>' + h + '</b>.';
-    if (nSeen >= 4){ ctx.fb('Половина числа — это одна из двух равных частей.', 'ok'); ctx.done(); } else ctx.fb('Посмотрено чисел: ' + nSeen + '. Нужно хотя бы 4.', 'info');
+    $('#h-txt', stage).innerHTML = '<b>' + k + '</b> санының жартысы — <b>' + h + '</b>.';
+    if (nSeen >= 4){ ctx.fb('Санның жартысы — екі тең бөліктің бірі.', 'ok'); ctx.done(); } else ctx.fb('Қаралған сандар: ' + nSeen + '. Кемінде 4 керек.', 'info');
   });
 };
 
 /* --- Урок 2: выдели половину --- */
 SCENES.pickHalf = function(stage, st, ctx){
   let n, kind, rounds = 0, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="k-cnt"></div><div class="ac-qtxt" id="k-q"></div><div class="nc-pool" id="k-pool"></div><div class="ac-actions"><button class="ac-btn" id="k-go">Проверить</button><button class="ac-btn ac-alt" id="k-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="k-cnt"></div><div class="ac-qtxt" id="k-q"></div><div class="nc-pool" id="k-pool"></div><div class="ac-actions"><button class="ac-btn" id="k-go">Тексеру</button><button class="ac-btn ac-alt" id="k-more" style="display:none">Тағы бір рет ↻</button></div>';
   const pool = $('#k-pool', stage), go = $('#k-go', stage), more = $('#k-more', stage);
   function fresh(){
     const left = EVEN.filter(x => !used[x] && x > 2); n = pick(left.length ? left : EVEN); used[n] = 1; kind = pick(KIND_LIST); locked = false; more.style.display = 'none'; go.style.display = ''; ctx.fb('', 'info');
-    $('#k-cnt', stage).textContent = 'Задание ' + (rounds + 1) + ' из 3';
-    $('#k-q', stage).innerHTML = 'Предметов: <b>' + n + '</b>. Нажми на столько предметов, сколько составляет половина.';
+    $('#k-cnt', stage).textContent = 'Тапсырма ' + (rounds + 1) + ' / 3';
+    $('#k-q', stage).innerHTML = 'Заттар саны: <b>' + n + '</b>. Жартысына тең санда зат бас.';
     pool.innerHTML = '';
-    for (let i = 0; i < n; i++){ const b = document.createElement('button'); b.className = 'nc-pk'; b.setAttribute('aria-label', 'предмет'); b.innerHTML = thingSVG(kind); b.onclick = function(){ if (!locked) b.classList.toggle('sel'); }; pool.appendChild(b); }
+    for (let i = 0; i < n; i++){ const b = document.createElement('button'); b.className = 'nc-pk'; b.setAttribute('aria-label', 'зат'); b.innerHTML = thingSVG(kind); b.onclick = function(){ if (!locked) b.classList.toggle('sel'); }; pool.appendChild(b); }
   }
   go.onclick = function(){
     if (locked) return; const s = $$('.nc-pk.sel', pool).length, k = n / 2;
-    if (s === k){ locked = true; rounds++; go.style.display = 'none'; ctx.fb('Верно! Половина от ' + n + ' — это ' + k + ': выбрано ' + k + ' и осталось ' + k + '.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
-    else { ctx.miss(); ctx.fb('Выбрано ' + s + '. Раздели предметы в уме на две одинаковые части и выбери одну из них.', 'bad'); }
+    if (s === k){ locked = true; rounds++; go.style.display = 'none'; ctx.fb('Дұрыс! ' + n + ' санының жартысы — ' + k + ': таңдалды ' + k + ' және қалды ' + k + '.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
+    else { ctx.miss(); ctx.fb('Таңдалды: ' + s + '. Заттарды ойша екі бірдей бөлікке бөл де, біреуін таңда.', 'bad'); }
   };
   more.onclick = fresh; fresh();
 };
@@ -621,9 +621,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -635,7 +635,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -646,48 +646,48 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="half.html">Тренажёр «Половина числа» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="half.html">«Санның жартысы» тренажёрі →</a></div></div>';
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'h1', icon: '🍎', title: 'Делим поровну', goal: 'Понимать, что половина — это одна из двух равных частей',
+  { id: 'h1', icon: '🍎', title: 'Тең бөлеміз', goal: 'Жартысы — екі тең бөліктің бірі екенін түсіну',
     steps: [
-      { id: 'h1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Делим поровну',
+      { id: 'h1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Тең бөлеміз',
         src: '../../../assets/video/grade1-math-half-h1.mp4', poster: '../../../assets/video/grade1-math-half-h1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'h1s1', scene: 'share', gate: true, title: 'Раздаём на две тарелки',
-        text: 'Привет! Это Барсик. Когда предметы делят на две одинаковые части, каждая часть называется половиной. Нажимай на предметы, и они по очереди ложатся на две тарелки. Смотри, сколько получится на каждой.' },
-      { id: 'h1s2', scene: 'quiz', gate: true, count: 6, gens: ['halfPic'], title: 'Какая половина?',
-        text: 'Посмотри на предметы и представь, что их разделили поровну на две части. Сколько будет в одной части?' },
-      { id: 'h1s3', scene: 'quiz', gate: true, count: 6, gens: ['isHalf'], title: 'Поровну или нет?',
-        text: 'Половина получается только тогда, когда части одинаковые. Сравни две части и ответь, поделили поровну или нет.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'h1s1', scene: 'share', gate: true, title: 'Екі табаққа бөлеміз',
+        text: 'Сәлем! Бұл — Барсик. Заттарды екі бірдей бөлікке бөлгенде, әр бөлік жартысы деп аталады. Заттарды бас, олар кезекпен екі табаққа түседі. Әр табақта қанша болатынын қара.' },
+      { id: 'h1s2', scene: 'quiz', gate: true, count: 6, gens: ['halfPic'], title: 'Қандай жартысы?',
+        text: 'Заттарға қара да, олар тең екі бөлікке бөлінді деп елестет. Бір бөлікте қанша болады?' },
+      { id: 'h1s3', scene: 'quiz', gate: true, count: 6, gens: ['isHalf'], title: 'Тең бе, жоқ па?',
+        text: 'Жартысы бөліктер бірдей болғанда ғана шығады. Екі бөлікті салыстырып, тең бөлінді ме, жоқ па, жауап бер.' }
     ] },
-  { id: 'h2', icon: '🔢', title: 'Половина числа', goal: 'Находить половину чисел 2, 4, 6, 8, 10',
+  { id: 'h2', icon: '🔢', title: 'Санның жартысы', goal: '2, 4, 6, 8, 10 сандарының жартысын табу',
     steps: [
-      { id: 'h2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Половина числа',
+      { id: 'h2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Санның жартысы',
         src: '../../../assets/video/grade1-math-half-h2.mp4', poster: '../../../assets/video/grade1-math-half-h2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'h2s1', scene: 'halfTable', gate: true, title: 'Половины чисел',
-        text: 'Половину можно найти у чётных чисел: два, четыре, шесть, восемь, десять. Нажимай на числа и смотри, на какие две равные части они делятся.' },
-      { id: 'h2s2', scene: 'pickHalf', gate: true, title: 'Выдели половину',
-        text: 'Теперь твоя очередь. Нажми на столько предметов, сколько составляет половина всех, и нажми «Проверить».' },
-      { id: 'h2s3', scene: 'quiz', gate: true, count: 6, gens: ['halfNum'], title: 'Найди половину числа',
-        text: 'Подбери число, которое вместе с таким же даёт нужное. Например, четыре и четыре — это восемь, значит, половина восьми — четыре.' },
-      { id: 'h2s4', scene: 'quiz', gate: true, count: 5, gens: ['doubleNum'], title: 'Найди целое по половине',
-        text: 'Теперь наоборот: известна половина, нужно найти всё число. Сложи две одинаковые половины.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'h2s1', scene: 'halfTable', gate: true, title: 'Сандардың жартысы',
+        text: 'Жұп сандардың жартысын табуға болады: екі, төрт, алты, сегіз, он. Сандарды бас та, олар қандай екі тең бөлікке бөлінетінін қара.' },
+      { id: 'h2s2', scene: 'pickHalf', gate: true, title: 'Жартысын бөліп ал',
+        text: 'Енді сенің кезегің. Барлық заттың жартысына тең санда зат бас та, «Тексеру» түймесін бас.' },
+      { id: 'h2s3', scene: 'quiz', gate: true, count: 6, gens: ['halfNum'], title: 'Санның жартысын тап',
+        text: 'Өзімен бірге қосқанда қажетті санды беретін санды таңда. Мысалы, төрт пен төрт — сегіз, демек, сегіздің жартысы — төрт.' },
+      { id: 'h2s4', scene: 'quiz', gate: true, count: 5, gens: ['doubleNum'], title: 'Жартысына қарап бүтінді тап',
+        text: 'Енді керісінше: жартысы белгілі, барлық санды табу керек. Екі бірдей жартысын қос.' }
     ] },
-  { id: 'h3', icon: '🍬', title: 'Половина в задачах', goal: 'Применять половину в задачах и повторить изученное',
+  { id: 'h3', icon: '🍬', title: 'Есептердегі жартысы', goal: 'Жартысын есептерде қолдану және оқығанды қайталау',
     steps: [
-      { id: 'h3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Половина в задачах',
+      { id: 'h3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Есептердегі жартысы',
         src: '../../../assets/video/grade1-math-half-h3.mp4', poster: '../../../assets/video/grade1-math-half-h3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'h3s1', scene: 'quiz', gate: true, count: 5, gens: ['halfStory'], title: 'Барсик делится',
-        text: 'Барсик делится с другом поровну. Найди половину и ответь на вопрос задачи.' },
-      { id: 'h3s2', scene: 'quiz', gate: true, count: 8, gens: ['halfPic', 'isHalf', 'halfNum', 'doubleNum', 'halfStory'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: половина предметов, половина числа и задачи.' },
-      { id: 'h3s3', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь, что половина — это одна из двух равных частей. Ты умеешь находить половину чисел два, четыре, шесть, восемь и десять. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'h3s1', scene: 'quiz', gate: true, count: 5, gens: ['halfStory'], title: 'Барсик бөліседі',
+        text: 'Барсик досымен тең бөліседі. Жартысын тап та, есептің сұрағына жауап бер.' },
+      { id: 'h3s2', scene: 'quiz', gate: true, count: 8, gens: ['halfPic', 'isHalf', 'halfNum', 'doubleNum', 'halfStory'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: заттардың жартысы, санның жартысы және есептер.' },
+      { id: 'h3s3', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен жартысы — екі тең бөліктің бірі екенін білесің. Екі, төрт, алты, сегіз және он сандарының жартысын табуды үйрендің. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -701,11 +701,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -718,15 +718,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -751,7 +751,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -761,10 +761,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

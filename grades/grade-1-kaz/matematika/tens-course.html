@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Полные десятки. Сотня — Білім Аралы</title>
+<title>Курс: Толық ондықтар. Жүздік — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -257,12 +257,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Полные десятки. Сотня</h1>
-      <p class="ac-sub">4 урока · счёт полными десятками до сотни, сложение и вычитание десятков · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Толық ондықтар. Жүздік</h1>
+      <p class="ac-sub">4 сабақ · жүзге дейін толық ондықтап санау, ондықтарды қосу және азайту · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 4</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -271,7 +271,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -285,14 +285,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -301,12 +301,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -331,7 +331,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -372,7 +372,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -433,7 +433,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -449,12 +449,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -463,7 +463,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -486,13 +486,13 @@ function range(a, n, d){ return Array.from({ length: n }, (_, k) => a + k * (d |
 const SG = { '>': '&gt;', '<': '&lt;', '=': '=' };
 const cmpS = (a, b) => a > b ? '>' : a < b ? '<' : '=';
 const SIGNS = ['>', '<', '='];
-const W19 = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
-const TWd = { 10: 'десять', 20: 'двадцать', 30: 'тридцать', 40: 'сорок', 50: 'пятьдесят', 60: 'шестьдесят', 70: 'семьдесят', 80: 'восемьдесят', 90: 'девяносто', 100: 'сто' };
-const OW = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
-function word(n){ if (n < 20) return W19[n - 10]; if (n === 100) return 'сто'; const t = n - n % 10, u = n % 10; return u ? TWd[t] + ' ' + OW[u] : TWd[t]; }
-const dTxt = t => t + ' ' + pl(t, ['десяток', 'десятка', 'десятков']);
-const uTxt = u => u + ' ' + pl(u, ['единица', 'единицы', 'единиц']);
-const fmt = (t, u) => dTxt(t) + ' и ' + uTxt(u);
+const W19 = ['он', 'он бір', 'он екі', 'он үш', 'он төрт', 'он бес', 'он алты', 'он жеті', 'он сегіз', 'он тоғыз'];
+const TWd = { 10: 'он', 20: 'жиырма', 30: 'отыз', 40: 'қырық', 50: 'елу', 60: 'алпыс', 70: 'жетпіс', 80: 'сексен', 90: 'тоқсан', 100: 'жүз' };
+const OW = ['', 'бір', 'екі', 'үш', 'төрт', 'бес', 'алты', 'жеті', 'сегіз', 'тоғыз'];
+function word(n){ if (n < 20) return W19[n - 10]; if (n === 100) return 'жүз'; const t = n - n % 10, u = n % 10; return u ? TWd[t] + ' ' + OW[u] : TWd[t]; }
+const dTxt = t => t + ' ' + pl(t, ['ондық', 'ондық', 'ондық']);
+const uTxt = u => u + ' ' + pl(u, ['бірлік', 'бірлік', 'бірлік']);
+const fmt = (t, u) => dTxt(t) + ' және ' + uTxt(u);
 function bl(t, u, off, nw){ // палочки-десятки и кубики-единицы; off — сколько последних палочек «убрано», nw — сколько последних «добавлено»
   let h = '<div class="nc-bl">';
   for (let i = 0; i < t; i++) h += '<span class="nc-rod' + (off && i >= t - off ? ' off' : '') + (nw && i >= t - nw ? ' nw' : '') + '"></span>';
@@ -511,42 +511,42 @@ function optsTens(ans, lo, hi){
 const GENS = {
   bundles(){
     const t = rnd(2, 10);
-    return { html: '<div class="ac-qtxt">Каждая палочка — один десяток. Сколько здесь десятков?</div>' + bl(t, 0), opts: nums(t, 1, 10), ans: t,
-      hint: 'Посчитай палочки по одной: их <b>' + t + '</b>. Значит, десятков ' + t + '.' };
+    return { html: '<div class="ac-qtxt">Әр таяқша — бір ондық. Мұнда неше ондық бар?</div>' + bl(t, 0), opts: nums(t, 1, 10), ans: t,
+      hint: 'Таяқшаларды бір-бірлеп сана: олар <b>' + t + '</b>. Демек, ондықтар саны: ' + t + '.' };
   },
   bundleTotal(){
     const t = rnd(2, 9);
-    return { html: '<div class="ac-qtxt">В каждой палочке 10 кубиков. Сколько всего кубиков?</div>' + bl(t, 0), opts: optsTens(t * 10, 10, 100), ans: t * 10,
-      hint: 'Считаем десятками: ' + range(10, t, 10).join(', ') + '. Всего <b>' + (t * 10) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Әр таяқшада 10 текше бар. Барлығы неше текше?</div>' + bl(t, 0), opts: optsTens(t * 10, 10, 100), ans: t * 10,
+      hint: 'Ондықтап санаймыз: ' + range(10, t, 10).join(', ') + '. Барлығы <b>' + (t * 10) + '</b>.' };
   },
   tensMissing(){
     const down = Math.random() < .3, start = down ? 10 * rnd(5, 10) : 10 * rnd(1, 6), arr = range(start, 5, down ? -10 : 10), bi = rnd(1, 3), ans = arr[bi];
-    return { html: '<div class="ac-qtxt">Какое число пропущено?</div>' + symRow(arr, bi), opts: optsTens(ans, 10, 100), ans: ans,
-      hint: 'Числа идут ' + (down ? 'назад' : 'вперёд') + ' по десять: ' + arr.join(', ') + '. Пропущено <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қандай сан түсіп қалған?</div>' + symRow(arr, bi), opts: optsTens(ans, 10, 100), ans: ans,
+      hint: 'Сандар ' + (down ? 'кері' : 'алға') + ' он-оннан: ' + arr.join(', ') + '. Түсіп қалғаны <b>' + ans + '</b>.' };
   },
   tensNextPrev(){
-    if (Math.random() < .5){ const k = 10 * rnd(1, 9); return { html: '<div class="ac-qtxt">Считаем десятками. Какое число идёт <b>после</b> ' + k + '?</div>', opts: optsTens(k + 10, 10, 100), ans: k + 10, hint: 'К ' + (k / 10) + ' десяткам добавляем ещё один десяток: ' + k + ' и <b>' + (k + 10) + '</b>.' }; }
-    const k = 10 * rnd(2, 10); return { html: '<div class="ac-qtxt">Считаем десятками. Какое число идёт <b>перед</b> ' + k + '?</div>', opts: optsTens(k - 10, 10, 100), ans: k - 10, hint: 'Берём на один десяток меньше: перед ' + k + ' стоит <b>' + (k - 10) + '</b>.' };
+    if (Math.random() < .5){ const k = 10 * rnd(1, 9); return { html: '<div class="ac-qtxt">Ондықтап санаймыз. Мына саннан <b>кейін</b> қандай сан келеді: ' + k + '?</div>', opts: optsTens(k + 10, 10, 100), ans: k + 10, hint: '' + (k / 10) + ' ондыққа тағы бір ондық қосамыз: ' + k + ' және <b>' + (k + 10) + '</b>.' }; }
+    const k = 10 * rnd(2, 10); return { html: '<div class="ac-qtxt">Ондықтап санаймыз. Мына саннан <b>бұрын</b> қандай сан келеді: ' + k + '?</div>', opts: optsTens(k - 10, 10, 100), ans: k - 10, hint: 'Бір ондық кем аламыз: ' + k + ' алдында тұрады: <b>' + (k - 10) + '</b>.' };
   },
   tensWord(){
     const k = 10 * rnd(1, 10), pool = shuffle(range(10, 10, 10).filter(x => x !== k)).slice(0, 3);
-    if (Math.random() < .5) return { html: '<div class="ac-qtxt">Как называется число</div><div class="ac-bigeq">' + k + '</div>', opts: shuffle([k].concat(pool).map(x => TWd[x])), ans: TWd[k], hint: k + ' — это <b>' + TWd[k] + '</b>.' };
-    return { html: '<div class="ac-qtxt">Какое число называется так?</div><div class="ac-bigeq" style="font-size:1.9rem">' + TWd[k] + '</div>', opts: shuffle([k].concat(pool)), ans: k, hint: TWd[k] + ' записывается так: <b>' + k + '</b>.' };
+    if (Math.random() < .5) return { html: '<div class="ac-qtxt">Бұл сан қалай аталады?</div><div class="ac-bigeq">' + k + '</div>', opts: shuffle([k].concat(pool).map(x => TWd[x])), ans: TWd[k], hint: k + ': <b>' + TWd[k] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қандай сан былай аталады?</div><div class="ac-bigeq" style="font-size:1.9rem">' + TWd[k] + '</div>', opts: shuffle([k].concat(pool)), ans: k, hint: TWd[k] + ' былай жазылады: <b>' + k + '</b>.' };
   },
   roundSum(){
     const a = 10 * rnd(1, 8), b = 10 * rnd(1, (100 - a) / 10), s = a + b;
-    return { html: '<div class="ac-qtxt">Считаем десятками</div><div class="ac-bigeq">' + a + ' + ' + b + ' = ?</div>', opts: optsTens(s, 10, 100), ans: s,
-      hint: a / 10 + ' ' + pl(a / 10, ['десяток', 'десятка', 'десятков']) + ' и ' + b / 10 + ' ' + pl(b / 10, ['десяток', 'десятка', 'десятков']) + ' — всего ' + dTxt(s / 10) + ', то есть <b>' + s + '</b>.' };
+    return { html: '<div class="ac-qtxt">Ондықтап санаймыз</div><div class="ac-bigeq">' + a + ' + ' + b + ' = ?</div>', opts: optsTens(s, 10, 100), ans: s,
+      hint: a / 10 + ' ' + pl(a / 10, ['ондық', 'ондық', 'ондық']) + ' және ' + b / 10 + ' ' + pl(b / 10, ['ондық', 'ондық', 'ондық']) + ' — барлығы ' + dTxt(s / 10) + ', яғни <b>' + s + '</b>.' };
   },
   roundDiff(){
     const a = 10 * rnd(2, 10), b = 10 * rnd(1, a / 10 - 1), d = a - b;
-    return { html: '<div class="ac-qtxt">Считаем десятками</div><div class="ac-bigeq">' + a + ' − ' + b + ' = ?</div>', opts: optsTens(d, 10, 100), ans: d,
-      hint: 'Было ' + dTxt(a / 10) + ', убрали ' + dTxt(b / 10) + ', осталось ' + dTxt(d / 10) + ', то есть <b>' + d + '</b>.' };
+    return { html: '<div class="ac-qtxt">Ондықтап санаймыз</div><div class="ac-bigeq">' + a + ' − ' + b + ' = ?</div>', opts: optsTens(d, 10, 100), ans: d,
+      hint: 'Болды ' + dTxt(a / 10) + ', алынды ' + dTxt(b / 10) + ', қалды ' + dTxt(d / 10) + ', яғни <b>' + d + '</b>.' };
   },
   signTens(){
     const a = 10 * rnd(1, 10); let c = 10 * rnd(1, 10); if (Math.random() < .12) c = a;
-    const ta = a / 10, tc = c / 10, hint = a === c ? 'Десятков поровну (' + ta + '), значит, числа одинаковые: <b>' + a + ' = ' + c + '</b>.' : 'Сравни десятки: ' + ta + ' и ' + tc + '. ' + (a > c ? 'Десятков больше у ' + a + ': <b>' + a + ' &gt; ' + c + '</b>.' : 'Десятков больше у ' + c + ': <b>' + a + ' &lt; ' + c + '</b>.');
-    return { html: '<div class="ac-qtxt">Поставь нужный знак</div><div class="ac-bigeq">' + a + ' <span class="nc-sign">?</span> ' + c + '</div>', opts: SIGNS.slice(), ans: cmpS(a, c), hint: hint };
+    const ta = a / 10, tc = c / 10, hint = a === c ? 'Ондықтар тең (' + ta + '), демек, сандар бірдей: <b>' + a + ' = ' + c + '</b>.' : 'Ондықтарды салыстыр: ' + ta + ' және ' + tc + '. ' + (a > c ? 'Ондығы көп сан — ' + a + ': <b>' + a + ' &gt; ' + c + '</b>.' : 'Ондығы көп сан — ' + c + ': <b>' + a + ' &lt; ' + c + '</b>.');
+    return { html: '<div class="ac-qtxt">Қажетті белгіні қой</div><div class="ac-bigeq">' + a + ' <span class="nc-sign">?</span> ' + c + '</div>', opts: SIGNS.slice(), ans: cmpS(a, c), hint: hint };
   }
 };
 
@@ -558,15 +558,15 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 /* --- Урок 1: палочки-десятки --- */
 SCENES.bundles = function(stage, st, ctx){
   let t = 1; const seen = {};
-  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">Десятков<button id="b-m" aria-label="меньше">−</button><span class="v" id="b-v"></span><button id="b-p" aria-label="больше">+</button></div></div>' +
-    '<div id="b-fr" style="min-height:104px"></div><div class="ac-bigeq" id="b-eq" style="margin:4px 0"></div><div class="ac-qtxt" id="b-wd" style="color:#E8453C;min-height:1.6em"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Посмотрено чисел: <b id="b-n">0</b> (нужно хотя бы 5)</div>';
+  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">Ондықтар<button id="b-m" aria-label="кем">−</button><span class="v" id="b-v"></span><button id="b-p" aria-label="көп">+</button></div></div>' +
+    '<div id="b-fr" style="min-height:104px"></div><div class="ac-bigeq" id="b-eq" style="margin:4px 0"></div><div class="ac-qtxt" id="b-wd" style="color:#E8453C;min-height:1.6em"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Қаралған сандар: <b id="b-n">0</b> (кемінде 5 керек)</div>';
   function paint(){
     seen[t] = 1; $('#b-v', stage).textContent = t; $('#b-fr', stage).innerHTML = bl(t, 0);
-    $('#b-eq', stage).innerHTML = '<span class="ac-red">' + t + '</span> ' + pl(t, ['дес.', 'дес.', 'дес.']) + ' = <span class="ac-grn">' + t * 10 + '</span>';
+    $('#b-eq', stage).innerHTML = '<span class="ac-red">' + t + '</span> ' + pl(t, ['ондық', 'ондық', 'ондық']) + ' = <span class="ac-grn">' + t * 10 + '</span>';
     $('#b-wd', stage).textContent = word(t * 10);
     $('#b-m', stage).disabled = t <= 1; $('#b-p', stage).disabled = t >= 10;
     const c = Object.keys(seen).length; $('#b-n', stage).textContent = c;
-    if (c >= 5){ ctx.fb('Один десяток — 10, два десятка — 20, три десятка — 30. Считаем десятками!', 'ok'); ctx.done(); }
+    if (c >= 5){ ctx.fb('Бір ондық — 10, екі ондық — 20, үш ондық — 30. Ондықтап санаймыз!', 'ok'); ctx.done(); }
   }
   $('#b-m', stage).onclick = () => { t--; paint(); }; $('#b-p', stage).onclick = () => { t++; paint(); };
   paint();
@@ -575,7 +575,7 @@ SCENES.bundles = function(stage, st, ctx){
 /* --- Урок 2: счёт десятками --- */
 SCENES.tensLine = function(stage, st, ctx){
   const seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-chips" id="s-chips"></div><div id="s-fr" style="min-height:104px"></div><div class="ac-qtxt" id="s-txt" style="min-height:3.4em;max-width:480px;margin:6px auto">Нажми на любое число 👆</div>';
+  stage.innerHTML = '<div class="nc-chips" id="s-chips"></div><div id="s-fr" style="min-height:104px"></div><div class="ac-qtxt" id="s-txt" style="min-height:3.4em;max-width:480px;margin:6px auto">Кез келген санды бас 👆</div>';
   const chips = $('#s-chips', stage), txt = $('#s-txt', stage);
   chips.innerHTML = range(10, 10, 10).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
@@ -583,15 +583,15 @@ SCENES.tensLine = function(stage, st, ctx){
     $$('.nc-chip', chips).forEach(x => { const v = +x.dataset.k; x.className = 'nc-chip' + (v === k ? ' cur' : v === k - 10 ? ' prev' : v === k + 10 ? ' next' : seen[v] ? ' seen' : ''); });
     if (!seen[k]){ seen[k] = 1; nSeen++; }
     $('#s-fr', stage).innerHTML = bl(k / 10, 0);
-    txt.innerHTML = '<b>' + k + '</b> — ' + word(k) + ', это ' + dTxt(k / 10) + '.' + (k === 10 ? ' Дальше идёт <b>20</b>.' : k === 100 ? ' Это десять десятков. Перед ним стоит <b>90</b>.' : ' Перед ним <b>' + (k - 10) + '</b>, после него <b>' + (k + 10) + '</b>.');
-    if (nSeen >= 5){ ctx.fb('Считаем десятками: 10, 20, 30, ... до ста.', 'ok'); ctx.done(); } else ctx.fb('Посмотрено чисел: ' + nSeen + '. Нужно хотя бы 5.', 'info');
+    txt.innerHTML = '<b>' + k + '</b> — ' + word(k) + ', бұл ' + dTxt(k / 10) + '.' + (k === 10 ? ' Әрі қарай <b>20</b> келеді.' : k === 100 ? ' Бұл — он ондық. Одан бұрын <b>90</b> тұр.' : ' Одан бұрын <b>' + (k - 10) + '</b>, одан кейін <b>' + (k + 10) + '</b>.');
+    if (nSeen >= 5){ ctx.fb('Ондықтап санаймыз: 10, 20, 30, ... жүзге дейін.', 'ok'); ctx.done(); } else ctx.fb('Қаралған сандар: ' + nSeen + '. Кемінде 5 керек.', 'info');
   });
 };
 
 /* --- Урок 3: сложение и вычитание круглых десятков --- */
 SCENES.tensCalc = function(stage, st, ctx){
   let plus = true, busy = false, done = 0;
-  stage.innerHTML = '<div class="nc-tabs"><button class="ac-tab on" data-p="1">Сложение +</button><button class="ac-tab" data-p="0">Вычитание −</button></div><div id="c-fr" style="min-height:104px"></div><div id="c-lines" style="min-height:90px"></div><div class="ac-actions"><button class="ac-btn" id="c-go">Показать пример ➜</button></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Разобрано примеров: <b id="c-n">0</b> (нужно хотя бы 3)</div>';
+  stage.innerHTML = '<div class="nc-tabs"><button class="ac-tab on" data-p="1">Қосу +</button><button class="ac-tab" data-p="0">Азайту −</button></div><div id="c-fr" style="min-height:104px"></div><div id="c-lines" style="min-height:90px"></div><div class="ac-actions"><button class="ac-btn" id="c-go">Мысалды көрсету ➜</button></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Талданған мысал: <b id="c-n">0</b> (кемінде 3 керек)</div>';
   $$('.ac-tab', stage).forEach(b => b.onclick = function(){ if (busy) return; plus = b.dataset.p === '1'; $$('.ac-tab', stage).forEach(x => x.classList.toggle('on', x === b)); $('#c-fr', stage).innerHTML = ''; $('#c-lines', stage).innerHTML = ''; });
   $('#c-go', stage).onclick = async function(){
     if (busy) return; busy = true; this.disabled = true; const lines = $('#c-lines', stage); lines.innerHTML = '';
@@ -599,9 +599,9 @@ SCENES.tensCalc = function(stage, st, ctx){
     if (plus){ a = rnd(1, 7); b = rnd(1, Math.min(9 - a + 1, 4)); r = a + b; $('#c-fr', stage).innerHTML = bl(a, 0); await sleep(800); if (!ctx.alive()) return; $('#c-fr', stage).innerHTML = bl(r, 0, 0, b); }
     else { r = rnd(1, 6); b = rnd(1, 4); a = r + b; $('#c-fr', stage).innerHTML = bl(a, 0); await sleep(800); if (!ctx.alive()) return; $('#c-fr', stage).innerHTML = bl(a, 0, b, 0); }
     await sleep(800); if (!ctx.alive()) return;
-    const L = [a + ' дес. ' + (plus ? '+' : '−') + ' ' + b + ' дес. = ' + r + ' дес.', a * 10 + ' ' + (plus ? '+' : '−') + ' ' + b * 10 + ' = ' + r * 10];
+    const L = [a + ' он. ' + (plus ? '+' : '−') + ' ' + b + ' он. = ' + r + ' ондық', a * 10 + ' ' + (plus ? '+' : '−') + ' ' + b * 10 + ' = ' + r * 10];
     for (const t of L){ lines.insertAdjacentHTML('beforeend', '<div class="ac-pop" style="display:block;margin:6px auto;max-width:320px;font:800 1.5rem \'Baloo 2\',sans-serif;color:#1D3557">' + t + '</div>'); await sleep(750); if (!ctx.alive()) return; }
-    done++; $('#c-n', stage).textContent = done; ctx.fb('Десятки складывают и вычитают так же, как обычные числа.', 'ok');
+    done++; $('#c-n', stage).textContent = done; ctx.fb('Ондықтарды қосу мен азайту әдеттегі сандар сияқты.', 'ok');
     busy = false; this.disabled = false; if (done >= 3) ctx.done();
   };
 };
@@ -609,21 +609,21 @@ SCENES.tensCalc = function(stage, st, ctx){
 /* --- расстановка по порядку и общий исполнитель вопросов --- */
 SCENES.arrange = function(stage, st, ctx){
   const desc = !!st.desc; let target = [], rest = [], placed = [], locked = false, firstDone = false;
-  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Твой ряд:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Сенің қатарың:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Тағы бір рет ↻</button></div>';
   const tiles = $('#a-tiles', stage), row = $('#a-row', stage), more = $('#a-more', stage);
   function fresh(){
     const set = shuffle(range(st.lo || 0, st.n || 11, st.step || 1)).slice(0, 5); target = set.slice().sort((a, b) => desc ? b - a : a - b); rest = target.slice(); placed = []; locked = false; more.style.display = 'none';
-    $('#a-goal', stage).innerHTML = desc ? 'Нажимай на числа от <b>большего</b> к <b>меньшему</b>' : 'Нажимай на числа от <b>меньшего</b> к <b>большему</b>';
+    $('#a-goal', stage).innerHTML = desc ? 'Сандарды <b>үлкеннен</b> <b>кішіге</b> қарай бас' : 'Сандарды <b>кішіден</b> <b>үлкенге</b> қарай бас';
     tiles.innerHTML = set.map(v => '<button class="nc-tile" data-v="' + v + '">' + v + '</button>').join(''); ctx.fb('', 'info');
     paintRow();
     $$('.nc-tile', tiles).forEach(b => b.onclick = function(){
       if (locked) return; const v = +b.dataset.v;
       if (v === rest[0]){
         b.disabled = true; placed.push(v); rest.shift(); paintRow();
-        if (!rest.length){ locked = true; ctx.fb('Все числа стоят по порядку: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
+        if (!rest.length){ locked = true; ctx.fb('Барлық сан ретімен тұр: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
       } else {
         ctx.miss(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-        ctx.fb(desc ? 'Сейчас нужно самое большое из оставшихся чисел.' : 'Сейчас нужно самое маленькое из оставшихся чисел.', 'bad');
+        ctx.fb(desc ? 'Қазір қалған сандардың ең үлкені керек.' : 'Қазір қалған сандардың ең кішісі керек.', 'bad');
       }
     });
   }
@@ -636,9 +636,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = q.wide ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -649,7 +649,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -660,60 +660,60 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="tens.html">Тренажёр «Десятки» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="tens.html">«Ондықтар» тренажёрі →</a></div></div>';
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'd1', icon: '🥢', title: 'Палочки-десятки', goal: 'Понимать, что десяток — это 10, и считать десятками',
+  { id: 'd1', icon: '🥢', title: 'Таяқша-ондықтар', goal: 'Ондық — 10 екенін түсіну және ондықтап санау',
     steps: [
-      { id: 'd1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Палочки-десятки',
+      { id: 'd1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Таяқша-ондықтар',
         src: '../../../assets/video/grade1-math-tens-d1.mp4', poster: '../../../assets/video/grade1-math-tens-d1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd1s1', scene: 'bundles', gate: true, title: 'Один десяток — это 10',
-        text: 'Привет! Это Барсик. Десять кубиков можно собрать в одну палочку, и это один десяток. Меняй число палочек кнопками и смотри, сколько получается кубиков.' },
-      { id: 'd1s2', scene: 'quiz', gate: true, count: 5, gens: ['bundles'], title: 'Сколько десятков?',
-        text: 'Каждая палочка — это один десяток. Посчитай палочки и выбери ответ.' },
-      { id: 'd1s3', scene: 'quiz', gate: true, count: 5, gens: ['bundleTotal'], title: 'Сколько всего кубиков?',
-        text: 'В каждой палочке десять кубиков. Считай десятками: десять, двадцать, тридцать, и так далее.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd1s1', scene: 'bundles', gate: true, title: 'Бір ондық — 10',
+        text: 'Сәлем! Бұл — Барсик. Он текшені бір таяқшаға жинауға болады, бұл бір ондық. Түймелермен таяқша санын өзгерт те, қанша текше шығатынын қара.' },
+      { id: 'd1s2', scene: 'quiz', gate: true, count: 5, gens: ['bundles'], title: 'Неше ондық?',
+        text: 'Әр таяқша — бір ондық. Таяқшаларды сана да, жауапты таңда.' },
+      { id: 'd1s3', scene: 'quiz', gate: true, count: 5, gens: ['bundleTotal'], title: 'Барлығы неше текше?',
+        text: 'Әр таяқшада он текше бар. Ондықтап сана: он, жиырма, отыз және т.с.с.' }
     ] },
-  { id: 'd2', icon: '🔟', title: 'Считаем десятками', goal: 'Считать до 100 десятками и называть круглые числа',
+  { id: 'd2', icon: '🔟', title: 'Ондықтап санаймыз', goal: 'Жүзге дейін ондықтап санау және дөңгелек сандарды атау',
     steps: [
-      { id: 'd2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Считаем десятками',
+      { id: 'd2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ондықтап санаймыз',
         src: '../../../assets/video/grade1-math-tens-d2.mp4', poster: '../../../assets/video/grade1-math-tens-d2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd2s1', scene: 'tensLine', gate: true, title: 'Десять, двадцать, тридцать',
-        text: 'Нажимай на круглые числа от десяти до ста. Я покажу, сколько в каждом десятков и какое число стоит рядом.' },
-      { id: 'd2s2', scene: 'quiz', gate: true, count: 6, gens: ['tensMissing', 'tensNextPrev'], title: 'Какое число пропущено?',
-        text: 'Считай десятками вперёд и назад и найди пропущенное число.' },
-      { id: 'd2s3', scene: 'quiz', gate: true, count: 6, gens: ['tensWord'], title: 'Как называются круглые числа',
-        text: 'У каждого круглого числа своё имя: двадцать, тридцать, сорок. Запомни, как оно называется и как записывается.' },
-      { id: 'd2s4', scene: 'arrange', lo: 10, n: 10, step: 10, gate: true, title: 'Расставь по порядку',
-        text: 'Расставь круглые числа от меньшего к большему. Нажимай на числа по очереди: сначала самое маленькое.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd2s1', scene: 'tensLine', gate: true, title: 'Он, жиырма, отыз',
+        text: 'Ондан жүзге дейінгі дөңгелек сандарды бас. Мен әрқайсысында неше ондық барын және қасындағы санды көрсетемін.' },
+      { id: 'd2s2', scene: 'quiz', gate: true, count: 6, gens: ['tensMissing', 'tensNextPrev'], title: 'Қандай сан түсіп қалған?',
+        text: 'Ондықтап алға және артқа сана да, түсіп қалған санды тап.' },
+      { id: 'd2s3', scene: 'quiz', gate: true, count: 6, gens: ['tensWord'], title: 'Дөңгелек сандар қалай аталады',
+        text: 'Әр дөңгелек санның өз аты бар: жиырма, отыз, қырық. Оның қалай аталатынын және қалай жазылатынын есте сақта.' },
+      { id: 'd2s4', scene: 'arrange', lo: 10, n: 10, step: 10, gate: true, title: 'Ретімен қой',
+        text: 'Дөңгелек сандарды кішіден үлкенге қарай қой. Сандарды кезекпен бас: алдымен ең кішісі.' }
     ] },
-  { id: 'd3', icon: '➕', title: 'Складываем и вычитаем десятки', goal: 'Устно складывать и вычитать десятки',
+  { id: 'd3', icon: '➕', title: 'Ондықтарды қосамыз және азайтамыз', goal: 'Ондықтарды ауызша қосу және азайту',
     steps: [
-      { id: 'd3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Складываем и вычитаем десятки',
+      { id: 'd3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ондықтарды қосамыз және азайтамыз',
         src: '../../../assets/video/grade1-math-tens-d3.mp4', poster: '../../../assets/video/grade1-math-tens-d3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd3s1', scene: 'tensCalc', gate: true, title: 'Десятки плюс десятки',
-        text: 'Три десятка и два десятка — это пять десятков. А пять десятков — это пятьдесят. Выбирай сложение или вычитание и смотри примеры.' },
-      { id: 'd3s2', scene: 'quiz', gate: true, count: 6, gens: ['roundSum'], title: 'Складываем десятки',
-        text: 'Считай десятками: сколько десятков получилось, столько и десятков в ответе.' },
-      { id: 'd3s3', scene: 'quiz', gate: true, count: 6, gens: ['roundDiff'], title: 'Вычитаем десятки',
-        text: 'Из одних десятков вычти другие. Посчитай, сколько десятков осталось.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd3s1', scene: 'tensCalc', gate: true, title: 'Ондықтар плюс ондықтар',
+        text: 'Үш ондық пен екі ондық — бес ондық. Ал бес ондық — елу. Қосуды немесе азайтуды таңда да, мысалдарды қара.' },
+      { id: 'd3s2', scene: 'quiz', gate: true, count: 6, gens: ['roundSum'], title: 'Ондықтарды қосамыз',
+        text: 'Ондықтап сана: неше ондық шықса, жауапта да сонша ондық бар.' },
+      { id: 'd3s3', scene: 'quiz', gate: true, count: 6, gens: ['roundDiff'], title: 'Ондықтарды азайтамыз',
+        text: 'Бір ондықтардан басқаларын азайт. Неше ондық қалғанын сана.' }
     ] },
-  { id: 'd4', icon: '⚖️', title: 'Сравниваем и повторяем', goal: 'Сравнивать десятки и повторять всё изученное',
+  { id: 'd4', icon: '⚖️', title: 'Салыстырамыз және қайталаймыз', goal: 'Ондықтарды салыстыру және оқығанның бәрін қайталау',
     steps: [
-      { id: 'd4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сравниваем и повторяем',
+      { id: 'd4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Салыстырамыз және қайталаймыз',
         src: '../../../assets/video/grade1-math-tens-d4.mp4', poster: '../../../assets/video/grade1-math-tens-d4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd4s1', scene: 'quiz', gate: true, count: 6, gens: ['signTens'], title: 'Больше или меньше?',
-        text: 'Сравни десятки: где десятков больше, то число больше. Открытая сторона знака смотрит на большее число.' },
-      { id: 'd4s2', scene: 'quiz', gate: true, count: 8, gens: ['bundleTotal', 'tensMissing', 'tensNextPrev', 'tensWord', 'roundSum', 'roundDiff', 'signTens'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: счёт десятками, названия чисел, сложение, вычитание и сравнение десятков.' },
-      { id: 'd4s3', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты умеешь считать десятками до ста, называть и записывать круглые числа, складывать и вычитать десятки и сравнивать их. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd4s1', scene: 'quiz', gate: true, count: 6, gens: ['signTens'], title: 'Көп пе, аз ба?',
+        text: 'Ондықтарды салыстыр: ондығы көп сан үлкен. Белгінің ашық жағы үлкен санға қарайды.' },
+      { id: 'd4s2', scene: 'quiz', gate: true, count: 8, gens: ['bundleTotal', 'tensMissing', 'tensNextPrev', 'tensWord', 'roundSum', 'roundDiff', 'signTens'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: ондықтап санау, сандардың аттары, қосу, азайту және ондықтарды салыстыру.' },
+      { id: 'd4s3', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен жүзге дейін ондықтап санауды, дөңгелек сандарды атау мен жазуды, ондықтарды қосу мен азайтуды және салыстыруды білесің. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -727,11 +727,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -744,15 +744,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -777,7 +777,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -787,10 +787,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

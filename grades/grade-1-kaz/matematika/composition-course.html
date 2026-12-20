@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Состав числа — Білім Аралы</title>
+<title>Курс: Санның құрамы — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -281,12 +281,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Состав числа</h1>
-      <p class="ac-sub">5 уроков · из каких частей состоят числа до 10 · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Санның құрамы</h1>
+      <p class="ac-sub">5 сабақ · 10-ға дейінгі сандар қандай бөліктерден тұрады · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -295,7 +295,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -309,14 +309,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -325,12 +325,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -355,7 +355,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -396,7 +396,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -457,7 +457,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -473,12 +473,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -487,7 +487,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -520,8 +520,8 @@ function house(n, a, b, qpos){ // qpos: 0 — вопрос слева, 1 — с�
   return '<div class="nc-house"><div class="nc-roof">' + n + '</div><div class="nc-win-row"><span class="nc-win' + (L === '?' ? ' q' : '') + '">' + L + '</span><span class="nc-win' + (R === '?' ? ' q' : '') + '">' + R + '</span></div></div>';
 }
 function pairOpts(n, lo){ // четыре пары чисел: одна даёт n, остальные нет
-  const make = (s) => { const a = rnd(1, s - 1), b = s - a; return a + ' и ' + b; };
-  const set = {}; set[(() => { const a = rnd(1, n - 1); return a + ' и ' + (n - a); })()] = 1;
+  const make = (s) => { const a = rnd(1, s - 1), b = s - a; return a + ' және ' + b; };
+  const set = {}; set[(() => { const a = rnd(1, n - 1); return a + ' және ' + (n - a); })()] = 1;
   const right = Object.keys(set)[0], all = [right]; let guard = 0;
   while (all.length < 4 && guard++ < 60){ const s = n + pick([-2, -1, 1, 2]); if (s < 2 || s > 10) continue; const p = make(s); if (all.indexOf(p) < 0) all.push(p); }
   return { right: right, opts: shuffle(all) };
@@ -531,35 +531,35 @@ function pairOpts(n, lo){ // четыре пары чисел: одна даёт
 function mkMiss(lo, hi){
   return function(){
     const n = rnd(lo, hi), a = rnd(1, n - 1), b = n - a, mode = rnd(0, 2);
-    if (mode === 2) return { html: '<div class="ac-qtxt">Подбери пропущенное число</div><div class="ac-bigeq">' + (Math.random() < .5 ? a + ' + ? = ' + n : '? + ' + a + ' = ' + n) + '</div>', opts: nums(b, 0, 10), ans: b,
-      hint: n + ' — это ' + a + ' и ' + b + '. Значит, <b>' + a + ' + ' + b + ' = ' + n + '</b>.' };
-    return { html: '<div class="ac-qtxt">Домик числа ' + n + '. В одном окне ' + a + '. Какое число в другом окне?</div>' + house(n, a, b, 1), opts: nums(b, 0, 10), ans: b,
-      hint: 'Число ' + n + ' состоит из ' + a + ' и ' + b + ': <b>' + a + ' + ' + b + ' = ' + n + '</b>.' };
+    if (mode === 2) return { html: '<div class="ac-qtxt">Жетіспейтін санды тап</div><div class="ac-bigeq">' + (Math.random() < .5 ? a + ' + ? = ' + n : '? + ' + a + ' = ' + n) + '</div>', opts: nums(b, 0, 10), ans: b,
+      hint: n + ' — бұл ' + a + ' және ' + b + '. Яғни, <b>' + a + ' + ' + b + ' = ' + n + '</b>.' };
+    return { html: '<div class="ac-qtxt">Санның үйшігі ' + n + '. Бір терезеде ' + a + '. Екінші терезеде қандай сан тұр?</div>' + house(n, a, b, 1), opts: nums(b, 0, 10), ans: b,
+      hint: 'Сан ' + n + ' екі бөліктен тұрады: ' + a + ' және ' + b + ': <b>' + a + ' + ' + b + ' = ' + n + '</b>.' };
   };
 }
 const GENS = {
   partPic(){
     const n = rnd(3, 10), a = rnd(1, n - 1), b = n - a, kind = pick(['apple', 'ball', 'cookie']);
-    return { html: '<div class="ac-qtxt">На столе ' + n + ' предметов. Вот ' + a + ' из них. Сколько предметов ещё на столе?</div>' + things(a, kind), opts: nums(b, 1, 9), ans: b,
-      hint: 'Всего ' + n + ', показано ' + a + '. Остальные: ' + n + ' − ' + a + ' = <b>' + b + '</b>.' };
+    return { html: '<div class="ac-qtxt">Үстелде ' + n + ' зат бар. Мына жерде көрсетілгені: ' + a + '. Үстелде тағы қанша зат бар?</div>' + things(a, kind), opts: nums(b, 1, 9), ans: b,
+      hint: 'Барлығы ' + n + ', көрсетілгені ' + a + '. Қалғаны: ' + n + ' − ' + a + ' = <b>' + b + '</b>.' };
   },
   missLow: mkMiss(2, 5),
   missHigh: mkMiss(6, 10),
   missTen: mkMiss(10, 10),
   pairLow(){
     const n = rnd(3, 5), p = pairOpts(n);
-    return { html: '<div class="ac-qtxt">Какие два числа вместе дают число ' + n + '?</div><div class="ac-bigeq">' + n + '</div>', opts: p.opts, ans: p.right, hint: p.right.replace(' и ', ' + ') + ' = <b>' + n + '</b>. Только эти числа вместе дают ' + n + '.' };
+    return { html: '<div class="ac-qtxt">Қай екі санның қосындысы ' + n + '?</div><div class="ac-bigeq">' + n + '</div>', opts: p.opts, ans: p.right, hint: p.right.replace(' және ', ' + ') + ' = <b>' + n + '</b>. Тек осы екі санның қосындысы ' + n + '.' };
   },
   pairHigh(){
     const n = rnd(6, 10), p = pairOpts(n);
-    return { html: '<div class="ac-qtxt">Какие два числа вместе дают число ' + n + '?</div><div class="ac-bigeq">' + n + '</div>', opts: p.opts, ans: p.right, hint: p.right.replace(' и ', ' + ') + ' = <b>' + n + '</b>. Только эти числа вместе дают ' + n + '.' };
+    return { html: '<div class="ac-qtxt">Қай екі санның қосындысы ' + n + '?</div><div class="ac-bigeq">' + n + '</div>', opts: p.opts, ans: p.right, hint: p.right.replace(' және ', ' + ') + ' = <b>' + n + '</b>. Тек осы екі санның қосындысы ' + n + '.' };
   },
   oddPair(){
     const n = rnd(5, 10), all = []; for (let a = 1; a < n; a++) all.push(a);
     const good = shuffle(all).slice(0, 3).map(a => a + ' + ' + (n - a)); let bad = '', sum = 0;
     while (!bad){ const a = rnd(1, 9), b = rnd(1, 9); if (a + b !== n && a + b <= 10){ bad = a + ' + ' + b; sum = a + b; } }
-    return { html: '<div class="ac-qtxt">Три записи дают число ' + n + ', а одна не даёт. Какая запись лишняя?</div>', opts: shuffle(good.concat([bad])), ans: bad,
-      hint: 'Сложи числа в каждой записи. Лишняя та, где получается не ' + n + ': <b>' + bad + ' = ' + sum + '</b>.' };
+    return { html: '<div class="ac-qtxt">Үш жазбаның қосындысы ' + n + ', ал біреуінікі басқа. Қайсысы артық?</div>', opts: shuffle(good.concat([bad])), ans: bad,
+      hint: 'Әр жазбадағы сандарды қос. Артық жазбаның қосындысы басқа, ал қалғандардікі ' + n + ': <b>' + bad + ' = ' + sum + '</b>.' };
   }
 };
 
@@ -571,7 +571,7 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 /* --- Урок 1: делим число на две части --- */
 SCENES.splitN = function(stage, st, ctx){
   let n = 6, a = 3; const seen = {};
-  stage.innerHTML = '<div class="nc-chips" id="z-chips"></div><div class="ac-steprow"><div class="ac-stp">Первая часть<button id="z-m" aria-label="меньше">−</button><span class="v" id="z-v"></span><button id="z-p" aria-label="больше">+</button></div></div><div id="z-fr" style="min-height:48px"></div><div class="ac-bigeq" id="z-eq" style="margin:4px 0"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Найдено разных способов: <b id="z-n">0</b> (нужно хотя бы 4)</div>';
+  stage.innerHTML = '<div class="nc-chips" id="z-chips"></div><div class="ac-steprow"><div class="ac-stp">Бірінші бөлік<button id="z-m" aria-label="кем">−</button><span class="v" id="z-v"></span><button id="z-p" aria-label="көп">+</button></div></div><div id="z-fr" style="min-height:48px"></div><div class="ac-bigeq" id="z-eq" style="margin:4px 0"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Табылған әртүрлі тәсіл: <b id="z-n">0</b> (кемінде 4 керек)</div>';
   const chips = $('#z-chips', stage);
   chips.innerHTML = range(3, 6).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   function paint(){
@@ -580,7 +580,7 @@ SCENES.splitN = function(stage, st, ctx){
     $('#z-fr', stage).innerHTML = '<div class="nc-groups"><div class="nc-grp">' + things(a, 'apple') + '</div><div class="nc-grp">' + things(n - a, 'ball') + '</div></div>';
     $('#z-eq', stage).innerHTML = '<span class="ac-red">' + a + '</span> + <span class="ac-grn">' + (n - a) + '</span> = ' + n;
     seen[n + '_' + a] = 1; const c = Object.keys(seen).length; $('#z-n', stage).textContent = c;
-    if (c >= 4){ ctx.fb('Одно число можно разделить на две части по-разному.', 'ok'); ctx.done(); }
+    if (c >= 4){ ctx.fb('Бір санды екі бөлікке әртүрлі жолмен бөлуге болады.', 'ok'); ctx.done(); }
   }
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){ n = +b.dataset.k; a = Math.min(Math.max(a, 1), n - 1); paint(); });
   $('#z-m', stage).onclick = () => { a--; paint(); }; $('#z-p', stage).onclick = () => { a++; paint(); };
@@ -590,16 +590,16 @@ SCENES.splitN = function(stage, st, ctx){
 /* --- Уроки 2–4: все пары числа --- */
 SCENES.compTable = function(stage, st, ctx){
   const seen = {}; let nSeen = 0, cur = 0; const lo = st.lo, hi = st.hi, need = st.need || 3;
-  stage.innerHTML = '<div class="nc-chips" id="t-chips"></div><div id="t-house" style="min-height:40px"><div class="ac-qtxt" style="margin-top:30px">Нажми на число 👆</div></div><div id="t-rows"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Посмотрено чисел: <b id="t-n">0</b> (нужно хотя бы ' + need + ')</div>';
+  stage.innerHTML = '<div class="nc-chips" id="t-chips"></div><div id="t-house" style="min-height:40px"><div class="ac-qtxt" style="margin-top:30px">Санды бас 👆</div></div><div id="t-rows"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Қаралған сандар: <b id="t-n">0</b> (кемінде ' + need + ')</div>';
   const chips = $('#t-chips', stage);
   chips.innerHTML = range(lo, hi - lo + 1).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
     const n = +b.dataset.k; cur = n; $$('.nc-chip', chips).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     if (!seen[n]){ seen[n] = 1; nSeen++; }
-    $('#t-house', stage).innerHTML = '<div class="ac-qtxt" style="margin:2px 0">Число <b>' + n + '</b> состоит из двух частей:</div>';
+    $('#t-house', stage).innerHTML = '<div class="ac-qtxt" style="margin:2px 0"><b>' + n + '</b> саны екі бөліктен тұрады:</div>';
     let h = ''; for (let a = 1; a < n; a++) h += '<div class="nc-prow">' + dots(a, n - a) + '<span class="nc-peq">' + a + ' + ' + (n - a) + ' = ' + n + '</span></div>';
     $('#t-rows', stage).innerHTML = h; $('#t-n', stage).textContent = nSeen;
-    if (nSeen >= need){ ctx.fb('Каждое число можно собрать из двух частей. Запомни такие пары.', 'ok'); ctx.done(); } else ctx.fb('Посмотрено чисел: ' + nSeen + '. Нужно хотя бы ' + need + '.', 'info');
+    if (nSeen >= need){ ctx.fb('Әр санды екі бөліктен құрауға болады. Осы жұптарды есте сақта.', 'ok'); ctx.done(); } else ctx.fb('Қаралған сандар: ' + nSeen + '. Кемінде ' + need + '.', 'info');
   });
 };
 
@@ -608,9 +608,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -622,7 +622,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -633,66 +633,66 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Состав числа помогает считать быстро. Закрепи его в тренажёрах.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="addition.html">Тренажёр «Сложение» →</a><a class="ac-btn ac-alt ac-link" href="subtract.html">Тренажёр «Вычитание» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Санның құрамы тез санауға көмектеседі. Оны тренажёрлерде бекіт.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="addition.html">«Қосу» тренажёрі →</a><a class="ac-btn ac-alt ac-link" href="subtract.html">«Азайту» тренажёрі →</a></div></div>';
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'z1', icon: '🧩', title: 'Число из двух частей', goal: 'Понимать, что число можно разделить на две части',
+  { id: 'z1', icon: '🧩', title: 'Сан екі бөліктен', goal: 'Санды екі бөлікке бөлуге болатынын түсіну',
     steps: [
-      { id: 'z1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Число из двух частей',
+      { id: 'z1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сан екі бөліктен',
         src: '../../../assets/video/grade1-math-composition-z1.mp4', poster: '../../../assets/video/grade1-math-composition-z1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'z1s1', scene: 'splitN', gate: true, title: 'Делим число на части',
-        text: 'Привет! Это Барсик. Любое число можно разделить на две части. Например, пять — это два и три, а ещё один и четыре. Выбирай число и меняй первую часть кнопками. Смотри, как меняется вторая.' },
-      { id: 'z1s2', scene: 'quiz', gate: true, count: 6, gens: ['partPic'], title: 'Сколько ещё?',
-        text: 'Всего предметов известно, и часть из них уже показана. Подумай, сколько предметов осталось.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'z1s1', scene: 'splitN', gate: true, title: 'Санды бөліктерге бөлеміз',
+        text: 'Сәлем! Бұл — Барсик. Кез келген санды екі бөлікке бөлуге болады. Мысалы, бес — бұл екі және үш, сондай-ақ бір және төрт. Санды таңда да, түймелермен бірінші бөлікті өзгерт. Екінші бөліктің қалай өзгеретінін қара.' },
+      { id: 'z1s2', scene: 'quiz', gate: true, count: 6, gens: ['partPic'], title: 'Тағы қанша?',
+        text: 'Заттардың барлық саны белгілі, олардың бір бөлігі көрсетілген. Қанша зат қалғанын ойла.' }
     ] },
-  { id: 'z2', icon: '🏠', title: 'Состав чисел до 5', goal: 'Знать состав чисел 3, 4, 5',
+  { id: 'z2', icon: '🏠', title: '5-ке дейінгі сандардың құрамы', goal: '3, 4, 5 сандарының құрамын білу',
     steps: [
-      { id: 'z2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Состав чисел до 5',
+      { id: 'z2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: 5-ке дейінгі сандардың құрамы',
         src: '../../../assets/video/grade1-math-composition-z2.mp4', poster: '../../../assets/video/grade1-math-composition-z2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'z2s1', scene: 'compTable', lo: 3, hi: 5, need: 3, gate: true, title: 'Все пары чисел',
-        text: 'Выбери число, и я покажу все его пары. Красные кружки — первая часть, жёлтые — вторая. Вместе они всегда дают выбранное число.' },
-      { id: 'z2s2', scene: 'quiz', gate: true, count: 6, gens: ['missLow'], title: 'Домик числа',
-        text: 'Число живёт в домике: на крыше само число, а в окнах его части. Найди число, которое спряталось в окне.' },
-      { id: 'z2s3', scene: 'quiz', gate: true, count: 5, gens: ['pairLow'], title: 'Какая пара подходит?',
-        text: 'Выбери два числа, которые вместе дают нужное число.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'z2s1', scene: 'compTable', lo: 3, hi: 5, need: 3, gate: true, title: 'Барлық жұптар',
+        text: 'Санды таңда, мен оның барлық жұптарын көрсетемін. Қызыл дөңгелектер — бірінші бөлік, сары дөңгелектер — екінші. Олар бірге әрқашан таңдалған санды береді.' },
+      { id: 'z2s2', scene: 'quiz', gate: true, count: 6, gens: ['missLow'], title: 'Санның үйшігі',
+        text: 'Сан үйшікте тұрады: төбесінде сан өзі, терезелерінде оның бөліктері. Терезеде жасырынған санды тап.' },
+      { id: 'z2s3', scene: 'quiz', gate: true, count: 5, gens: ['pairLow'], title: 'Қандай жұп сәйкес келеді?',
+        text: 'Бірге қажетті санды беретін екі санды таңда.' }
     ] },
-  { id: 'z3', icon: '✋', title: 'Состав чисел 6–9', goal: 'Знать состав чисел от 6 до 9',
+  { id: 'z3', icon: '✋', title: '6–9 сандарының құрамы', goal: '6-дан 9-ға дейінгі сандардың құрамын білу',
     steps: [
-      { id: 'z3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Состав чисел 6–9',
+      { id: 'z3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: 6–9 сандарының құрамы',
         src: '../../../assets/video/grade1-math-composition-z3.mp4', poster: '../../../assets/video/grade1-math-composition-z3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'z3s1', scene: 'compTable', lo: 6, hi: 9, need: 3, gate: true, title: 'Пары чисел 6–9',
-        text: 'Чем больше число, тем больше у него пар. Смотри на пары и замечай: если первая часть растёт, вторая уменьшается.' },
-      { id: 'z3s2', scene: 'quiz', gate: true, count: 8, gens: ['missHigh'], title: 'Домик числа',
-        text: 'Найди число, которое спряталось в окне домика.' },
-      { id: 'z3s3', scene: 'quiz', gate: true, count: 6, gens: ['pairHigh'], title: 'Какая пара подходит?',
-        text: 'Выбери два числа, которые вместе дают нужное число. Можно проверить сложением.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'z3s1', scene: 'compTable', lo: 6, hi: 9, need: 3, gate: true, title: '6–9 сандарының жұптары',
+        text: 'Сан неғұрлым үлкен болса, оның жұптары соғұрлым көп. Жұптарға қара да, байқа: бірінші бөлік өссе, екіншісі кемиді.' },
+      { id: 'z3s2', scene: 'quiz', gate: true, count: 8, gens: ['missHigh'], title: 'Санның үйшігі',
+        text: 'Үйшіктің терезесінде жасырынған санды тап.' },
+      { id: 'z3s3', scene: 'quiz', gate: true, count: 6, gens: ['pairHigh'], title: 'Қандай жұп сәйкес келеді?',
+        text: 'Бірге қажетті санды беретін екі санды таңда. Қосу арқылы тексеруге болады.' }
     ] },
-  { id: 'z4', icon: '🔟', title: 'Состав числа 10', goal: 'Знать состав числа 10',
+  { id: 'z4', icon: '🔟', title: '10 санының құрамы', goal: '10 санының құрамын білу',
     steps: [
-      { id: 'z4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Состав числа 10',
+      { id: 'z4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: 10 санының құрамы',
         src: '../../../assets/video/grade1-math-composition-z4.mp4', poster: '../../../assets/video/grade1-math-composition-z4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'z4s1', scene: 'compTable', lo: 10, hi: 10, need: 1, gate: true, title: 'Пары числа 10',
-        text: 'Число десять — особенное. Нажми на него и посмотри все пары. Их нужно знать особенно хорошо.' },
-      { id: 'z4s2', scene: 'quiz', gate: true, count: 8, gens: ['missTen'], title: 'Дополни до десяти',
-        text: 'Подбери число, чтобы вместе получилось десять.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'z4s1', scene: 'compTable', lo: 10, hi: 10, need: 1, gate: true, title: '10 санының жұптары',
+        text: 'Он саны ерекше. Оны бас та, барлық жұптарын қара. Оларды әсіресе жақсы білу керек.' },
+      { id: 'z4s2', scene: 'quiz', gate: true, count: 8, gens: ['missTen'], title: 'Ондықты толықтыр',
+        text: 'Бірге он болатындай санды таңда.' }
     ] },
-  { id: 'z5', icon: '🎯', title: 'Повторяем состав чисел', goal: 'Закрепить состав чисел до 10',
+  { id: 'z5', icon: '🎯', title: 'Сандардың құрамын қайталаймыз', goal: '10-ға дейінгі сандардың құрамын бекіту',
     steps: [
-      { id: 'z5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Повторяем состав чисел',
+      { id: 'z5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сандардың құрамын қайталаймыз',
         src: '../../../assets/video/grade1-math-composition-z5.mp4', poster: '../../../assets/video/grade1-math-composition-z5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'z5s1', scene: 'quiz', gate: true, count: 5, gens: ['oddPair'], title: 'Какая запись лишняя?',
-        text: 'Три записи дают одно и то же число, а одна нет. Сложи числа и найди лишнюю.' },
-      { id: 'z5s2', scene: 'quiz', gate: true, count: 10, gens: ['partPic', 'missLow', 'missHigh', 'missTen', 'pairLow', 'pairHigh', 'oddPair'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: состав чисел от двух до десяти.' },
-      { id: 'z5s3', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь, что число можно разделить на две части, и помнишь состав чисел до десяти. Это поможет складывать и вычитать быстро. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'z5s1', scene: 'quiz', gate: true, count: 5, gens: ['oddPair'], title: 'Қай жазба артық?',
+        text: 'Үш жазба бір сан береді, ал біреуі бермейді. Сандарды қосып, артығын тап.' },
+      { id: 'z5s2', scene: 'quiz', gate: true, count: 10, gens: ['partPic', 'missLow', 'missHigh', 'missTen', 'pairLow', 'pairHigh', 'oddPair'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: екіден ондаға дейінгі сандардың құрамы.' },
+      { id: 'z5s3', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен санды екі бөлікке бөлуге болатынын білесің және ондаға дейінгі сандардың құрамын еске сақтайсың. Бұл тез қосуға және азайтуға көмектеседі. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -706,11 +706,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -723,15 +723,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -756,7 +756,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -766,10 +766,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
