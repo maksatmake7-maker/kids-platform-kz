@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Геометрические фигуры — Білім Аралы</title>
+<title>Курс: Фигуралар — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -267,12 +267,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Геометрические фигуры</h1>
-      <p class="ac-sub">8 уроков · фигуры, линии, точка, луч, угол, измерение сторон, композиции из фигур · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Фигуралар</h1>
+      <p class="ac-sub">9 сабақ · жазық және көлемді фигуралар · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 9</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -281,7 +281,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -295,14 +295,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -311,12 +311,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -341,7 +341,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -382,7 +382,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -443,7 +443,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -459,12 +459,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -473,7 +473,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -505,11 +505,11 @@ function ptsStr(p){ return p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).j
 function flatSVG(kind, color, size){
   const c = color || colr(), st = 'fill="' + c + '" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"';
   let b = '';
-  if (kind === 'круг') b = '<circle cx="50" cy="50" r="38" ' + st + '/>';
-  else if (kind === 'овал') b = '<ellipse cx="50" cy="50" rx="42" ry="28" ' + st + (Math.random() < .5 ? ' transform="rotate(90 50 50)"' : '') + '/>';
-  else if (kind === 'треугольник'){ const v = pick([[50, 12, 90, 84, 10, 84], [30, 14, 92, 84, 10, 84], [16, 18, 88, 70, 22, 88], [50, 10, 76, 88, 14, 76]]); b = '<polygon points="' + v[0] + ',' + v[1] + ' ' + v[2] + ',' + v[3] + ' ' + v[4] + ',' + v[5] + '" ' + st + '/>'; }
-  else if (kind === 'квадрат'){ b = '<rect x="18" y="18" width="64" height="64" ' + st + '/>'; }
-  else if (kind === 'прямоугольник'){ b = Math.random() < .5 ? '<rect x="8" y="28" width="84" height="44" ' + st + '/>' : '<rect x="28" y="8" width="44" height="84" ' + st + '/>'; }
+  if (kind === 'шеңбер') b = '<circle cx="50" cy="50" r="38" ' + st + '/>';
+  else if (kind === 'сопақша') b = '<ellipse cx="50" cy="50" rx="42" ry="28" ' + st + (Math.random() < .5 ? ' transform="rotate(90 50 50)"' : '') + '/>';
+  else if (kind === 'үшбұрыш'){ const v = pick([[50, 12, 90, 84, 10, 84], [30, 14, 92, 84, 10, 84], [16, 18, 88, 70, 22, 88], [50, 10, 76, 88, 14, 76]]); b = '<polygon points="' + v[0] + ',' + v[1] + ' ' + v[2] + ',' + v[3] + ' ' + v[4] + ',' + v[5] + '" ' + st + '/>'; }
+  else if (kind === 'шаршы'){ b = '<rect x="18" y="18" width="64" height="64" ' + st + '/>'; }
+  else if (kind === 'тіктөртбұрыш'){ b = Math.random() < .5 ? '<rect x="8" y="28" width="84" height="44" ' + st + '/>' : '<rect x="28" y="8" width="44" height="84" ' + st + '/>'; }
   return '<svg viewBox="0 0 100 100" width="' + (size || 80) + '" height="' + (size || 80) + '" aria-hidden="true">' + b + '</svg>';
 }
 function polySVG(n, size, irregular){
@@ -519,9 +519,9 @@ function polySVG(n, size, irregular){
 }
 function lineSVG(kind, size){
   const s = 'fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'; let b = '';
-  if (kind === 'прямая') b = '<path d="M14 62 L146 22" ' + s + '/><path d="M26 54 L12 63 L28 66 M134 26 L148 21 L132 16" ' + s + ' stroke-width="3"/>';
-  else if (kind === 'кривая') b = '<path d="M10 60 C45 -8 95 112 150 20" ' + s + '/>';
-  else if (kind === 'ломаная') b = '<path d="M10 62 L45 20 L85 62 L118 24 L150 56" ' + s + '/>';
+  if (kind === 'түзу') b = '<path d="M14 62 L146 22" ' + s + '/><path d="M26 54 L12 63 L28 66 M134 26 L148 21 L132 16" ' + s + ' stroke-width="3"/>';
+  else if (kind === 'қисық') b = '<path d="M10 60 C45 -8 95 112 150 20" ' + s + '/>';
+  else if (kind === 'сынық') b = '<path d="M10 62 L45 20 L85 62 L118 24 L150 56" ' + s + '/>';
   else b = '<path d="M20 55 L140 25" ' + s + '/><circle cx="20" cy="55" r="7" fill="#E8453C"/><circle cx="140" cy="25" r="7" fill="#E8453C"/>';
   return '<svg viewBox="0 0 160 80" width="150" height="75" aria-hidden="true">' + b + '</svg>';
 }
@@ -531,33 +531,33 @@ function solidSVG(kind, size){
   const lg = (n, a, b) => '<linearGradient id="' + id + n + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset="1" stop-color="' + a + '"/></linearGradient>';
   const ink = 'stroke="#1D3557" stroke-width="2" stroke-linejoin="round"'; let d = '', b = '';
   if (kind === 'шар'){ d = g('a', '#9DD0FF', '#2F7FD0'); b = '<ellipse cx="50" cy="92" rx="28" ry="5" fill="#1D3557" opacity=".15"/><circle cx="50" cy="48" r="38" fill="url(#' + id + 'a)" ' + ink + '/><ellipse cx="38" cy="32" rx="9" ry="6" fill="#fff" opacity=".5" transform="rotate(-30 38 32)"/>'; }
-  else if (kind === 'куб'){ b = '<ellipse cx="50" cy="94" rx="34" ry="4" fill="#1D3557" opacity=".15"/><polygon points="50,12 88,30 50,48 12,30" fill="#FFE08A" ' + ink + '/><polygon points="12,30 50,48 50,90 12,72" fill="#FFB84D" ' + ink + '/><polygon points="50,48 88,30 88,72 50,90" fill="#E88B2E" ' + ink + '/>'; }
+  else if (kind === 'текше'){ b = '<ellipse cx="50" cy="94" rx="34" ry="4" fill="#1D3557" opacity=".15"/><polygon points="50,12 88,30 50,48 12,30" fill="#FFE08A" ' + ink + '/><polygon points="12,30 50,48 50,90 12,72" fill="#FFB84D" ' + ink + '/><polygon points="50,48 88,30 88,72 50,90" fill="#E88B2E" ' + ink + '/>'; }
   else if (kind === 'цилиндр'){ d = lg('a', '#7FD0A3', '#C7F0D8'); b = '<path d="M18 26 V74 A32 11 0 0 0 82 74 V26" fill="url(#' + id + 'a)" ' + ink + '/><ellipse cx="50" cy="26" rx="32" ry="11" fill="#D9F7E6" ' + ink + '/>'; }
   else if (kind === 'конус'){ d = lg('a', '#E8744B', '#FFB08A'); b = '<path d="M50 8 L84 76 A34 12 0 0 1 16 76 Z" fill="url(#' + id + 'a)" ' + ink + '/><path d="M16 76 A34 12 0 0 0 84 76" fill="none" ' + ink + '/>'; }
-  else if (kind === 'прямоугольный параллелепипед'){ b = '<ellipse cx="50" cy="92" rx="40" ry="4" fill="#1D3557" opacity=".15"/><polygon points="8,42 36,26 92,26 64,42" fill="#B9DCFF" ' + ink + '/><polygon points="8,42 64,42 64,84 8,84" fill="#6FB1F0" ' + ink + '/><polygon points="64,42 92,26 92,68 64,84" fill="#4C93D9" ' + ink + '/>'; }
+  else if (kind === 'тікбұрышты параллелепипед'){ b = '<ellipse cx="50" cy="92" rx="40" ry="4" fill="#1D3557" opacity=".15"/><polygon points="8,42 36,26 92,26 64,42" fill="#B9DCFF" ' + ink + '/><polygon points="8,42 64,42 64,84 8,84" fill="#6FB1F0" ' + ink + '/><polygon points="64,42 92,26 92,68 64,84" fill="#4C93D9" ' + ink + '/>'; }
   else { b = '<ellipse cx="50" cy="92" rx="38" ry="4" fill="#1D3557" opacity=".15"/><polygon points="50,8 10,76 50,90" fill="#F6C75A" ' + ink + '/><polygon points="50,8 50,90 92,72" fill="#D99B2B" ' + ink + '/><line x1="50" y1="8" x2="10" y2="76" stroke="#1D3557" stroke-width="2"/>'; }
   return '<svg viewBox="0 0 100 100" width="' + (size || 90) + '" height="' + (size || 90) + '" aria-hidden="true"><defs>' + d + '</defs>' + b + '</svg>';
 }
 const SHAPE_FACT = {
-  'круг': 'Круг круглый. У него нет ни сторон, ни углов.',
-  'овал': 'Овал — как вытянутый круг. У него нет углов.',
-  'треугольник': 'У треугольника 3 стороны и 3 угла.',
-  'квадрат': 'У квадрата 4 угла и 4 одинаковые стороны.',
-  'прямоугольник': 'У прямоугольника 4 угла. Противоположные стороны равны.'
+  'шеңбер': 'Шеңбер домалақ. Оның қабырғасы да, бұрышы да жоқ.',
+  'сопақша': 'Сопақша — созылған шеңбер сияқты. Оның бұрыштары жоқ.',
+  'үшбұрыш': 'Үшбұрыштың 3 қабырғасы және 3 бұрышы бар.',
+  'шаршы': 'Шаршының 4 бұрышы және 4 бірдей қабырғасы бар.',
+  'тіктөртбұрыш': 'Тіктөртбұрыштың 4 бұрышы бар. Қарама-қарсы қабырғалары тең.'
 };
-const FLAT = ['круг', 'треугольник', 'квадрат', 'прямоугольник'];
-const SOLID = ['шар', 'куб', 'цилиндр', 'конус', 'пирамида', 'прямоугольный параллелепипед'];
-const LINES = ['прямая', 'кривая', 'ломаная', 'отрезок'];
+const FLAT = ['шеңбер', 'үшбұрыш', 'шаршы', 'тіктөртбұрыш'];
+const SOLID = ['шар', 'текше', 'цилиндр', 'конус', 'пирамида', 'тікбұрышты параллелепипед'];
+const LINES = ['түзу', 'қисық', 'сынық', 'кесінді'];
 
 /* точка, луч, угол, замкнутые и незамкнутые линии (программа 1 кл., 1 четверть) */
-const GEO = ['точка', 'прямая', 'луч', 'отрезок', 'угол'];
+const GEO = ['нүкте', 'түзу', 'сәуле', 'кесінді', 'бұрыш'];
 function geoSVG(kind){
   const s = 'fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'; let b = '';
-  if (kind === 'точка') b = '<circle cx="80" cy="40" r="8" fill="#E8453C"/>';
-  else if (kind === 'прямая') return lineSVG('прямая');
-  else if (kind === 'отрезок') return lineSVG('отрезок');
-  else if (kind === 'луч') b = '<path d="M22 50 L146 24" ' + s + '/><path d="M132 14 L147 24 L130 33" ' + s + ' stroke-width="3"/><circle cx="22" cy="50" r="7" fill="#E8453C"/>';
-  else if (kind === 'угол') b = '<path d="M146 14 L30 52 L142 70" ' + s + '/><circle cx="30" cy="52" r="7" fill="#E8453C"/>';
+  if (kind === 'нүкте') b = '<circle cx="80" cy="40" r="8" fill="#E8453C"/>';
+  else if (kind === 'түзу') return lineSVG('түзу');
+  else if (kind === 'кесінді') return lineSVG('кесінді');
+  else if (kind === 'сәуле') b = '<path d="M22 50 L146 24" ' + s + '/><path d="M132 14 L147 24 L130 33" ' + s + ' stroke-width="3"/><circle cx="22" cy="50" r="7" fill="#E8453C"/>';
+  else if (kind === 'бұрыш') b = '<path d="M146 14 L30 52 L142 70" ' + s + '/><circle cx="30" cy="52" r="7" fill="#E8453C"/>';
   return '<svg viewBox="0 0 160 80" width="150" height="75" aria-hidden="true">' + b + '</svg>';
 }
 function loopSVG(closed){
@@ -572,96 +572,96 @@ function loopSVG(closed){
   return '<svg viewBox="0 0 160 80" width="150" height="75" aria-hidden="true">' + b + '</svg>';
 }
 const GEO_FACT = {
-  'точка': 'Точка — самый маленький след карандаша. У неё нет ни длины, ни ширины.',
-  'прямая': 'Прямая не изгибается и не заканчивается: у неё нет ни начала, ни конца.',
-  'луч': 'У луча есть начало, а конца нет: он уходит вдаль.',
-  'отрезок': 'У отрезка есть начало и конец. Его можно измерить линейкой.',
-  'угол': 'Угол получается, когда из одной точки выходят два луча.'
+  'нүкте': 'Нүкте — қарындаштың ең кішкентай ізі. Оның ұзындығы да, ені де жоқ.',
+  'түзу': 'Түзу бүгілмейді және аяқталмайды: оның басы да, соңы да жоқ.',
+  'сәуле': 'Сәуленің басы бар, ал соңы жоқ: ол алысқа кетеді.',
+  'кесінді': 'Кесіндінің басы мен соңы бар. Оны сызғышпен өлшеуге болады.',
+  'бұрыш': 'Бір нүктеден екі сәуле шыққанда бұрыш пайда болады.'
 };
-const POLYNAME = { 3: 'треугольник', 4: 'четырёхугольник', 5: 'пятиугольник', 6: 'шестиугольник' };
+const POLYNAME = { 3: 'үшбұрыш', 4: 'төртбұрыш', 5: 'бесбұрыш', 6: 'алтыбұрыш' };
 function opts4(correct, all){ const s = [correct]; shuffle(all.filter(x => x !== correct)).slice(0, 3).forEach(x => s.push(x)); return shuffle(s); }
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   shapeName(){
     const k = pick(FLAT);
-    return { html: '<div class="ac-qtxt">Как называется эта фигура?</div><div class="ac-row">' + flatSVG(k, null, 110) + '</div>', opts: opts4(k, FLAT), ans: k, hint: SHAPE_FACT[k] + ' Значит, это <b>' + k + '</b>.' };
+    return { html: '<div class="ac-qtxt">Бұл фигура қалай аталады?</div><div class="ac-row">' + flatSVG(k, null, 110) + '</div>', opts: opts4(k, FLAT), ans: k, hint: SHAPE_FACT[k] + ' Демек, бұл — <b>' + k + '</b>.' };
   },
   shapeThing(){
-    const T = [['колесо', 'круг'], ['монета', 'круг'], ['тарелка', 'круг'], ['окно', 'прямоугольник'], ['дверь', 'прямоугольник'], ['книга', 'прямоугольник'], ['клетка в тетради', 'квадрат'], ['салфетка', 'квадрат'], ['кусок пиццы', 'треугольник'], ['парус', 'треугольник'], ['пуговица', 'круг']];
+    const T = [['доңғалақ', 'шеңбер'], ['тиын', 'шеңбер'], ['табақ', 'шеңбер'], ['терезе', 'тіктөртбұрыш'], ['есік', 'тіктөртбұрыш'], ['кітап', 'тіктөртбұрыш'], ['дәптердегі шаршы', 'шаршы'], ['майлық', 'шаршы'], ['пицца тілімі', 'үшбұрыш'], ['желкен', 'үшбұрыш'], ['түйме', 'шеңбер']];
     const t = pick(T);
-    return { html: '<div class="ac-qtxt">Какую форму имеет предмет?</div><div class="ac-bigeq" style="font-size:2.2rem;color:#E8453C">' + t[0] + '</div>', opts: opts4(t[1], FLAT), ans: t[1], hint: 'Форма предмета «' + t[0] + '» — <b>' + t[1] + '</b>. ' + SHAPE_FACT[t[1]] };
+    return { html: '<div class="ac-qtxt">Заттың пішіні қандай?</div><div class="ac-bigeq" style="font-size:2.2rem;color:#E8453C">' + t[0] + '</div>', opts: opts4(t[1], FLAT), ans: t[1], hint: 'Заттың пішіні «' + t[0] + '» — <b>' + t[1] + '</b>. ' + SHAPE_FACT[t[1]] };
   },
   sidesQ(){
     const t = pick(['s3', 's4a', 's4b', 'c3', 'c4', 'none', 'three']);
-    if (t === 's3') return { html: '<div class="ac-qtxt">Сколько сторон у треугольника?</div>', opts: nums(3, 0, 8), ans: 3, hint: 'У треугольника 3 стороны: «три» слышно в названии.' };
-    if (t === 's4a') return { html: '<div class="ac-qtxt">Сколько сторон у квадрата?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'У квадрата 4 стороны, и все они одинаковые.' };
-    if (t === 's4b') return { html: '<div class="ac-qtxt">Сколько сторон у прямоугольника?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'У прямоугольника 4 стороны: две длинные и две короткие.' };
-    if (t === 'c3') return { html: '<div class="ac-qtxt">Сколько углов у треугольника?</div>', opts: nums(3, 0, 8), ans: 3, hint: 'У треугольника 3 угла.' };
-    if (t === 'c4') return { html: '<div class="ac-qtxt">Сколько углов у прямоугольника?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'У прямоугольника 4 угла.' };
-    if (t === 'none') return { html: '<div class="ac-qtxt">У какой фигуры нет углов?</div>', opts: shuffle(['круг', 'треугольник', 'квадрат', 'прямоугольник']), ans: 'круг', hint: 'Круг круглый, у него нет ни углов, ни сторон.' };
-    return { html: '<div class="ac-qtxt">У какой фигуры 3 угла?</div>', opts: shuffle(['круг', 'треугольник', 'квадрат', 'прямоугольник']), ans: 'треугольник', hint: 'У треугольника 3 угла и 3 стороны.' };
+    if (t === 's3') return { html: '<div class="ac-qtxt">Үшбұрыштың неше қабырғасы бар?</div>', opts: nums(3, 0, 8), ans: 3, hint: 'Үшбұрыштың 3 қабырғасы бар: атауынан «үш» естіледі.' };
+    if (t === 's4a') return { html: '<div class="ac-qtxt">Шаршының неше қабырғасы бар?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'Шаршының 4 қабырғасы бар, және олардың бәрі бірдей.' };
+    if (t === 's4b') return { html: '<div class="ac-qtxt">Тіктөртбұрыштың неше қабырғасы бар?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'Тіктөртбұрыштың 4 қабырғасы бар: екеуі ұзын, екеуі қысқа.' };
+    if (t === 'c3') return { html: '<div class="ac-qtxt">Үшбұрыштың неше бұрышы бар?</div>', opts: nums(3, 0, 8), ans: 3, hint: 'Үшбұрыштың 3 бұрышы бар.' };
+    if (t === 'c4') return { html: '<div class="ac-qtxt">Тіктөртбұрыштың неше бұрышы бар?</div>', opts: nums(4, 0, 8), ans: 4, hint: 'Тіктөртбұрыштың 4 бұрышы бар.' };
+    if (t === 'none') return { html: '<div class="ac-qtxt">Қай фигураның бұрышы жоқ?</div>', opts: shuffle(['шеңбер', 'үшбұрыш', 'шаршы', 'тіктөртбұрыш']), ans: 'шеңбер', hint: 'Шеңбер домалақ, оның бұрышы да, қабырғасы да жоқ.' };
+    return { html: '<div class="ac-qtxt">Қай фигураның 3 бұрышы бар?</div>', opts: shuffle(['шеңбер', 'үшбұрыш', 'шаршы', 'тіктөртбұрыш']), ans: 'үшбұрыш', hint: 'Үшбұрыштың 3 бұрышы және 3 қабырғасы бар.' };
   },
   sidesPic(){
     const n = rnd(3, 6);
-    return { html: '<div class="ac-qtxt">Сколько сторон у этой фигуры?</div><div class="ac-row">' + polySVG(n, 120) + '</div>', opts: nums(n, 3, 8), ans: n, hint: 'Обведи фигуру пальцем и посчитай стороны. Их <b>' + n + '</b>.' };
+    return { html: '<div class="ac-qtxt">Бұл фигураның неше қабырғасы бар?</div><div class="ac-row">' + polySVG(n, 120) + '</div>', opts: nums(n, 3, 8), ans: n, hint: 'Фигураны саусағыңмен айналып шығып, қабырғаларын сана. Олардың саны <b>' + n + '</b>.' };
   },
   polyName(){
     const n = rnd(3, 6);
-    return { html: '<div class="ac-qtxt">Как называется эта фигура?</div><div class="ac-row">' + polySVG(n, 120, n === 4) + '</div>', opts: shuffle(Object.keys(POLYNAME).map(k => POLYNAME[k])), ans: POLYNAME[n],
-      hint: 'У фигуры ' + n + ' ' + pl(n, ['угол', 'угла', 'углов']) + ', значит, это <b>' + POLYNAME[n] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Бұл фигура қалай аталады?</div><div class="ac-row">' + polySVG(n, 120, n === 4) + '</div>', opts: shuffle(Object.keys(POLYNAME).map(k => POLYNAME[k])), ans: POLYNAME[n],
+      hint: 'Фигурада ' + n + ' ' + pl(n, ['бұрыш', 'бұрыш', 'бұрыш']) + ' бар, демек, бұл — <b>' + POLYNAME[n] + '</b>.' };
   },
   geoName(){
     const k = pick(GEO);
-    return { html: '<div class="ac-qtxt">Как называется то, что нарисовано?</div><div class="ac-row">' + geoSVG(k) + '</div>', opts: opts4(k, GEO), ans: k, hint: GEO_FACT[k] + ' Это <b>' + k + '</b>.' };
+    return { html: '<div class="ac-qtxt">Салынған сурет қалай аталады?</div><div class="ac-row">' + geoSVG(k) + '</div>', opts: opts4(k, GEO), ans: k, hint: GEO_FACT[k] + ' Бұл — <b>' + k + '</b>.' };
   },
   geoEnds(){
-    const q = pick([['луч', 1], ['отрезок', 2], ['прямая', 0]]);
-    return { html: '<div class="ac-qtxt">Сколько у этой линии концов (начало тоже считаем концом)?</div><div class="ac-row">' + geoSVG(q[0]) + '</div>', opts: nums(q[1], 0, 3), ans: q[1],
-      hint: q[0] === 'луч' ? 'У луча есть только начало, а конца нет. Значит, конец один.' : q[0] === 'отрезок' ? 'У отрезка два конца: начало и конец.' : 'Прямая не заканчивается ни справа, ни слева: концов нет.' };
+    const q = pick([['сәуле', 1], ['кесінді', 2], ['түзу', 0]]);
+    return { html: '<div class="ac-qtxt">Бұл сызықтың неше ұшы бар (басын да ұшы деп санаймыз)?</div><div class="ac-row">' + geoSVG(q[0]) + '</div>', opts: nums(q[1], 0, 3), ans: q[1],
+      hint: q[0] === 'сәуле' ? 'Сәуленің тек басы бар, соңы жоқ. Демек, ұшы біреу.' : q[0] === 'кесінді' ? 'Кесіндінің екі ұшы бар: басы және соңы.' : 'Түзу оң жағында да, сол жағында да аяқталмайды: ұштары жоқ.' };
   },
   geoWho(){
-    const q = pick([['У какой линии есть начало, но нет конца?', 'луч'], ['У какой линии два конца?', 'отрезок'], ['У какой линии нет ни начала, ни конца?', 'прямая'], ['Что получается, если из одной точки выходят два луча?', 'угол']]);
-    return { html: '<div class="ac-qtxt">' + q[0] + '</div>', opts: opts4(q[1], ['луч', 'отрезок', 'прямая', 'угол', 'точка']), ans: q[1], hint: GEO_FACT[q[1]] };
+    const q = pick([['Қай сызықтың басы бар, бірақ соңы жоқ?', 'сәуле'], ['Қай сызықтың екі ұшы бар?', 'кесінді'], ['Қай сызықтың басы да, соңы да жоқ?', 'түзу'], ['Бір нүктеден екі сәуле шықса, не шығады?', 'бұрыш']]);
+    return { html: '<div class="ac-qtxt">' + q[0] + '</div>', opts: opts4(q[1], ['сәуле', 'кесінді', 'түзу', 'бұрыш', 'нүкте']), ans: q[1], hint: GEO_FACT[q[1]] };
   },
   closedOpen(){
     const c = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">Эта линия замкнутая или незамкнутая?</div><div class="ac-row">' + loopSVG(c) + '</div>', opts: ['замкнутая', 'незамкнутая'], ans: c ? 'замкнутая' : 'незамкнутая',
-      hint: c ? 'Замкнутая линия начинается и заканчивается в одном месте: по ней можно обойти кругом и вернуться. Концов у неё нет.' : 'У незамкнутой линии есть два свободных конца, она нигде не замыкается.' };
+    return { html: '<div class="ac-qtxt">Бұл сызық тұйық па, әлде тұйықталмаған ба?</div><div class="ac-row">' + loopSVG(c) + '</div>', opts: ['тұйық', 'тұйықталмаған'], ans: c ? 'тұйық' : 'тұйықталмаған',
+      hint: c ? 'Тұйық сызық бір жерден басталып, сол жерде аяқталады: оны айналып шығып, қайта оралуға болады. Оның ұштары жоқ.' : 'Тұйықталмаған сызықтың екі бос ұшы бар, ол еш жерде тұйықталмайды.' };
   },
   lineType(){
     const k = pick(LINES);
-    const hint = { 'прямая': 'Прямая линия не изгибается и у неё нет концов.', 'кривая': 'Кривая линия изгибается плавно.', 'ломаная': 'Ломаная состоит из прямых кусочков, соединённых под углом.', 'отрезок': 'У отрезка есть два конца, они отмечены точками.' }[k];
-    return { html: '<div class="ac-qtxt">Как называется эта линия?</div><div class="ac-row">' + lineSVG(k) + '</div>', opts: shuffle(LINES.slice()), ans: k, hint: hint + ' Это <b>' + k + '</b>.' };
+    const hint = { 'түзу': 'Түзу сызық бүгілмейді, оның ұштары жоқ.', 'қисық': 'Қисық сызық біртіндеп иіледі.', 'сынық': 'Сынық сызық бұрыш жасап қосылған түзу бөліктерден тұрады.', 'кесінді': 'Кесіндінің екі ұшы бар, олар нүктелермен белгіленген.' }[k];
+    return { html: '<div class="ac-qtxt">Бұл сызық қалай аталады?</div><div class="ac-row">' + lineSVG(k) + '</div>', opts: shuffle(LINES.slice()), ans: k, hint: hint + ' Бұл — <b>' + k + '</b>.' };
   },
   solidName(){
     const k = pick(SOLID);
-    return { html: '<div class="ac-qtxt">Как называется эта фигура?</div><div class="ac-row">' + solidSVG(k, 120) + '</div>', opts: opts4(k, SOLID), ans: k, hint: SOLID_FACT[k] + ' Это <b>' + k + '</b>.' };
+    return { html: '<div class="ac-qtxt">Бұл фигура қалай аталады?</div><div class="ac-row">' + solidSVG(k, 120) + '</div>', opts: opts4(k, SOLID), ans: k, hint: SOLID_FACT[k] + ' Бұл — <b>' + k + '</b>.' };
   },
   solidThing(){
-    const T = [['мяч', 'шар'], ['арбуз', 'шар'], ['кубик', 'куб'], ['игральная кость', 'куб'], ['банка консервов', 'цилиндр'], ['бочка', 'цилиндр'], ['рожок для мороженого', 'конус'], ['колпак клоуна', 'конус'], ['пирамида в Египте', 'пирамида'], ['кирпич', 'прямоугольный параллелепипед'], ['коробка из-под обуви', 'прямоугольный параллелепипед'], ['спичечный коробок', 'прямоугольный параллелепипед']];
+    const T = [['доп', 'шар'], ['қарбыз', 'шар'], ['текше', 'текше'], ['ойын сүйегі', 'текше'], ['консерві банкасы', 'цилиндр'], ['бөшке', 'цилиндр'], ['балмұздақ стақаны', 'конус'], ['клоун қалпағы', 'конус'], ['Мысырдағы пирамида', 'пирамида'], ['кірпіш', 'тікбұрышты параллелепипед'], ['аяқкиім қорабы', 'тікбұрышты параллелепипед'], ['сіріңке қорабы', 'тікбұрышты параллелепипед']];
     const t = pick(T);
-    return { html: '<div class="ac-qtxt">На какую объёмную фигуру похож предмет?</div><div class="ac-bigeq" style="font-size:2.2rem;color:#E8453C">' + t[0] + '</div>', opts: opts4(t[1], SOLID), ans: t[1], hint: SOLID_FACT[t[1]] + ' Значит, <b>' + t[1] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Зат қандай көлемді фигураға ұқсайды?</div><div class="ac-bigeq" style="font-size:2.2rem;color:#E8453C">' + t[0] + '</div>', opts: opts4(t[1], SOLID), ans: t[1], hint: SOLID_FACT[t[1]] + ' Демек, <b>' + t[1] + '</b>.' };
   },
   flatSolid(){
     const f = Math.random() < .5, k = f ? pick(FLAT) : pick(SOLID);
-    return { html: '<div class="ac-qtxt">Фигура плоская или объёмная?</div><div class="ac-row">' + (f ? flatSVG(k, null, 100) : solidSVG(k, 100)) + '</div><div class="ac-qtxt" style="margin:0"><b>' + k + '</b></div>', opts: ['плоская', 'объёмная'], ans: f ? 'плоская' : 'объёмная',
-      hint: f ? 'Плоскую фигуру можно нарисовать на бумаге: она лежит на плоскости.' : 'Объёмную фигуру можно взять в руки и повертеть, у неё есть толщина.' };
+    return { html: '<div class="ac-qtxt">Фигура жазық па, әлде көлемді ме?</div><div class="ac-row">' + (f ? flatSVG(k, null, 100) : solidSVG(k, 100)) + '</div><div class="ac-qtxt" style="margin:0"><b>' + k + '</b></div>', opts: ['жазық', 'көлемді'], ans: f ? 'жазық' : 'көлемді',
+      hint: f ? 'Жазық фигураны қағазға салуға болады: ол жазықтықта жатыр.' : 'Көлемді фигураны қолға алып, айналдыруға болады, оның қалыңдығы бар.' };
   },
   countShapes(){
-    const kinds = ['круг', 'треугольник', 'квадрат'], n = rnd(6, 9), list = [];
+    const kinds = ['шеңбер', 'үшбұрыш', 'шаршы'], n = rnd(6, 9), list = [];
     for (let i = 0; i < n; i++) list.push(pick(kinds));
     const t = pick(kinds), ans = list.filter(x => x === t).length;
     if (ans === 0 || ans === n) return GENS.countShapes();
-    const plural = { 'круг': 'кругов', 'треугольник': 'треугольников', 'квадрат': 'квадратов' }[t];
-    return { html: '<div class="ac-qtxt">Сколько <b>' + plural + '</b> на рисунке?</div><div class="ac-tray" style="max-width:380px;gap:6px">' + list.map(k => flatSVG(k, colr(), 50)).join('') + '</div>', opts: nums(ans, 0, 9), ans: ans,
-      hint: 'Считаем только ' + plural + ': ' + range(1, ans).join(', ') + '. Ответ: <b>' + ans + '</b>.' };
+    const plural = { 'шеңбер': 'шеңбер', 'үшбұрыш': 'үшбұрыш', 'шаршы': 'шаршы' }[t];
+    return { html: '<div class="ac-qtxt">Суретте неше <b>' + plural + '</b> бар?</div><div class="ac-tray" style="max-width:380px;gap:6px">' + list.map(k => flatSVG(k, colr(), 50)).join('') + '</div>', opts: nums(ans, 0, 9), ans: ans,
+      hint: 'Тек мыналарды санаймыз: ' + plural + ': ' + range(1, ans).join(', ') + '. Жауабы: <b>' + ans + '</b>.' };
   }
 };
 const SOLID_FACT = {
-  'шар': 'Шар круглый со всех сторон, как мяч.', 'куб': 'У куба 6 одинаковых квадратных граней, как у кубика.', 'цилиндр': 'У цилиндра сверху и снизу круги, он похож на банку.',
-  'конус': 'Конус сверху острый, а снизу у него круг.', 'пирамида': 'Пирамида сужается кверху, у неё острая вершина.',
-  'прямоугольный параллелепипед': 'У прямоугольного параллелепипеда грани — прямоугольники. Он похож на кирпич или коробку.'
+  'шар': 'Шар барлық жағынан домалақ, доп сияқты.', 'текше': 'Кубтың 6 бірдей шаршы жағы бар, текше сияқты.', 'цилиндр': 'Цилиндрдің үстінде де, астында да шеңбер бар, ол банкаға ұқсайды.',
+  'конус': 'Конустың үсті үшкір, ал астында шеңбер бар.', 'пирамида': 'Пирамида жоғары қарай тарылады, оның үшкір төбесі бар.',
+  'тікбұрышты параллелепипед': 'Тікбұрышты параллелепипедтің жақтары — тіктөртбұрыш. Ол кірпішке немесе қорапқа ұқсайды.'
 };
 
 /* ================= сцены ================= */
@@ -671,14 +671,14 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 
 /* --- галерея: нажимаем и узнаём название --- */
 const GAL = {
-  geo: () => GEO.map(k => ({ name: k, svg: geoSVG(k), text: GEO_FACT[k], wide: true })).concat([{ name: 'замкнутая линия', svg: loopSVG(true), text: 'Замкнутая линия нигде не прерывается: она замыкается сама на себя. Например, граница круга или треугольника.', wide: true }, { name: 'незамкнутая линия', svg: loopSVG(false), text: 'У незамкнутой линии есть два свободных конца.', wide: true }]),
+  geo: () => GEO.map(k => ({ name: k, svg: geoSVG(k), text: GEO_FACT[k], wide: true })).concat([{ name: 'тұйық сызық', svg: loopSVG(true), text: 'Тұйық сызық еш жерде үзілмейді: ол өз-өзіне тұйықталады. Мысалы, шеңбердің немесе үшбұрыштың шекарасы.', wide: true }, { name: 'тұйықталмаған сызық', svg: loopSVG(false), text: 'Тұйықталмаған сызықтың екі бос ұшы бар.', wide: true }]),
   flat: () => FLAT.map(k => ({ name: k, svg: flatSVG(k, null, 76), text: SHAPE_FACT[k] })),
-  lines: () => [['прямая', 'Прямая линия не изгибается. Её можно провести по линейке, и у неё нет концов.'], ['кривая', 'Кривая линия изгибается, как дорожка в парке.'], ['ломаная', 'Ломаная состоит из прямых кусочков, соединённых под углом.'], ['отрезок', 'Отрезок — часть прямой с двумя концами. Его длину можно измерить.']].map(a => ({ name: a[0], svg: lineSVG(a[0]), text: a[1], wide: true })),
-  solid: () => SOLID.map(k => ({ name: k, svg: solidSVG(k, 76), text: SOLID_FACT[k] + ' ' + { 'шар': 'Например, арбуз.', 'куб': 'Объёмная фигура.', 'цилиндр': 'Например, бочка.', 'конус': 'Например, рожок для мороженого.', 'пирамида': 'Например, египетская пирамида.', 'прямоугольный параллелепипед': 'Например, кирпич.' }[k] }))
+  lines: () => [['түзу', 'Түзу сызық бүгілмейді. Оны сызғышпен жүргізуге болады, оның ұштары жоқ.'], ['қисық', 'Қисық сызық саябақтағы жол сияқты иіледі.'], ['сынық', 'Сынық сызық бұрыш жасап қосылған түзу бөліктерден тұрады.'], ['кесінді', 'Кесінді — түзудің екі ұшы бар бөлігі. Оның ұзындығын өлшеуге болады.']].map(a => ({ name: a[0], svg: lineSVG(a[0]), text: a[1], wide: true })),
+  solid: () => SOLID.map(k => ({ name: k, svg: solidSVG(k, 76), text: SOLID_FACT[k] + ' ' + { 'шар': 'Мысалы, қарбыз.', 'текше': 'Көлемді фигура.', 'цилиндр': 'Мысалы, бөшке.', 'конус': 'Мысалы, балмұздақ стақаны.', 'пирамида': 'Мысалы, мысыр пирамидасы.', 'тікбұрышты параллелепипед': 'Мысалы, кірпіш.' }[k] }))
 };
 SCENES.gallery = function(stage, st, ctx){
   const items = GAL[st.set](), seen = {}; let n = 0; const need = st.need || 4;
-  stage.innerHTML = '<div class="nc-gal" id="g-list"></div><div class="nc-show" id="g-show" style="min-height:96px"><div class="ac-qtxt" style="margin-top:26px">Нажми на фигуру 👆</div></div>';
+  stage.innerHTML = '<div class="nc-gal" id="g-list"></div><div class="nc-show" id="g-show" style="min-height:96px"><div class="ac-qtxt" style="margin-top:26px">Фигураны бас 👆</div></div>';
   const list = $('#g-list', stage), show = $('#g-show', stage);
   list.innerHTML = items.map((it, i) => '<button class="nc-gc' + (it.wide ? ' wide' : '') + '" data-i="' + i + '" aria-label="' + it.name + '">' + it.svg + '</button>').join('');
   $$('.nc-gc', list).forEach(b => b.onclick = function(){
@@ -686,21 +686,21 @@ SCENES.gallery = function(stage, st, ctx){
     $$('.nc-gc', list).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     if (!seen[i]){ seen[i] = 1; n++; }
     show.innerHTML = '<div class="wd" style="font-size:1.8rem">' + it.name + '</div><div class="ac-qtxt" style="max-width:480px;margin:6px auto">' + it.text + '</div>';
-    if (n >= need){ ctx.fb('Хорошо! Можно идти дальше или рассмотреть остальные.', 'ok'); ctx.done(); } else ctx.fb('Рассмотрено: ' + n + ' из ' + need + ' нужных.', 'info');
+    if (n >= need){ ctx.fb('Жарайсың! Әрі қарай жүруге немесе қалғандарын қарауға болады.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / ' + need + ' қажет.', 'info');
   });
 };
 
 /* --- Урок 2: стороны и углы --- */
 SCENES.countParts = function(stage, st, ctx){
-  const SH = [['треугольник', 3], ['квадрат', 4], ['прямоугольник', 4], ['пятиугольник', 5], ['круг', 0]]; const seen = {}; let nSeen = 0;
-  stage.innerHTML = '<div class="nc-tabs" id="p-tabs"></div><svg viewBox="0 0 220 190" class="nc-big" id="p-svg" aria-label="фигура"></svg><div class="ac-qtxt" id="p-txt" style="min-height:3em;max-width:480px;margin:6px auto">Выбери фигуру 👆</div>';
+  const SH = [['үшбұрыш', 3], ['шаршы', 4], ['тіктөртбұрыш', 4], ['бесбұрыш', 5], ['шеңбер', 0]]; const seen = {}; let nSeen = 0;
+  stage.innerHTML = '<div class="nc-tabs" id="p-tabs"></div><svg viewBox="0 0 220 190" class="nc-big" id="p-svg" aria-label="фигура"></svg><div class="ac-qtxt" id="p-txt" style="min-height:3em;max-width:480px;margin:6px auto">Фигураны таңда 👆</div>';
   const tabs = $('#p-tabs', stage), svg = $('#p-svg', stage), txt = $('#p-txt', stage);
   tabs.innerHTML = SH.map((s, i) => '<button class="ac-tab" data-i="' + i + '">' + s[0] + '</button>').join('');
   function pts(name){
-    if (name === 'треугольник') return [[110, 20], [195, 165], [25, 165]];
-    if (name === 'квадрат') return [[50, 25], [170, 25], [170, 160], [50, 160]];
-    if (name === 'прямоугольник') return [[25, 45], [195, 45], [195, 145], [25, 145]];
-    if (name === 'пятиугольник') return polyPts(5, -90, 80, 110, 100);
+    if (name === 'үшбұрыш') return [[110, 20], [195, 165], [25, 165]];
+    if (name === 'шаршы') return [[50, 25], [170, 25], [170, 160], [50, 160]];
+    if (name === 'тіктөртбұрыш') return [[25, 45], [195, 45], [195, 145], [25, 145]];
+    if (name === 'бесбұрыш') return polyPts(5, -90, 80, 110, 100);
     return [];
   }
   $$('.ac-tab', tabs).forEach(b => b.onclick = async function(){
@@ -716,26 +716,26 @@ SCENES.countParts = function(stage, st, ctx){
       p.forEach(q => { h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="7" fill="#5B9A1E" stroke="#fff" stroke-width="2"/>'; });
     }
     svg.innerHTML = h;
-    txt.innerHTML = s[1] === 0 ? 'У круга <b>нет сторон и нет углов</b>.' : '<span class="ac-red">Сторон: <b>' + s[1] + '</b></span> (красные цифры), <span class="ac-grn">углов: <b>' + s[1] + '</b></span> (зелёные точки).';
-    if (nSeen >= 3){ ctx.fb('У многоугольника сторон столько же, сколько углов.', 'ok'); ctx.done(); } else ctx.fb('Рассмотрено фигур: ' + nSeen + ' (нужно хотя бы 3).', 'info');
+    txt.innerHTML = s[1] === 0 ? 'Шеңберде <b>қабырға да, бұрыш та жоқ</b>.' : '<span class="ac-red">Қабырға: <b>' + s[1] + '</b></span> (қызыл сандар), <span class="ac-grn">бұрыш: <b>' + s[1] + '</b></span> (жасыл нүктелер).';
+    if (nSeen >= 3){ ctx.fb('Көпбұрышта қабырға қанша болса, бұрыш та сонша.', 'ok'); ctx.done(); } else ctx.fb('Қаралған фигуралар: ' + nSeen + ' (кемінде 3 керек).', 'info');
   });
 };
 
 /* --- Урок 2: квадрат и прямоугольник --- */
 SCENES.rectBuilder = function(stage, st, ctx){
   let w = 3, h = 2; const seen = {};
-  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">Ширина<button id="r-wm" aria-label="уже">−</button><span class="v" id="r-w"></span><button id="r-wp" aria-label="шире">+</button></div><div class="ac-stp">Высота<button id="r-hm" aria-label="ниже">−</button><span class="v" id="r-h"></span><button id="r-hp" aria-label="выше">+</button></div></div>' +
-    '<svg viewBox="0 0 220 190" class="nc-big" id="r-svg" aria-label="прямоугольник"></svg><div class="ac-qtxt" id="r-txt" style="min-height:3.2em;max-width:480px;margin:6px auto"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Найди и квадрат, и прямоугольник. Найдено: <b id="r-n">0</b> из 2</div>';
+  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">Ені<button id="r-wm" aria-label="тар">−</button><span class="v" id="r-w"></span><button id="r-wp" aria-label="кең">+</button></div><div class="ac-stp">Биіктігі<button id="r-hm" aria-label="аласа">−</button><span class="v" id="r-h"></span><button id="r-hp" aria-label="биік">+</button></div></div>' +
+    '<svg viewBox="0 0 220 190" class="nc-big" id="r-svg" aria-label="тіктөртбұрыш"></svg><div class="ac-qtxt" id="r-txt" style="min-height:3.2em;max-width:480px;margin:6px auto"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Шаршыны да, тіктөртбұрышты да тап. Табылғаны: <b id="r-n">0</b> / 2</div>';
   function paint(){
     const U = 28, W = w * U, H = h * U, x0 = 110 - W / 2, y0 = 95 - H / 2; let s = '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" fill="#FFE9B8" stroke="#1D3557" stroke-width="4"/>';
     for (let i = 1; i < w; i++) s += '<line x1="' + (x0 + i * U) + '" y1="' + y0 + '" x2="' + (x0 + i * U) + '" y2="' + (y0 + H) + '" stroke="#1D3557" stroke-opacity=".25"/>';
     for (let j = 1; j < h; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * U) + '" x2="' + (x0 + W) + '" y2="' + (y0 + j * U) + '" stroke="#1D3557" stroke-opacity=".25"/>';
     $('#r-svg', stage).innerHTML = s; $('#r-w', stage).textContent = w; $('#r-h', stage).textContent = h;
     const sq = w === h; seen[sq ? 'sq' : 'rect'] = 1;
-    $('#r-txt', stage).innerHTML = sq ? 'Все 4 стороны одинаковые. Это <b>квадрат</b>.' : 'Противоположные стороны равны, а соседние разные. Это <b>прямоугольник</b>.';
+    $('#r-txt', stage).innerHTML = sq ? 'Барлық 4 қабырға бірдей. Бұл — <b>шаршы</b>.' : 'Қарама-қарсы қабырғалар тең, ал көршілері әртүрлі. Бұл — <b>тіктөртбұрыш</b>.';
     $('#r-wm', stage).disabled = w <= 1; $('#r-wp', stage).disabled = w >= 7; $('#r-hm', stage).disabled = h <= 1; $('#r-hp', stage).disabled = h >= 6;
     const n = Object.keys(seen).length; $('#r-n', stage).textContent = n;
-    if (n >= 2){ ctx.fb('Квадрат — это особый прямоугольник, у которого все стороны равны.', 'ok'); ctx.done(); }
+    if (n >= 2){ ctx.fb('Шаршы — барлық қабырғасы тең ерекше тіктөртбұрыш.', 'ok'); ctx.done(); }
   }
   $('#r-wm', stage).onclick = () => { w--; paint(); }; $('#r-wp', stage).onclick = () => { w++; paint(); };
   $('#r-hm', stage).onclick = () => { h--; paint(); }; $('#r-hp', stage).onclick = () => { h++; paint(); };
@@ -745,21 +745,21 @@ SCENES.rectBuilder = function(stage, st, ctx){
 /* --- Урок 3: соединяем точки --- */
 SCENES.connect = function(stage, st, ctx){
   const R = [
-    { name: 'треугольник', pts: [[150, 25], [255, 185], [45, 185]] },
-    { name: 'четырёхугольник', pts: [[60, 40], [240, 40], [240, 170], [60, 170]] },
-    { name: 'пятиугольник', pts: [[150, 15], [262, 95], [220, 195], [80, 195], [38, 95]] }
+    { name: 'үшбұрыш', pts: [[150, 25], [255, 185], [45, 185]] },
+    { name: 'төртбұрыш', pts: [[60, 40], [240, 40], [240, 170], [60, 170]] },
+    { name: 'бесбұрыш', pts: [[150, 15], [262, 95], [220, 195], [80, 195], [38, 95]] }
   ];
   let r = 0, nxt = 0, busy = false, done = false;
-  stage.innerHTML = '<div class="ac-qcount" id="n-cnt"></div><div class="ac-qtxt" id="n-ask" style="min-height:1.6em"></div><svg viewBox="0 0 300 215" class="nc-big" id="n-svg" aria-label="точки"></svg><div class="ac-qtxt" id="n-res" style="min-height:2.6em"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="n-next" style="display:none">Дальше ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="n-cnt"></div><div class="ac-qtxt" id="n-ask" style="min-height:1.6em"></div><svg viewBox="0 0 300 215" class="nc-big" id="n-svg" aria-label="нүктелер"></svg><div class="ac-qtxt" id="n-res" style="min-height:2.6em"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="n-next" style="display:none">Әрі қарай ↻</button></div>';
   const svg = $('#n-svg', stage), ask = $('#n-ask', stage), res = $('#n-res', stage), nb = $('#n-next', stage);
   function round(){
     const P = R[r].pts; nxt = 0; busy = false; res.innerHTML = ''; nb.style.display = 'none'; ctx.fb('', 'info');
-    $('#n-cnt', stage).textContent = 'Фигура ' + (r + 1) + ' из ' + R.length; ask.textContent = 'Соединяй точки по порядку: 1, 2, 3…';
+    $('#n-cnt', stage).textContent = 'Фигура ' + (r + 1) + ' / ' + R.length; ask.textContent = 'Нүктелерді ретімен қос: 1, 2, 3…';
     let h = '<g id="n-lines"></g>'; P.forEach((q, i) => { h += '<g class="nc-pt" data-i="' + i + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="17" fill="#fff" stroke="#1D3557" stroke-width="3"/><text x="' + q[0] + '" y="' + (q[1] + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557" font-family="Baloo 2, sans-serif">' + (i + 1) + '</text></g>'; });
     svg.innerHTML = h;
     $$('.nc-pt', svg).forEach(g => g.onclick = function(){
       if (busy) return; const i = +g.dataset.i;
-      if (i !== nxt){ ctx.miss(); ctx.fb('Начни с точки 1 и иди по порядку: сейчас точка ' + (nxt + 1) + '.', 'bad'); return; }
+      if (i !== nxt){ ctx.miss(); ctx.fb('1-нүктеден баста да, ретімен жүр: қазір нүкте ' + (nxt + 1) + '.', 'bad'); return; }
       g.querySelector('circle').setAttribute('fill', '#FFC93C');
       if (nxt > 0){ const a = P[nxt - 1], b = P[nxt]; $('#n-lines', svg).insertAdjacentHTML('beforeend', '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#E8453C" stroke-width="5" stroke-linecap="round"/>'); }
       nxt++; ctx.fb('', 'info');
@@ -767,8 +767,8 @@ SCENES.connect = function(stage, st, ctx){
         busy = true; const a = P[P.length - 1], b = P[0];
         $('#n-lines', svg).insertAdjacentHTML('beforeend', '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#E8453C" stroke-width="5" stroke-linecap="round"/>');
         svg.insertAdjacentHTML('afterbegin', '<polygon points="' + ptsStr(P) + '" fill="#FFE9B8"/>');
-        res.innerHTML = 'Получился <b>' + R[r].name + '</b>: ' + P.length + ' ' + pl(P.length, ['сторона', 'стороны', 'сторон']) + ' и ' + P.length + ' ' + pl(P.length, ['угол', 'угла', 'углов']) + '.';
-        ctx.fb('Замкнутая ломаная из ' + P.length + ' отрезков.', 'ok');
+        res.innerHTML = 'Шықты: <b>' + R[r].name + '</b>: ' + P.length + ' ' + pl(P.length, ['қабырға', 'қабырға', 'қабырға']) + ' және ' + P.length + ' ' + pl(P.length, ['бұрыш', 'бұрыш', 'бұрыш']) + '.';
+        ctx.fb('Тұйық сынық сызық: ' + P.length + ' кесіндіден тұрады.', 'ok');
         if (r < R.length - 1){ nb.style.display = ''; } else { done = true; ctx.done(); }
       }
     });
@@ -780,22 +780,22 @@ SCENES.connect = function(stage, st, ctx){
 /* --- Урок 5: фигуры в рисунке --- */
 SCENES.picture = function(stage, st, ctx){
   const parts = [
-    { n: 'квадрат', t: 'Стена дома — квадрат.', el: '<rect x="90" y="95" width="120" height="110" fill="#FFD27A" stroke="#1D3557" stroke-width="3"/>' },
-    { n: 'треугольник', t: 'Крыша — треугольник.', el: '<polygon points="78,95 150,32 222,95" fill="#E8744B" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>' },
-    { n: 'прямоугольник', t: 'Дверь — прямоугольник.', el: '<rect x="132" y="145" width="36" height="60" fill="#8B5E34" stroke="#1D3557" stroke-width="3"/>' },
-    { n: 'круг', t: 'Окно — круг.', el: '<circle cx="118" cy="125" r="13" fill="#CDEBFF" stroke="#1D3557" stroke-width="3"/>' },
-    { n: 'квадрат', t: 'Второе окно — квадрат.', el: '<rect x="172" y="112" width="26" height="26" fill="#CDEBFF" stroke="#1D3557" stroke-width="3"/>' },
-    { n: 'прямоугольник', t: 'Забор — прямоугольник.', el: '<rect x="232" y="150" width="52" height="55" fill="#E8C98A" stroke="#1D3557" stroke-width="3"/>' },
-    { n: 'круг', t: 'Солнце — круг.', el: '<circle cx="45" cy="45" r="22" fill="#FFC93C" stroke="#E8A200" stroke-width="3"/>' }
+    { n: 'шаршы', t: 'Үйдің қабырғасы — шаршы.', el: '<rect x="90" y="95" width="120" height="110" fill="#FFD27A" stroke="#1D3557" stroke-width="3"/>' },
+    { n: 'үшбұрыш', t: 'Төбесі — үшбұрыш.', el: '<polygon points="78,95 150,32 222,95" fill="#E8744B" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>' },
+    { n: 'тіктөртбұрыш', t: 'Есік — тіктөртбұрыш.', el: '<rect x="132" y="145" width="36" height="60" fill="#8B5E34" stroke="#1D3557" stroke-width="3"/>' },
+    { n: 'шеңбер', t: 'Терезе — шеңбер.', el: '<circle cx="118" cy="125" r="13" fill="#CDEBFF" stroke="#1D3557" stroke-width="3"/>' },
+    { n: 'шаршы', t: 'Екінші терезе — шаршы.', el: '<rect x="172" y="112" width="26" height="26" fill="#CDEBFF" stroke="#1D3557" stroke-width="3"/>' },
+    { n: 'тіктөртбұрыш', t: 'Қоршау — тіктөртбұрыш.', el: '<rect x="232" y="150" width="52" height="55" fill="#E8C98A" stroke="#1D3557" stroke-width="3"/>' },
+    { n: 'шеңбер', t: 'Күн — шеңбер.', el: '<circle cx="45" cy="45" r="22" fill="#FFC93C" stroke="#E8A200" stroke-width="3"/>' }
   ];
   const seen = {}; let n = 0;
-  stage.innerHTML = '<svg viewBox="0 0 300 215" class="nc-big" id="pi-svg" aria-label="дом из фигур"><rect x="0" y="205" width="300" height="10" fill="#7FC96B"/>' +
-    parts.map((p, i) => '<g class="nc-part" data-i="' + i + '" tabindex="0">' + p.el + '</g>').join('') + '</svg><div class="ac-qtxt" id="pi-txt" style="min-height:3em;max-width:480px;margin:6px auto">Нажимай на части рисунка 👆</div>';
+  stage.innerHTML = '<svg viewBox="0 0 300 215" class="nc-big" id="pi-svg" aria-label="фигуралардан жасалған үй"><rect x="0" y="205" width="300" height="10" fill="#7FC96B"/>' +
+    parts.map((p, i) => '<g class="nc-part" data-i="' + i + '" tabindex="0">' + p.el + '</g>').join('') + '</svg><div class="ac-qtxt" id="pi-txt" style="min-height:3em;max-width:480px;margin:6px auto">Сурет бөліктерін бас 👆</div>';
   $$('.nc-part', stage).forEach(g => g.onclick = function(){
     const i = +g.dataset.i, p = parts[i]; $$('.nc-part', stage).forEach(x => x.classList.remove('cur')); g.classList.add('cur');
     if (!seen[i]){ seen[i] = 1; n++; }
-    $('#pi-txt', stage).innerHTML = p.t + ' Это <b>' + p.n + '</b>.';
-    if (n >= 4){ ctx.fb('Фигуры вокруг нас: из них можно собрать целую картинку!', 'ok'); ctx.done(); } else ctx.fb('Найдено фигур: ' + n + ' из 4 нужных.', 'info');
+    $('#pi-txt', stage).innerHTML = p.t + ' Бұл — <b>' + p.n + '</b>.';
+    if (n >= 4){ ctx.fb('Айналамыздағы фигуралар: олардан тұтас сурет құрастыруға болады!', 'ok'); ctx.done(); } else ctx.fb('Табылған фигуралар: ' + n + ' / 4 керек.', 'info');
   });
 };
 
@@ -804,9 +804,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8)) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -817,7 +817,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -828,105 +828,105 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="shapes.html">Тренажёр «Фигуры» →</a><a class="ac-btn ac-alt ac-link" href="flatsolid.html">Плоские и объёмные →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="shapes.html">«Фигуралар» тренажёрі →</a><a class="ac-btn ac-alt ac-link" href="flatsolid.html">Жазық және көлемді →</a></div></div>';
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'g1', icon: '🔺', title: 'Плоские фигуры', goal: 'Узнавать круг, треугольник, квадрат и прямоугольник',
+  { id: 'g1', icon: '🔺', title: 'Жазық фигуралар', goal: 'Шеңберді, үшбұрышты, шаршыны және тіктөртбұрышты тану',
     steps: [
-      { id: 'g1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Плоские фигуры',
+      { id: 'g1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жазық фигуралар',
         src: '../../../assets/video/grade1-math-shapes-g1.mp4', poster: '../../../assets/video/grade1-math-shapes-g1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g1s1', scene: 'gallery', set: 'flat', need: 4, gate: true, title: 'Знакомимся с фигурами',
-        text: 'Привет! Это Барсик. Фигуры есть везде: в окнах, колёсах, книжках. Нажимай на фигуры, и я расскажу, как они называются и чем отличаются.' },
-      { id: 'g1s2', scene: 'quiz', gate: true, count: 6, gens: ['shapeName'], title: 'Как называется фигура?',
-        text: 'Посмотри на фигуру и выбери её название. Фигуры бывают разного цвета и размера, но название от этого не меняется.' },
-      { id: 'g1s3', scene: 'quiz', gate: true, count: 6, gens: ['shapeThing'], title: 'Фигуры вокруг нас',
-        text: 'Подумай, какую форму имеет предмет. Колесо круглое, окно чаще прямоугольное. Выбери подходящую фигуру.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g1s1', scene: 'gallery', set: 'flat', need: 4, gate: true, title: 'Фигуралармен танысамыз',
+        text: 'Сәлем! Бұл — Барсик. Фигуралар барлық жерде: терезелерде, доңғалақтарда, кітаптарда. Фигураларды бас, мен олардың қалай аталатынын және неден айырмашылығы бар екенін айтамын.' },
+      { id: 'g1s2', scene: 'quiz', gate: true, count: 6, gens: ['shapeName'], title: 'Фигура қалай аталады?',
+        text: 'Фигураға қарап, оның атын таңда. Фигуралар әртүрлі түсті және мөлшерде болады, бірақ атауы өзгермейді.' },
+      { id: 'g1s3', scene: 'quiz', gate: true, count: 6, gens: ['shapeThing'], title: 'Айналамыздағы фигуралар',
+        text: 'Заттың қандай пішіні бар екенін ойла. Доңғалақ домалақ, терезе жиі тіктөртбұрышты. Лайықты фигураны таңда.' }
     ] },
-  { id: 'g2', icon: '📐', title: 'Стороны и углы', goal: 'Считать стороны и углы, отличать квадрат от прямоугольника',
+  { id: 'g2', icon: '📐', title: 'Қабырғалар және бұрыштар', goal: 'Қабырғалар мен бұрыштарды санау, шаршыны тіктөртбұрыштан ажырату',
     steps: [
-      { id: 'g2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Стороны и углы',
+      { id: 'g2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қабырғалар және бұрыштар',
         src: '../../../assets/video/grade1-math-shapes-g2.mp4', poster: '../../../assets/video/grade1-math-shapes-g2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g2s1', scene: 'countParts', gate: true, title: 'Считаем стороны и углы',
-        text: 'У фигур есть стороны и углы. Сторона — это линия, которая ограничивает фигуру, а угол — это место, где две стороны встречаются. Выбирай фигуры и смотри, сколько у них сторон и углов.' },
-      { id: 'g2s2', scene: 'quiz', gate: true, count: 6, gens: ['sidesQ'], title: 'Сколько сторон и углов?',
-        text: 'Ответь на вопросы про стороны и углы. Помни: у круга нет ни сторон, ни углов.' },
-      { id: 'g2s3', scene: 'quiz', gate: true, count: 5, gens: ['sidesPic', 'polyName'], title: 'Считаем на картинках',
-        text: 'Название многоугольника подсказывает, сколько у него углов. Три угла — треугольник, пять углов — пятиугольник. Посчитай и назови фигуру.' },
-      { id: 'g2s4', scene: 'rectBuilder', gate: true, title: 'Квадрат или прямоугольник',
-        text: 'Меняй ширину и высоту фигуры. Если все стороны одинаковые, получается квадрат. Если стороны разные, получается прямоугольник. Найди и тот и другой.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g2s1', scene: 'countParts', gate: true, title: 'Қабырғалар мен бұрыштарды санаймыз',
+        text: 'Фигуралардың қабырғалары мен бұрыштары бар. Қабырға — фигураны шектейтін сызық, ал бұрыш — екі қабырға түйісетін орын. Фигураларды таңдап, олардың неше қабырғасы мен бұрышы бар екенін қара.' },
+      { id: 'g2s2', scene: 'quiz', gate: true, count: 6, gens: ['sidesQ'], title: 'Неше қабырға және бұрыш?',
+        text: 'Қабырғалар мен бұрыштар туралы сұрақтарға жауап бер. Есіңде болсын: шеңбердің қабырғасы да, бұрышы да жоқ.' },
+      { id: 'g2s3', scene: 'quiz', gate: true, count: 5, gens: ['sidesPic', 'polyName'], title: 'Суреттердегі алмаларды санаймыз',
+        text: 'Көпбұрыштың атауы оның неше бұрышы бар екенін аңғартады. Үш бұрыш — үшбұрыш, бес бұрыш — бесбұрыш. Санап, фигураның атын ата.' },
+      { id: 'g2s4', scene: 'rectBuilder', gate: true, title: 'Шаршы немесе тіктөртбұрыш',
+        text: 'Фигураның енін және биіктігін өзгерт. Егер барлық қабырға бірдей болса, шаршы шығады. Егер қабырғалар әртүрлі болса, тіктөртбұрыш шығады. Екеуін де тап.' }
     ] },
-  { id: 'g3', icon: '✏️', title: 'Линии и отрезки', goal: 'Различать прямую, кривую, ломаную линию и отрезок',
+  { id: 'g3', icon: '✏️', title: 'Сызықтар және кесінділер', goal: 'Түзу, қисық, сынық сызықты және кесіндіні ажырату',
     steps: [
-      { id: 'g3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Линии и отрезки',
+      { id: 'g3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сызықтар және кесінділер',
         src: '../../../assets/video/grade1-math-shapes-g3.mp4', poster: '../../../assets/video/grade1-math-shapes-g3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g3s1', scene: 'gallery', set: 'lines', need: 3, gate: true, title: 'Какие бывают линии',
-        text: 'Линии бывают разные: прямые, кривые, ломаные. А ещё бывают отрезки. Нажимай на линии и смотри, чем они отличаются.' },
-      { id: 'g3s2', scene: 'quiz', gate: true, count: 6, gens: ['lineType'], title: 'Как называется линия?',
-        text: 'Посмотри на линию и выбери её название. У отрезка всегда есть два конца.' },
-      { id: 'g3s3', scene: 'connect', gate: true, title: 'Соединяем точки',
-        text: 'Если соединить точки отрезками по порядку, получится фигура. Нажимай на точки по порядку: сначала первую, потом вторую и так далее. Смотри, какая фигура получится.' },
-      { id: 'g3s4', scene: 'quiz', gate: true, count: 6, gens: ['lineType', 'sidesQ', 'shapeName'], title: 'Линии и фигуры',
-        text: 'Проверим! Здесь вопросы и про линии, и про фигуры.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g3s1', scene: 'gallery', set: 'lines', need: 3, gate: true, title: 'Сызықтар қандай болады',
+        text: 'Сызықтар әртүрлі: түзу, қисық, сынық. Және де кесінділер бар. Сызықтарды бас та, олардың айырмашылығын қара.' },
+      { id: 'g3s2', scene: 'quiz', gate: true, count: 6, gens: ['lineType'], title: 'Сызық қалай аталады?',
+        text: 'Сызыққа қарап, оның атын таңда. Кесіндінің әрқашан екі ұшы бар.' },
+      { id: 'g3s3', scene: 'connect', gate: true, title: 'Нүктелерді қосамыз',
+        text: 'Нүктелерді кесінділермен ретімен қоссаң, фигура шығады. Нүктелерді ретімен бас: алдымен біріншісін, содан кейін екіншісін және т.с.с. Қандай фигура шығатынын қара.' },
+      { id: 'g3s4', scene: 'quiz', gate: true, count: 6, gens: ['lineType', 'sidesQ', 'shapeName'], title: 'Сызықтар және фигуралар',
+        text: 'Тексерейік! Мұнда сызықтар туралы да, фигуралар туралы да сұрақтар бар.' }
     ] },
-  { id: 'g6', icon: '📏', title: 'Точка, луч, угол', goal: 'Узнавать точку, луч, угол, отрезок, прямую, замкнутые и незамкнутые линии',
+  { id: 'g6', icon: '📏', title: 'Нүкте, сәуле, бұрыш', goal: 'Нүктені, сәулені, бұрышты, кесіндіні, түзуді, тұйық және тұйықталмаған сызықтарды тану',
     steps: [
-      { id: 'g6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Точка, луч, угол',
+      { id: 'g6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Нүкте, сәуле, бұрыш',
         src: '../../../assets/video/grade1-math-shapes-g6.mp4', poster: '../../../assets/video/grade1-math-shapes-g6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g6s1', scene: 'gallery', set: 'geo', need: 5, gate: true, title: 'Знакомимся с линиями',
-        text: 'Из точек и линий строятся все фигуры. Нажимай на картинки и смотри: у кого есть начало, у кого — конец, а кто замкнулся в кольцо.' },
-      { id: 'g6s2', scene: 'quiz', gate: true, count: 6, gens: ['geoName'], title: 'Как называется?',
-        text: 'Посмотри на рисунок и выбери название: точка, прямая, луч, отрезок или угол.' },
-      { id: 'g6s3', scene: 'quiz', gate: true, count: 6, gens: ['geoEnds', 'geoWho'], title: 'Начало и конец',
-        text: 'У прямой нет концов, у луча один, у отрезка два. Подумай и ответь.' },
-      { id: 'g6s4', scene: 'quiz', gate: true, count: 6, gens: ['closedOpen'], title: 'Замкнутая или нет?',
-        text: 'Если линию можно обойти кругом и вернуться туда же, она замкнутая. Если у неё есть свободные концы, она незамкнутая.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g6s1', scene: 'gallery', set: 'geo', need: 5, gate: true, title: 'Сызықтармен танысамыз',
+        text: 'Барлық фигура нүктелер мен сызықтардан тұрады. Суреттерді бас та, қараңдар: кімнің басы бар, кімнің соңы бар, ал кім сақинаға тұйықталған.' },
+      { id: 'g6s2', scene: 'quiz', gate: true, count: 6, gens: ['geoName'], title: 'Қалай аталады?',
+        text: 'Суретке қарап, атауын таңда: нүкте, түзу, сәуле, кесінді немесе бұрыш.' },
+      { id: 'g6s3', scene: 'quiz', gate: true, count: 6, gens: ['geoEnds', 'geoWho'], title: 'Басы және соңы',
+        text: 'Түзудің ұштары жоқ, сәуленің біреу, кесіндінің екеу. Ойланып, жауап бер.' },
+      { id: 'g6s4', scene: 'quiz', gate: true, count: 6, gens: ['closedOpen'], title: 'Тұйық па, әлде жоқ па?',
+        text: 'Егер сызықты айналып шығып, сол жерге қайта оралуға болса, ол тұйық. Егер оның бос ұштары болса, ол тұйықталмаған.' }
     ] },
-  { id: 'g4', icon: '🧊', title: 'Объёмные фигуры', goal: 'Узнавать шар, куб, цилиндр, конус, пирамиду и прямоугольный параллелепипед',
+  { id: 'g4', icon: '🧊', title: 'Көлемді фигуралар', goal: 'Шарды, кубты, цилиндрді, конусты, пирамиданы және тікбұрышты параллелепипедті тану',
     steps: [
-      { id: 'g4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Объёмные фигуры',
+      { id: 'g4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Көлемді фигуралар',
         src: '../../../assets/video/grade1-math-shapes-g4.mp4', poster: '../../../assets/video/grade1-math-shapes-g4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g4s1', scene: 'gallery', set: 'solid', need: 4, gate: true, title: 'Знакомимся с объёмными фигурами',
-        text: 'Эти фигуры можно взять в руки и повертеть. Они называются объёмными. Нажимай на них, и я расскажу, на что они похожи.' },
-      { id: 'g4s2', scene: 'quiz', gate: true, count: 6, gens: ['solidName'], title: 'Как называется фигура?',
-        text: 'Посмотри на объёмную фигуру и выбери её название.' },
-      { id: 'g4s3', scene: 'quiz', gate: true, count: 6, gens: ['solidThing'], title: 'На что похожи предметы',
-        text: 'Мяч похож на шар, а банка консервов на цилиндр. Выбери, на какую фигуру похож предмет.' },
-      { id: 'g4s4', scene: 'quiz', gate: true, count: 6, gens: ['flatSolid'], title: 'Плоская или объёмная?',
-        text: 'Плоскую фигуру можно нарисовать на бумаге. Объёмную можно взять в руки. Определи, какая фигура перед тобой.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g4s1', scene: 'gallery', set: 'solid', need: 4, gate: true, title: 'Көлемді фигураларымен танысамыз',
+        text: 'Бұл фигураларды қолға алып, айналдыруға болады. Олар көлемді деп аталады. Оларды бас, мен олардың неге ұқсайтынын айтамын.' },
+      { id: 'g4s2', scene: 'quiz', gate: true, count: 6, gens: ['solidName'], title: 'Фигура қалай аталады?',
+        text: 'Көлемді фигураға қарап, оның атын таңда.' },
+      { id: 'g4s3', scene: 'quiz', gate: true, count: 6, gens: ['solidThing'], title: 'Заттар неге ұқсайды',
+        text: 'Доп шарға, ал консерві банкасы цилиндрге ұқсайды. Заттың қандай фигураға ұқсайтынын таңда.' },
+      { id: 'g4s4', scene: 'quiz', gate: true, count: 6, gens: ['flatSolid'], title: 'Жазық па, әлде көлемді ме?',
+        text: 'Жазық фигураны қағазға салуға болады. Көлемді фигураны қолға алуға болады. Алдыңдағы фигураның қандай екенін анықта.' }
     ] },
-  { id: 'g5', icon: '🏠', title: 'Фигуры вокруг нас', goal: 'Находить фигуры в рисунке и повторять всё изученное',
+  { id: 'g5', icon: '🏠', title: 'Айналамыздағы фигуралар', goal: 'Суреттегі фигураларды табу және оқығанның бәрін қайталау',
     steps: [
-      { id: 'g5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Фигуры вокруг нас',
+      { id: 'g5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Айналамыздағы фигуралар',
         src: '../../../assets/video/grade1-math-shapes-g5.mp4', poster: '../../../assets/video/grade1-math-shapes-g5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g5s1', scene: 'picture', gate: true, title: 'Дом из фигур',
-        text: 'Посмотри, какой дом построил Барсик! Он собран из разных фигур. Нажимай на части рисунка, и я скажу, какая это фигура.' },
-      { id: 'g5s2', scene: 'quiz', gate: true, count: 5, gens: ['countShapes'], title: 'Сколько фигур?',
-        text: 'На рисунке перемешаны разные фигуры. Посчитай только те, о которых спрашивает вопрос.' },
-      { id: 'g5s3', scene: 'quiz', gate: true, count: 7, gens: ['shapeName', 'sidesQ', 'solidName', 'flatSolid', 'lineType', 'polyName', 'geoName', 'closedOpen'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: плоские и объёмные фигуры, стороны, углы и линии.' },
-      { id: 'g5s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь плоские и объёмные фигуры, умеешь считать стороны и углы, отличать квадрат от прямоугольника и узнавать линии. Дальше — тренировка без конца в играх про фигуры. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g5s1', scene: 'picture', gate: true, title: 'Фигуралардан жасалған үй',
+        text: 'Қара, Барсик қандай үй салды! Ол әртүрлі фигуралардан құрастырылған. Сурет бөліктерін бас, мен бұл қандай фигура екенін айтамын.' },
+      { id: 'g5s2', scene: 'quiz', gate: true, count: 5, gens: ['countShapes'], title: 'Неше фигура?',
+        text: 'Суретте әртүрлі фигуралар араласып жатыр. Тек сұрақта айтылғандарды ғана сана.' },
+      { id: 'g5s3', scene: 'quiz', gate: true, count: 7, gens: ['shapeName', 'sidesQ', 'solidName', 'flatSolid', 'lineType', 'polyName', 'geoName', 'closedOpen'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: жазық және көлемді фигуралар, қабырғалар, бұрыштар және сызықтар.' },
+      { id: 'g5s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен жазық және көлемді фигураларды білесің, қабырғалар мен бұрыштарды санай аласың, шаршыны тіктөртбұрыштан ажырата аласың және сызықтарды танисың. Әрі қарай — фигуралар туралы ойындарда шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
 /* ===================== Новые уроки курса «Геометрия» (приказ №399, прил. 26, 1 класс: стороны фигур, композиции) ===================== */
 SCENES.infoTap = function(stage, st, ctx){
   const seen = {}, need = st.need || st.cards.length;
-  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Нажми на картинку 👆</div></div>';
+  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Суретті бас 👆</div></div>';
   $('#i-p', stage).innerHTML = st.cards.map((c, i) => '<button class="es-pb" data-i="' + i + '" aria-label="' + c.b + '">' + c.e + '<small>' + c.b + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const c = st.cards[+b.dataset.i]; seen[b.dataset.i] = 1; $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#i-c', stage).innerHTML = (c.svg ? c.svg : '<div class="em">' + c.e + '</div>') + '<div class="nm">' + (c.nm || c.b) + '</div><div class="tx">' + c.tx + '</div>';
     const n = Object.keys(seen).length;
-    if (n >= need){ ctx.fb('Здорово! Всё посмотрели.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + ' из ' + need + '.', 'info');
+    if (n >= need){ ctx.fb('Тамаша! Бәрін қарап шықтық.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / ' + need + '.', 'info');
   });
 };
 /* --- рисунки из фигур --- */
@@ -937,7 +937,7 @@ const cmpSVG = {
   rocket: () => '<svg viewBox="0 0 160 160" width="140"><polygon points="80,5 105,45 55,45" fill="' + CT + '" stroke="#1D3557" stroke-width="2"/><rect x="55" y="45" width="50" height="75" fill="' + CY + '" stroke="#1D3557" stroke-width="2"/><circle cx="80" cy="75" r="12" fill="' + CF + '" stroke="#1D3557" stroke-width="2"/><polygon points="55,90 30,125 55,125" fill="' + CT + '" stroke="#1D3557" stroke-width="2"/><polygon points="105,90 130,125 105,125" fill="' + CT + '" stroke="#1D3557" stroke-width="2"/></svg>',
   snow: () => '<svg viewBox="0 0 120 160" width="110"><circle cx="60" cy="125" r="30" fill="#fff" stroke="#1D3557" stroke-width="2"/><circle cx="60" cy="80" r="22" fill="#fff" stroke="#1D3557" stroke-width="2"/><circle cx="60" cy="42" r="15" fill="#fff" stroke="#1D3557" stroke-width="2"/></svg>'
 };
-const CMPS = [['house', 'Домик', 'Квадрат и треугольник', 'Стена — квадрат, крыша — треугольник, дверь — прямоугольник.', { 'квадраты': 1, 'прямоугольники': 1, 'треугольники': 1 }], ['tree', 'Ёлка', 'Треугольники и прямоугольник', 'Три треугольника и прямоугольник-ствол.', { 'треугольники': 3, 'прямоугольники': 1 }], ['rocket', 'Ракета', 'Прямоугольник, треугольники и круг', 'Корпус — прямоугольник, нос и крылья — треугольники, иллюминатор — круг.', { 'треугольники': 3, 'прямоугольники': 1, 'круги': 1 }], ['snow', 'Снеговик', 'Три круга', 'Снеговик состоит из трёх кругов.', { 'круги': 3 }]];
+const CMPS = [['house', 'Үйшік', 'Шаршы және үшбұрыш', 'Қабырға — шаршы, төбе — үшбұрыш, есік — тіктөртбұрыш.', { 'шаршылар': 1, 'тіктөртбұрыш': 1, 'үшбұрыштар': 1 }], ['tree', 'Шырша', 'Үшбұрыштар және тіктөртбұрыш', 'Үш үшбұрыш және діңі — тіктөртбұрыш.', { 'үшбұрыштар': 3, 'тіктөртбұрыш': 1 }], ['rocket', 'Зымыран', 'Тіктөртбұрыш, үшбұрыштар және шеңбер', 'Корпусы — тіктөртбұрыш, мұрны мен қанаттары — үшбұрыштар, иллюминаторы — шеңбер.', { 'үшбұрыштар': 3, 'тіктөртбұрыш': 1, 'шеңберлер': 1 }], ['snow', 'Қар адам', 'Үш шеңбер', 'Қар адам үш шеңберден тұрады.', { 'шеңберлер': 3 }]];
 /* --- линейка: измеряем сторону --- */
 const MSC = 26, MX = 20;
 function measureSVG(w, h, ghost){
@@ -947,18 +947,18 @@ function measureSVG(w, h, ghost){
   for (let i = 0; i <= 10; i++){ s += '<line x1="' + (MX + i * MSC) + '" x2="' + (MX + i * MSC) + '" y1="118" y2="' + (i % 5 === 0 ? 136 : 130) + '" stroke="#1D3557" stroke-width="1.5"/><text x="' + (MX + i * MSC) + '" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#1D3557">' + i + '</text>'; }
   if (ghost) s += '<line x1="' + (MX + w * MSC) + '" x2="' + (MX + w * MSC) + '" y1="14" y2="118" stroke="#E53935" stroke-width="1.5" stroke-dasharray="4 3"/>';
   for (let i = 0; i <= 10; i++) s += '<circle class="gm-tick" data-n="' + i + '" cx="' + (MX + i * MSC) + '" cy="124" r="11" fill="transparent" style="cursor:pointer"/>';
-  return s + '<text x="150" y="168" text-anchor="middle" font-size="10" fill="#41566E">Ноль линейки — у начала стороны</text></svg>';
+  return s + '<text x="150" y="168" text-anchor="middle" font-size="10" fill="#41566E">Сызғыштың нөлі — қабырғаның басында</text></svg>';
 }
 SCENES.sideMeasure = function(stage, st, ctx){
   const R = [[4, 3], [6, 4], [3, 3], [7, 2], [5, 5]]; let ri = 0, tries = 0; const list = shuffle(R).slice(0, st.n || 4);
   function round(){
     const r = list[ri]; tries = 0; window.__side = r[0];
-    const kind = r[0] === r[1] ? 'квадрат' : 'прямоугольник';
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Измерение ' + (ri + 1) + ' из ' + list.length + '. Измерь сторону AB: нажми на число, где она заканчивается.</div><div class="es-card" id="m-c">' + measureSVG(r[0], r[1], false) + '</div><div class="es-card" id="m-f"><div class="tx">Нажми на число на линейке.</div></div>';
+    const kind = r[0] === r[1] ? 'шаршы' : 'тіктөртбұрыш';
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Өлшеу ' + (ri + 1) + ' / ' + list.length + '. AB қабырғасын өлше: ол аяқталатын санды бас.</div><div class="es-card" id="m-c">' + measureSVG(r[0], r[1], false) + '</div><div class="es-card" id="m-f"><div class="tx">Сызғыштағы санды бас.</div></div>';
     const bind = () => $$('.gm-tick', stage).forEach(c => c.onclick = function(){
       const n = +c.dataset.n;
-      if (n === r[0]){ ri++; $('#m-f', stage).innerHTML = '<div class="nm">AB = ' + r[0] + ' см</div>'; if (ri >= list.length){ ctx.fb('Ты измерил все стороны!', 'ok'); ctx.done(); } else { ctx.fb('Верно! Сторона AB равна ' + r[0] + ' см.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, st.fast ? 20 : 1200); } }
-      else { ctx.miss(); tries++; $('#m-f', stage).innerHTML = '<div class="tx">Не то. Где заканчивается сторона AB, если ноль линейки у точки A?</div>'; if (tries >= 2){ $('#m-c', stage).innerHTML = measureSVG(r[0], r[1], true); bind(); } }
+      if (n === r[0]){ ri++; $('#m-f', stage).innerHTML = '<div class="nm">AB = ' + r[0] + ' см</div>'; if (ri >= list.length){ ctx.fb('Сен барлық қабырғаны өлшедің!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! AB қабырғасы — ' + r[0] + ' см.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, st.fast ? 20 : 1200); } }
+      else { ctx.miss(); tries++; $('#m-f', stage).innerHTML = '<div class="tx">Олай емес. Сызғыштың нөлі A нүктесінде болса, AB қабырғасы қай жерде аяқталады?</div>'; if (tries >= 2){ $('#m-c', stage).innerHTML = measureSVG(r[0], r[1], true); bind(); } }
     });
     bind();
   }
@@ -966,25 +966,25 @@ SCENES.sideMeasure = function(stage, st, ctx){
 };
 /* --- составляем композиции --- */
 const CP_SH = {
-  sq: ['Квадрат', '🟦', (c) => '<rect x="-22" y="-22" width="44" height="44" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
-  rc: ['Прямоугольник', '▬', (c) => '<rect x="-34" y="-14" width="68" height="28" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
-  tr: ['Треугольник', '🔺', (c) => '<polygon points="0,-24 28,20 -28,20" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
-  ci: ['Круг', '🔵', (c) => '<circle r="22" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
-  sc: ['Полукруг', '🌗', (c) => '<path d="M-26,14 A26,26 0 0 1 26,14 Z" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>']
+  sq: ['Шаршы', '🟦', (c) => '<rect x="-22" y="-22" width="44" height="44" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
+  rc: ['Тіктөртбұрыш', '▬', (c) => '<rect x="-34" y="-14" width="68" height="28" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
+  tr: ['Үшбұрыш', '🔺', (c) => '<polygon points="0,-24 28,20 -28,20" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
+  ci: ['Шеңбер', '🔵', (c) => '<circle r="22" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>'],
+  sc: ['Жарты шеңбер', '🌗', (c) => '<path d="M-26,14 A26,26 0 0 1 26,14 Z" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>']
 };
-const CP_COL = [['красный', '#E8453C'], ['жёлтый', '#F5B400'], ['зелёный', '#3FAE5A'], ['синий', '#2F7BE6'], ['белый', '#FFFFFF']];
+const CP_COL = [['қызыл', '#E8453C'], ['сары', '#F5B400'], ['жасыл', '#3FAE5A'], ['көк', '#2F7BE6'], ['ақ', '#FFFFFF']];
 SCENES.composeShapes = function(stage, st, ctx){
   const S2 = { parts: [], key: 'sq', col: CP_COL[0][0] }; let ti = 0; window.__cs = S2;
   const hex = n => CP_COL.find(x => x[0] === n)[1];
-  stage.innerHTML = '<div class="gm-task" id="c-t"></div><div class="gm-tb" id="c-k">' + Object.keys(CP_SH).map(k => '<button class="es-nb' + (k === S2.key ? ' seen' : '') + '" data-k="' + k + '">' + CP_SH[k][1] + ' ' + CP_SH[k][0] + '</button>').join('') + '</div><div class="gm-tb" id="c-c">' + CP_COL.map(c => '<button class="gm-col' + (c[0] === S2.col ? ' cur' : '') + '" data-c="' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '"></button>').join('') + '</div><svg id="c-s" viewBox="0 0 360 240" class="gm-canvas"></svg><div class="gm-tb"><button class="es-nb" id="c-u">↩️ Убрать последнее</button><button class="es-nb" id="c-x">🧽 Очистить задание</button></div>';
+  stage.innerHTML = '<div class="gm-task" id="c-t"></div><div class="gm-tb" id="c-k">' + Object.keys(CP_SH).map(k => '<button class="es-nb' + (k === S2.key ? ' seen' : '') + '" data-k="' + k + '">' + CP_SH[k][1] + ' ' + CP_SH[k][0] + '</button>').join('') + '</div><div class="gm-tb" id="c-c">' + CP_COL.map(c => '<button class="gm-col' + (c[0] === S2.col ? ' cur' : '') + '" data-c="' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '"></button>').join('') + '</div><svg id="c-s" viewBox="0 0 360 240" class="gm-canvas"></svg><div class="gm-tb"><button class="es-nb" id="c-u">↩️ Соңғысын алып тастау</button><button class="es-nb" id="c-x">🧽 Тапсырманы тазалау</button></div>';
   const svg = $('#c-s', stage);
   const cnt = (k) => S2.parts.filter(p => p.t === ti && p.k === k).length;
   const T = st.tasks;
   function draw(){ svg.innerHTML = S2.parts.map(p => '<g transform="translate(' + p.x + ',' + p.y + ')">' + CP_SH[p.k][2](hex(p.c)) + '</g>').join(''); }
   function tasks(){
     while (ti < T.length && T[ti].ok(cnt, S2, ti)) ti++;
-    $('#c-t', stage).innerHTML = ti < T.length ? '<div class="gm-ti"><b>Задание ' + (ti + 1) + ' из ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="gm-ti ok">✅ Все задания выполнены!</div>';
-    if (ti >= T.length && !S2.fin){ S2.fin = true; ctx.fb('Отличные композиции!', 'ok'); ctx.done(); }
+    $('#c-t', stage).innerHTML = ti < T.length ? '<div class="gm-ti"><b>Тапсырма ' + (ti + 1) + ' / ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="gm-ti ok">✅ Барлық тапсырма орындалды!</div>';
+    if (ti >= T.length && !S2.fin){ S2.fin = true; ctx.fb('Тамаша композициялар!', 'ok'); ctx.done(); }
   }
   svg.addEventListener('pointerdown', e => { const r = svg.getBoundingClientRect(); S2.parts.push({ k: S2.key, c: S2.col, t: ti, x: Math.round((e.clientX - r.left) * 360 / r.width), y: Math.round((e.clientY - r.top) * 240 / r.height) }); draw(); tasks(); });
   $$('#c-k .es-nb', stage).forEach(b => b.onclick = () => { S2.key = b.dataset.k; $$('#c-k .es-nb', stage).forEach(x => x.classList.toggle('seen', x === b)); });
@@ -1002,63 +1002,63 @@ Object.assign(GENS, {
   sideLong(){
     const w = rnd(3, 8); let h = rnd(2, 6); while (h === w) h = rnd(2, 6); const sc = 20;
     const ans = w > h ? 'AB' : 'BC';
-    return { html: '<div class="ac-qtxt">Какая сторона длиннее: AB или BC?</div><div class="es-card">' + rectQ(w, h, lab(40 + w * sc / 2 - 14, 22, w + ' см') + lab(40 + w * sc + 22, 30 + h * sc / 2, h + ' см')) + '</div>', opts: ['AB', 'BC'], ans: ans, hint: 'AB = ' + w + ' см, BC = ' + h + ' см. Длиннее ' + ans + '.' };
+    return { html: '<div class="ac-qtxt">Қай қабырға ұзынырақ: AB немесе BC?</div><div class="es-card">' + rectQ(w, h, lab(40 + w * sc / 2 - 14, 22, w + ' см') + lab(40 + w * sc + 22, 30 + h * sc / 2, h + ' см')) + '</div>', opts: ['AB', 'BC'], ans: ans, hint: 'AB = ' + w + ' см, BC = ' + h + ' см. Ұзынырақ — ' + ans + '.' };
   },
   sideEq(){
     const a = rnd(3, 7), sc = 20;
-    return { html: '<div class="ac-qtxt">Это квадрат. Чему равна сторона CD?</div><div class="es-card">' + rectQ(a, a, lab(40 + a * sc / 2 - 14, 22, 'AB = ' + a + ' см')) + '</div>', opts: nums(a, 1, 9).map(String), ans: String(a), hint: 'У квадрата все стороны равны. Если AB = ' + a + ' см, то и CD = ' + a + ' см.' };
+    return { html: '<div class="ac-qtxt">Бұл — шаршы. CD қабырғасы неге тең?</div><div class="es-card">' + rectQ(a, a, lab(40 + a * sc / 2 - 14, 22, 'AB = ' + a + ' см')) + '</div>', opts: nums(a, 1, 9).map(String), ans: String(a), hint: 'Шаршының барлық қабырғасы тең. Егер AB = ' + a + ' см, онда CD = ' + a + ' см.' };
   },
   rectOpp(){
     const w = rnd(4, 8); let h = rnd(2, 5); while (h === w) h = rnd(2, 5); const ask = Math.random() < .5;
     const known = ask ? ['AB', w, 'CD'] : ['BC', h, 'AD'];
-    return { html: '<div class="ac-qtxt">Это прямоугольник. ' + known[0] + ' = ' + known[1] + ' см. Чему равна сторона ' + known[2] + '?</div><div class="es-card">' + rectQ(w, h, '') + '</div>', opts: nums(known[1], 1, 9).map(String), ans: String(known[1]), hint: 'У прямоугольника противоположные стороны равны. ' + known[0] + ' и ' + known[2] + ' — одинаковой длины.' };
+    return { html: '<div class="ac-qtxt">Бұл — тіктөртбұрыш. ' + known[0] + ' = ' + known[1] + ' см. Мына қабырға неге тең: ' + known[2] + '?</div><div class="es-card">' + rectQ(w, h, '') + '</div>', opts: nums(known[1], 1, 9).map(String), ans: String(known[1]), hint: 'Тіктөртбұрыштың қарама-қарсы қабырғалары тең. ' + known[0] + ' және ' + known[2] + ' — ұзындығы бірдей.' };
   },
   triLong(){
     const ls = [3, 4, 5];
-    return { html: '<div class="ac-qtxt">Какая сторона треугольника самая длинная?</div><div class="es-card"><svg viewBox="0 0 220 150" width="100%" style="max-width:260px"><polygon points="48,120 48,30 168,120" fill="#FFF1C9" stroke="#1D3557" stroke-width="2.5"/>' + lab(12, 80, '3 см') + lab(98, 138, '4 см') + lab(116, 66, '5 см') + '</svg></div>', opts: ls.map(x => x + ' см'), ans: '5 см', hint: 'Сравни числа: 3, 4 и 5. Самая длинная сторона — 5 см.' };
+    return { html: '<div class="ac-qtxt">Үшбұрыштың қай қабырғасы ең ұзын?</div><div class="es-card"><svg viewBox="0 0 220 150" width="100%" style="max-width:260px"><polygon points="48,120 48,30 168,120" fill="#FFF1C9" stroke="#1D3557" stroke-width="2.5"/>' + lab(12, 80, '3 см') + lab(98, 138, '4 см') + lab(116, 66, '5 см') + '</svg></div>', opts: ls.map(x => x + ' см'), ans: '5 см', hint: 'Сандарды салыстыр: 3, 4 және 5. Ең ұзын қабырға — 5 см.' };
   },
   compWhat(){
     const c = pick(CMPS), set = shuffle([c].concat(shuffle(CMPS.filter(x => x !== c)).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Из каких фигур составлен рисунок?</div><div class="es-card">' + cmpSVG[c[0]]() + '</div>', opts: set.map(x => x[2]), ans: c[2], wide: true, hint: c[1] + ': ' + c[3] };
+    return { html: '<div class="ac-qtxt">Сурет қандай фигуралардан құралған?</div><div class="es-card">' + cmpSVG[c[0]]() + '</div>', opts: set.map(x => x[2]), ans: c[2], wide: true, hint: c[1] + ': ' + c[3] };
   },
   compCount(){
     const c = pick(CMPS), keys = Object.keys(c[4]), k = pick(keys), n = c[4][k];
-    const one = { 'квадраты': 'квадратов', 'прямоугольники': 'прямоугольников', 'треугольники': 'треугольников', 'круги': 'кругов' }[k];
-    return { html: '<div class="ac-qtxt">Сколько на рисунке ' + one + '? Посчитай.</div><div class="es-card">' + cmpSVG[c[0]]() + '</div>', opts: nums(n, 1, 5).map(String), ans: String(n), hint: c[1] + ': ' + c[3] };
+    const one = { 'шаршылар': 'шаршы', 'тіктөртбұрыш': 'тіктөртбұрыш', 'үшбұрыштар': 'үшбұрыш', 'шеңберлер': 'шеңбер' }[k];
+    return { html: '<div class="ac-qtxt">Суретте неше ' + one + ' бар? Сана.</div><div class="es-card">' + cmpSVG[c[0]]() + '</div>', opts: nums(n, 1, 5).map(String), ans: String(n), hint: c[1] + ': ' + c[3] };
   }
 });
 const NEWL = [
-  { id: 'g7', icon: '📏', title: 'Измеряем стороны', goal: 'Измерять и сравнивать стороны квадрата, прямоугольника и треугольника',
+  { id: 'g7', icon: '📏', title: 'Қабырғаларды өлшейміз', goal: 'Шаршының, тіктөртбұрыштың және үшбұрыштың қабырғаларын өлшеу және салыстыру',
     steps: [
-      { id: 'g7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Измеряем стороны',
+      { id: 'g7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қабырғаларды өлшейміз',
         src: '../../../assets/video/grade1-math-shapes-g7.mp4', poster: '../../../assets/video/grade1-math-shapes-g7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g7s1', scene: 'infoTap', gate: true, title: 'Сторона и сантиметр', cards: [
-        { e: '📏', b: 'Линейка', nm: 'Линейка и сантиметры', tx: 'Длину измеряют в сантиметрах. На линейке цифры показывают сантиметры.' },
-        { e: '0️⃣', b: 'Ноль', nm: 'Начинаем с нуля', tx: 'Приложи линейку так, чтобы ноль был у начала стороны. Число там, где сторона закончилась, — её длина.' },
-        { e: '🟦', b: 'Квадрат', nm: 'Квадрат', tx: 'У квадрата все четыре стороны одной длины.' },
-        { e: '▭', b: 'Прямоугольник', nm: 'Прямоугольник', tx: 'У прямоугольника противоположные стороны равны.' },
-        { e: '🔺', b: 'Треугольник', nm: 'Треугольник', tx: 'У треугольника стороны могут быть разной длины. Их можно сравнивать.' }],
-        text: 'Сторону фигуры можно измерить линейкой в сантиметрах. Ноль линейки нужно приложить к началу стороны. У квадрата стороны равны, у прямоугольника равны противоположные, у треугольника стороны бывают разные. Нажимай на картинки.' },
-      { id: 'g7s2', scene: 'sideMeasure', gate: true, n: 4, title: 'Измеряем линейкой', text: 'Измерь сторону AB. Нажми на число на линейке там, где сторона заканчивается. Помни: ноль стоит у точки A.' },
-      { id: 'g7s3', scene: 'quiz', gate: true, count: 8, gens: ['sideLong', 'sideEq', 'rectOpp', 'triLong'], title: 'Сравниваем стороны', text: 'Сравни стороны фигур. Какая длиннее? Чему равна сторона квадрата или прямоугольника?' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g7s1', scene: 'infoTap', gate: true, title: 'Қабырға және сантиметр', cards: [
+        { e: '📏', b: 'Сызғыш', nm: 'Сызғыш және сантиметрлер', tx: 'Ұзындықты сантиметрмен өлшейді. Сызғыштағы сандар сантиметрді көрсетеді.' },
+        { e: '0️⃣', b: 'Нөл', nm: 'Нөлден бастаймыз', tx: 'Сызғышты нөлі қабырғаның басында болатындай қой. Қабырға аяқталған жердегі сан — оның ұзындығы.' },
+        { e: '🟦', b: 'Шаршы', nm: 'Шаршы', tx: 'Шаршының төрт қабырғасының ұзындығы бірдей.' },
+        { e: '▭', b: 'Тіктөртбұрыш', nm: 'Тіктөртбұрыш', tx: 'Тіктөртбұрыштың қарама-қарсы қабырғалары тең.' },
+        { e: '🔺', b: 'Үшбұрыш', nm: 'Үшбұрыш', tx: 'Үшбұрыштың қабырғалары әртүрлі ұзындықта болуы мүмкін. Оларды салыстыруға болады.' }],
+        text: 'Фигураның қабырғасын сызғышпен сантиметрмен өлшеуге болады. Сызғыштың нөлін қабырғаның басына қою керек. Шаршының қабырғалары тең, тіктөртбұрыштың қарама-қарсы қабырғалары тең, үшбұрыштың қабырғалары әртүрлі болады. Суреттерді бас.' },
+      { id: 'g7s2', scene: 'sideMeasure', gate: true, n: 4, title: 'Сызғышпен өлшейміз', text: 'AB қабырғасын өлше. Сызғыштағы қабырға аяқталатын санды бас. Есіңде болсын: нөл A нүктесінде тұр.' },
+      { id: 'g7s3', scene: 'quiz', gate: true, count: 8, gens: ['sideLong', 'sideEq', 'rectOpp', 'triLong'], title: 'Қабырғаларды салыстырамыз', text: 'Фигуралардың қабырғаларын салыстыр. Қайсысы ұзынырақ? Шаршының немесе тіктөртбұрыштың қабырғасы неге тең?' }
     ] },
-  { id: 'g8', icon: '🧩', title: 'Составляем из фигур', goal: 'Составлять композиции из плоских фигур и их частей',
+  { id: 'g8', icon: '🧩', title: 'Фигуралардан құрастырамыз', goal: 'Жазық фигуралардан және олардың бөліктерінен композициялар құрастыру',
     steps: [
-      { id: 'g8v0', scene: 'video', gate: true, silent: true, title: 'Видео: Составляем из фигур',
+      { id: 'g8v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Фигуралардан құрастырамыз',
         src: '../../../assets/video/grade1-math-shapes-g8.mp4', poster: '../../../assets/video/grade1-math-shapes-g8.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'g8s1', scene: 'infoTap', gate: true, title: 'Рисунки из фигур', cards: CMPS.map((c, i) => ({ e: ['🏠', '🎄', '🚀', '⛄'][i], b: c[1], nm: c[1], tx: c[3], svg: '<div style="margin:4px">' + cmpSVG[c[0]]() + '</div>' })),
-        text: 'Из простых фигур можно составить целый рисунок: домик, ёлку, ракету и снеговика. Нажимай и смотри, из чего они собраны.' },
-      { id: 'g8s2', scene: 'composeShapes', gate: true, title: 'Составь композицию', tasks: [
-        { t: 'Составь домик: квадрат и треугольник-крыша', h: 'Выбери «Квадрат», нажми на лист. Потом «Треугольник» и нажми над квадратом.', ok: (c) => c('sq') >= 1 && c('tr') >= 1 },
-        { t: 'Составь ёлку: три треугольника и прямоугольник-ствол', h: 'Поставь три треугольника один над другим, а внизу — прямоугольник.', ok: (c) => c('tr') >= 3 && c('rc') >= 1 },
-        { t: 'Составь снеговика: три круга', h: 'Выбери «Круг» и поставь три круга друг над другом.', ok: (c) => c('ci') >= 3 },
-        { t: 'Добавь полукруг: это часть круга. Получится радуга или зонтик', h: 'Выбери «Полукруг».', ok: (c) => c('sc') >= 1 },
-        { t: 'Составь свой рисунок из 5 и более фигур, используй 3 вида фигур', h: 'Придумай ракету, робота или машину.', ok: (c, S2, ti) => S2.parts.filter(p => p.t === ti).length >= 5 && new Set(S2.parts.filter(p => p.t === ti).map(p => p.k)).size >= 3 }],
-        text: 'Теперь составь свои композиции из фигур. Выбери фигуру и цвет и нажимай на лист. Выполняй задания по порядку.' },
-      { id: 'g8s3', scene: 'quiz', gate: true, count: 8, gens: ['compWhat', 'compCount'], title: 'Из чего состоит рисунок', text: 'Посмотри на рисунок и скажи, из каких фигур он составлен и сколько их.' },
-      { id: 'g8s4', scene: 'finale', title: 'Курс пройден!', text: 'Теперь ты знаешь плоские и объёмные фигуры, умеешь считать стороны и углы, измерять стороны линейкой и составлять рисунки из фигур. Дальше — тренировка без конца в играх про фигуры. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'g8s1', scene: 'infoTap', gate: true, title: 'Фигуралардан жасалған суреттер', cards: CMPS.map((c, i) => ({ e: ['🏠', '🎄', '🚀', '⛄'][i], b: c[1], nm: c[1], tx: c[3], svg: '<div style="margin:4px">' + cmpSVG[c[0]]() + '</div>' })),
+        text: 'Қарапайым фигуралардан тұтас сурет құрастыруға болады: үйшік, шырша, зымыран және қар адам. Бас та, олардың неден құралғанын қара.' },
+      { id: 'g8s2', scene: 'composeShapes', gate: true, title: 'Композиция құрастыр', tasks: [
+        { t: 'Үйшік құрастыр: шаршы және төбесі — үшбұрыш', h: '«Шаршы» таңда да, парақты бас. Содан кейін «Үшбұрыш» таңда да, шаршының үстін бас.', ok: (c) => c('sq') >= 1 && c('tr') >= 1 },
+        { t: 'Шырша құрастыр: үш үшбұрыш және діңі — тіктөртбұрыш', h: 'Үш үшбұрышты бірінің үстіне бірін қой, ал астына — тіктөртбұрыш.', ok: (c) => c('tr') >= 3 && c('rc') >= 1 },
+        { t: 'Қар адам құрастыр: үш шеңбер', h: '«Шеңбер» таңда да, үш шеңберді бірінің үстіне бірін қой.', ok: (c) => c('ci') >= 3 },
+        { t: 'Жарты шеңбер қос: бұл шеңбердің бөлігі. Кемпірқосақ немесе қолшатыр шығады', h: '«Жарты шеңбер» таңда.', ok: (c) => c('sc') >= 1 },
+        { t: '5 және одан көп фигурадан өз суретіңді құрастыр, 3 түрлі фигураны қолдан', h: 'Зымыран, робот немесе машина ойлап тап.', ok: (c, S2, ti) => S2.parts.filter(p => p.t === ti).length >= 5 && new Set(S2.parts.filter(p => p.t === ti).map(p => p.k)).size >= 3 }],
+        text: 'Енді фигуралардан өз композицияларыңды құрастыр. Фигураны және түсті таңда да, парақты бас. Тапсырмаларды ретімен орында.' },
+      { id: 'g8s3', scene: 'quiz', gate: true, count: 8, gens: ['compWhat', 'compCount'], title: 'Сурет неден тұрады', text: 'Суретке қарап, ол қандай фигуралардан құралғанын және олардың санын айт.' },
+      { id: 'g8s4', scene: 'finale', title: 'Курс аяқталды!', text: 'Енді сен жазық және көлемді фигураларды білесің, қабырғалар мен бұрыштарды санай аласың, қабырғаларды сызғышпен өлшей аласың және фигуралардан сурет құрастыра аласың. Әрі қарай — фигуралар туралы ойындарда шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 (function(){
@@ -1076,11 +1076,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -1093,15 +1093,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -1126,7 +1126,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1136,10 +1136,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
