@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Сравнение чисел — Білім Аралы</title>
+<title>Курс: Сандарды салыстыру — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -245,12 +245,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Сравнение чисел</h1>
-      <p class="ac-sub">5 уроков · больше, меньше, равно · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Сандарды салыстыру</h1>
+      <p class="ac-sub">5 сабақ · көп, аз, тең · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -259,7 +259,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -273,14 +273,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -289,12 +289,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -319,7 +319,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -360,7 +360,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -421,7 +421,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -437,12 +437,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -451,7 +451,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -475,9 +475,9 @@ const SG = { '>': '&gt;', '<': '&lt;', '=': '=' };
 const cmpS = (a, b) => a > b ? '>' : a < b ? '<' : '=';
 function why(a, b){
   const s = cmpS(a, b);
-  return s === '=' ? 'Числа одинаковые: ' + a + ' = ' + b + '. Знак <b>=</b>.' :
-    s === '>' ? a + ' больше, чем ' + b + '. Открытая сторона знака смотрит на большее число: <b>' + a + ' &gt; ' + b + '</b>.' :
-      a + ' меньше, чем ' + b + '. Острый угол знака смотрит на меньшее число: <b>' + a + ' &lt; ' + b + '</b>.';
+  return s === '=' ? 'Сандар бірдей: ' + a + ' = ' + b + '. Белгі <b>=</b>.' :
+    s === '>' ? a + ' > ' + b + '. Белгінің ашық жағы үлкен санға қарайды: <b>' + a + ' &gt; ' + b + '</b>.' :
+      a + ' < ' + b + '. Белгінің өткір бұрышы кіші санға қарайды: <b>' + a + ' &lt; ' + b + '</b>.';
 }
 function tray(n, col, size){ return '<div class="ac-tray">' + (n ? apples(n, col, size || 34) : '') + '</div>'; }
 function expr(){ // выражение со значением 0..10
@@ -490,53 +490,53 @@ const SIGNS = ['>', '<', '='];
 const GENS = {
   moreFewer(){
     let a = rnd(2, 9), b = rnd(2, 9); if (Math.random() < .2) b = a;
-    const ans = a > b ? 'слева' : a < b ? 'справа' : 'поровну';
-    return { html: '<div class="ac-qtxt">Где яблок больше?</div><div class="ac-row" style="gap:18px;align-items:stretch">' + tray(a, 'red', 32) + '<div class="ac-sign">?</div>' + tray(b, 'green', 32) + '</div>',
-      opts: ['слева', 'справа', 'поровну'], ans: ans, wide: true,
-      hint: 'Соединим яблоки парами. ' + (a === b ? 'Пары есть у всех, никто не остался без пары: <b>поровну</b>.' : 'Без пары остались яблоки ' + (a > b ? 'слева' : 'справа') + ', значит, их больше: <b>' + ans + '</b>.') };
+    const ans = a > b ? 'сол жақта' : a < b ? 'оң жақта' : 'тең';
+    return { html: '<div class="ac-qtxt">Қайда алма көп?</div><div class="ac-row" style="gap:18px;align-items:stretch">' + tray(a, 'red', 32) + '<div class="ac-sign">?</div>' + tray(b, 'green', 32) + '</div>',
+      opts: ['сол жақта', 'оң жақта', 'тең'], ans: ans, wide: true,
+      hint: 'Алмаларды жұптап қосамыз. ' + (a === b ? 'Барлығының жұбы бар, жұпсыз ешкім қалмады: <b>тең</b>.' : 'Жұпсыз қалған алмалар: ' + (a > b ? 'сол жақта' : 'оң жақта') + ', демек, олар көп: <b>' + ans + '</b>.') };
   },
   whichBigger(){
     let a = rnd(0, 10), b = rnd(0, 10); while (a === b) b = rnd(0, 10);
     const big = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">Какое число ' + (big ? '<b>больше</b>' : '<b>меньше</b>') + '?</div><div class="ac-bigeq">' + a + ' и ' + b + '</div>',
+    return { html: '<div class="ac-qtxt">Қай сан ' + (big ? '<b>көп</b>' : '<b>аз</b>') + '?</div><div class="ac-bigeq">' + a + ' және ' + b + '</div>',
       opts: shuffle([a, b]), ans: big ? Math.max(a, b) : Math.min(a, b),
-      hint: 'На числовом луче чем правее число, тем оно больше. ' + Math.max(a, b) + ' стоит правее, чем ' + Math.min(a, b) + '. Ответ: <b>' + (big ? Math.max(a, b) : Math.min(a, b)) + '</b>.' };
+      hint: 'Сан түзуінде сан қаншалықты оңда тұрса, ол соғұрлым үлкен. ' + Math.max(a, b) + ' оңырақ тұр, мынадан: ' + Math.min(a, b) + '. Жауабы: <b>' + (big ? Math.max(a, b) : Math.min(a, b)) + '</b>.' };
   },
   signQ(){
     let a = rnd(0, 10), b = rnd(0, 10); if (Math.random() < .2) b = a;
-    return { html: '<div class="ac-qtxt">Поставь нужный знак</div><div class="ac-bigeq">' + a + ' <span class="nc-sign">?</span> ' + b + '</div>', opts: SIGNS.slice(), ans: cmpS(a, b), hint: why(a, b) };
+    return { html: '<div class="ac-qtxt">Қажетті белгіні қой</div><div class="ac-bigeq">' + a + ' <span class="nc-sign">?</span> ' + b + '</div>', opts: SIGNS.slice(), ans: cmpS(a, b), hint: why(a, b) };
   },
   signPics(){
     let a = rnd(1, 9), b = rnd(1, 9); if (Math.random() < .2) b = a;
-    return { html: '<div class="ac-qtxt">Сравни количество яблок и поставь знак</div><div class="ac-row" style="gap:12px;align-items:stretch">' + tray(a, 'red', 30) + '<div class="ac-sign">?</div>' + tray(b, 'green', 30) + '</div>',
-      opts: SIGNS.slice(), ans: cmpS(a, b), hint: 'Слева ' + a + ', справа ' + b + '. ' + why(a, b) };
+    return { html: '<div class="ac-qtxt">Алмалардың санын салыстырып, белгі қой</div><div class="ac-row" style="gap:12px;align-items:stretch">' + tray(a, 'red', 30) + '<div class="ac-sign">?</div>' + tray(b, 'green', 30) + '</div>',
+      opts: SIGNS.slice(), ans: cmpS(a, b), hint: 'Сол жақта ' + a + ', оң жақта ' + b + '. ' + why(a, b) };
   },
   biggest(){
     const s = shuffle(range(0, 11)).slice(0, 3), big = Math.random() < .5, ans = big ? Math.max.apply(null, s) : Math.min.apply(null, s);
-    return { html: '<div class="ac-qtxt">Какое число <b>' + (big ? 'самое большое' : 'самое маленькое') + '</b>?</div><div class="ac-bigeq">' + s.join(', ') + '</div>', opts: s, ans: ans,
-      hint: 'Расставим по порядку: ' + s.slice().sort((x, y) => x - y).join(', ') + '. ' + (big ? 'Самое большое — последнее' : 'Самое маленькое — первое') + ': <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай сан <b>' + (big ? 'ең үлкен' : 'ең кіші') + '</b>?</div><div class="ac-bigeq">' + s.join(', ') + '</div>', opts: s, ans: ans,
+      hint: 'Ретімен қоямыз: ' + s.slice().sort((x, y) => x - y).join(', ') + '. ' + (big ? 'Ең үлкені — соңғысы' : 'Ең кішісі — біріншісі') + ': <b>' + ans + '</b>.' };
   },
   exprSign(){
     const e = expr(); let c = e.v + rnd(-2, 2); if (c < 0) c = 0; if (c > 10) c = 10;
-    return { html: '<div class="ac-qtxt">Сначала посчитай, потом сравни</div><div class="ac-bigeq">' + e.t + ' <span class="nc-sign">?</span> ' + c + '</div>', opts: SIGNS.slice(), ans: cmpS(e.v, c),
-      hint: e.t + ' = ' + e.v + '. Теперь сравним ' + e.v + ' и ' + c + '. ' + why(e.v, c) };
+    return { html: '<div class="ac-qtxt">Алдымен сана, содан кейін салыстыр</div><div class="ac-bigeq">' + e.t + ' <span class="nc-sign">?</span> ' + c + '</div>', opts: SIGNS.slice(), ans: cmpS(e.v, c),
+      hint: e.t + ' = ' + e.v + '. Енді салыстырамыз: ' + e.v + ' және ' + c + '. ' + why(e.v, c) };
   },
   exprPair(){
     const e = expr(), f = expr();
-    return { html: '<div class="ac-qtxt">Посчитай обе части и сравни</div><div class="ac-bigeq" style="font-size:2.2rem">' + e.t + ' <span class="nc-sign">?</span> ' + f.t + '</div>', opts: SIGNS.slice(), ans: cmpS(e.v, f.v),
+    return { html: '<div class="ac-qtxt">Екі бөлікті де сана да, салыстыр</div><div class="ac-bigeq" style="font-size:2.2rem">' + e.t + ' <span class="nc-sign">?</span> ' + f.t + '</div>', opts: SIGNS.slice(), ans: cmpS(e.v, f.v),
       hint: e.t + ' = ' + e.v + ', ' + f.t + ' = ' + f.v + '. ' + why(e.v, f.v) };
   },
   diffPics(){
     let a = rnd(2, 9), b = rnd(1, 9); while (b === a) b = rnd(1, 9);
     const hi = Math.max(a, b), lo = Math.min(a, b), d = hi - lo, redMore = a > b;
-    return { html: '<div class="ac-qtxt">На сколько ' + (redMore ? 'красных яблок больше, чем зелёных' : 'зелёных яблок больше, чем красных') + '?</div><div class="ac-row" style="gap:12px;align-items:stretch;flex-direction:column">' + tray(a, 'red', 30) + tray(b, 'green', 30) + '</div>',
-      opts: nums(d, 1, 9), ans: d, hint: 'Соединим яблоки парами: без пары останется ' + hi + ' − ' + lo + ' = <b>' + d + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қаншаға ' + (redMore ? 'қызыл алма жасыл алмадан көп' : 'жасыл алма қызыл алмадан көп') + '?</div><div class="ac-row" style="gap:12px;align-items:stretch;flex-direction:column">' + tray(a, 'red', 30) + tray(b, 'green', 30) + '</div>',
+      opts: nums(d, 1, 9), ans: d, hint: 'Алмаларды жұптап қосамыз: жұпсыз қалады: ' + hi + ' − ' + lo + ' = <b>' + d + '</b>.' };
   },
   diffNum(){
     const a = rnd(3, 10), b = rnd(0, a - 1), d = a - b, t = pick(['more', 'less', 'add']);
-    const q = t === 'more' ? 'На сколько число ' + a + ' больше, чем ' + b + '?' : t === 'less' ? 'На сколько число ' + b + ' меньше, чем ' + a + '?' : 'Сколько нужно прибавить к ' + b + ', чтобы получилось ' + a + '?';
+    const q = t === 'more' ? 'Қаншаға артық: ' + a + ' > ' + b + '?' : t === 'less' ? 'Қаншаға кем: ' + b + ' < ' + a + '?' : b + ' санына ' + a + ' шығу үшін қанша қосу керек?';
     return { html: '<div class="ac-qtxt" style="max-width:520px;margin:6px auto 14px">' + q + '</div>', opts: nums(d, 1, 10), ans: d,
-      hint: 'Разница между ' + a + ' и ' + b + ' — это <b>' + a + ' − ' + b + ' = ' + d + '</b>. Проверим: ' + b + ' + ' + d + ' = ' + a + '.' };
+      hint: 'Айырмасы: ' + a + ' мен ' + b + ' арасында <b>' + a + ' − ' + b + ' = ' + d + '</b>. Тексерейік: ' + b + ' + ' + d + ' = ' + a + '.' };
   }
 };
 
@@ -548,7 +548,7 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 /* --- Уроки 1 и 5: соединяем яблоки парами --- */
 SCENES.pairs = function(stage, st, ctx){
   const diff = st.mode === 'diff'; let a = 5, b = 3, busy = false, joined = false;
-  stage.innerHTML = '<div class="nc-pg" id="p-grid"></div><div class="ac-qtxt" id="p-res" style="min-height:3.2em;max-width:500px;margin:6px auto"></div><div class="ac-actions"><button class="ac-btn" id="p-go">Соединить парами ➜</button></div>';
+  stage.innerHTML = '<div class="nc-pg" id="p-grid"></div><div class="ac-qtxt" id="p-res" style="min-height:3.2em;max-width:500px;margin:6px auto"></div><div class="ac-actions"><button class="ac-btn" id="p-go">Жұптап қосу ➜</button></div>';
   const grid = $('#p-grid', stage), res = $('#p-res', stage), go = $('#p-go', stage);
   function draw(){
     const n = Math.max(a, b); let h = '';
@@ -557,8 +557,8 @@ SCENES.pairs = function(stage, st, ctx){
       h += '<div class="nc-pc"><div class="sl' + (i >= b ? '' : '') + '">' + (i < a ? appleInline('red', 32) : '') + '</div><div class="ln' + (paired ? ' ok' : '') + '"></div><div class="sl' + (i >= Math.min(a, b) ? ' extra' : '') + '">' + (i < b ? appleInline('green', 32) : '') + '</div></div>';
     }
     grid.style.gridTemplateColumns = 'repeat(' + n + ',34px)'; grid.classList.remove('on'); grid.innerHTML = h;
-    res.innerHTML = diff ? 'Красных и зелёных яблок разное количество. На сколько красных больше или меньше?' : 'Каких яблок больше: красных (сверху) или зелёных (снизу)?';
-    joined = false; go.textContent = 'Соединить парами ➜';
+    res.innerHTML = diff ? 'Қызыл және жасыл алмалардың саны әртүрлі. Қызылдар қаншаға көп немесе аз?' : 'Қандай алма көп: қызыл (жоғарыда) немесе жасыл (төменде)?';
+    joined = false; go.textContent = 'Жұптап қосу ➜';
   }
   function fresh(){ do { a = rnd(2, 8); b = rnd(2, 8); if (!diff && Math.random() < .2) b = a; } while (diff && a === b); draw(); ctx.fb('', 'info'); }
   go.onclick = async function(){
@@ -567,11 +567,11 @@ SCENES.pairs = function(stage, st, ctx){
     busy = true; go.disabled = true; grid.classList.add('on'); await sleep(1300); if (!ctx.alive()) return;
     const d = Math.abs(a - b);
     let t;
-    if (a === b) t = 'У каждого яблока есть пара. Яблок <b>поровну</b>: ' + a + ' и ' + b + '.';
-    else if (diff) t = 'Без пары остались <b>' + d + '</b> ' + pl(d, ['яблоко', 'яблока', 'яблок']) + '. Значит, ' + (a > b ? 'красных' : 'зелёных') + ' на <b>' + d + '</b> больше. Проверим вычитанием: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = ' + d + '.';
-    else t = 'Без пары остались ' + (a > b ? 'красные' : 'зелёные') + ' яблоки. Значит, ' + (a > b ? 'красных' : 'зелёных') + ' <b>больше</b>: ' + Math.max(a, b) + ' больше, чем ' + Math.min(a, b) + '.';
-    res.innerHTML = t; ctx.fb(diff ? 'Без пары: ' + d : (a === b ? 'Поровну!' : 'Больше там, где остались яблоки без пары'), 'ok');
-    joined = true; busy = false; go.disabled = false; go.textContent = 'Ещё раз, с другими числами ↻'; ctx.done();
+    if (a === b) t = 'Әр алманың жұбы бар. Алмалар <b>тең</b>: ' + a + ' және ' + b + '.';
+    else if (diff) t = 'Жұпсыз қалғандар: <b>' + d + '</b> ' + pl(d, ['алма', 'алма', 'алма']) + '. Демек, ' + (a > b ? 'қызылдар' : 'жасылдар') + ' мынаған <b>' + d + '</b> көп. Азайтумен тексерейік: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = ' + d + '.';
+    else t = 'Жұпсыз қалғандар: ' + (a > b ? 'қызыл' : 'жасыл') + ' алмалар. Демек, ' + (a > b ? 'қызылдар' : 'жасылдар') + ' <b>көп</b>: ' + Math.max(a, b) + ' > ' + Math.min(a, b) + '.';
+    res.innerHTML = t; ctx.fb(diff ? 'Жұпсыз: ' + d : (a === b ? 'Тең!' : 'Жұпсыз алмалар қалған жақта көп'), 'ok');
+    joined = true; busy = false; go.disabled = false; go.textContent = 'Басқа сандармен тағы бір рет ↻'; ctx.done();
   };
   fresh();
 };
@@ -579,9 +579,9 @@ SCENES.pairs = function(stage, st, ctx){
 /* --- Урок 2: знаки >, <, = --- */
 SCENES.signs = function(stage, st, ctx){
   let a = 4, b = 7; const seen = {};
-  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">Число 1<button id="g-am" aria-label="уменьшить">−</button><span class="v" id="g-a"></span><button id="g-ap" aria-label="увеличить">+</button></div>' +
-    '<div class="ac-stp">Число 2<button id="g-bm" aria-label="уменьшить">−</button><span class="v" id="g-b"></span><button id="g-bp" aria-label="увеличить">+</button></div></div>' +
-    '<div class="ac-bigeq" id="g-eq"></div><div class="ac-qtxt" id="g-txt" style="min-height:3.4em;max-width:500px;margin:4px auto"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Найди все три знака: больше, меньше и равно. Найдено: <b id="g-n">0</b> из 3</div>';
+  stage.innerHTML = '<div class="ac-steprow"><div class="ac-stp">1-сан<button id="g-am" aria-label="кемітіңіз">−</button><span class="v" id="g-a"></span><button id="g-ap" aria-label="көбейтіңіз">+</button></div>' +
+    '<div class="ac-stp">2-сан<button id="g-bm" aria-label="кемітіңіз">−</button><span class="v" id="g-b"></span><button id="g-bp" aria-label="көбейтіңіз">+</button></div></div>' +
+    '<div class="ac-bigeq" id="g-eq"></div><div class="ac-qtxt" id="g-txt" style="min-height:3.4em;max-width:500px;margin:4px auto"></div><div class="ac-qtxt" style="color:#5C7690;font-size:.95rem">Барлық үш белгіні тап: көп, аз және тең. Табылды: <b id="g-n">0</b> / 3</div>';
   function paint(){
     const s = cmpS(a, b); seen[s] = 1;
     $('#g-a', stage).textContent = a; $('#g-b', stage).textContent = b;
@@ -589,7 +589,7 @@ SCENES.signs = function(stage, st, ctx){
     $('#g-txt', stage).innerHTML = why(a, b);
     $('#g-am', stage).disabled = a <= 0; $('#g-ap', stage).disabled = a >= 10; $('#g-bm', stage).disabled = b <= 0; $('#g-bp', stage).disabled = b >= 10;
     const n = Object.keys(seen).length; $('#g-n', stage).textContent = n;
-    if (n >= 3){ ctx.fb('Все три знака найдены!', 'ok'); ctx.done(); }
+    if (n >= 3){ ctx.fb('Барлық үш белгі табылды!', 'ok'); ctx.done(); }
   }
   $('#g-am', stage).onclick = () => { a--; paint(); }; $('#g-ap', stage).onclick = () => { a++; paint(); };
   $('#g-bm', stage).onclick = () => { b--; paint(); }; $('#g-bp', stage).onclick = () => { b++; paint(); };
@@ -599,38 +599,38 @@ SCENES.signs = function(stage, st, ctx){
 /* --- Урок 3: сравниваем на числовом луче --- */
 SCENES.lineCmp = function(stage, st, ctx){
   let first = null, second = null, count = 0;
-  stage.innerHTML = '<div class="ac-qtxt" id="l-ask" style="min-height:1.6em">Нажми на первое число 👆</div>' +
+  stage.innerHTML = '<div class="ac-qtxt" id="l-ask" style="min-height:1.6em">Бірінші санды бас 👆</div>' +
     '<div class="nc-strip" id="l-strip">' + range(0, 11).map(k => '<button class="nc-nb" data-n="' + k + '">' + k + '</button>').join('') + '</div>' +
-    '<div class="nc-axis"><span>меньше</span><i></i><span>больше</span></div>' +
+    '<div class="nc-axis"><span>кем</span><i></i><span>көп</span></div>' +
     '<div class="ac-qtxt" id="l-res" style="min-height:3.4em;max-width:500px;margin:8px auto"></div>';
   const nodes = $$('.nc-nb', stage);
   const clear = () => nodes.forEach(g => g.classList.remove('on', 'good'));
   nodes.forEach(g => g.addEventListener('click', function(){
     const n = +g.dataset.n;
-    if (first === null || second !== null){ clear(); first = n; second = null; g.classList.add('on'); $('#l-ask', stage).textContent = 'Теперь нажми на второе число 👆'; $('#l-res', stage).innerHTML = ''; return; }
+    if (first === null || second !== null){ clear(); first = n; second = null; g.classList.add('on'); $('#l-ask', stage).textContent = 'Енді екінші санды бас 👆'; $('#l-res', stage).innerHTML = ''; return; }
     second = n; const big = Math.max(first, second);
     g.classList.add('on'); if (first !== second) nodes.forEach(x => { if (+x.dataset.n === big){ x.classList.remove('on'); x.classList.add('good'); } });
-    $('#l-ask', stage).textContent = 'Нажми на любое число, чтобы начать заново';
-    $('#l-res', stage).innerHTML = first === second ? 'Это одно и то же число: <b>' + first + ' = ' + second + '</b>.' :
-      'Число <b>' + big + '</b> стоит правее, значит оно больше. ' + why(first, second);
-    count++; if (count >= 3){ ctx.fb('Чем правее число на луче, тем оно больше.', 'ok'); ctx.done(); } else ctx.fb('Сравнений: ' + count + ' из 3', 'info');
+    $('#l-ask', stage).textContent = 'Қайтадан бастау үшін кез келген санды бас';
+    $('#l-res', stage).innerHTML = first === second ? 'Бұл — бір сан: <b>' + first + ' = ' + second + '</b>.' :
+      'Сан <b>' + big + '</b> оңырақ тұр, демек, ол үлкен. ' + why(first, second);
+    count++; if (count >= 3){ ctx.fb('Сан түзуінде сан қаншалықты оңда тұрса, ол соғұрлым үлкен.', 'ok'); ctx.done(); } else ctx.fb('Салыстыру: ' + count + ' / 3', 'info');
   }));
 };
 
 /* --- Урок 4: сравниваем выражения --- */
 SCENES.exprDemo = function(stage, st, ctx){
   let e, c, busy = false, shown = false;
-  stage.innerHTML = '<div class="ac-bigeq" id="x-eq"></div><div class="ac-qtxt" id="x-txt" style="min-height:4em;max-width:500px;margin:4px auto"></div><div class="ac-actions"><button class="ac-btn" id="x-go">Посчитать и сравнить ➜</button></div>';
+  stage.innerHTML = '<div class="ac-bigeq" id="x-eq"></div><div class="ac-qtxt" id="x-txt" style="min-height:4em;max-width:500px;margin:4px auto"></div><div class="ac-actions"><button class="ac-btn" id="x-go">Есептеп, салыстыр ➜</button></div>';
   const eq = $('#x-eq', stage), txt = $('#x-txt', stage), go = $('#x-go', stage);
   function fresh(){ e = expr(); c = e.v + pick([-2, -1, 0, 1, 2]); if (c < 0) c = 0; if (c > 10) c = 10; shown = false;
-    eq.innerHTML = e.t + ' <span class="nc-sign">?</span> ' + c; txt.innerHTML = 'Сначала найдём значение выражения, потом сравним.'; go.textContent = 'Посчитать и сравнить ➜'; ctx.fb('', 'info'); }
+    eq.innerHTML = e.t + ' <span class="nc-sign">?</span> ' + c; txt.innerHTML = 'Алдымен өрнектің мәнін табамыз, содан кейін салыстырамыз.'; go.textContent = 'Есептеп, салыстыр ➜'; ctx.fb('', 'info'); }
   go.onclick = async function(){
     if (busy) return; if (shown){ fresh(); return; }
     busy = true; go.disabled = true;
-    txt.innerHTML = 'Считаем: <b>' + e.t + ' = ' + e.v + '</b>'; eq.innerHTML = '<span class="ac-red">' + e.v + '</span> <span class="nc-sign">?</span> ' + c; await sleep(1500); if (!ctx.alive()) return;
-    txt.innerHTML = 'Теперь сравниваем ' + e.v + ' и ' + c + '. ' + why(e.v, c);
-    eq.innerHTML = e.t + ' <span class="nc-sign">' + SG[cmpS(e.v, c)] + '</span> ' + c; ctx.fb('Сначала считаем, потом сравниваем.', 'ok');
-    shown = true; busy = false; go.disabled = false; go.textContent = 'Другой пример ↻'; ctx.done();
+    txt.innerHTML = 'Санаймыз: <b>' + e.t + ' = ' + e.v + '</b>'; eq.innerHTML = '<span class="ac-red">' + e.v + '</span> <span class="nc-sign">?</span> ' + c; await sleep(1500); if (!ctx.alive()) return;
+    txt.innerHTML = 'Енді салыстырамыз: ' + e.v + ' және ' + c + '. ' + why(e.v, c);
+    eq.innerHTML = e.t + ' <span class="nc-sign">' + SG[cmpS(e.v, c)] + '</span> ' + c; ctx.fb('Алдымен санаймыз, содан кейін салыстырамыз.', 'ok');
+    shown = true; busy = false; go.disabled = false; go.textContent = 'Басқа мысал ↻'; ctx.done();
   };
   fresh();
 };
@@ -638,21 +638,21 @@ SCENES.exprDemo = function(stage, st, ctx){
 /* --- Уроки 2 и 3: расставить числа по порядку --- */
 SCENES.arrange = function(stage, st, ctx){
   const desc = !!st.desc; let target = [], rest = [], placed = [], locked = false, firstDone = false;
-  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Твой ряд:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qtxt" id="a-goal"></div><div class="nc-tiles" id="a-tiles"></div><div class="ac-qtxt" style="margin:4px 0 0;color:#5C7690">Сенің қатарың:</div><div class="nc-seq" id="a-row"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="a-more" style="display:none">Тағы бір рет ↻</button></div>';
   const tiles = $('#a-tiles', stage), row = $('#a-row', stage), more = $('#a-more', stage);
   function fresh(){
     const set = shuffle(range(0, 11)).slice(0, 5); target = set.slice().sort((a, b) => desc ? b - a : a - b); rest = target.slice(); placed = []; locked = false; more.style.display = 'none';
-    $('#a-goal', stage).innerHTML = desc ? 'Нажимай на числа от <b>большего</b> к <b>меньшему</b>' : 'Нажимай на числа от <b>меньшего</b> к <b>большему</b>';
+    $('#a-goal', stage).innerHTML = desc ? 'Сандарды <b>үлкеннен</b> <b>кішіге</b> қарай бас' : 'Сандарды <b>кішіден</b> <b>үлкенге</b> қарай бас';
     tiles.innerHTML = set.map(v => '<button class="nc-tile" data-v="' + v + '">' + v + '</button>').join(''); ctx.fb('', 'info');
     paintRow();
     $$('.nc-tile', tiles).forEach(b => b.onclick = function(){
       if (locked) return; const v = +b.dataset.v;
       if (v === rest[0]){
         b.disabled = true; placed.push(v); rest.shift(); paintRow();
-        if (!rest.length){ locked = true; ctx.fb('Все числа стоят по порядку: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
+        if (!rest.length){ locked = true; ctx.fb('Барлық сан ретімен тұр: ' + target.join(', ') + '.', 'ok'); more.style.display = ''; if (!firstDone){ firstDone = true; } ctx.done(); }
       } else {
         ctx.miss(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-        ctx.fb(desc ? 'Сейчас нужно самое большое из оставшихся чисел.' : 'Сейчас нужно самое маленькое из оставшихся чисел.', 'bad');
+        ctx.fb(desc ? 'Қазір қалған сандардың ең үлкені керек.' : 'Қазір қалған сандардың ең кішісі керек.', 'bad');
       }
     });
   }
@@ -665,9 +665,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = q.wide ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -678,7 +678,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -689,76 +689,76 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="compare.html">Тренажёр «Сравнение» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="compare.html">«Салыстыру» тренажёрі →</a></div></div>';
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'c1', icon: '⚖️', title: 'Больше, меньше, поровну', goal: 'Сравнивать группы предметов с помощью пар',
+  { id: 'c1', icon: '⚖️', title: 'Көп, аз, тең', goal: 'Заттар топтарын жұптар арқылы салыстыру',
     steps: [
-      { id: 'c1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Больше, меньше, поровну',
+      { id: 'c1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Көп, аз, тең',
         src: '../../../assets/video/grade1-math-compare-c1.mp4', poster: '../../../assets/video/grade1-math-compare-c1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c1s1', scene: 'pairs', gate: true, title: 'Соединяем яблоки парами',
-        text: 'Привет! Это Барсик. У меня два ряда яблок: красные и зелёные. Чтобы узнать, каких больше, считать необязательно. Нажми «Соединить парами»: яблоки без пары покажут, где больше.' },
-      { id: 'c1s2', scene: 'quiz', gate: true, count: 5, gens: ['moreFewer'], title: 'Где больше яблок?',
-        text: 'Теперь определи, где яблок больше. Если пар хватило всем яблокам, значит, яблок поровну.' },
-      { id: 'c1s3', scene: 'quiz', gate: true, count: 5, gens: ['whichBigger'], title: 'Какое число больше?',
-        text: 'Сравниваем числа. Чем число больше, тем больше предметов оно показывает.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c1s1', scene: 'pairs', gate: true, title: 'Алмаларды жұптап қосамыз',
+        text: 'Сәлем! Бұл — Барсик. Менде алмалардың екі қатары бар: қызыл және жасыл. Қайсысы көп екенін білу үшін санау міндетті емес. «Жұптап қосу» түймесін бас: жұпсыз қалған алмалар көбін көрсетеді.' },
+      { id: 'c1s2', scene: 'quiz', gate: true, count: 5, gens: ['moreFewer'], title: 'Қайда алма көп?',
+        text: 'Енді қайда алма көп екенін анықта. Жұп барлық алмаға жеткен болса, алмалар тең.' },
+      { id: 'c1s3', scene: 'quiz', gate: true, count: 5, gens: ['whichBigger'], title: 'Қай сан үлкен?',
+        text: 'Сандарды салыстырамыз. Сан неғұрлым үлкен болса, ол соғұрлым көп затты көрсетеді.' }
     ] },
-  { id: 'c2', icon: '🐊', title: 'Знаки «больше», «меньше», «равно»', goal: 'Ставить знаки >, < и =',
+  { id: 'c2', icon: '🐊', title: '«Көп», «аз», «тең» белгілері', goal: '>, < және = белгілерін қою',
     steps: [
-      { id: 'c2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Знаки «больше», «меньше», «равно»',
+      { id: 'c2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: «Көп», «аз», «тең» белгілері',
         src: '../../../assets/video/grade1-math-compare-c2.mp4', poster: '../../../assets/video/grade1-math-compare-c2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c2s1', scene: 'signs', gate: true, title: 'Знаки для сравнения',
-        text: 'Для сравнения есть знаки. Знак похож на пасть крокодила: она всегда открыта к большему числу. Меняй числа кнопками и смотри, какой знак получается. Найди все три знака!' },
-      { id: 'c2s2', scene: 'quiz', gate: true, count: 6, gens: ['signQ'], title: 'Поставь знак',
-        text: 'Выбери знак, который нужно поставить между числами. Открытая сторона знака смотрит на большее число.' },
-      { id: 'c2s3', scene: 'quiz', gate: true, count: 5, gens: ['signPics'], title: 'Знаки и картинки',
-        text: 'Теперь знак нужно поставить между картинками. Сравни, где яблок больше.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c2s1', scene: 'signs', gate: true, title: 'Салыстыру белгілері',
+        text: 'Салыстыру үшін белгілер бар. Белгі қолтырауынның аузына ұқсайды: ол әрқашан үлкен санға қарай ашық. Түймелермен сандарды өзгерт те, қандай белгі шығатынын қара. Барлық үш белгіні тап!' },
+      { id: 'c2s2', scene: 'quiz', gate: true, count: 6, gens: ['signQ'], title: 'Белгіні қой',
+        text: 'Сандардың арасына қойылатын белгіні таңда. Белгінің ашық жағы үлкен санға қарайды.' },
+      { id: 'c2s3', scene: 'quiz', gate: true, count: 5, gens: ['signPics'], title: 'Белгілер және суреттер',
+        text: 'Енді белгіні суреттердің арасына қою керек. Қайда алма көп екенін салыстыр.' }
     ] },
-  { id: 'c3', icon: '📏', title: 'Сравниваем на числовом луче', goal: 'Понимать: чем правее число, тем оно больше',
+  { id: 'c3', icon: '📏', title: 'Сан түзуінде салыстырамыз', goal: 'Түсіну: сан қаншалықты оңда тұрса, ол соғұрлым үлкен',
     steps: [
-      { id: 'c3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сравниваем на числовом луче',
+      { id: 'c3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сан түзуінде салыстырамыз',
         src: '../../../assets/video/grade1-math-compare-c3.mp4', poster: '../../../assets/video/grade1-math-compare-c3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c3s1', scene: 'lineCmp', gate: true, title: 'Правее — больше',
-        text: 'На числовом луче числа стоят по порядку. Чем правее число, тем оно больше. Нажми на два числа, и я покажу, какое из них больше.' },
-      { id: 'c3s2', scene: 'quiz', gate: true, count: 6, gens: ['signQ'], title: 'Знаки для чисел',
-        text: 'Сравни числа и выбери знак. Если сомневаешься, вспомни числовой луч.' },
-      { id: 'c3s3', scene: 'quiz', gate: true, count: 5, gens: ['biggest', 'whichBigger'], title: 'Самое большое и самое маленькое',
-        text: 'Найди среди чисел самое большое или самое маленькое.' },
-      { id: 'c3s4', scene: 'arrange', gate: true, title: 'Расставь по порядку',
-        text: 'Расставь числа от меньшего к большему. Нажимай на числа по очереди: сначала самое маленькое.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c3s1', scene: 'lineCmp', gate: true, title: 'Оңда — көп',
+        text: 'Сан түзуінде сандар ретімен тұрады. Сан қаншалықты оңда тұрса, ол соғұрлым үлкен. Екі санды бас, мен қайсысы үлкен екенін көрсетемін.' },
+      { id: 'c3s2', scene: 'quiz', gate: true, count: 6, gens: ['signQ'], title: 'Сандарға арналған белгілер',
+        text: 'Сандарды салыстырып, белгіні таңда. Күмәндансаң, сан түзуін есіңе түсір.' },
+      { id: 'c3s3', scene: 'quiz', gate: true, count: 5, gens: ['biggest', 'whichBigger'], title: 'Ең үлкені және ең кішісі',
+        text: 'Сандардың ішінен ең үлкенін немесе ең кішісін тап.' },
+      { id: 'c3s4', scene: 'arrange', gate: true, title: 'Ретімен қой',
+        text: 'Сандарды кішіден үлкенге қарай орналастыр. Сандарды кезекпен бас: алдымен ең кішісі.' }
     ] },
-  { id: 'c4', icon: '➕', title: 'Сравниваем выражения', goal: 'Сравнивать число с суммой или разностью',
+  { id: 'c4', icon: '➕', title: 'Өрнектерді салыстырамыз', goal: 'Санды қосындымен немесе айырмамен салыстыру',
     steps: [
-      { id: 'c4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сравниваем выражения',
+      { id: 'c4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өрнектерді салыстырамыз',
         src: '../../../assets/video/grade1-math-compare-c4.mp4', poster: '../../../assets/video/grade1-math-compare-c4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c4s1', scene: 'exprDemo', gate: true, title: 'Сначала считаем, потом сравниваем',
-        text: 'Сравнивать можно не только числа, но и выражения. Сначала найди значение выражения, потом сравни. Нажми кнопку и смотри, как это делается.' },
-      { id: 'c4s2', scene: 'quiz', gate: true, count: 6, gens: ['exprSign'], title: 'Выражение и число',
-        text: 'Посчитай выражение и сравни его с числом.' },
-      { id: 'c4s3', scene: 'quiz', gate: true, count: 6, gens: ['exprPair', 'exprSign'], title: 'Два выражения',
-        text: 'Теперь выражения стоят с обеих сторон. Посчитай каждое и сравни результаты.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c4s1', scene: 'exprDemo', gate: true, title: 'Алдымен санаймыз, содан кейін салыстырамыз',
+        text: 'Тек сандарды ғана емес, өрнектерді де салыстыруға болады. Алдымен өрнектің мәнін тап, содан кейін салыстыр. Түймені бас та, қалай істелетінін қара.' },
+      { id: 'c4s2', scene: 'quiz', gate: true, count: 6, gens: ['exprSign'], title: 'Өрнек және сан',
+        text: 'Өрнекті есепте де, оны санмен салыстыр.' },
+      { id: 'c4s3', scene: 'quiz', gate: true, count: 6, gens: ['exprPair', 'exprSign'], title: 'Екі өрнек',
+        text: 'Енді өрнектер екі жақта тұр. Әрқайсысын есепте де, нәтижелерді салыстыр.' }
     ] },
-  { id: 'c5', icon: '🔎', title: 'На сколько больше или меньше?', goal: 'Находить разницу между числами',
+  { id: 'c5', icon: '🔎', title: 'Қаншаға көп немесе аз?', goal: 'Сандардың арасындағы айырманы табу',
     steps: [
-      { id: 'c5v0', scene: 'video', gate: true, silent: true, title: 'Видео: На сколько больше или меньше?',
+      { id: 'c5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қаншаға көп немесе аз?',
         src: '../../../assets/video/grade1-math-compare-c5.mp4', poster: '../../../assets/video/grade1-math-compare-c5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c5s1', scene: 'pairs', mode: 'diff', gate: true, title: 'Сколько лишних?',
-        text: 'Иногда нужно узнать, на сколько одних яблок больше, чем других. Соединяй яблоки парами: те, что останутся без пары, и покажут разницу. Её можно найти и вычитанием!' },
-      { id: 'c5s2', scene: 'quiz', gate: true, count: 5, gens: ['diffPics'], title: 'Разница на картинках',
-        text: 'Найди, на сколько яблок одного цвета больше, чем другого.' },
-      { id: 'c5s3', scene: 'quiz', gate: true, count: 5, gens: ['diffNum'], title: 'Разница между числами',
-        text: 'Теперь то же самое с числами. Подсказка: разницу находят вычитанием.' },
-      { id: 'c5s4', scene: 'quiz', gate: true, count: 6, gens: ['diffPics', 'diffNum', 'signQ', 'exprSign'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: знаки, выражения и разница чисел.' },
-      { id: 'c5s5', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты умеешь сравнивать группы и числа, ставить знаки больше, меньше и равно, сравнивать выражения и находить, на сколько одно число больше другого. Дальше — тренировка без конца в игре «Сравнение». Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c5s1', scene: 'pairs', mode: 'diff', gate: true, title: 'Қанша артық?',
+        text: 'Кейде бір алма басқасынан қаншаға көп екенін білу керек. Алмаларды жұптап қос: жұпсыз қалғандары айырманы көрсетеді. Оны азайтумен де табуға болады!' },
+      { id: 'c5s2', scene: 'quiz', gate: true, count: 5, gens: ['diffPics'], title: 'Суреттердегі айырма',
+        text: 'Бір түсті алма басқа түстен қаншаға көп екенін тап.' },
+      { id: 'c5s3', scene: 'quiz', gate: true, count: 5, gens: ['diffNum'], title: 'Сандардың арасындағы айырма',
+        text: 'Енді сондай тапсырма сандармен. Кеңес: айырманы азайту арқылы табады.' },
+      { id: 'c5s4', scene: 'quiz', gate: true, count: 6, gens: ['diffPics', 'diffNum', 'signQ', 'exprSign'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: белгілер, өрнектер және сандардың айырмасы.' },
+      { id: 'c5s5', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен топтар мен сандарды салыстыруды, көп, аз және тең белгілерін қоюды, өрнектерді салыстыруды және бір санның екіншісінен қаншаға көп екенін табуды білесің. Әрі қарай — шексіз жаттығу!' }
     ] }
 ];
 
@@ -772,11 +772,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -789,15 +789,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -822,7 +822,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -832,10 +832,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
