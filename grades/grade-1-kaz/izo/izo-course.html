@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Изобразительное искусство — Білім Аралы</title>
+<title>Курс: Бейнелеу өнері, 1-сынып — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -285,15 +285,15 @@
 
   <!-- ===== КАРТА КУРСА ===== -->
   <section id="ac-v-map">
-    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Изобразительное искусство</a>
+    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Бейнелеу өнері</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Изобразительное искусство</h1>
-      <p class="ac-sub">14 уроков · материалы, линии, цвет, графика и живопись, лепка, орнамент, дом и юрта, дизайн, выставка</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Бейнелеу өнері, 1-сынып</h1>
+      <p class="ac-sub">14 сабақ: материалдар, сызықтар, түс, графика және кескіндеме, мүсіндеу, ою-өрнек, үй және киіз үй, дизайн, көрме</p>
+      <p class="ac-note">1-сынып бағдарламасы бойынша курс (№399 бұйрық). Әр сабақта: түсіндіру, ойын және тексеру.</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 14</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -302,7 +302,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -316,14 +316,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -332,12 +332,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -362,7 +362,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -403,7 +403,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -464,7 +464,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -480,12 +480,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -494,7 +494,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -535,7 +535,7 @@ const BLD_SVG = {
   bridge: '<rect x="0" y="58" width="120" height="22" fill="#7FC4F0"/><rect x="6" y="34" width="108" height="26" fill="#9AA5B3" stroke="#6B7686" stroke-width="2"/><path d="M12 60 a14 14 0 0 1 28 0 Z M46 60 a14 14 0 0 1 28 0 Z M80 60 a14 14 0 0 1 28 0 Z" fill="#7FC4F0" stroke="#6B7686" stroke-width="2"/><rect x="6" y="26" width="108" height="4" fill="#8B5A2B"/><g stroke="#8B5A2B" stroke-width="2"><path d="M16 26 v8 M36 26 v8 M56 26 v8 M76 26 v8 M96 26 v8"/></g>'
 };
 /* элементы узора: цвет задаётся при рисовании */
-const EL_NAME = { circle: 'круг', triangle: 'треугольник', square: 'квадрат', horn: 'бараньи рога', leaf: 'лист', flower: 'цветок' };
+const EL_NAME = { circle: 'шеңбер', triangle: 'үшбұрыш', square: 'шаршы', horn: 'қошқар мүйіз', leaf: 'жапырақ', flower: 'гүл' };
 const EL_COL = { circle: '#E53935', triangle: '#2F9B4A', square: '#2F9BE6', horn: '#FF8A1F', leaf: '#3FA655', flower: '#8E44C8' };
 const EL_SVG = {
   circle: c => '<circle cx="20" cy="20" r="12" fill="' + c + '"/>',
@@ -561,96 +561,96 @@ const sample = (arr, n) => shuffle(arr).slice(0, n);
 /* ================= данные ================= */
 /* материалы: [ключ, значок, название, описание, чем занимаются] */
 const MAT = [
-  ['pencil', '✏️', 'Карандаш', 'Карандашом рисуют тонкие линии. Лишнюю линию можно стереть ластиком.', 'line'],
-  ['marker', markerSvg, 'Фломастер', 'Фломастер рисует яркие и ровные линии.', 'line'],
-  ['crayon', '🖍️', 'Мелки', 'Мелками рисуют широкие яркие линии и закрашивают большие места.', 'line'],
-  ['paint', '🎨', 'Краски', 'Красками рисуют картины. Краски смешивают, и получаются новые цвета.', 'paint'],
-  ['brush', '🖌️', 'Кисть', 'Кисточкой берут краску и рисуют. После работы кисть нужно вымыть в воде.', 'paint'],
-  ['plast', plastSvg, 'Пластилин', 'Пластилин мягкий. Из него лепят фигурки. Пробовать пластилин на вкус нельзя.', 'sculpt'],
-  ['paper', '📄', 'Цветная бумага', 'Из цветной бумаги вырезают и приклеивают картинки и строят домики.', 'make'],
-  ['scissors', '✂️', 'Ножницы', 'Ножницами режут бумагу. Работай ножницами осторожно, лучше рядом со взрослым.', 'make']
+  ['pencil', '✏️', 'Қарындаш', 'Қарындашпен жіңішке сызықтар салады. Артық сызықты өшіргішпен өшіруге болады.', 'line'],
+  ['marker', markerSvg, 'Фломастер', 'Фломастер жарқын әрі тегіс сызықтар салады.', 'line'],
+  ['crayon', '🖍️', 'Бор', 'Борлармен жалпақ жарқын сызықтар салады және үлкен жерлерді бояйды.', 'line'],
+  ['paint', '🎨', 'Бояу', 'Бояумен суреттер салады. Бояуларды араластырады, сонда жаңа түстер шығады.', 'paint'],
+  ['brush', '🖌️', 'Қылқалам', 'Қылқаламмен бояуды алып, сурет салады. Жұмыстан кейін қылқаламды сумен жуу керек.', 'paint'],
+  ['plast', plastSvg, 'Пластилин', 'Пластилин жұмсақ. Одан мүсіншелер жасайды. Пластилинді татып көруге болмайды.', 'sculpt'],
+  ['paper', '📄', 'Түсті қағаз', 'Түсті қағаздан қиып, суреттерді жапсырады және үйшіктер құрастырады.', 'make'],
+  ['scissors', '✂️', 'Қайшы', 'Қайшымен қағазды қияды. Қайшымен сақ жұмыс істе, ересек адамның жанында болғаны жөн.', 'make']
 ];
 const MD = {}; MAT.forEach(m => MD[m[0]] = m);
-const KIND = { line: 'Рисуют линии', paint: 'Рисуют красками', sculpt: 'Лепят', make: 'Вырезают и клеят' };
-const MATUSE = [['Чем рисуют тонкие тёмные линии?', 'pencil'], ['Чем берут краску?', 'brush'], ['Из чего лепят фигурки?', 'plast'], ['Чем режут бумагу?', 'scissors'], ['Что смешивают, чтобы получить новые цвета?', 'paint']];
+const KIND = { line: 'Сызықтар салады', paint: 'Бояумен салады', sculpt: 'Мүсіндейді', make: 'Қиып, жапсырады' };
+const MATUSE = [['Жіңішке қою сызықтарды немен салады?', 'pencil'], ['Бояуды немен алады?', 'brush'], ['Мүсіншелерді неден жасайды?', 'plast'], ['Қағазды немен қияды?', 'scissors'], ['Жаңа түстер шығу үшін не араластырады?', 'paint']];
 /* виды искусства */
 const ARTK = [
-  ['graph', 'Графика', '✏️', 'Графика — это рисунок линиями и штрихами. Его делают карандашом, фломастером или мелками.'],
-  ['paint', 'Живопись', '🎨', 'Живопись — это картина, нарисованная красками.'],
-  ['sculpt', 'Скульптура', snowSvg, 'Скульптура — это объёмная фигурка. Её можно обойти вокруг и рассмотреть со всех сторон. Скульптуры лепят, например, из пластилина или глины.'],
-  ['dpi', 'Декоративное искусство', elSvg('horn', 54), 'Декоративное искусство — это красивые узоры и украшения на коврах, посуде и одежде.'],
-  ['arch', 'Архитектура', '🏠', 'Архитектура — это искусство строить красивые и удобные здания.'],
-  ['design', 'Дизайн', '👗', 'Дизайн — это когда придумывают красивые и удобные вещи: одежду, посуду, игрушки.']
+  ['graph', 'Графика', '✏️', 'Графика — сызықтармен және штрихтармен салынған сурет. Оны қарындашпен, фломастермен немесе борлармен жасайды.'],
+  ['paint', 'Кескіндеме', '🎨', 'Кескіндеме — бояумен салынған картина.'],
+  ['sculpt', 'Мүсін', snowSvg, 'Мүсін — көлемді мүсінше. Оны айналып өтіп, барлық жағынан қарауға болады. Мүсіндерді, мысалы, пластилиннен немесе саз балшықтан жасайды.'],
+  ['dpi', 'Сәндік өнер', elSvg('horn', 54), 'Сәндік өнер — кілемдердегі, ыдыстағы және киімдегі әдемі өрнектер мен әшекейлер.'],
+  ['arch', 'Сәулет', '🏠', 'Сәулет — әдемі әрі ыңғайлы ғимараттар салу өнері.'],
+  ['design', 'Дизайн', '👗', 'Дизайн — әдемі әрі ыңғайлы заттарды ойлап табу: киім, ыдыс, ойыншық.']
 ];
 const AD = {}; ARTK.forEach(a => AD[a[0]] = a);
 const ARTEX = {
-  graph: ['Рисунок, сделанный карандашом', 'Рисунок, сделанный фломастером'],
-  paint: ['Картина, нарисованная красками', 'Пейзаж, нарисованный кисточкой'],
-  sculpt: ['Фигурка ёжика, слепленная из пластилина', 'Снеговик, слепленный из пластилина'],
-  dpi: ['Узор на войлочном ковре', 'Узор на посуде'],
-  arch: ['Красивый дом', 'Мост через реку'],
-  design: ['Придуманная красивая чашка', 'Придуманная удобная одежда']
+  graph: ['Қарындашпен салынған сурет', 'Фломастермен салынған сурет'],
+  paint: ['Бояумен салынған картина', 'Қылқаламмен салынған пейзаж'],
+  sculpt: ['Пластилиннен жасалған кірпі мүсіншесі', 'Пластилиннен жасалған қар адам'],
+  dpi: ['Киіз кілемдегі өрнек', 'Ыдыстағы өрнек'],
+  arch: ['Әдемі үй', 'Өзеннің үстіндегі көпір'],
+  design: ['Ойлап табылған әдемі кесе', 'Ойлап табылған ыңғайлы киім']
 };
 /* линии */
 const LIN = [
-  ['straight', 'Прямая', 'Прямая линия идёт ровно, без изгибов. Так рисуют дорогу, лучи солнца, забор.'],
-  ['wavy', 'Волнистая', 'Волнистая линия плавно изгибается. Так рисуют волны, ручей, ленту.'],
-  ['zigzag', 'Ломаная', 'Ломаная линия поворачивает под острыми углами. Так рисуют молнию и горы с острыми вершинами.'],
-  ['spiral', 'Спираль', 'Спираль закручивается по кругу. Так рисуют улитку, завиток, пружинку.'],
-  ['thick', 'Толстая', 'Толстая линия получается фломастером или мелком. Она яркая и смелая.'],
-  ['thin', 'Тонкая', 'Тонкая линия получается острым карандашом. Она лёгкая и нежная.']
+  ['straight', 'Түзу', 'Түзу сызық бүгілмей, тегіс жүреді. Осылай жолды, күн сәулесін, қоршауды салады.'],
+  ['wavy', 'Толқынды', 'Толқынды сызық бірқалыпты иіледі. Осылай толқынды, бұлақты, лентаны салады.'],
+  ['zigzag', 'Сынық', 'Сынық сызық өткір бұрыштармен бұрылады. Осылай найзағайды және өткір шыңды таулар салады.'],
+  ['spiral', 'Спираль', 'Спираль айналып ширатылады. Осылай ұлуды, бұрымды, серіппені салады.'],
+  ['thick', 'Жуан', 'Жуан сызық фломастермен немесе бормен шығады. Ол жарқын әрі батыл.'],
+  ['thin', 'Жіңішке', 'Жіңішке сызық өткір қарындашпен шығады. Ол жеңіл әрі нәзік.']
 ];
 const LD = {}; LIN.forEach(l => LD[l[0]] = l);
-const LINTHING = [['волны на море', 'wavy'], ['лучи солнца', 'straight'], ['молнию', 'zigzag'], ['завиток улитки', 'spiral'], ['горы с острыми вершинами', 'zigzag'], ['дорогу', 'straight'], ['ручей', 'wavy'], ['пружинку', 'spiral']];
+const LINTHING = [['теңіздегі толқын', 'wavy'], ['күн сәулесі', 'straight'], ['найзағай', 'zigzag'], ['ұлудың бұрымы', 'spiral'], ['өткір шыңды таулар', 'zigzag'], ['жол', 'straight'], ['бұлақ', 'wavy'], ['серіппе', 'spiral']];
 /* цвета */
-const COLN = { red: 'Красный', yellow: 'Жёлтый', blue: 'Синий', orange: 'Оранжевый', green: 'Зелёный', purple: 'Фиолетовый', lblue: 'Голубой' };
+const COLN = { red: 'Қызыл', yellow: 'Сары', blue: 'Көк', orange: 'Қызғылт сары', green: 'Жасыл', purple: 'Күлгін', lblue: 'Көгілдір' };
 const MIXES = [['red', 'yellow', 'orange'], ['yellow', 'blue', 'green'], ['red', 'blue', 'purple']];
 const WARM = ['red', 'orange', 'yellow'], COLD = ['blue', 'lblue', 'purple'];
-const COLTHING = [['траву', 'green'], ['лимон', 'yellow'], ['морковку', 'orange'], ['помидор', 'red'], ['сливу', 'purple'], ['васильки', 'blue']];
-const GENRE = [['landscape', 'Пейзаж', 'На пейзаже нарисована природа: поле, горы, деревья, небо.'], ['portrait', 'Портрет', 'На портрете нарисован человек, его лицо.'], ['still', 'Натюрморт', 'На натюрморте нарисованы предметы: фрукты, посуда, цветы.']];
+const COLTHING = [['шөп', 'green'], ['лимон', 'yellow'], ['сәбіз', 'orange'], ['қызанақ', 'red'], ['алхоры', 'purple'], ['көкгүл', 'blue']];
+const GENRE = [['landscape', 'Пейзаж', 'Пейзажда табиғат салынған: дала, таулар, ағаштар, аспан.'], ['portrait', 'Портрет', 'Портретте адам, оның беті салынған.'], ['still', 'Натюрморт', 'Натюрмортта заттар салынған: жемістер, ыдыс, гүлдер.']];
 const GD = {}; GENRE.forEach(g => GD[g[0]] = g);
-const FEEL = [['весёлый праздник', 1], ['жаркое лето', 1], ['яркий костёр', 1], ['холодная зима', 0], ['тихая спокойная ночь', 0], ['морозный лёд', 0]];
+const FEEL = [['көңілді мереке', 1], ['ыстық жаз', 1], ['жарқыраған алау', 1], ['суық қыс', 0], ['тыныш, сабырлы түн', 0], ['аязды мұз', 0]];
 /* лепка */
 const SCL = [
-  ['ball', 'Шарик', 'скатать между ладонями', 'Шарик: скатай кусочек пластилина между ладонями круговыми движениями.'],
-  ['roll', 'Колбаска', 'раскатать ладонями вперёд и назад', 'Колбаска: раскатай пластилин ладонями вперёд и назад.'],
-  ['cake', 'Лепёшка', 'сплющить шарик ладонью', 'Лепёшка: сплющи шарик ладонью или пальцем.']
+  ['ball', 'Шар', 'алақанның арасында домалату', 'Шар: пластилин бөлігін алақанның арасында айналдыра домалат.'],
+  ['roll', 'Таяқша', 'алақанмен алға-артқа созу', 'Таяқша: пластилинді алақанмен алға-артқа созып жұқарт.'],
+  ['cake', 'Жалпақ дөңгелек', 'шарды алақанмен жаншу', 'Жалпақ дөңгелек: шарды алақанмен немесе саусақпен жаншы.']
 ];
-const SCLFOR = [['голову снеговика', 'ball'], ['хвост змеи', 'roll'], ['блин', 'cake'], ['мячик', 'ball'], ['червяка', 'roll'], ['колесо', 'cake']];
+const SCLFOR = [['қар адамның басы', 'ball'], ['жыланның құйрығы', 'roll'], ['құймақ', 'cake'], ['доп', 'ball'], ['құрт', 'roll'], ['дөңгелек', 'cake']];
 /* орнамент */
 const ELK = ['circle', 'triangle', 'square', 'horn', 'leaf', 'flower'];
-const NAT = [['🍃', 'Лист'], ['🌼', 'Цветок'], ['❄️', 'Снежинка'], ['🐚', 'Ракушка']];
+const NAT = [['🍃', 'Жапырақ'], ['🌼', 'Гүл'], ['❄️', 'Қар ұшқыны'], ['🐚', 'Ұлу қабығы']];
 /* здания */
-const BLD = [['house', 'Дом'], ['yurta', 'Юрта'], ['tower', 'Башня'], ['bridge', 'Мост']];
+const BLD = [['house', 'Үй'], ['yurta', 'Киіз үй'], ['tower', 'Мұнара'], ['bridge', 'Көпір']];
 const BD = {}; BLD.forEach(b => BD[b[0]] = b);
 const bsvg = (k, w) => sv80(w || 110, BLD_SVG[k]);
 /* порядок действий */
 const ORD = [
-  [['✏️', 'Нарисовать развёртку'], ['✂️', 'Вырезать'], ['📄', 'Согнуть по линиям'], ['📎', 'Склеить']],
-  [['✏️', 'Придумать картинку'], ['✂️', 'Вырезать детали из цветной бумаги'], ['📄', 'Разложить детали на листе'], ['📎', 'Приклеить']],
-  [['⚪', 'Скатать три шарика'], ['🔗', 'Соединить шарики'], ['🥕', 'Вылепить нос-морковку'], ['😊', 'Сделать глаза']]
+  [['✏️', 'Жайманы салу'], ['✂️', 'Қию'], ['📄', 'Сызықтармен бүгу'], ['📎', 'Жапсыру']],
+  [['✏️', 'Сурет ойлап табу'], ['✂️', 'Түсті қағаздан бөлшектерді қию'], ['📄', 'Бөлшектерді парақта орналастыру'], ['📎', 'Жапсыру']],
+  [['⚪', 'Үш шар домалату'], ['🔗', 'Шарларды біріктіру'], ['🥕', 'Сәбіз мұрынды жасау'], ['😊', 'Көз жасау']]
 ];
 const oHint = s => s.map((x, i) => (i + 1) + '. ' + x[1]).join('; ');
 /* правила */
 const YN = {
-  plast: [['Пластилин можно попробовать на вкус', 0, 'Пластилин нельзя брать в рот, он несъедобный.'], ['После лепки нужно вымыть руки', 1, 'Руки после пластилина обязательно моют.'], ['Лепить лучше на подложке', 1, 'Подложка защищает стол от пятен.'], ['Пластилином можно пачкать мебель', 0, 'Мебель нужно беречь, лепи только на подложке.'], ['Из пластилина можно слепить фигурку', 1, 'Из пластилина лепят фигурки.']],
-  tool: [['Ножницы передают кольцами вперёд', 1, 'Так передавать безопасно.'], ['С ножницами можно бегать', 0, 'С ножницами нельзя бегать, можно пораниться.'], ['Когда работа закончена, ножницы кладут на место', 1, 'Инструменты после работы убирают.'], ['Клей можно пробовать на вкус', 0, 'Клей нельзя пробовать, он несъедобный.'], ['Кисточку после работы нужно вымыть', 1, 'Кисть моют в воде, чтобы она не засохла.']],
-  exh: [['На выставке работы смотрят глазами и не трогают руками', 1, 'Работы можно испортить, поэтому трогать их нельзя.'], ['Можно смеяться над чужим рисунком', 0, 'Над чужой работой смеяться нельзя, это обидно.'], ['Другу можно сказать доброе слово о его рисунке', 1, 'Доброе слово радует автора.'], ['Свою работу можно подписать названием', 1, 'У каждой работы есть название.'], ['Можно рассказать, чем ты рисовал и что хотел показать', 1, 'Рассказ помогает зрителям понять работу.']]
+  plast: [['Пластилинді татып көруге болады', 0, 'Пластилинді аузыңа салуға болмайды, ол жеуге жарамайды.'], ['Мүсіндегеннен кейін қолды жуу керек', 1, 'Пластилиннен кейін қолды міндетті түрде жуады.'], ['Тақтайшада мүсіндеген жақсы', 1, 'Тақтайша үстелді дақтан қорғайды.'], ['Пластилинмен жиһазды былғауға болады', 0, 'Жиһазды сақтау керек, тек тақтайшада мүсінде.'], ['Пластилиннен мүсінше жасауға болады', 1, 'Пластилиннен мүсіншелер жасайды.']],
+  tool: [['Қайшыны ұштарын алға қаратып береді', 1, 'Осылай беру қауіпсіз.'], ['Қайшымен жүгіруге болады', 0, 'Қайшымен жүгіруге болмайды, жарақаттануға болады.'], ['Жұмыс біткенде қайшыны орнына қояды', 1, 'Құралдарды жұмыстан кейін жинайды.'], ['Желімді татып көруге болады', 0, 'Желімді татып көруге болмайды, ол жеуге жарамайды.'], ['Қылқаламды жұмыстан кейін жуу керек', 1, 'Қылқаламды сумен жуады, сонда ол қатып қалмайды.']],
+  exh: [['Көрмеде жұмыстарды көзбен қарайды, қолмен ұстамайды', 1, 'Жұмыстарды бүлдіріп алуға болады, сондықтан оларға тиюге болмайды.'], ['Біреудің суретіне күлуге болады', 0, 'Біреудің жұмысына күлуге болмайды, бұл ренжітеді.'], ['Досыңа оның суреті туралы жылы сөз айтуға болады', 1, 'Жылы сөз автордың көңілін көтереді.'], ['Өз жұмысыңа атау жазуға болады', 1, 'Әр жұмыстың атауы болады.'], ['Немен салғаныңды және не көрсеткің келгенін айтуға болады', 1, 'Әңгіме көрермендерге жұмысты түсінуге көмектеседі.']]
 };
 
 /* ================= генераторы вопросов ================= */
 const mkYN = (cat, ico) => () => {
   const r = pick(YN[cat]);
-  return { html: '<div class="ac-qtxt">Это правильно или неправильно?</div><div class="es-card"><div class="em">' + ico + '</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Правильно', 'Неправильно'], ans: r[1] ? 'Правильно' : 'Неправильно', wide: true, hint: r[2] };
+  return { html: '<div class="ac-qtxt">Бұл дұрыс па, бұрыс па?</div><div class="es-card"><div class="em">' + ico + '</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Дұрыс', 'Бұрыс'], ans: r[1] ? 'Дұрыс' : 'Бұрыс', wide: true, hint: r[2] };
 };
 const GENS = {
   matName(){
     const m = pick(MAT), set = shuffle([m].concat(sample(MAT.filter(x => x !== m), 3)));
-    return { html: '<div class="ac-qtxt">Как называется этот материал?</div><div class="es-card"><div class="em" style="font-size:4rem">' + emo(m[1]) + '</div></div>', opts: set.map(x => x[2]), ans: m[2], hint: m[2] + '. ' + m[3] };
+    return { html: '<div class="ac-qtxt">Бұл материал қалай аталады?</div><div class="es-card"><div class="em" style="font-size:4rem">' + emo(m[1]) + '</div></div>', opts: set.map(x => x[2]), ans: m[2], hint: m[2] + '. ' + m[3] };
   },
   matFind(){
     const m = pick(MAT), set = shuffle([m].concat(sample(MAT.filter(x => x !== m), 3)));
-    return { html: '<div class="ac-qtxt">Найди картинку</div><div class="es-card"><div class="nm">' + m[2] + '</div></div>', svgopts: true, opts: set.map(x => emo(x[1])), ans: emo(m[1]), hint: m[2] + '. ' + m[3] };
+    return { html: '<div class="ac-qtxt">Суретті тап</div><div class="es-card"><div class="nm">' + m[2] + '</div></div>', svgopts: true, opts: set.map(x => emo(x[1])), ans: emo(m[1]), hint: m[2] + '. ' + m[3] };
   },
   matUse(){
     const q = pick(MATUSE), m = MD[q[1]], set = shuffle([m].concat(sample(MAT.filter(x => x !== m), 3)));
@@ -658,110 +658,110 @@ const GENS = {
   },
   matKind(){
     const m = pick(MAT.filter(x => x[0] !== 'paper'));
-    return { html: '<div class="ac-qtxt">Что делают этим материалом?</div><div class="es-card"><div class="em" style="font-size:3.6rem">' + emo(m[1]) + '</div><div class="nm">' + m[2] + '</div></div>', opts: Object.keys(KIND).map(k => KIND[k]), ans: KIND[m[4]], wide: true, hint: m[2] + '. ' + m[3] };
+    return { html: '<div class="ac-qtxt">Бұл материалмен не істейді?</div><div class="es-card"><div class="em" style="font-size:3.6rem">' + emo(m[1]) + '</div><div class="nm">' + m[2] + '</div></div>', opts: Object.keys(KIND).map(k => KIND[k]), ans: KIND[m[4]], wide: true, hint: m[2] + '. ' + m[3] };
   },
   artKind(){
     const k = pick(ARTK), t = pick(ARTEX[k[0]]), set = shuffle([k].concat(sample(ARTK.filter(x => x !== k), 3)));
-    return { html: '<div class="ac-qtxt">Что это за вид искусства?</div><div class="es-card"><div class="tx" style="font-size:1.15rem">' + t + '</div></div>', opts: set.map(x => x[1]), ans: k[1], wide: true, hint: k[3] };
+    return { html: '<div class="ac-qtxt">Бұл қандай өнер түрі?</div><div class="es-card"><div class="tx" style="font-size:1.15rem">' + t + '</div></div>', opts: set.map(x => x[1]), ans: k[1], wide: true, hint: k[3] };
   },
   linName(){
     const SH = LIN.slice(0, 4), l = pick(SH), set = shuffle(SH);
-    return { html: '<div class="ac-qtxt">Какая это линия?</div><div class="es-card">' + lnSvg(l[0], 180) + '</div>', opts: set.map(x => x[1]), ans: l[1], hint: l[1] + '. ' + l[2] };
+    return { html: '<div class="ac-qtxt">Бұл қандай сызық?</div><div class="es-card">' + lnSvg(l[0], 180) + '</div>', opts: set.map(x => x[1]), ans: l[1], hint: l[1] + '. ' + l[2] };
   },
   linWidth(){
     const th = Math.random() < .5, l = LD[th ? 'thick' : 'thin'];
-    return { html: '<div class="ac-qtxt">Какая это линия: толстая или тонкая?</div><div class="es-card">' + lnSvg(l[0], 180) + '</div>', opts: ['Толстая', 'Тонкая'], ans: l[1], wide: true, hint: l[2] };
+    return { html: '<div class="ac-qtxt">Бұл қандай сызық: жуан ба, жіңішке ме?</div><div class="es-card">' + lnSvg(l[0], 180) + '</div>', opts: ['Жуан', 'Жіңішке'], ans: l[1], wide: true, hint: l[2] };
   },
   linFind(){
     const SH = LIN.slice(0, 4), l = pick(SH), set = shuffle(SH);
-    return { html: '<div class="ac-qtxt">Найди линию</div><div class="es-card"><div class="nm">' + l[1] + '</div></div>', svgopts: true, opts: set.map(x => lnSvg(x[0], 110)), ans: lnSvg(l[0], 110), hint: l[1] + '. ' + l[2] };
+    return { html: '<div class="ac-qtxt">Сызықты тап</div><div class="es-card"><div class="nm">' + l[1] + '</div></div>', svgopts: true, opts: set.map(x => lnSvg(x[0], 110)), ans: lnSvg(l[0], 110), hint: l[1] + '. ' + l[2] };
   },
   linThing(){
     const q = pick(LINTHING), l = LD[q[1]], set = shuffle(['straight', 'wavy', 'zigzag', 'spiral'].map(k => LD[k]));
-    return { html: '<div class="ac-qtxt">Какой линией лучше нарисовать ' + q[0] + '?</div>', opts: set.map(x => x[1]), ans: l[1], hint: l[1] + '. ' + l[2] };
+    return { html: '<div class="ac-qtxt">Қандай сызықпен салған жөн: ' + q[0] + '?</div>', opts: set.map(x => x[1]), ans: l[1], hint: l[1] + '. ' + l[2] };
   },
   colMix(){
     const m = pick(MIXES), set = shuffle(['orange', 'green', 'purple', 'lblue']);
-    return { html: '<div class="ac-qtxt">Смешали ' + COLN[m[0]].toLowerCase() + ' и ' + COLN[m[1]].toLowerCase() + '. Какой цвет получился?</div><div class="es-card"><div>' + swatch(SW[m[0]]) + ' + ' + swatch(SW[m[1]]) + ' = ?</div></div>', opts: set.map(k => COLN[k]), ans: COLN[m[2]], hint: COLN[m[0]] + ' и ' + COLN[m[1]].toLowerCase() + ' дают ' + COLN[m[2]].toLowerCase() + '.' };
+    return { html: '<div class="ac-qtxt">Араластырдық: ' + COLN[m[0]].toLowerCase() + ' және ' + COLN[m[1]].toLowerCase() + '. Қандай түс шықты?</div><div class="es-card"><div>' + swatch(SW[m[0]]) + ' + ' + swatch(SW[m[1]]) + ' = ?</div></div>', opts: set.map(k => COLN[k]), ans: COLN[m[2]], hint: COLN[m[0]] + ' және ' + COLN[m[1]].toLowerCase() + ' араластырсақ, ' + COLN[m[2]].toLowerCase() + ' шығады.' };
   },
   colPrim(){
     const p = pick(['red', 'yellow', 'blue']), set = shuffle([p, 'orange', 'green', 'purple']);
-    return { html: '<div class="ac-qtxt">Какой из этих цветов основной?</div>', opts: set.map(k => COLN[k]), ans: COLN[p], hint: 'Основные цвета: красный, жёлтый и синий. Остальные получаются, когда их смешивают.' };
+    return { html: '<div class="ac-qtxt">Мына түстердің қайсысы негізгі?</div>', opts: set.map(k => COLN[k]), ans: COLN[p], hint: 'Негізгі түстер: қызыл, сары және көк. Қалғандары оларды араластырғанда шығады.' };
   },
   colThing(){
     const q = pick(COLTHING), set = shuffle(['red', 'yellow', 'green', 'orange', 'blue', 'purple'].filter(k => k !== q[1])).slice(0, 3).concat([q[1]]);
-    return { html: '<div class="ac-qtxt">Каким цветом нарисуем ' + q[0] + '?</div>', opts: shuffle(set).map(k => COLN[k]), ans: COLN[q[1]], hint: 'Правильный цвет: ' + COLN[q[1]].toLowerCase() + '.' };
+    return { html: '<div class="ac-qtxt">Қандай түспен саламыз: ' + q[0] + '?</div>', opts: shuffle(set).map(k => COLN[k]), ans: COLN[q[1]], hint: 'Дұрыс түс: ' + COLN[q[1]].toLowerCase() + '.' };
   },
   colWarm(){
     const warm = Math.random() < .5, k = pick(warm ? WARM : COLD);
-    return { html: '<div class="ac-qtxt">Этот цвет тёплый или холодный?</div><div class="es-card">' + swatch(SW[k]) + '<div class="nm">' + COLN[k] + '</div></div>', opts: ['Тёплый', 'Холодный'], ans: warm ? 'Тёплый' : 'Холодный', wide: true, hint: 'Тёплые цвета как солнце и огонь: красный, оранжевый, жёлтый. Холодные как лёд и вода: синий, голубой, фиолетовый.' };
+    return { html: '<div class="ac-qtxt">Бұл түс жылы ма, суық па?</div><div class="es-card">' + swatch(SW[k]) + '<div class="nm">' + COLN[k] + '</div></div>', opts: ['Жылы', 'Суық'], ans: warm ? 'Жылы' : 'Суық', wide: true, hint: 'Жылы түстер күн мен от сияқты: қызыл, қызғылт сары, сары. Суық түстер мұз бен су сияқты: көк, көгілдір, күлгін.' };
   },
   feelCol(){
     const f = pick(FEEL);
-    return { html: '<div class="ac-qtxt">Какими цветами лучше нарисовать ' + f[0] + '?</div>', opts: ['Тёплыми', 'Холодными'], ans: f[1] ? 'Тёплыми' : 'Холодными', wide: true, hint: 'Тёплые цвета рассказывают о радости и жаре, холодные о тишине и холоде.' };
+    return { html: '<div class="ac-qtxt">Қандай түстермен салған жөн: ' + f[0] + '?</div>', opts: ['Жылы түстермен', 'Суық түстермен'], ans: f[1] ? 'Жылы түстермен' : 'Суық түстермен', wide: true, hint: 'Жылы түстер қуаныш пен ыстық туралы, суық түстер тыныштық пен суық туралы айтады.' };
   },
   genreName(){
     const g = pick(GENRE);
-    return { html: '<div class="ac-qtxt">Как называется такая картина?</div><div class="es-card">' + sv80(190, GENRE_SVG[g[0]]) + '</div>', opts: shuffle(GENRE.map(x => x[1])), ans: g[1], hint: g[1] + '. ' + g[2] };
+    return { html: '<div class="ac-qtxt">Мұндай картина қалай аталады?</div><div class="es-card">' + sv80(190, GENRE_SVG[g[0]]) + '</div>', opts: shuffle(GENRE.map(x => x[1])), ans: g[1], hint: g[1] + '. ' + g[2] };
   },
   genreFind(){
     const g = pick(GENRE);
-    return { html: '<div class="ac-qtxt">Найди картину</div><div class="es-card"><div class="nm">' + g[1] + '</div></div>', svgopts: true, opts: shuffle(GENRE.map(x => sv80(110, GENRE_SVG[x[0]]))), ans: sv80(110, GENRE_SVG[g[0]]), hint: g[1] + '. ' + g[2] };
+    return { html: '<div class="ac-qtxt">Картинаны тап</div><div class="es-card"><div class="nm">' + g[1] + '</div></div>', svgopts: true, opts: shuffle(GENRE.map(x => sv80(110, GENRE_SVG[x[0]]))), ans: sv80(110, GENRE_SVG[g[0]]), hint: g[1] + '. ' + g[2] };
   },
   sclTech(){
     const s = pick(SCL), set = shuffle(SCL.slice());
-    return { html: '<div class="ac-qtxt">Как сделать из пластилина ' + s[1].toLowerCase() + '?</div>', opts: set.map(x => x[2]), ans: s[2], wide: true, hint: s[3] };
+    return { html: '<div class="ac-qtxt">Пластилиннен қалай жасаймыз: ' + s[1].toLowerCase() + '?</div>', opts: set.map(x => x[2]), ans: s[2], wide: true, hint: s[3] };
   },
   sclFor(){
     const q = pick(SCLFOR), s = SCL.find(x => x[0] === q[1]);
-    return { html: '<div class="ac-qtxt">Какая форма нужна, чтобы слепить ' + q[0] + '?</div>', opts: shuffle(SCL.map(x => x[1])), ans: s[1], hint: s[3] };
+    return { html: '<div class="ac-qtxt">Қандай форма керек: ' + q[0] + '?</div>', opts: shuffle(SCL.map(x => x[1])), ans: s[1], hint: s[3] };
   },
   sclWhat(){
-    const set = shuffle(['Фигурка из пластилина', 'Рисунок карандашом', 'Картина красками', 'Узор на ковре']);
-    return { html: '<div class="ac-qtxt">Что относится к скульптуре?</div>', opts: set, ans: 'Фигурка из пластилина', wide: true, hint: 'Скульптура — это объёмная фигурка. Её можно обойти вокруг.' };
+    const set = shuffle(['Пластилиннен жасалған мүсінше', 'Қарындашпен салынған сурет', 'Бояумен салынған картина', 'Кілемдегі өрнек']);
+    return { html: '<div class="ac-qtxt">Қайсысы мүсінге жатады?</div>', opts: set, ans: 'Пластилиннен жасалған мүсінше', wide: true, hint: 'Мүсін — көлемді мүсінше. Оны айналып өтуге болады.' };
   },
   ynPlast: mkYN('plast', '🎨'), ynTool: mkYN('tool', '✂️'), ynExh: mkYN('exh', '🖼️'),
   ornNext(){
     const p = rnd(2, 3), base = sample(ELK, p), seq = []; for (let i = 0; i < 6; i++) seq.push(base[i % p]);
     const nxt = base[6 % p], shown = seq.concat(['?']), set = shuffle([nxt].concat(sample(ELK.filter(k => k !== nxt), 3)));
-    return { html: '<div class="ac-qtxt">Что будет дальше в узоре?</div><div class="es-card">' + stripSvg(shown, 34) + '</div>', svgopts: true, opts: set.map(k => elSvg(k, 54)), ans: elSvg(nxt, 54), hint: 'Узор повторяется по порядку: ' + base.map(k => EL_NAME[k]).join(', ') + '. Дальше идёт ' + EL_NAME[nxt] + '.' };
+    return { html: '<div class="ac-qtxt">Өрнекте әрі қарай не болады?</div><div class="es-card">' + stripSvg(shown, 34) + '</div>', svgopts: true, opts: set.map(k => elSvg(k, 54)), ans: elSvg(nxt, 54), hint: 'Өрнек ретімен қайталанады: ' + base.map(k => EL_NAME[k]).join(', ') + '. Әрі қарай — ' + EL_NAME[nxt] + '.' };
   },
   ornYN(){
     const yes = Math.random() < .5; let arr;
     if (yes){ const p = rnd(2, 3), b = sample(ELK, p); arr = []; for (let i = 0; i < 6; i++) arr.push(b[i % p]); }
     else { const b = sample(ELK, 3); let ok = false; while (!ok){ arr = []; for (let i = 0; i < 6; i++) arr.push(pick(b)); ok = ![1, 2, 3].some(p => arr.every((x, i) => x === arr[i % p])); } }
-    return { html: '<div class="ac-qtxt">Это орнамент?</div><div class="es-card">' + stripSvg(arr, 36) + '</div>', opts: ['Да, это орнамент', 'Нет, это не орнамент'], ans: yes ? 'Да, это орнамент' : 'Нет, это не орнамент', wide: true, hint: 'В орнаменте элементы повторяются в одном порядке.' };
+    return { html: '<div class="ac-qtxt">Бұл ою-өрнек пе?</div><div class="es-card">' + stripSvg(arr, 36) + '</div>', opts: ['Иә, бұл ою-өрнек', 'Жоқ, бұл ою-өрнек емес'], ans: yes ? 'Иә, бұл ою-өрнек' : 'Жоқ, бұл ою-өрнек емес', wide: true, hint: 'Ою-өрнекте элементтер бір ретпен қайталанады.' };
   },
   natForm(){
     const n = pick(NAT), set = shuffle([n].concat(sample(NAT.filter(x => x !== n), 3)));
-    return { html: '<div class="ac-qtxt">Какую природную форму ты видишь?</div><div class="es-card"><div class="em">' + n[0] + '</div></div>', opts: set.map(x => x[1]), ans: n[1], hint: 'Это ' + n[1].toLowerCase() + '. Такие формы из природы подсказывают узоры.' };
+    return { html: '<div class="ac-qtxt">Қандай табиғи форманы көріп тұрсың?</div><div class="es-card"><div class="em">' + n[0] + '</div></div>', opts: set.map(x => x[1]), ans: n[1], hint: 'Бұл — ' + n[1].toLowerCase() + '. Табиғаттағы мұндай формалар өрнекке идея береді.' };
   },
   ornKz(){
-    return { html: '<div class="ac-qtxt">Как называется казахский узор «бараньи рога»?</div><div class="es-card">' + elSvg('horn', 90) + '</div>', opts: shuffle(['Қошқар мүйіз', 'Түйе табан', 'Құс қанаты', 'Аққу мойын']), ans: 'Қошқар мүйіз', hint: 'Бараньи рога по-казахски «қошқар мүйіз». Это любимый узор казахских мастериц.' };
+    return { html: '<div class="ac-qtxt">Қазақтың «қошқар мүйіз» өрнегі қалай аталады?</div><div class="es-card">' + elSvg('horn', 90) + '</div>', opts: shuffle(['Қошқар мүйіз', 'Түйе табан', 'Құс қанаты', 'Аққу мойын']), ans: 'Қошқар мүйіз', hint: 'Қошқар мүйіз — қазақ шеберлерінің сүйікті өрнегі.' };
   },
   bldName(){
     const b = pick(BLD), set = shuffle(BLD.slice());
-    return { html: '<div class="ac-qtxt">Что это за здание?</div><div class="es-card">' + bsvg(b[0], 190) + '</div>', opts: set.map(x => x[1]), ans: b[1], hint: b[1] + '.' };
+    return { html: '<div class="ac-qtxt">Бұл қандай ғимарат?</div><div class="es-card">' + bsvg(b[0], 190) + '</div>', opts: set.map(x => x[1]), ans: b[1], hint: b[1] + '.' };
   },
   bldFind(){
     const b = pick(BLD);
-    return { html: '<div class="ac-qtxt">Найди картинку</div><div class="es-card"><div class="nm">' + b[1] + '</div></div>', svgopts: true, opts: shuffle(BLD.map(x => bsvg(x[0], 100))), ans: bsvg(b[0], 100), hint: b[1] + '.' };
+    return { html: '<div class="ac-qtxt">Суретті тап</div><div class="es-card"><div class="nm">' + b[1] + '</div></div>', svgopts: true, opts: shuffle(BLD.map(x => bsvg(x[0], 100))), ans: bsvg(b[0], 100), hint: b[1] + '.' };
   },
   bldFig(){
-    const q = pick([['Какая фигура похожа на крышу домика?', 'Треугольник', ['Треугольник', 'Круг', 'Квадрат', 'Овал']], ['Какая фигура похожа на стену домика?', 'Квадрат', ['Треугольник', 'Круг', 'Квадрат', 'Овал']]]);
-    return { html: '<div class="ac-qtxt">' + q[0] + '</div><div class="es-card">' + bsvg('house', 150) + '</div>', opts: shuffle(q[2]), ans: q[1], hint: 'Домик строят из простых фигур: стены как квадрат, крыша как треугольник.' };
+    const q = pick([['Қандай фигура үйдің төбесіне ұқсайды?', 'Үшбұрыш', ['Үшбұрыш', 'Шеңбер', 'Шаршы', 'Сопақ']], ['Қандай фигура үйдің қабырғасына ұқсайды?', 'Шаршы', ['Үшбұрыш', 'Шеңбер', 'Шаршы', 'Сопақ']]]);
+    return { html: '<div class="ac-qtxt">' + q[0] + '</div><div class="es-card">' + bsvg('house', 150) + '</div>', opts: shuffle(q[2]), ans: q[1], hint: 'Үйшікті қарапайым фигуралардан салады: қабырға шаршы тәрізді, төбе үшбұрыш тәрізді.' };
   },
   yurtPart(){
-    const q = pick([['Как называется круглое окно наверху юрты?', 'Шанырак', 'Шанырак — круглое окно наверху юрты. Через него светит солнце.'], ['Как называются решётчатые стены юрты?', 'Кереге', 'Кереге — это решётчатые стены юрты.']]);
-    return { html: '<div class="ac-qtxt">' + q[0] + '</div><div class="es-card">' + bsvg('yurta', 170) + '</div>', opts: shuffle(['Шанырак', 'Кереге', 'Уық', 'Текемет']), ans: q[1], hint: q[2] };
+    const q = pick([['Киіз үйдің үстіндегі дөңгелек терезе қалай аталады?', 'Шаңырақ', 'Шаңырақ — киіз үйдің үстіндегі дөңгелек терезе. Ол арқылы күн сәулесі түседі.'], ['Киіз үйдің торлы қабырғалары қалай аталады?', 'Кереге', 'Кереге — киіз үйдің торлы қабырғалары.']]);
+    return { html: '<div class="ac-qtxt">' + q[0] + '</div><div class="es-card">' + bsvg('yurta', 170) + '</div>', opts: shuffle(['Шаңырақ', 'Кереге', 'Уық', 'Текемет']), ans: q[1], hint: q[2] };
   },
   ordFirst(){
     const s = pick(ORD);
-    return { html: '<div class="ac-qtxt">Что нужно сделать <b>первым</b>?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Правильный порядок: ' + oHint(s) + '.' };
+    return { html: '<div class="ac-qtxt"><b>Алдымен</b> не істеу керек?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Дұрыс реттілік: ' + oHint(s) + '.' };
   },
   ordNext(){
     const s = pick(ORD), i = rnd(0, 2);
-    return { html: '<div class="ac-qtxt">Что делаем <b>сразу после</b> этого шага?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(s.filter((x, j) => j !== i).map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Правильный порядок: ' + oHint(s) + '.' };
+    return { html: '<div class="ac-qtxt">Осы қадамнан <b>кейін бірден</b> не істейміз?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(s.filter((x, j) => j !== i).map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Дұрыс реттілік: ' + oHint(s) + '.' };
   }
 };
 
@@ -770,68 +770,68 @@ const SCENES = {};
 SCENES.video = window.LessonVideoScene;
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на карточку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Карточканы бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card;
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
 const card = (ill, nm, tx) => '<div class="iz-ill">' + ill + '</div><div class="nm">' + nm + '</div><div class="tx">' + tx + '</div>';
-SCENES.artTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Теперь ты знаешь виды искусства!',
+SCENES.artTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Енді сен өнер түрлерін білесің!',
   items: ARTK.map(a => ({ k: a[0], b: emo(a[2]), small: a[1], card: card(emo(a[2]), a[1], a[3]) })) });
-SCENES.matTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Ты познакомился с материалами для творчества!',
+SCENES.matTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Сен шығармашылыққа арналған материалдармен таныстың!',
   items: MAT.map(m => ({ k: m[0], b: emo(m[1]), small: m[2], card: card(emo(m[1]), m[2], m[3]) })) });
-SCENES.lineTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Ты знаешь разные линии!',
+SCENES.lineTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Сен әртүрлі сызықтарды білесің!',
   items: LIN.map(l => ({ k: l[0], b: lnSvg(l[0], 62), small: l[1], card: card(lnSvg(l[0], 180), l[1], l[2]) })) });
-SCENES.colTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Ты знаешь тёплые и холодные цвета и жанры живописи!',
+SCENES.colTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Сен жылы және суық түстерді және кескіндеме жанрларын білесің!',
   items: [
-    { k: 'warm', b: swatch(SW.orange), small: 'Тёплые', card: card('<span>' + swatch(SW.red) + swatch(SW.orange) + swatch(SW.yellow) + '</span>', 'Тёплые цвета', 'Красный, оранжевый и жёлтый. Они как солнце и огонь.') },
-    { k: 'cold', b: swatch(SW.blue), small: 'Холодные', card: card('<span>' + swatch(SW.blue) + swatch(SW.lblue) + swatch(SW.purple) + '</span>', 'Холодные цвета', 'Синий, голубой и фиолетовый. Они как вода и лёд.') }
+    { k: 'warm', b: swatch(SW.orange), small: 'Жылы', card: card('<span>' + swatch(SW.red) + swatch(SW.orange) + swatch(SW.yellow) + '</span>', 'Жылы түстер', 'Қызыл, қызғылт сары және сары. Олар күн мен от сияқты.') },
+    { k: 'cold', b: swatch(SW.blue), small: 'Суық', card: card('<span>' + swatch(SW.blue) + swatch(SW.lblue) + swatch(SW.purple) + '</span>', 'Суық түстер', 'Көк, көгілдір және күлгін. Олар су мен мұз сияқты.') }
   ].concat(GENRE.map(g => ({ k: g[0], b: sv80(70, GENRE_SVG[g[0]]), small: g[1], card: card(sv80(190, GENRE_SVG[g[0]]), g[1], g[2]) }))) });
-SCENES.sclTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Теперь ты умеешь лепить по шагам!',
+SCENES.sclTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Енді сен қадамдап мүсіндей аласың!',
   items: SCL.map(s => ({ k: s[0], b: emo(plastSvg), small: s[1], card: card(emo(plastSvg), s[1], s[3].slice(s[1].length + 2)) })).concat([
-    { k: 'pull', b: emo(plastSvg), small: 'Вытягивание', card: card(emo(plastSvg), 'Вытягивание', 'Вытяни пальцами кусочек пластилина: получится хвост, нос или ухо.') },
-    { k: 'join', b: emo(plastSvg), small: 'Соединение', card: card(emo(plastSvg), 'Соединение', 'Прижми части друг к другу и загладь пальцем место стыка.') },
-    { k: 'rules', b: '✅', small: 'Правила', card: card('<div class="em">✅</div>', 'Правила лепки', 'Пластилин нельзя пробовать на вкус. Лепи на подложке и после работы вымой руки.') }]) });
-SCENES.ornTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь, что такое орнамент!',
+    { k: 'pull', b: emo(plastSvg), small: 'Созу', card: card(emo(plastSvg), 'Созу', 'Пластилин бөлігін саусақпен соз: құйрық, мұрын немесе құлақ шығады.') },
+    { k: 'join', b: emo(plastSvg), small: 'Біріктіру', card: card(emo(plastSvg), 'Біріктіру', 'Бөліктерді бір-біріне қысып, түйісетін жерді саусақпен тегісте.') },
+    { k: 'rules', b: '✅', small: 'Ережелер', card: card('<div class="em">✅</div>', 'Мүсіндеу ережелері', 'Пластилинді татып көруге болмайды. Тақтайшада мүсінде және жұмыстан кейін қолыңды жу.') }]) });
+SCENES.ornTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен ою-өрнек деген не екенін білесің!',
   items: [
-    { k: 'orn', b: stripSvg(['circle', 'triangle', 'circle', 'triangle'], 20), small: 'Орнамент', card: card(stripSvg(['circle', 'triangle', 'circle', 'triangle', 'circle'], 40), 'Орнамент', 'Орнамент — это узор, в котором элементы повторяются по порядку. Им украшают ковры, посуду и одежду.') },
-    { k: 'horn', b: elSvg('horn', 54), small: 'Қошқар мүйіз', card: card(elSvg('horn', 110), 'Қошқар мүйіз', 'Это «бараньи рога». Казахские мастерицы любят этот узор и украшают им ковры.') },
-    { k: 'felt', b: '🧵', small: 'Кошма', card: card('<div class="em">🧵</div>', 'Кошма', 'Казахские мастерицы делают из войлока ковры — кошмы. Самые известные называются сырмак и текемет. Их украшают узорами.') },
-    { k: 'nat', b: '🌼', small: 'Природные формы', card: card(emo('🍃') + emo('🌼') + emo('🐚'), 'Природные формы', 'Листья, цветы и ракушки подсказывают узоры. Художник смотрит на природу и придумывает узор.') },
-    { k: 'simp', b: elSvg('flower', 54), small: 'Обобщение', card: card(elSvg('flower', 110), 'Обобщение', 'Обобщить — значит упростить. Цветок можно нарисовать просто: круг и четыре лепестка. Остаётся только самое главное.') }
+    { k: 'orn', b: stripSvg(['circle', 'triangle', 'circle', 'triangle'], 20), small: 'Ою-өрнек', card: card(stripSvg(['circle', 'triangle', 'circle', 'triangle', 'circle'], 40), 'Ою-өрнек', 'Ою-өрнек — элементтері ретімен қайталанатын өрнек. Онымен кілемдерді, ыдыстарды және киімді әшекейлейді.') },
+    { k: 'horn', b: elSvg('horn', 54), small: 'Қошқар мүйіз', card: card(elSvg('horn', 110), 'Қошқар мүйіз', 'Бұл — «қошқар мүйіз». Қазақ шеберлері бұл өрнекті жақсы көреді және онымен кілемдерді әшекейлейді.') },
+    { k: 'felt', b: '🧵', small: 'Киіз', card: card('<div class="em">🧵</div>', 'Киіз', 'Қазақ шеберлері жүннен кілемдер — киіздер жасайды. Ең танымалдары сырмақ және текемет деп аталады. Оларды өрнектермен әшекейлейді.') },
+    { k: 'nat', b: '🌼', small: 'Табиғи формалар', card: card(emo('🍃') + emo('🌼') + emo('🐚'), 'Табиғи формалар', 'Жапырақтар, гүлдер және ұлу қабықтары өрнекке идея береді. Суретші табиғатқа қарап, өрнек ойлап табады.') },
+    { k: 'simp', b: elSvg('flower', 54), small: 'Жалпылау', card: card(elSvg('flower', 110), 'Жалпылау', 'Жалпылау — қарапайымдау деген сөз. Гүлді қарапайым салуға болады: шеңбер және төрт күлте. Тек ең негізгісі қалады.') }
   ] });
-SCENES.bldTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь, из чего строят здания и придумывают вещи!',
+SCENES.bldTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен ғимараттарды неден салатынын және заттарды қалай ойлап табатынын білесің!',
   items: [
-    { k: 'house', b: bsvg('house', 70), small: 'Дом', card: card(bsvg('house', 190), 'Дом', 'Дом строят из простых фигур. Стены как квадрат, крыша как треугольник.') },
-    { k: 'yurta', b: bsvg('yurta', 70), small: 'Юрта', card: card(bsvg('yurta', 190), 'Юрта', 'Казахская юрта круглая. Сверху шанырак — круглое окно. Стены решётчатые, они называются кереге.') },
-    { k: 'tower', b: bsvg('tower', 70), small: 'Башня', card: card(bsvg('tower', 190), 'Башня', 'Башня высокая и узкая. Её видно издалека.') },
-    { k: 'bridge', b: bsvg('bridge', 70), small: 'Мост', card: card(bsvg('bridge', 190), 'Мост', 'Мост соединяет два берега. Он стоит на опорах, а под ним арки.') },
-    { k: 'design', b: '👗', small: 'Дизайн', card: card('<div class="em">👗</div>', 'Дизайн', 'Дизайнер придумывает красивые и удобные вещи: одежду, посуду, игрушки. А архитектор придумывает здания.') }
+    { k: 'house', b: bsvg('house', 70), small: 'Үй', card: card(bsvg('house', 190), 'Үй', 'Үйді қарапайым фигуралардан салады. Қабырға шаршы тәрізді, төбе үшбұрыш тәрізді.') },
+    { k: 'yurta', b: bsvg('yurta', 70), small: 'Киіз үй', card: card(bsvg('yurta', 190), 'Киіз үй', 'Қазақтың киіз үйі дөңгелек. Үстінде шаңырақ — дөңгелек терезе. Қабырғалары торлы, олар кереге деп аталады.') },
+    { k: 'tower', b: bsvg('tower', 70), small: 'Мұнара', card: card(bsvg('tower', 190), 'Мұнара', 'Мұнара биік әрі тар. Оны алыстан көруге болады.') },
+    { k: 'bridge', b: bsvg('bridge', 70), small: 'Көпір', card: card(bsvg('bridge', 190), 'Көпір', 'Көпір екі жағалауды байланыстырады. Ол тіректерге тұрады, оның астында аркалар бар.') },
+    { k: 'design', b: '👗', small: 'Дизайн', card: card('<div class="em">👗</div>', 'Дизайн', 'Дизайнер әдемі әрі ыңғайлы заттарды ойлап табады: киім, ыдыс, ойыншық. Ал сәулетші ғимараттарды ойлап табады.') }
   ] });
-SCENES.exhTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь, как показать свою работу!',
+SCENES.exhTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен өз жұмысыңды қалай көрсету керегін білесің!',
   items: [
-    { k: 'name', b: '🖼️', small: 'Название', card: card('<div class="em">🖼️</div>', 'Название', 'У каждой работы есть название. Придумай название для своего рисунка.') },
-    { k: 'tell', b: '💬', small: 'Расскажи', card: card('<div class="em">💬</div>', 'Расскажи о работе', 'Расскажи, чем ты рисовал или лепил и что хотел показать.') },
-    { k: 'show', b: '🏛️', small: 'Выставка', card: card('<div class="em">🏛️</div>', 'Выставка', 'Выставка — это место, где работы показывают людям. Работы смотрят глазами и руками не трогают.') },
-    { k: 'feel', b: swatch(SW.orange), small: 'Чувства', card: card('<span>' + swatch(SW.orange) + swatch(SW.blue) + '</span>', 'Цвета и чувства', 'Тёплые яркие цвета рассказывают о радости. Холодные спокойные цвета рассказывают о тишине.') },
-    { k: 'kind', b: '🤝', small: 'Доброе слово', card: card('<div class="em">🤝</div>', 'Доброе слово', 'Посмотри на работу друга и скажи ему что-нибудь хорошее. Так делают настоящие художники.') }
+    { k: 'name', b: '🖼️', small: 'Атауы', card: card('<div class="em">🖼️</div>', 'Атауы', 'Әр жұмыстың атауы болады. Өз суретіңе атау ойлап тап.') },
+    { k: 'tell', b: '💬', small: 'Айт', card: card('<div class="em">💬</div>', 'Жұмыс туралы айт', 'Немен салғаныңды немесе мүсіндегеніңді және не көрсеткің келгенін айт.') },
+    { k: 'show', b: '🏛️', small: 'Көрме', card: card('<div class="em">🏛️</div>', 'Көрме', 'Көрме — жұмыстарды адамдарға көрсететін орын. Жұмыстарды көзбен қарайды, қолмен ұстамайды.') },
+    { k: 'feel', b: swatch(SW.orange), small: 'Сезімдер', card: card('<span>' + swatch(SW.orange) + swatch(SW.blue) + '</span>', 'Түстер және сезімдер', 'Жылы жарқын түстер қуаныш туралы айтады. Суық сабырлы түстер тыныштық туралы айтады.') },
+    { k: 'kind', b: '🤝', small: 'Жылы сөз', card: card('<div class="em">🤝</div>', 'Жылы сөз', 'Досыңның жұмысына қарап, оған жақсы бірдеңе айт. Нағыз суретшілер осылай істейді.') }
   ] });
 /* --- рисуем линии на листе --- */
 SCENES.drawLines = function(stage, st, ctx){
   let tool = 'pencil', col = '#1D3557', strokes = 0, down = false, lx = 0, ly = 0;
-  stage.innerHTML = '<div class="iz-tools"><button class="es-nb seen" data-t="pencil">✏️ Карандаш</button><button class="es-nb" data-t="marker">🖍️ Фломастер</button><button class="es-nb" data-t="clear">🧽 Стереть всё</button></div>'
-    + '<div class="iz-cols">' + ['#1D3557', '#E53935', '#2FB04A', '#1E73E8', '#FF8A1F'].map(c => '<button class="iz-col' + (c === col ? ' cur' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="цвет"></button>').join('') + '</div>'
-    + '<canvas class="iz-canvas" width="480" height="270"></canvas><div class="es-card"><div class="tx" id="dw-m">Нарисуй на листе три любые линии: прямую, волнистую и ломаную.</div></div>';
+  stage.innerHTML = '<div class="iz-tools"><button class="es-nb seen" data-t="pencil">✏️ Қарындаш</button><button class="es-nb" data-t="marker">🖍️ Фломастер</button><button class="es-nb" data-t="clear">🧽 Бәрін өшіру</button></div>'
+    + '<div class="iz-cols">' + ['#1D3557', '#E53935', '#2FB04A', '#1E73E8', '#FF8A1F'].map(c => '<button class="iz-col' + (c === col ? ' cur' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="түс"></button>').join('') + '</div>'
+    + '<canvas class="iz-canvas" width="480" height="270"></canvas><div class="es-card"><div class="tx" id="dw-m">Парақта кез келген үш сызық сал: түзу, толқынды және сынық.</div></div>';
   const cv = $('canvas', stage), g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 480, 270); g.lineCap = 'round'; g.lineJoin = 'round';
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 480 / r.width, (e.clientY - r.top) * 270 / r.height]; };
   cv.addEventListener('pointerdown', e => { down = true; [lx, ly] = pt(e); try { cv.setPointerCapture(e.pointerId); } catch(x){} e.preventDefault(); });
   cv.addEventListener('pointermove', e => { if (!down) return; const [x, y] = pt(e); g.strokeStyle = col; g.lineWidth = tool === 'pencil' ? 2.4 : 10; g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke(); lx = x; ly = y; e.preventDefault(); });
-  const end = () => { if (!down) return; down = false; strokes++; if (strokes >= 3){ ctx.fb('Здорово! Ты нарисовал разные линии.', 'ok'); ctx.done(); } else ctx.fb('Нарисовано линий: ' + strokes + '. Нужно хотя бы 3.', 'info'); };
+  const end = () => { if (!down) return; down = false; strokes++; if (strokes >= 3){ ctx.fb('Керемет! Сен әртүрлі сызықтар салдың.', 'ok'); ctx.done(); } else ctx.fb('Салынған сызық: ' + strokes + '. Кемінде 3 керек.', 'info'); };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   $$('.es-nb', stage).forEach(b => b.onclick = function(){
     if (b.dataset.t === 'clear'){ g.fillStyle = '#fff'; g.fillRect(0, 0, 480, 270); return; }
@@ -842,18 +842,18 @@ SCENES.drawLines = function(stage, st, ctx){
 /* --- смешиваем краски --- */
 SCENES.mixScene = function(stage, st, ctx){
   const found = {}; let sel = [];
-  stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Нажми на две краски, чтобы смешать их.</div><div class="es-pick" id="mx-p"></div><div class="es-card" id="mx-r"><div class="tx">Выбери первую краску 👆</div></div>';
-  $('#mx-p', stage).innerHTML = ['red', 'yellow', 'blue'].map(k => '<button class="es-pb" data-k="' + k + '" aria-label="краска">' + swatch(SW[k]) + '<small>' + COLN[k] + '</small></button>').join('');
+  stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Екі бояуды бас, оларды араластыр.</div><div class="es-pick" id="mx-p"></div><div class="es-card" id="mx-r"><div class="tx">Алғашқы бояуды таңда 👆</div></div>';
+  $('#mx-p', stage).innerHTML = ['red', 'yellow', 'blue'].map(k => '<button class="es-pb" data-k="' + k + '" aria-label="бояу">' + swatch(SW[k]) + '<small>' + COLN[k] + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     if (sel.length >= 2) sel = []; sel.push(b.dataset.k);
     $$('.es-pb', stage).forEach(x => x.classList.toggle('cur', sel.indexOf(x.dataset.k) >= 0));
     const r = $('#mx-r', stage);
-    if (sel.length === 1){ r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ?</div><div class="tx">Теперь выбери вторую краску.</div>'; return; }
-    if (sel[0] === sel[1]){ r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ' + swatch(SW[sel[1]]) + '</div><div class="tx">Две одинаковые краски цвет не меняют. Выбери другую.</div>'; sel = []; return; }
+    if (sel.length === 1){ r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ?</div><div class="tx">Енді екінші бояуды таңда.</div>'; return; }
+    if (sel[0] === sel[1]){ r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ' + swatch(SW[sel[1]]) + '</div><div class="tx">Екі бірдей бояу түсті өзгертпейді. Басқасын таңда.</div>'; sel = []; return; }
     const m = MIXES.find(x => (x[0] === sel[0] && x[1] === sel[1]) || (x[0] === sel[1] && x[1] === sel[0]));
-    found[m[2]] = 1; r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ' + swatch(SW[sel[1]]) + ' = ' + swatch(SW[m[2]]) + '</div><div class="nm">' + COLN[m[2]] + '</div><div class="tx">' + COLN[sel[0]] + ' и ' + COLN[sel[1]].toLowerCase() + ' дают ' + COLN[m[2]].toLowerCase() + '.</div>';
+    found[m[2]] = 1; r.innerHTML = '<div>' + swatch(SW[sel[0]]) + ' + ' + swatch(SW[sel[1]]) + ' = ' + swatch(SW[m[2]]) + '</div><div class="nm">' + COLN[m[2]] + '</div><div class="tx">' + COLN[sel[0]] + ' және ' + COLN[sel[1]].toLowerCase() + ' араластырсақ, ' + COLN[m[2]].toLowerCase() + ' шығады.</div>';
     const n = Object.keys(found).length;
-    if (n >= 3){ ctx.fb('Ты смешал все основные краски!', 'ok'); ctx.done(); } else ctx.fb('Новых цветов: ' + n + ' из 3.', 'info');
+    if (n >= 3){ ctx.fb('Сен барлық негізгі бояуларды араластырдың!', 'ok'); ctx.done(); } else ctx.fb('Жаңа түстер: ' + n + ' / 3.', 'info');
   });
 };
 /* --- расставь шаги по порядку --- */
@@ -861,17 +861,17 @@ SCENES.ordScene = function(stage, st, ctx){
   const list = shuffle(ORD).slice(0, 3); let si = 0, pos = 0;
   function round(){
     const s = list[si]; pos = 0; const order = shuffle(s.map((x, i) => i));
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Задание ' + (si + 1) + ' из ' + list.length + '. Нажимай по порядку: что делаем сначала, что потом.</div><div class="iz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Что нужно сделать первым?</div></div>';
-    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="шаг">' + emo(s[i][0]) + '<small>' + s[i][1] + '</small></button>').join('');
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Тапсырма ' + (si + 1) + ' / ' + list.length + '. Ретімен бас: алдымен не істейміз, содан кейін не.</div><div class="iz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Алдымен не істеу керек?</div></div>';
+    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="қадам">' + emo(s[i][0]) + '<small>' + s[i][1] + '</small></button>').join('');
     $$('#o-p .es-pb', stage).forEach(b => b.onclick = function(){
       const i = +b.dataset.i;
       if (i === pos){
         const sl = $$('#o-slots span', stage)[pos]; sl.innerHTML = emo(s[i][0]); sl.classList.add('f'); b.disabled = true; b.style.opacity = .25; $('#o-c', stage).innerHTML = '<div class="nm">' + (pos + 1) + '. ' + s[i][1] + '</div>'; pos++;
         if (pos >= s.length){
           si++;
-          if (si >= list.length){ ctx.fb('Все порядки действий собраны верно!', 'ok'); ctx.done(); } else { ctx.fb('Верно! Теперь следующее задание.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
+          if (si >= list.length){ ctx.fb('Барлық әрекет реттілігі дұрыс жиналды!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! Енді келесі тапсырма.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
         }
-      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Не то. Подумай, что делаем раньше.</div>'; }
+      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Олай емес. Алдын не істейтінімізді ойла.</div>'; }
     });
   }
   round();
@@ -883,16 +883,16 @@ SCENES.ornBuild = function(stage, st, ctx){
     const p = rnd(2, 3), base = sample(ELK, p), full = []; for (let i = 0; i < 8; i++) full.push(base[i % p]);
     let pos = 4; const cur = full.map((k, i) => i < pos ? k : '?');
     function draw(){
-      stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Узор ' + (round + 1) + ' из ' + N + '. Допиши орнамент: нажимай на нужные элементы по порядку.</div><div class="es-card">' + stripSvg(cur, 36) + '</div><div class="es-pick" id="ob-p"></div><div class="es-card" id="ob-c"><div class="tx">Что идёт дальше?</div></div>';
+      stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Өрнек ' + (round + 1) + ' / ' + N + '. Ою-өрнекті аяқта: қажетті элементтерді ретімен бас.</div><div class="es-card">' + stripSvg(cur, 36) + '</div><div class="es-pick" id="ob-p"></div><div class="es-card" id="ob-c"><div class="tx">Әрі қарай не келеді?</div></div>';
       $('#ob-p', stage).innerHTML = shuffle(ELK).map(k => '<button class="es-pb" data-k="' + k + '" aria-label="элемент">' + elSvg(k, 46) + '</button>').join('');
       $$('#ob-p .es-pb', stage).forEach(b => b.onclick = function(){
         if (b.dataset.k === full[pos]){
           cur[pos] = full[pos]; pos++;
           if (pos >= full.length){
             round++;
-            if (round >= N){ draw(); ctx.fb('Все узоры дописаны!', 'ok'); ctx.done(); } else { draw(); ctx.fb('Верно! Теперь следующий узор.', 'ok'); setTimeout(() => { if (ctx.alive()) start(); }, 1200); }
+            if (round >= N){ draw(); ctx.fb('Барлық өрнек аяқталды!', 'ok'); ctx.done(); } else { draw(); ctx.fb('Дұрыс! Енді келесі өрнек.', 'ok'); setTimeout(() => { if (ctx.alive()) start(); }, 1200); }
           } else draw();
-        } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#ob-c', stage).innerHTML = '<div class="tx">Не то. Посмотри, что повторяется в узоре.</div>'; }
+        } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#ob-c', stage).innerHTML = '<div class="tx">Олай емес. Өрнекте не қайталанатынын қара.</div>'; }
       });
     }
     draw();
@@ -902,93 +902,93 @@ SCENES.ornBuild = function(stage, st, ctx){
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'i1', icon: '🎨', title: 'Что такое искусство', goal: 'Знать виды искусства и материалы для творчества',
+  { id: 'i1', icon: '🎨', title: 'Өнер деген не', goal: 'Өнер түрлерін және шығармашылыққа арналған материалдарды білу',
     steps: [
-      { id: 'i1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что такое искусство',
+      { id: 'i1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өнер деген не',
         src: '../../../assets/video/grade1-izo-izo-i1.mp4', poster: '../../../assets/video/grade1-izo-izo-i1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i1s1', scene: 'artTap', gate: true, title: 'Виды искусства',
-        text: 'Привет! Это Барсик. Сегодня мы познакомимся с искусством. Искусство бывает разное. Есть графика, живопись, скульптура, декоративное искусство, архитектура и дизайн. Нажми на каждую карточку и узнай, что это такое.' },
-      { id: 'i1s2', scene: 'matTap', gate: true, title: 'Материалы для творчества',
-        text: 'Художник работает разными материалами. Карандаш, фломастер, мелки, краски, кисть, пластилин, цветная бумага и ножницы. Нажми на каждый материал и узнай, для чего он нужен.' },
-      { id: 'i1s3', scene: 'quiz', gate: true, count: 8, gens: ['matName', 'matFind', 'matUse', 'matKind', 'artKind'], title: 'Проверим себя',
-        text: 'Покажи, что ты запомнил материалы и виды искусства. Читай внимательно и выбирай ответ.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i1s1', scene: 'artTap', gate: true, title: 'Өнер түрлері',
+        text: 'Сәлем! Бұл — Барсик. Бүгін біз өнермен танысамыз. Өнер әртүрлі болады. Графика, кескіндеме, мүсін, сәндік өнер, сәулет және дизайн бар. Әр карточканы бас та, бұл не екенін біл.' },
+      { id: 'i1s2', scene: 'matTap', gate: true, title: 'Шығармашылыққа арналған материалдар',
+        text: 'Суретші әртүрлі материалдармен жұмыс істейді. Қарындаш, фломастер, бор, бояу, қылқалам, пластилин, түсті қағаз және қайшы. Әр материалды бас та, не үшін керек екенін біл.' },
+      { id: 'i1s3', scene: 'quiz', gate: true, count: 8, gens: ['matName', 'matFind', 'matUse', 'matKind', 'artKind'], title: 'Өзімізді тексерейік',
+        text: 'Материалдар мен өнер түрлерін есіңде сақтағаныңды көрсет. Мұқият оқып, жауап таңда.' }
     ] },
-  { id: 'i2', icon: '✏️', title: 'Линии', goal: 'Знать виды линий и рисовать ими',
+  { id: 'i2', icon: '✏️', title: 'Сызықтар', goal: 'Сызық түрлерін білу және олармен сурет салу',
     steps: [
-      { id: 'i2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Линии',
+      { id: 'i2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сызықтар',
         src: '../../../assets/video/grade1-izo-izo-i2.mp4', poster: '../../../assets/video/grade1-izo-izo-i2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i2s1', scene: 'lineTap', gate: true, title: 'Какие бывают линии',
-        text: 'Линия — главный помощник художника. Линии бывают прямые, волнистые, ломаные и закрученные спиралью. Ещё они бывают толстые и тонкие. Нажми на каждую и посмотри.' },
-      { id: 'i2s2', scene: 'drawLines', gate: true, title: 'Рисуем линии',
-        text: 'А теперь порисуем! Выбери карандаш или фломастер и нарисуй пальцем или мышкой на листе три любые линии. Попробуй прямую, волнистую и ломаную.' },
-      { id: 'i2s3', scene: 'quiz', gate: true, count: 8, gens: ['linName', 'linFind', 'linThing', 'linWidth'], title: 'Угадай линию',
-        text: 'Посмотри на линию и назови её. А ещё подумай, какой линией лучше нарисовать волны, молнию или лучи солнца.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i2s1', scene: 'lineTap', gate: true, title: 'Сызықтар қандай болады',
+        text: 'Сызық — суретшінің басты көмекшісі. Сызықтар түзу, толқынды, сынық және спираль тәрізді болады. Сондай-ақ жуан және жіңішке болады. Әрқайсысын бас та, қара.' },
+      { id: 'i2s2', scene: 'drawLines', gate: true, title: 'Сызықтар саламыз',
+        text: 'Енді сурет салайық! Қарындашты немесе фломастерді таңда да, саусағыңмен немесе тінтуірмен парақта кез келген үш сызық сал. Түзу, толқынды және сынық сызықты байқап көр.' },
+      { id: 'i2s3', scene: 'quiz', gate: true, count: 8, gens: ['linName', 'linFind', 'linThing', 'linWidth'], title: 'Сызықты тап',
+        text: 'Сызыққа қарап, оны ата. Сондай-ақ толқынды, найзағайды немесе күн сәулесін қандай сызықпен салған жөн екенін ойла.' }
     ] },
-  { id: 'i3', icon: '🖌️', title: 'Краски и цвет', goal: 'Знать основные и составные цвета, тёплые и холодные цвета, жанры живописи',
+  { id: 'i3', icon: '🖌️', title: 'Бояу және түс', goal: 'Негізгі және құрама түстерді, жылы және суық түстерді, кескіндеме жанрларын білу',
     steps: [
-      { id: 'i3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Краски и цвет',
+      { id: 'i3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Бояу және түс',
         src: '../../../assets/video/grade1-izo-izo-i3.mp4', poster: '../../../assets/video/grade1-izo-izo-i3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i3s1', scene: 'mixScene', gate: true, title: 'Смешиваем краски',
-        text: 'Красный, жёлтый и синий — основные цвета. Если смешать две краски, получится новый цвет. Нажми на две краски и посмотри, что получится. Найди все три новых цвета.' },
-      { id: 'i3s2', scene: 'quiz', gate: true, count: 8, gens: ['colMix', 'colPrim', 'colThing'], title: 'Какой получился цвет?',
-        text: 'Вспомни, какие цвета основные, и какие получаются, когда их смешивают.' },
-      { id: 'i3s3', scene: 'colTap', gate: true, title: 'Тёплые и холодные цвета, жанры',
-        text: 'Цвета бывают тёплые и холодные. Красный, оранжевый и жёлтый — тёплые, как солнце и огонь. Синий, голубой и фиолетовый — холодные, как вода и лёд. А картины бывают разные. Пейзаж, портрет и натюрморт. Нажми на карточки и посмотри.' },
-      { id: 'i3s4', scene: 'quiz', gate: true, count: 8, gens: ['colWarm', 'genreName', 'genreFind', 'feelCol'], title: 'Проверим себя',
-        text: 'Скажи, какой цвет тёплый, а какой холодный. И узнай, какая это картина.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i3s1', scene: 'mixScene', gate: true, title: 'Бояуларды араластырамыз',
+        text: 'Қызыл, сары және көк — негізгі түстер. Екі бояуды араластырсаң, жаңа түс шығады. Екі бояуды бас та, не шығатынын қара. Үш жаңа түстің бәрін тап.' },
+      { id: 'i3s2', scene: 'quiz', gate: true, count: 8, gens: ['colMix', 'colPrim', 'colThing'], title: 'Қандай түс шықты?',
+        text: 'Қандай түстер негізгі екенін және оларды араластырғанда қандай түстер шығатынын еске түсір.' },
+      { id: 'i3s3', scene: 'colTap', gate: true, title: 'Жылы және суық түстер, жанрлар',
+        text: 'Түстер жылы және суық болады. Қызыл, қызғылт сары және сары — жылы, күн мен от сияқты. Көк, көгілдір және күлгін — суық, су мен мұз сияқты. Ал картиналар әртүрлі болады. Пейзаж, портрет және натюрморт. Карточкаларды бас та, қара.' },
+      { id: 'i3s4', scene: 'quiz', gate: true, count: 8, gens: ['colWarm', 'genreName', 'genreFind', 'feelCol'], title: 'Өзімізді тексерейік',
+        text: 'Қандай түс жылы, қандайы суық екенін айт. Және бұл қандай картина екенін біл.' }
     ] },
-  { id: 'i4', icon: '🧸', title: 'Лепка', goal: 'Знать приёмы лепки и правила работы с пластилином',
+  { id: 'i4', icon: '🧸', title: 'Мүсіндеу', goal: 'Мүсіндеу тәсілдерін және пластилинмен жұмыс ережелерін білу',
     steps: [
-      { id: 'i4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Лепка',
+      { id: 'i4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Мүсіндеу',
         src: '../../../assets/video/grade1-izo-izo-i4.mp4', poster: '../../../assets/video/grade1-izo-izo-i4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i4s1', scene: 'sclTap', gate: true, title: 'Как лепят из пластилина',
-        text: 'Из пластилина лепят фигурки. Это называется скульптура. Из пластилина можно скатать шарик, раскатать колбаску, сплющить лепёшку, вытянуть хвост и соединить части вместе. Нажми на каждую карточку.' },
-      { id: 'i4s2', scene: 'quiz', gate: true, count: 6, gens: ['sclTech', 'sclFor'], title: 'Какую форму слепить?',
-        text: 'Подумай, как сделать шарик, колбаску или лепёшку. И какая форма нужна для снеговика, змеи или колеса.' },
-      { id: 'i4s3', scene: 'quiz', gate: true, count: 8, gens: ['sclWhat', 'ynPlast', 'artKind'], title: 'Проверим себя',
-        text: 'Ответь на вопросы про скульптуру и правила работы с пластилином.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i4s1', scene: 'sclTap', gate: true, title: 'Пластилиннен қалай мүсіндейді',
+        text: 'Пластилиннен мүсіншелер жасайды. Бұл мүсін деп аталады. Пластилиннен шар домалатуға, таяқша созуға, жалпақ дөңгелек жаншуға, құйрық созуға және бөліктерді біріктіруге болады. Әр карточканы бас.' },
+      { id: 'i4s2', scene: 'quiz', gate: true, count: 6, gens: ['sclTech', 'sclFor'], title: 'Қандай форма мүсіндеу керек?',
+        text: 'Шарды, таяқшаны немесе жалпақ дөңгелекті қалай жасау керегін ойла. Және қар адам, жылан немесе дөңгелек үшін қандай форма керек.' },
+      { id: 'i4s3', scene: 'quiz', gate: true, count: 8, gens: ['sclWhat', 'ynPlast', 'artKind'], title: 'Өзімізді тексерейік',
+        text: 'Мүсін туралы және пластилинмен жұмыс ережелері туралы сұрақтарға жауап бер.' }
     ] },
-  { id: 'i5', icon: '🌼', title: 'Орнамент', goal: 'Знать, что такое орнамент, и видеть природные формы в узорах',
+  { id: 'i5', icon: '🌼', title: 'Ою-өрнек', goal: 'Ою-өрнек деген не екенін білу және өрнектерден табиғи формаларды көру',
     steps: [
-      { id: 'i5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Орнамент',
+      { id: 'i5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ою-өрнек',
         src: '../../../assets/video/grade1-izo-izo-i5.mp4', poster: '../../../assets/video/grade1-izo-izo-i5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i5s1', scene: 'ornTap', gate: true, title: 'Что такое орнамент',
-        text: 'Орнамент — это узор, в котором элементы повторяются по порядку. Казахские мастерицы украшают орнаментом войлочные ковры. Один из любимых узоров называется «бараньи рога», по-казахски «қошқар мүйіз». Нажми на карточки и узнай больше.' },
-      { id: 'i5s2', scene: 'ornBuild', gate: true, title: 'Допиши орнамент',
-        text: 'Помоги мастерице. Посмотри, как повторяются элементы, и допиши узор до конца. Нажимай на нужные элементы по порядку.' },
-      { id: 'i5s3', scene: 'quiz', gate: true, count: 8, gens: ['ornNext', 'ornYN', 'natForm', 'ornKz'], title: 'Проверим себя',
-        text: 'Найди, что дальше в узоре. Узнай, где орнамент. И вспомни природные формы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i5s1', scene: 'ornTap', gate: true, title: 'Ою-өрнек деген не',
+        text: 'Ою-өрнек — элементтері ретімен қайталанатын өрнек. Қазақ шеберлері киіз кілемдерді ою-өрнекпен әшекейлейді. Сүйікті өрнектердің бірі «қошқар мүйіз» деп аталады. Карточкаларды бас та, көбірек біл.' },
+      { id: 'i5s2', scene: 'ornBuild', gate: true, title: 'Ою-өрнекті аяқта',
+        text: 'Шеберге көмектес. Элементтердің қалай қайталанатынын қара да, өрнекті соңына дейін аяқта. Қажетті элементтерді ретімен бас.' },
+      { id: 'i5s3', scene: 'quiz', gate: true, count: 8, gens: ['ornNext', 'ornYN', 'natForm', 'ornKz'], title: 'Өзімізді тексерейік',
+        text: 'Өрнекте әрі қарай не келетінін тап. Ою-өрнек қайда екенін біл. Және табиғи формаларды еске түсір.' }
     ] },
-  { id: 'i6', icon: '🏠', title: 'Дом и юрта', goal: 'Знакомиться с архитектурой и дизайном, знать порядок работы',
+  { id: 'i6', icon: '🏠', title: 'Үй және киіз үй', goal: 'Сәулет пен дизайнмен танысу, жұмыс ретін білу',
     steps: [
-      { id: 'i6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Дом и юрта',
+      { id: 'i6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Үй және киіз үй',
         src: '../../../assets/video/grade1-izo-izo-i6.mp4', poster: '../../../assets/video/grade1-izo-izo-i6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i6s1', scene: 'bldTap', gate: true, title: 'Здания и вещи',
-        text: 'Архитектор придумывает здания. Это дома, башни, мосты и казахская юрта. У юрты наверху круглое окно, оно называется шанырак, а стены решётчатые, они называются кереге. А дизайнер придумывает красивые и удобные вещи. Нажми на карточки.' },
-      { id: 'i6s2', scene: 'ordScene', gate: true, title: 'Расставь шаги по порядку',
-        text: 'Любую работу делают по порядку. Например, чтобы сделать домик из бумаги, сначала рисуют развёртку, потом вырезают, сгибают и склеивают. Расставь шаги по порядку. Нажимай по очереди.' },
-      { id: 'i6s3', scene: 'quiz', gate: true, count: 8, gens: ['bldName', 'bldFind', 'bldFig', 'yurtPart', 'ordFirst', 'ordNext'], title: 'Проверим себя',
-        text: 'Назови здание, найди его на картинке и вспомни порядок работы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i6s1', scene: 'bldTap', gate: true, title: 'Ғимараттар және заттар',
+        text: 'Сәулетші ғимараттарды ойлап табады. Бұл — үйлер, мұнаралар, көпірлер және қазақтың киіз үйі. Киіз үйдің үстінде дөңгелек терезе бар, ол шаңырақ деп аталады, ал қабырғалары торлы, олар кереге деп аталады. Ал дизайнер әдемі әрі ыңғайлы заттарды ойлап табады. Карточкаларды бас.' },
+      { id: 'i6s2', scene: 'ordScene', gate: true, title: 'Қадамдарды ретімен қой',
+        text: 'Кез келген жұмысты ретімен жасайды. Мысалы, қағаздан үйшік жасау үшін алдымен жайманы салады, содан кейін қияды, бүгеді және жапсырады. Қадамдарды ретімен қой. Кезекпен бас.' },
+      { id: 'i6s3', scene: 'quiz', gate: true, count: 8, gens: ['bldName', 'bldFind', 'bldFig', 'yurtPart', 'ordFirst', 'ordNext'], title: 'Өзімізді тексерейік',
+        text: 'Ғимаратты ата, оны суреттен тап және жұмыс ретін еске түсір.' }
     ] },
-  { id: 'i7', icon: '🖼️', title: 'Моя выставка', goal: 'Уметь показать свою работу и рассказать о чувствах в рисунке',
+  { id: 'i7', icon: '🖼️', title: 'Менің көрмем', goal: 'Өз жұмысыңды көрсете білу және суреттегі сезімдер туралы айту',
     steps: [
-      { id: 'i7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Моя выставка',
+      { id: 'i7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Менің көрмем',
         src: '../../../assets/video/grade1-izo-izo-i7.mp4', poster: '../../../assets/video/grade1-izo-izo-i7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i7s1', scene: 'exhTap', gate: true, title: 'Как показать свою работу',
-        text: 'Когда работа готова, её можно показать на выставке. У работы есть название. Автор рассказывает, что он хотел показать. Цвета и линии тоже говорят о чувствах. Нажми на карточки и узнай, как себя вести.' },
-      { id: 'i7s2', scene: 'quiz', gate: true, count: 8, gens: ['ynExh', 'ynTool', 'feelCol'], title: 'Правильно или нет?',
-        text: 'Прочитай правило и скажи, правильно ли так делать. Помни про выставку, ножницы и клей.' },
-      { id: 'i7s3', scene: 'quiz', gate: true, count: 10, gens: ['matName', 'matKind', 'artKind', 'linThing', 'colMix', 'colWarm', 'genreName', 'sclFor', 'ornNext', 'bldName', 'yurtPart', 'ynExh'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса. Материалы, линии, цвета, лепка, орнамент и здания.' },
-      { id: 'i7s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь виды искусства, линии, цвета, лепку, орнамент и здания. Рисуй, лепи и показывай свои работы. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i7s1', scene: 'exhTap', gate: true, title: 'Жұмысты қалай көрсету керек',
+        text: 'Жұмыс дайын болғанда, оны көрмеде көрсетуге болады. Жұмыстың атауы болады. Автор не көрсеткісі келгенін айтады. Түстер мен сызықтар да сезімдер туралы айтады. Карточкаларды бас та, өзіңді қалай ұстау керегін біл.' },
+      { id: 'i7s2', scene: 'quiz', gate: true, count: 8, gens: ['ynExh', 'ynTool', 'feelCol'], title: 'Дұрыс па, жоқ па?',
+        text: 'Ережені оқып, былай істеу дұрыс екенін айт. Көрме, қайшы және желім туралы есіңде болсын.' },
+      { id: 'i7s3', scene: 'quiz', gate: true, count: 10, gens: ['matName', 'matKind', 'artKind', 'linThing', 'colMix', 'colWarm', 'genreName', 'sclFor', 'ornNext', 'bldName', 'yurtPart', 'ynExh'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі. Материалдар, сызықтар, түстер, мүсіндеу, ою-өрнек және ғимараттар.' },
+      { id: 'i7s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен өнер түрлерін, сызықтарды, түстерді, мүсіндеуді, ою-өрнекті және ғимараттарды білесің. Сурет сал, мүсінде және жұмыстарыңды көрсет. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -1004,108 +1004,108 @@ function qaGen(arr){
 }
 const IQ = {};
 IQ.feel = [
-  { q: 'Какое настроение у этой картины?', e: '☀️🌾🐎', a: 'Радость', w: ['Грусть', 'Тревога', 'Страх'], h: 'Яркое солнце и тёплые цвета дарят радость.' },
-  { q: 'Какое настроение у этой картины?', e: '🌙🌧️🏚️', a: 'Грусть', w: ['Радость', 'Веселье', 'Восторг'], h: 'Тёмные, холодные цвета и дождь передают грусть.' },
-  { q: 'Какое настроение у этой картины?', e: '⛈️🌊⛵', a: 'Тревога', w: ['Радость', 'Спокойствие', 'Веселье'], h: 'Гроза и тёмные тучи вызывают тревогу.' },
-  { q: 'Какое настроение у этой картины?', e: '🌙🔥🏕️', a: 'Спокойствие', w: ['Тревога', 'Злость', 'Страх'], h: 'Мягкий свет костра и тихая ночь дарят покой.' },
-  { q: 'Если на картине много тёплых и ярких цветов, настроение ...', a: 'радостное', w: ['тревожное', 'мрачное'], h: 'Тёплые и яркие цвета передают радость.' },
-  { q: 'Если на картине много тёмных и холодных цветов, настроение ...', a: 'грустное или тревожное', w: ['весёлое', 'праздничное'], wide: true, h: 'Тёмные, холодные цвета часто передают грусть или тревогу.' }
+  { q: 'Бұл картинаның көңіл-күйі қандай?', e: '☀️🌾🐎', a: 'Қуаныш', w: ['Мұң', 'Алаңдаушылық', 'Қорқыныш'], h: 'Жарқын күн мен жылы түстер қуаныш сыйлайды.' },
+  { q: 'Бұл картинаның көңіл-күйі қандай?', e: '🌙🌧️🏚️', a: 'Мұң', w: ['Қуаныш', 'Көңілділік', 'Таңданыс'], h: 'Қараңғы, суық түстер мен жаңбыр мұңды білдіреді.' },
+  { q: 'Бұл картинаның көңіл-күйі қандай?', e: '⛈️🌊⛵', a: 'Алаңдаушылық', w: ['Қуаныш', 'Тыныштық', 'Көңілділік'], h: 'Нөсер мен қара бұлттар алаңдаушылық тудырады.' },
+  { q: 'Бұл картинаның көңіл-күйі қандай?', e: '🌙🔥🏕️', a: 'Тыныштық', w: ['Алаңдаушылық', 'Ашу', 'Қорқыныш'], h: 'От жарығы мен тыныш түн тыныштық сыйлайды.' },
+  { q: 'Картинада жылы әрі жарқын түстер көп болса, көңіл-күй ...', a: 'қуанышты', w: ['алаңдаулы', 'қараңғы'], h: 'Жылы әрі жарқын түстер қуанышты білдіреді.' },
+  { q: 'Картинада қараңғы әрі суық түстер көп болса, көңіл-күй ...', a: 'мұңды немесе алаңдаулы', w: ['көңілді', 'мерекелік'], wide: true, h: 'Қараңғы, суық түстер жиі мұң немесе алаңдаушылықты білдіреді.' }
 ];
 IQ.art = [
-  { q: 'Что такое тұскиіз?', a: 'Расшитый ковёр на стену', w: ['Музыкальный инструмент', 'Посуда', 'Народная игра'], wide: true, h: 'Тұскиіз — украшенный узорами ковёр, который вешают на стену юрты.' },
-  { q: 'Чем украшают казахские войлочные ковры?', a: 'Орнаментом', w: ['Только красками из магазина', 'Ничем не украшают'], wide: true, h: 'Казахские мастерицы украшают ковры орнаментом.' },
-  { q: 'Что такое домбра?', a: 'Казахский музыкальный инструмент', w: ['Вид посуды', 'Вид одежды'], wide: true, h: 'Домбра — казахский народный инструмент: это тоже часть культуры.' },
-  { q: 'Что можно назвать произведением искусства?', a: 'Картину, скульптуру, здание, узор', w: ['Только учебник', 'Только телефон'], wide: true, h: 'Произведения искусства создают художники и мастера: картины, скульптуры, узоры, здания.' },
-  { q: 'Что делает художник?', a: 'Создаёт произведения искусства', w: ['Только считает', 'Только читает'], wide: true, h: 'Художник создаёт картины, скульптуры и другие работы.' },
-  { q: 'Что нужно сделать, когда смотришь на красивую картину?', a: 'Рассмотреть и рассказать о своих чувствах', w: ['Отвернуться', 'Нарисовать на ней'], wide: true, h: 'Мы смотрим внимательно и говорим, что чувствуем.' }
+  { q: 'Тұскиіз деген не?', a: 'Қабырғаға ілетін кестелі кілем', w: ['Музыкалық аспап', 'Ыдыс', 'Халық ойыны'], wide: true, h: 'Тұскиіз — киіз үйдің қабырғасына ілетін өрнекпен әшекейленген кілем.' },
+  { q: 'Қазақтың киіз кілемдерін немен әшекейлейді?', a: 'Ою-өрнекпен', w: ['Тек дүкеннен алған бояумен', 'Ештеңемен әшекейлемейді'], wide: true, h: 'Қазақ шеберлері кілемдерді ою-өрнекпен әшекейлейді.' },
+  { q: 'Домбыра деген не?', a: 'Қазақтың музыкалық аспабы', w: ['Ыдыс түрі', 'Киім түрі'], wide: true, h: 'Домбыра — қазақтың халық аспабы: бұл да мәдениеттің бір бөлігі.' },
+  { q: 'Нені өнер туындысы деп атауға болады?', a: 'Картинаны, мүсінді, ғимаратты, өрнекті', w: ['Тек оқулықты', 'Тек телефонды'], wide: true, h: 'Өнер туындыларын суретшілер мен шеберлер жасайды: картиналар, мүсіндер, өрнектер, ғимараттар.' },
+  { q: 'Суретші не істейді?', a: 'Өнер туындыларын жасайды', w: ['Тек санайды', 'Тек оқиды'], wide: true, h: 'Суретші картиналар, мүсіндер және басқа жұмыстар жасайды.' },
+  { q: 'Әдемі картинаға қарағанда не істеу керек?', a: 'Қарап, өз сезімдерің туралы айту', w: ['Бұрылып кету', 'Оның үстіне сурет салу'], wide: true, h: 'Біз мұқият қарап, не сезетінімізді айтамыз.' }
 ];
 IQ.graf = [
-  { q: 'Что такое штриховка?', a: 'Много коротких параллельных линий', w: ['Одна толстая линия', 'Закрашивание пальцем'], wide: true, h: 'Штриховка — частые короткие линии рядом.' },
-  { q: 'Чем получится тонкая линия?', a: 'Карандашом', w: ['Широкой кистью', 'Валиком'], h: 'Карандаш оставляет тонкую линию.' },
-  { q: 'Как нарисовать пушистый мех зверька?', a: 'Короткими штрихами', w: ['Одной длинной линией', 'Только заливкой'], wide: true, h: 'Короткие штрихи похожи на шерсть.' },
-  { q: 'Что поможет сделать на рисунке тень?', a: 'Штриховка', w: ['Ластик', 'Точка'], h: 'Чем гуще штрихи, тем темнее тень.' },
-  { q: 'Рисунок из множества точек сделан ...', a: 'точками', w: ['линией', 'заливкой'], h: 'Точками можно рисовать небо, землю, шерсть.' },
-  { q: 'Можно ли пробовать разные приёмы в рисунке?', a: 'Да, экспериментировать полезно', w: ['Нет, нельзя', 'Только по приказу'], wide: true, h: 'Художник пробует разные приёмы и находит свои.' }
+  { q: 'Штрихтау дегеніміз не?', a: 'Көп қысқа параллель сызықтар', w: ['Бір жуан сызық', 'Саусақпен бояу'], wide: true, h: 'Штрихтау — жиі қысқа сызықтар қатар тұруы.' },
+  { q: 'Жіңішке сызық немен шығады?', a: 'Қарындашпен', w: ['Жалпақ қылқаламмен', 'Валикпен'], h: 'Қарындаш жіңішке сызық қалдырады.' },
+  { q: 'Аңның түкті жүнін қалай салу керек?', a: 'Қысқа штрихтармен', w: ['Бір ұзын сызықпен', 'Тек бояумен'], wide: true, h: 'Қысқа штрихтар жүнге ұқсайды.' },
+  { q: 'Суретте көлеңкені не жасауға көмектеседі?', a: 'Штрихтау', w: ['Өшіргіш', 'Нүкте'], h: 'Штрихтар неғұрлым тығыз болса, көлеңке соғұрлым қараңғы.' },
+  { q: 'Көптеген нүктелерден жасалған сурет ... жасалған.', a: 'нүктелермен', w: ['сызықпен', 'бояумен'], h: 'Нүктелермен аспанды, жерді, жүнді салуға болады.' },
+  { q: 'Суретте әртүрлі тәсілдерді байқап көруге бола ма?', a: 'Иә, тәжірибе жасау пайдалы', w: ['Жоқ, болмайды', 'Тек бұйрықпен'], wide: true, h: 'Суретші әртүрлі тәсілдерді байқап, өзінің тәсілін табады.' }
 ];
 IQ.paint = [
-  { q: 'Какой кистью лучше залить большой фон?', a: 'Широкой', w: ['Тонкой', 'Самой маленькой'], h: 'Широкая кисть закрашивает большой лист быстрее.' },
-  { q: 'Чем нарисовать тонкую веточку?', a: 'Тонкой кистью', w: ['Широкой кистью', 'Валиком'], h: 'Тонкая кисть оставляет тонкую линию.' },
-  { q: 'Мазки-тычки подходят, чтобы нарисовать ...', a: 'листья и цветы', w: ['Длинную линию', 'Ровный фон'], wide: true, h: 'Тычком получаются листочки, цветочки и пушистые облака.' },
-  { q: 'Как получить зелёный цвет?', a: 'Смешать жёлтый и синий', w: ['Смешать красный и синий', 'Смешать красный и жёлтый'], wide: true, h: 'Жёлтый и синий дают зелёный.' },
-  { q: 'Рисование «по наблюдению» — это когда мы рисуем ...', a: 'то, что видим перед собой', w: ['только то, чего нет', 'с закрытыми глазами'], wide: true, h: 'При наблюдении смотрим на предмет и рисуем.' },
-  { q: 'Рисование «по памяти» — это когда мы рисуем ...', a: 'то, что вспомнили', w: ['то, что лежит перед нами', 'только копию'], wide: true, h: 'По памяти рисуют то, что видели раньше и запомнили.' }
+  { q: 'Үлкен фонды қандай қылқаламмен бояған жөн?', a: 'Жалпақ', w: ['Жіңішке', 'Ең кішкентай'], h: 'Жалпақ қылқалам үлкен парақты тезірек бояйды.' },
+  { q: 'Жіңішке бұтақты немен салады?', a: 'Жіңішке қылқаламмен', w: ['Жалпақ қылқаламмен', 'Валикпен'], h: 'Жіңішке қылқалам жіңішке сызық қалдырады.' },
+  { q: 'Түртпе соққылар ... салуға жарайды.', a: 'жапырақтар мен гүлдерді', w: ['Ұзын сызықты', 'Тегіс фонды'], wide: true, h: 'Түртпе соққымен жапырақшалар, гүлшелер және түкті бұлттар шығады.' },
+  { q: 'Жасыл түсті қалай алады?', a: 'Сары мен көкті араластыру', w: ['Қызыл мен көкті араластыру', 'Қызыл мен сарыны араластыру'], wide: true, h: 'Сары мен көк жасыл түс береді.' },
+  { q: '«Бақылау бойынша» сурет салу — біз ... салғанымыз.', a: 'алдымызда көріп тұрғанымызды', w: ['тек жоқ нәрсені', 'көзімізді жұмып'], wide: true, h: 'Бақылағанда затқа қарап, сурет саламыз.' },
+  { q: '«Жады бойынша» сурет салу — біз ... салғанымыз.', a: 'есімізде қалғанды', w: ['алдымызда жатқанды', 'тек көшірмені'], wide: true, h: 'Жады бойынша бұрын көргенін және есте сақтағанын салады.' }
 ];
 IQ.sculp = [
-  { q: 'Как называется скульптура, которую можно обойти кругом?', a: 'Круглая скульптура', w: ['Рельеф', 'Плакат'], wide: true, h: 'Круглую скульптуру видно со всех сторон.' },
-  { q: 'Как называется скульптура, выступающая из плоскости?', a: 'Рельеф', w: ['Круглая скульптура', 'Плакат'], wide: true, h: 'Рельеф выступает из плоской основы.' },
-  { q: 'Маленькие фигурки-игрушки — это ...', a: 'малая скульптура', w: ['памятник', 'здание'], h: 'Маленькие фигурки называют малой скульптурой (малой пластикой).' },
-  { q: 'Как соединить две детали из пластилина?', a: 'Прижать и примазать пальцем', w: ['Поставить рядом', 'Заморозить'], wide: true, h: 'Детали прижимают и примазывают, чтобы держались.' },
-  { q: 'Как слепить снеговика?', e: '⛄', a: 'Три шарика, большой внизу', w: ['Три колбаски', 'Одну лепёшку'], wide: true, h: 'Скатай три шарика: самый большой внизу.' },
-  { q: 'Что можно выразить в лепке?', a: 'Свои чувства и идеи', w: ['Только числа', 'Ничего'], wide: true, h: 'Фигурка может быть весёлой, спокойной или сердитой.' }
+  { q: 'Айналып өтуге болатын мүсін қалай аталады?', a: 'Дөңгелек мүсін', w: ['Бедер', 'Плакат'], wide: true, h: 'Дөңгелек мүсінді барлық жағынан көруге болады.' },
+  { q: 'Жазықтықтан шығып тұратын мүсін қалай аталады?', a: 'Бедер', w: ['Дөңгелек мүсін', 'Плакат'], wide: true, h: 'Бедер жазық негізден шығып тұрады.' },
+  { q: 'Кішкентай мүсіншелер-ойыншықтар — бұл ...', a: 'шағын мүсін', w: ['ескерткіш', 'ғимарат'], h: 'Кішкентай мүсіншелерді шағын мүсін (шағын пластика) деп атайды.' },
+  { q: 'Пластилиннен екі бөлшекті қалай біріктіреді?', a: 'Қысып, саусақпен тегістеу', w: ['Қатар қою', 'Мұздату'], wide: true, h: 'Бөлшектерді қысып, тегістейді, сонда олар тұрады.' },
+  { q: 'Қар адамды қалай мүсіндейді?', e: '⛄', a: 'Үш шар, үлкені төменде', w: ['Үш таяқша', 'Бір жалпақ дөңгелек'], wide: true, h: 'Үш шар домалат: ең үлкені төменде.' },
+  { q: 'Мүсінде нені білдіруге болады?', a: 'Өз сезімдерің мен идеяларыңды', w: ['Тек сандарды', 'Ештеңені'], wide: true, h: 'Мүсінше көңілді, сабырлы немесе ашулы болуы мүмкін.' }
 ];
 IQ.gen = [
-  { q: 'Что такое обобщение в узоре?', a: 'Упростить предмет, оставив главное', w: ['Нарисовать все мелочи', 'Скопировать фото'], wide: true, h: 'Обобщить — значит нарисовать просто, главными формами.' },
-  { q: 'Из каких форм можно составить ёлку?', e: '🎄', a: 'Из треугольников', w: ['Из звёзд', 'Из волн'], h: 'Ёлку упрощённо рисуют треугольниками.' },
-  { q: 'Как упрощённо нарисовать дерево?', a: 'Круг и прямоугольник', w: ['Сотни листиков', 'Только линия'], wide: true, h: 'Крона — круг, ствол — прямоугольник.' },
-  { q: 'Как упрощённо нарисовать солнце?', e: '☀️', a: 'Круг и лучи', w: ['Квадрат', 'Волна'], h: 'Солнце — круг с лучами.' },
-  { q: 'Зачем в узоре упрощают формы?', a: 'Чтобы их легко было повторять', w: ['Чтобы узор был сложнее', 'Чтобы он не получился'], wide: true, h: 'Простые формы удобно повторять в ряд.' },
-  { q: 'Как упрощённо нарисовать цветок?', e: '🌼', a: 'Круг и лепестки-капли', w: ['Много листьев и точек', 'Квадрат'], wide: true, h: 'Цветок — круглая середина и лепестки.' }
+  { q: 'Өрнектегі жалпылау деген не?', a: 'Затты қарапайымдап, негізгісін қалдыру', w: ['Барлық ұсақ-түйекті салу', 'Фотоны көшіру'], wide: true, h: 'Жалпылау — қарапайым, негізгі формалармен салу деген сөз.' },
+  { q: 'Шыршаны қандай формалардан құрастыруға болады?', e: '🎄', a: 'Үшбұрыштардан', w: ['Жұлдыздардан', 'Толқындардан'], h: 'Шыршаны қарапайымдап үшбұрыштармен салады.' },
+  { q: 'Ағашты қарапайымдап қалай салады?', a: 'Шеңбер және төртбұрыш', w: ['Жүздеген жапырақ', 'Тек сызық'], wide: true, h: 'Бұтақ — шеңбер, дің — төртбұрыш.' },
+  { q: 'Күнді қарапайымдап қалай салады?', e: '☀️', a: 'Шеңбер және сәулелер', w: ['Шаршы', 'Толқын'], h: 'Күн — сәулелері бар шеңбер.' },
+  { q: 'Өрнекте формаларды не үшін қарапайымдайды?', a: 'Оларды қайталау оңай болу үшін', w: ['Өрнек күрделірек болу үшін', 'Ол шықпау үшін'], wide: true, h: 'Қарапайым формаларды қатарға қайталау ыңғайлы.' },
+  { q: 'Гүлді қарапайымдап қалай салады?', e: '🌼', a: 'Шеңбер және тамшы тәрізді күлтелер', w: ['Көп жапырақ пен нүкте', 'Шаршы'], wide: true, h: 'Гүл — дөңгелек ортасы мен күлтелері.' }
 ];
 IQ.des = [
-  { q: 'Что придумывает дизайнер?', a: 'Форму вещей: мебели, игрушек, упаковки', w: ['Только здания', 'Только картины'], wide: true, h: 'Дизайнер придумывает, как должна выглядеть вещь.' },
-  { q: 'Что придумывает архитектор?', a: 'Здания', w: ['Игрушки', 'Одежду'], h: 'Архитектор придумывает здания.' },
-  { q: 'Конструирование — это ...', a: 'собирать вещь из готовых деталей', w: ['только рисовать', 'только лепить'], wide: true, h: 'Конструировать — собирать из деталей.' },
-  { q: 'Моделирование — это ...', a: 'делать макет, уменьшенную модель', w: ['писать книгу', 'петь песню'], wide: true, h: 'Макет — это уменьшенная модель здания или вещи.' },
-  { q: 'Из каких форм состоит простой дом?', e: '🏠', a: 'Квадрат и треугольник-крыша', w: ['Круг и волна', 'Звезда и ромб'], wide: true, h: 'Стена — квадрат или прямоугольник, крыша — треугольник.' },
-  { q: 'Арка — это ...', a: 'полукруглый проём', w: ['квадратная башня', 'плоская крыша'], h: 'Арка — это проём в виде полукруга.' },
-  { q: 'Что нужно придумать дизайнеру прежде всего?', a: 'Для кого и для чего вещь', w: ['Сколько стоит бумага', 'Какая погода'], wide: true, h: 'Вещь должна быть удобной и нужной людям.' }
+  { q: 'Дизайнер нені ойлап табады?', a: 'Заттардың формасын: жиһаздың, ойыншықтың, орамның', w: ['Тек ғимараттарды', 'Тек картиналарды'], wide: true, h: 'Дизайнер заттың қандай көрінуі керегін ойлап табады.' },
+  { q: 'Сәулетші нені ойлап табады?', a: 'Ғимараттарды', w: ['Ойыншықтарды', 'Киімді'], h: 'Сәулетші ғимараттарды ойлап табады.' },
+  { q: 'Құрастыру — бұл ...', a: 'затты дайын бөлшектерден жинау', w: ['тек сурет салу', 'тек мүсіндеу'], wide: true, h: 'Құрастыру — бөлшектерден жинау.' },
+  { q: 'Модельдеу — бұл ...', a: 'макет, кішірейтілген модель жасау', w: ['кітап жазу', 'ән айту'], wide: true, h: 'Макет — ғимараттың немесе заттың кішірейтілген моделі.' },
+  { q: 'Қарапайым үй қандай формалардан тұрады?', e: '🏠', a: 'Шаршы және төбе-үшбұрыш', w: ['Шеңбер және толқын', 'Жұлдыз және ромб'], wide: true, h: 'Қабырға — шаршы немесе төртбұрыш, төбе — үшбұрыш.' },
+  { q: 'Арка — бұл ...', a: 'жарты шеңбер тәрізді саңылау', w: ['төртбұрышты мұнара', 'жазық төбе'], h: 'Арка — жарты шеңбер түріндегі саңылау.' },
+  { q: 'Дизайнер ең алдымен нені ойластыруы керек?', a: 'Зат кімге және не үшін екенін', w: ['Қағаздың қанша тұратынын', 'Ауа райы қандай екенін'], wide: true, h: 'Зат ыңғайлы әрі адамдарға керек болуы тиіс.' }
 ];
 IQ.pres = [
-  { q: 'Что можно сделать с готовой работой?', a: 'Показать на выставке', w: ['Выбросить', 'Спрятать навсегда'], wide: true, h: 'Готовые работы показывают на выставке.' },
-  { q: 'Зачем подписывать работу?', a: 'Чтобы знали автора и название', w: ['Чтобы испортить рисунок', 'Это не нужно'], wide: true, h: 'На работе пишут название и имя автора.' },
-  { q: 'Как показать рисунок в школе?', a: 'Повесить на выставке в классе', w: ['Положить под парту', 'Порвать'], wide: true, h: 'Выставка в классе — хороший способ показать работу.' },
-  { q: 'Показ работы на экране компьютера — это ...', a: 'электронная презентация', w: ['ластик', 'мольберт'], wide: true, h: 'Фото работы можно показать на экране.' },
-  { q: 'Что рассказывает автор о своей работе?', a: 'Название и что хотел показать', w: ['Только свою фамилию', 'Ничего'], wide: true, h: 'Автор рассказывает, о чём работа и какие чувства он передал.' },
-  { q: 'Как сохранить много рисунков?', a: 'В альбоме или папке', w: ['На полу', 'В кармане без места'], wide: true, h: 'Рисунки хранят в альбоме или папке.' }
+  { q: 'Дайын жұмысты не істеуге болады?', a: 'Көрмеде көрсету', w: ['Лақтырып тастау', 'Мәңгілікке жасыру'], wide: true, h: 'Дайын жұмыстарды көрмеде көрсетеді.' },
+  { q: 'Жұмысқа не үшін қол қояды?', a: 'Автордың кім екенін және атауын білу үшін', w: ['Суретті бүлдіру үшін', 'Бұл керек емес'], wide: true, h: 'Жұмысқа атауын және автордың атын жазады.' },
+  { q: 'Суретті мектепте қалай көрсетеді?', a: 'Сыныптағы көрмеге іліп қою', w: ['Партаның астына тығып қою', 'Жыртып тастау'], wide: true, h: 'Сыныптағы көрме — жұмысты көрсетудің жақсы тәсілі.' },
+  { q: 'Жұмысты компьютер экранынан көрсету — бұл ...', a: 'электрондық презентация', w: ['өшіргіш', 'мольберт'], wide: true, h: 'Жұмыстың фотосын экраннан көрсетуге болады.' },
+  { q: 'Автор өз жұмысы туралы не айтады?', a: 'Атауын және не көрсеткісі келгенін', w: ['Тек тегін', 'Ештеңені'], wide: true, h: 'Автор жұмыстың не туралы екенін және қандай сезімдерді жеткізгенін айтады.' },
+  { q: 'Көп суретті қалай сақтайды?', a: 'Альбомда немесе папкада', w: ['Еденде', 'Қалтада, орынсыз'], wide: true, h: 'Суреттерді альбомда немесе папкада сақтайды.' }
 ];
 Object.assign(GENS, { iqFeel: qaGen(IQ.feel), iqArt: qaGen(IQ.art), iqGraf: qaGen(IQ.graf), iqPaint: qaGen(IQ.paint), iqSculp: qaGen(IQ.sculp), iqGen: qaGen(IQ.gen), iqDes: qaGen(IQ.des), iqPres: qaGen(IQ.pres) });
 /* ---- сцены ---- */
 SCENES.infoTap = function(stage, st, ctx){
   const seen = {}, need = st.need || st.cards.length;
-  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Нажми на картинку 👆</div></div>';
+  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Суретті бас 👆</div></div>';
   $('#i-p', stage).innerHTML = st.cards.map((c, i) => '<button class="es-pb" data-i="' + i + '" aria-label="' + c.b + '">' + c.e + '<small>' + c.b + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const c = st.cards[+b.dataset.i]; seen[b.dataset.i] = 1; $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#i-c', stage).innerHTML = '<div class="em">' + c.e + '</div><div class="nm">' + (c.nm || c.b) + '</div><div class="tx">' + c.tx + '</div>';
     const n = Object.keys(seen).length;
-    if (n >= need){ ctx.fb('Здорово! Всё посмотрели.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + ' из ' + need + '.', 'info');
+    if (n >= need){ ctx.fb('Керемет! Бәрін қарап шықтық.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / ' + need + '.', 'info');
   });
 };
 SCENES.chipCard = function(stage, st, ctx){
   const V = {};
-  stage.innerHTML = (st.q ? '<div class="ac-qtxt">' + st.q + '</div>' : '') + st.rows.map((r, i) => '<div class="iz-q">' + r.label + '</div><div class="iz-tb" id="cc-' + i + '">' + r.opts.map(o => '<button class="iz-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>').join('') + '<div class="es-card" id="cc-c"><div class="tx">Выбери во всех строках.</div></div>';
+  stage.innerHTML = (st.q ? '<div class="ac-qtxt">' + st.q + '</div>' : '') + st.rows.map((r, i) => '<div class="iz-q">' + r.label + '</div><div class="iz-tb" id="cc-' + i + '">' + r.opts.map(o => '<button class="iz-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>').join('') + '<div class="es-card" id="cc-c"><div class="tx">Барлық жолдан таңда.</div></div>';
   st.rows.forEach((r, i) => $$('#cc-' + i + ' .iz-b', stage).forEach(b => b.onclick = function(){
     V[i] = b.dataset.v; $$('#cc-' + i + ' .iz-b', stage).forEach(x => x.classList.remove('on')); b.classList.add('on');
     const n = Object.keys(V).length;
-    if (n >= st.rows.length){ $('#cc-c', stage).innerHTML = st.tpl(st.rows.map((_, j) => V[j])); ctx.fb(st.ok || 'Готово!', 'ok'); ctx.done(); }
-    else ctx.fb('Выбрано: ' + n + ' из ' + st.rows.length + '.', 'info');
+    if (n >= st.rows.length){ $('#cc-c', stage).innerHTML = st.tpl(st.rows.map((_, j) => V[j])); ctx.fb(st.ok || 'Дайын!', 'ok'); ctx.done(); }
+    else ctx.fb('Таңдалды: ' + n + ' / ' + st.rows.length + '.', 'info');
   }));
 };
 /* --- холст: графика и живопись --- */
 SCENES.artCanvas = function(stage, st, ctx){
   const G = st.mode === 'graphic';
-  const TOOLS = G ? [['pencil', '✏️ Карандаш'], ['marker', '🖍️ Фломастер'], ['hatch', '▨ Штриховка'], ['dots', '⚫ Точки']] : [['brush', '🖌️ Тонкая кисть'], ['wash', '🌊 Широкая кисть'], ['dab', '🔵 Мазки-тычки']];
+  const TOOLS = G ? [['pencil', '✏️ Қарындаш'], ['marker', '🖍️ Фломастер'], ['hatch', '▨ Штрихтау'], ['dots', '⚫ Нүктелер']] : [['brush', '🖌️ Жіңішке қылқалам'], ['wash', '🌊 Жалпақ қылқалам'], ['dab', '🔵 Түртпе соққылар']];
   const COLS = G ? ['#1D3557', '#E53935', '#2FB04A', '#1E73E8', '#8A5A2B', '#FF8A1F'] : ['#E53935', '#FF8A1F', '#F5C400', '#2FB04A', '#58B7F0', '#1E73E8', '#8E4DC4', '#8A5A2B'];
   const S = { tool: TOOLS[0][0], col: COLS[0], log: [], dabs: 0 }; let ti = 0, down = false, lx = 0, ly = 0, acc = 0, cur = null;
   window.__ar = S;
-  stage.innerHTML = '<div class="iz-task" id="a-t"></div><div class="iz-tools" id="a-b">' + TOOLS.map(t => '<button class="es-nb' + (t[0] === S.tool ? ' seen' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '<button class="es-nb" data-t="clear">🧽 Стереть всё</button></div>' +
-    '<div class="iz-cols" id="a-c">' + COLS.map(c => '<button class="iz-col' + (c === S.col ? ' cur' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="цвет"></button>').join('') + '</div><canvas class="iz-canvas" id="a-cv" width="480" height="270"></canvas>';
+  stage.innerHTML = '<div class="iz-task" id="a-t"></div><div class="iz-tools" id="a-b">' + TOOLS.map(t => '<button class="es-nb' + (t[0] === S.tool ? ' seen' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '<button class="es-nb" data-t="clear">🧽 Бәрін өшіру</button></div>' +
+    '<div class="iz-cols" id="a-c">' + COLS.map(c => '<button class="iz-col' + (c === S.col ? ' cur' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="түс"></button>').join('') + '</div><canvas class="iz-canvas" id="a-cv" width="480" height="270"></canvas>';
   const cv = $('#a-cv', stage), g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 480, 270); g.lineCap = 'round'; g.lineJoin = 'round';
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 480 / r.width, (e.clientY - r.top) * 270 / r.height]; };
   function tasks(){
     const T = st.tasks; while (ti < T.length && T[ti].ok(S)) ti++;
-    $('#a-t', stage).innerHTML = ti < T.length ? '<div class="iz-ti"><b>Задание ' + (ti + 1) + ' из ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="iz-ti ok">✅ Все задания выполнены!</div>';
-    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Здорово получилось!', 'ok'); ctx.done(); }
+    $('#a-t', stage).innerHTML = ti < T.length ? '<div class="iz-ti"><b>Тапсырма ' + (ti + 1) + ' / ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="iz-ti ok">✅ Барлық тапсырма орындалды!</div>';
+    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Тамаша болды!', 'ok'); ctx.done(); }
   }
   function seg(x, y){
     const t = S.tool; g.strokeStyle = S.col; g.fillStyle = S.col;
@@ -1140,45 +1140,45 @@ SCENES.memLook = function(stage, st, ctx){
   let ri = 0, qi = 0;
   function round(){
     const R = st.rounds[ri]; qi = 0;
-    stage.innerHTML = '<div class="ac-qtxt">Картинка ' + (ri + 1) + ' из ' + st.rounds.length + '. Рассмотри её внимательно, а потом спрячь и ответь по памяти.</div><div class="es-card" id="m-c"><div class="iz-mem">' + R.pic + '</div></div><div class="iz-tb"><button class="iz-b on" id="m-go">🙈 Запомнил! Спрятать</button></div><div id="m-q"></div>';
-    $('#m-go', stage).onclick = function(){ $('#m-c', stage).innerHTML = '<div class="em">🤔</div><div class="tx">Вспоминай: что было на картинке?</div>'; this.style.display = 'none'; ask(); };
+    stage.innerHTML = '<div class="ac-qtxt">Сурет ' + (ri + 1) + ' / ' + st.rounds.length + '. Оны мұқият қара, содан кейін жасырып, жады бойынша жауап бер.</div><div class="es-card" id="m-c"><div class="iz-mem">' + R.pic + '</div></div><div class="iz-tb"><button class="iz-b on" id="m-go">🙈 Есімде қалды! Жасыру</button></div><div id="m-q"></div>';
+    $('#m-go', stage).onclick = function(){ $('#m-c', stage).innerHTML = '<div class="em">🤔</div><div class="tx">Есіңе түсір: суретте не болды?</div>'; this.style.display = 'none'; ask(); };
   }
   function ask(){
     const Q = st.rounds[ri].qs[qi];
     $('#m-q', stage).innerHTML = '<div class="ac-qtxt">' + Q.q + '</div><div class="iz-tb">' + shuffle(Q.o).map(o => '<button class="iz-b" data-v="' + o + '">' + o + '</button>').join('') + '</div>';
     $$('#m-q .iz-b', stage).forEach(b => b.onclick = function(){
       if (b.dataset.v === Q.a){
-        qi++; if (qi >= st.rounds[ri].qs.length){ ri++; if (ri >= st.rounds.length){ $('#m-q', stage).innerHTML = ''; ctx.fb('Ты хорошо запоминаешь! Так рисуют по памяти.', 'ok'); ctx.done(); } else { ctx.fb('Верно!', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, st.fast ? 20 : 900); } }
-        else { ctx.fb('Верно!', 'ok'); ask(); }
-      } else { ctx.miss(); b.classList.add('nope'); $('#m-c', stage).innerHTML = '<div class="iz-mem">' + st.rounds[ri].pic + '</div><div class="tx">Посмотри ещё раз и запомни!</div>'; setTimeout(() => { if (ctx.alive()) $('#m-c', stage).innerHTML = '<div class="em">🤔</div><div class="tx">Вспоминай: что было на картинке?</div>'; }, st.fast ? 20 : 1500); }
+        qi++; if (qi >= st.rounds[ri].qs.length){ ri++; if (ri >= st.rounds.length){ $('#m-q', stage).innerHTML = ''; ctx.fb('Сен жақсы есте сақтайсың! Жады бойынша осылай сурет салады.', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс!', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, st.fast ? 20 : 900); } }
+        else { ctx.fb('Дұрыс!', 'ok'); ask(); }
+      } else { ctx.miss(); b.classList.add('nope'); $('#m-c', stage).innerHTML = '<div class="iz-mem">' + st.rounds[ri].pic + '</div><div class="tx">Тағы бір қара да, есіңде сақта!</div>'; setTimeout(() => { if (ctx.alive()) $('#m-c', stage).innerHTML = '<div class="em">🤔</div><div class="tx">Есіңе түсір: суретте не болды?</div>'; }, st.fast ? 20 : 1500); }
     });
   }
   round();
 };
 /* --- лепим и строим из деталей --- */
 const PARTS = {
-  ball: ['Шарик', '⚪', (c) => '<circle r="24" fill="' + c + '"/>', 24], sball: ['Малый шарик', '🔹', (c) => '<circle r="14" fill="' + c + '"/>', 14],
-  sausage: ['Колбаска', '➖', (c) => '<rect x="-32" y="-10" width="64" height="20" rx="10" fill="' + c + '"/>', 32], pancake: ['Лепёшка', '🥞', (c) => '<ellipse rx="28" ry="9" fill="' + c + '"/>', 28], cone: ['Конус', '🔺', (c) => '<polygon points="0,-22 16,16 -16,16" fill="' + c + '"/>', 22],
-  wall: ['Стена', '🟫', (c) => '<rect x="-36" y="-26" width="72" height="52" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 36], roof: ['Крыша', '🔺', (c) => '<polygon points="0,-22 44,16 -44,16" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 44],
-  door: ['Дверь', '🚪', (c) => '<rect x="-10" y="-18" width="20" height="36" rx="2" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 18], window: ['Окно', '🪟', (c) => '<rect x="-10" y="-10" width="20" height="20" fill="' + c + '" stroke="#1D3557" stroke-width="2"/><line x1="0" x2="0" y1="-10" y2="10" stroke="#1D3557" stroke-width="1.5"/><line x1="-10" x2="10" y1="0" y2="0" stroke="#1D3557" stroke-width="1.5"/>', 10],
-  tower: ['Башня', '🗼', (c) => '<rect x="-18" y="-38" width="36" height="76" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 38], arch: ['Арка', '🌈', (c) => '<path d="M-24,18 L-24,0 A24,24 0 0 1 24,0 L24,18 Z" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 24],
-  sq: ['Квадрат', '🟦', (c) => '<rect x="-20" y="-20" width="40" height="40" fill="' + c + '"/>', 20], rc: ['Прямоугольник', '▬', (c) => '<rect x="-34" y="-12" width="68" height="24" fill="' + c + '"/>', 34], ci: ['Круг', '🔵', (c) => '<circle r="20" fill="' + c + '"/>', 20],
-  tr: ['Треугольник', '🔺', (c) => '<polygon points="0,-22 24,18 -24,18" fill="' + c + '"/>', 22], sc: ['Полукруг', '🌗', (c) => '<path d="M-24,12 A24,24 0 0 1 24,12 Z" fill="' + c + '"/>', 24], st: ['Звезда', '⭐', (c) => '<polygon points="0,-24 7,-8 24,-8 10,3 15,20 0,10 -15,20 -10,3 -24,-8 -7,-8" fill="' + c + '"/>', 24]
+  ball: ['Шар', '⚪', (c) => '<circle r="24" fill="' + c + '"/>', 24], sball: ['Кіші шар', '🔹', (c) => '<circle r="14" fill="' + c + '"/>', 14],
+  sausage: ['Таяқша', '➖', (c) => '<rect x="-32" y="-10" width="64" height="20" rx="10" fill="' + c + '"/>', 32], pancake: ['Жалпақ дөңгелек', '🥞', (c) => '<ellipse rx="28" ry="9" fill="' + c + '"/>', 28], cone: ['Конус', '🔺', (c) => '<polygon points="0,-22 16,16 -16,16" fill="' + c + '"/>', 22],
+  wall: ['Қабырға', '🟫', (c) => '<rect x="-36" y="-26" width="72" height="52" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 36], roof: ['Төбе', '🔺', (c) => '<polygon points="0,-22 44,16 -44,16" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 44],
+  door: ['Есік', '🚪', (c) => '<rect x="-10" y="-18" width="20" height="36" rx="2" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 18], window: ['Терезе', '🪟', (c) => '<rect x="-10" y="-10" width="20" height="20" fill="' + c + '" stroke="#1D3557" stroke-width="2"/><line x1="0" x2="0" y1="-10" y2="10" stroke="#1D3557" stroke-width="1.5"/><line x1="-10" x2="10" y1="0" y2="0" stroke="#1D3557" stroke-width="1.5"/>', 10],
+  tower: ['Мұнара', '🗼', (c) => '<rect x="-18" y="-38" width="36" height="76" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 38], arch: ['Арка', '🌈', (c) => '<path d="M-24,18 L-24,0 A24,24 0 0 1 24,0 L24,18 Z" fill="' + c + '" stroke="#1D3557" stroke-width="2"/>', 24],
+  sq: ['Шаршы', '🟦', (c) => '<rect x="-20" y="-20" width="40" height="40" fill="' + c + '"/>', 20], rc: ['Төртбұрыш', '▬', (c) => '<rect x="-34" y="-12" width="68" height="24" fill="' + c + '"/>', 34], ci: ['Шеңбер', '🔵', (c) => '<circle r="20" fill="' + c + '"/>', 20],
+  tr: ['Үшбұрыш', '🔺', (c) => '<polygon points="0,-22 24,18 -24,18" fill="' + c + '"/>', 22], sc: ['Жарты шеңбер', '🌗', (c) => '<path d="M-24,12 A24,24 0 0 1 24,12 Z" fill="' + c + '"/>', 24], st: ['Жұлдыз', '⭐', (c) => '<polygon points="0,-24 7,-8 24,-8 10,3 15,20 0,10 -15,20 -10,3 -24,-8 -7,-8" fill="' + c + '"/>', 24]
 };
-const PCOLS = [['красный', '#E8453C'], ['жёлтый', '#F5B400'], ['зелёный', '#3FAE5A'], ['синий', '#2F7BE6'], ['оранжевый', '#FF8A1F'], ['белый', '#FFFFFF'], ['коричневый', '#8A5A2B']];
+const PCOLS = [['қызыл', '#E8453C'], ['сары', '#F5B400'], ['жасыл', '#3FAE5A'], ['көк', '#2F7BE6'], ['қызғылт сары', '#FF8A1F'], ['ақ', '#FFFFFF'], ['қоңыр', '#8A5A2B']];
 SCENES.shapeBuild = function(stage, st, ctx){
   const S = { parts: [], key: st.keys[0], col: PCOLS[0][0] }; let ti = 0;
   window.__sb = S;
   const hex = n => PCOLS.find(x => x[0] === n)[1];
   stage.innerHTML = '<div class="iz-task" id="b-t"></div><div class="iz-tools" id="b-k">' + st.keys.map(k => '<button class="es-nb' + (k === S.key ? ' seen' : '') + '" data-k="' + k + '">' + PARTS[k][1] + ' ' + PARTS[k][0] + '</button>').join('') + '</div>' +
     '<div class="iz-cols" id="b-c">' + PCOLS.map(c => '<button class="iz-col' + (c[0] === S.col ? ' cur' : '') + '" data-c="' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '"></button>').join('') + '</div>' +
-    '<svg id="b-s" class="iz-canvas" viewBox="0 0 360 240" style="background:' + (st.bg || '#FFFDF4') + '"></svg><div class="iz-tools"><button class="es-nb" id="b-u">↩️ Убрать последнее</button><button class="es-nb" id="b-x">🧽 Очистить</button></div>';
+    '<svg id="b-s" class="iz-canvas" viewBox="0 0 360 240" style="background:' + (st.bg || '#FFFDF4') + '"></svg><div class="iz-tools"><button class="es-nb" id="b-u">↩️ Соңғысын алып тастау</button><button class="es-nb" id="b-x">🧽 Тазалау</button></div>';
   const svg = $('#b-s', stage);
   function draw(){ svg.innerHTML = (st.ground ? '<rect x="0" y="200" width="360" height="40" fill="#CDE8B5"/>' : '') + S.parts.map(p => '<g transform="translate(' + p.x + ',' + p.y + ')">' + PARTS[p.k][2](hex(p.c)) + '</g>').join(''); }
   function tasks(){
     const T = st.tasks; while (ti < T.length && T[ti].ok(S)) ti++;
-    $('#b-t', stage).innerHTML = ti < T.length ? '<div class="iz-ti"><b>Задание ' + (ti + 1) + ' из ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="iz-ti ok">✅ Все задания выполнены!</div>';
-    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Отличная работа!', 'ok'); ctx.done(); }
+    $('#b-t', stage).innerHTML = ti < T.length ? '<div class="iz-ti"><b>Тапсырма ' + (ti + 1) + ' / ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>' : '<div class="iz-ti ok">✅ Барлық тапсырма орындалды!</div>';
+    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Тамаша жұмыс!', 'ok'); ctx.done(); }
   }
   svg.addEventListener('pointerdown', e => { const r = svg.getBoundingClientRect(); S.parts.push({ k: S.key, c: S.col, x: Math.round((e.clientX - r.left) * 360 / r.width), y: Math.round((e.clientY - r.top) * 240 / r.height) }); draw(); tasks(); });
   $$('#b-k .es-nb', stage).forEach(b => b.onclick = () => { S.key = b.dataset.k; $$('#b-k .es-nb', stage).forEach(x => x.classList.toggle('seen', x === b)); });
@@ -1190,146 +1190,146 @@ SCENES.shapeBuild = function(stage, st, ctx){
 const MOT = {
   drop: c => '<path d="M0,-16 C14,2 12,16 0,16 C-12,16 -14,2 0,-16 Z" fill="' + c + '"/>', circle: c => '<circle r="13" fill="' + c + '"/>', diamond: c => '<polygon points="0,-16 14,0 0,16 -14,0" fill="' + c + '"/>', wave: c => '<path d="M-16,0 C-8,-14 -2,-14 0,0 C2,14 8,14 16,0" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>'
 };
-const MCOL = { 'красный': '#E8453C', 'синий': '#2F7BE6', 'жёлтый': '#F5B400', 'зелёный': '#3FAE5A' };
-const MNM = { 'Капля': 'drop', 'Круг': 'circle', 'Ромб': 'diamond', 'Волна': 'wave' };
+const MCOL = { 'қызыл': '#E8453C', 'көк': '#2F7BE6', 'сары': '#F5B400', 'жасыл': '#3FAE5A' };
+const MNM = { 'Тамшы': 'drop', 'Шеңбер': 'circle', 'Ромб': 'diamond', 'Толқын': 'wave' };
 function patStripSVG(v){ /* v: [A, B, цвет A, цвет B, порядок] */
   const seq = v[4] === 'А Б А Б' ? ['A', 'B', 'A', 'B', 'A', 'B', 'A', 'B'] : ['A', 'A', 'B', 'A', 'A', 'B', 'A', 'A'];
   return '<svg viewBox="0 0 360 50" width="100%" style="max-width:360px">' + seq.map((s, i) => '<g transform="translate(' + (22 + i * 44) + ',25)">' + MOT[MNM[s === 'A' ? v[0] : v[1]]](MCOL[s === 'A' ? v[2] : v[3]]) + '</g>').join('') + '</svg>';
 }
 /* ---- уроки ---- */
 const NEW_LESSONS = [
-  { id: 'i8', icon: '💞', title: 'Искусство и чувства', goal: 'Эмоционально откликаться на произведения искусства казахской и мировой культуры',
+  { id: 'i8', icon: '💞', title: 'Өнер және сезімдер', goal: 'Қазақ және әлем мәдениетінің өнер туындыларына сезіммен үн қосу',
     steps: [
-      { id: 'i8v0', scene: 'video', gate: true, silent: true, title: 'Видео: Искусство и чувства',
+      { id: 'i8v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Өнер және сезімдер',
         src: '../../../assets/video/grade1-izo-izo-i8.mp4', poster: '../../../assets/video/grade1-izo-izo-i8.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i8s1', scene: 'infoTap', gate: true, title: 'Искусство нашей страны', cards: [
-        { e: '🧶', b: 'Ковры', nm: 'Войлочные ковры', tx: 'Казахские мастерицы делают из войлока красивые ковры с узорами: кошму и сырмак. Тұскиіз — расшитый ковёр на стену юрты.' },
-        { e: '⛺', b: 'Юрта', nm: 'Юрта', tx: 'Юрта — это дом кочевников. Она круглая, лёгкая и красиво украшена узорами.' },
-        { e: '🎻', b: 'Музыка', nm: 'Домбра и кюй', tx: 'Домбра — казахский музыкальный инструмент. Кюй — музыка, в которой композитор рассказывает о природе и чувствах.' },
-        { e: '🌍', b: 'Мир', nm: 'Искусство мира', tx: 'У каждого народа свои картины, скульптуры, здания и узоры. Все они рассказывают о людях и их чувствах.' }],
-        text: 'Искусство рассказывает о чувствах. В Казахстане его создают веками: войлочные ковры, юрты, музыка домбры. И у других народов мира тоже много красивых произведений. Нажимай на картинки и знакомься.' },
-      { id: 'i8s2', scene: 'quiz', gate: true, count: 6, gens: ['iqArt'], title: 'Что мы знаем об искусстве', text: 'Ответь на вопросы про искусство нашей страны и про то, что такое произведение искусства.' },
-      { id: 'i8s3', scene: 'quiz', gate: true, count: 6, gens: ['iqFeel'], title: 'Какое настроение?', text: 'Посмотри на картинку и скажи, какое настроение она передаёт. Помогут цвета: тёплые и яркие радуют, тёмные и холодные грустят или тревожат.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i8s1', scene: 'infoTap', gate: true, title: 'Біздің елдің өнері', cards: [
+        { e: '🧶', b: 'Кілемдер', nm: 'Киіз кілемдер', tx: 'Қазақ шеберлері жүннен өрнекті әдемі кілемдер жасайды: кошма және сырмақ. Тұскиіз — киіз үйдің қабырғасына ілетін кестелі кілем.' },
+        { e: '⛺', b: 'Киіз үй', nm: 'Киіз үй', tx: 'Киіз үй — көшпенділердің үйі. Ол дөңгелек, жеңіл және өрнектермен әдемі әшекейленген.' },
+        { e: '🎻', b: 'Музыка', nm: 'Домбыра және күй', tx: 'Домбыра — қазақтың музыкалық аспабы. Күй — композитор табиғат пен сезімдер туралы айтатын музыка.' },
+        { e: '🌍', b: 'Әлем', nm: 'Әлем өнері', tx: 'Әр халықтың өз картиналары, мүсіндері, ғимараттары мен өрнектері бар. Олардың бәрі адамдар мен олардың сезімдері туралы айтады.' }],
+        text: 'Өнер сезімдер туралы айтады. Қазақстанда оны ғасырлар бойы жасайды: киіз кілемдер, киіз үйлер, домбыра музыкасы. Әлемнің басқа халықтарында да көптеген әдемі туындылар бар. Суреттерді бас та, танысып көр.' },
+      { id: 'i8s2', scene: 'quiz', gate: true, count: 6, gens: ['iqArt'], title: 'Біз өнер туралы не білеміз', text: 'Біздің елдің өнері туралы және өнер туындысы деген не екені туралы сұрақтарға жауап бер.' },
+      { id: 'i8s3', scene: 'quiz', gate: true, count: 6, gens: ['iqFeel'], title: 'Қандай көңіл-күй?', text: 'Суретке қарап, ол қандай көңіл-күй жеткізетінін айт. Түстер көмектеседі: жылы әрі жарқын түстер қуантады, қараңғы әрі суық түстер мұңайтады немесе алаңдатады.' }
     ] },
-  { id: 'i9', icon: '✏️', title: 'Графика: приёмы', goal: 'Использовать приёмы графики, экспериментировать и показывать графическую работу',
+  { id: 'i9', icon: '✏️', title: 'Графика: тәсілдер', goal: 'Графика тәсілдерін қолдану, тәжірибе жасау және графикалық жұмысты көрсету',
     steps: [
-      { id: 'i9v0', scene: 'video', gate: true, silent: true, title: 'Видео: Графика: приёмы',
+      { id: 'i9v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Графика: тәсілдер',
         src: '../../../assets/video/grade1-izo-izo-i9.mp4', poster: '../../../assets/video/grade1-izo-izo-i9.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i9s1', scene: 'quiz', gate: true, count: 6, gens: ['iqGraf'], title: 'Приёмы графики', text: 'В графике много приёмов: линия, штриховка и точки. Вспомни, для чего они нужны.' },
-      { id: 'i9s2', scene: 'artCanvas', gate: true, mode: 'graphic', title: 'Рисуем разными приёмами', tasks: [
-        { t: 'Нарисуй линию карандашом', h: 'Выбери «Карандаш» и проведи пальцем или мышкой по листу.', ok: S => S.log.some(l => l.t === 'pencil') },
-        { t: 'Нарисуй фигуру фломастером и заштрихуй её', h: 'Сначала «Фломастер», потом «Штриховка».', ok: S => S.log.some(l => l.t === 'marker') && S.log.some(l => l.t === 'hatch') },
-        { t: 'Сделай точками небо или землю', h: 'Выбери «Точки» и веди по листу.', ok: S => S.log.some(l => l.t === 'dots') },
-        { t: 'Нарисуй дерево, дом или животное тремя разными приёмами', h: 'Попробуй разные инструменты и цвета: художники всегда экспериментируют.', ok: S => new Set(S.log.map(l => l.t)).size >= 3 && S.log.length >= 7 }],
-        text: 'Теперь порисуем разными приёмами. Выполняй задания по порядку. Пробуй карандаш, фломастер, штриховку и точки. Ты можешь стереть всё и начать заново.' },
-      { id: 'i9s3', scene: 'chipCard', gate: true, title: 'Моя работа', q: 'Расскажи о своём рисунке.',
-        rows: [{ label: 'Что я нарисовал', opts: ['Дерево', 'Дом', 'Животное', 'Узор'] }, { label: 'Какое у рисунка настроение', opts: ['Весёлое', 'Спокойное', 'Грустное', 'Тревожное'] }, { label: 'Где покажу работу', opts: ['На выставке в классе', 'В альбоме', 'На экране компьютера', 'Подарю маме'] }],
-        tpl: v => '<div class="em">🖼️</div><div class="nm">Мой рисунок</div><div class="tx">Я нарисовал: <b>' + v[0].toLowerCase() + '</b>. Настроение: ' + v[1].toLowerCase() + '. Покажу: ' + v[2].toLowerCase() + '.</div>', ok: 'Ты рассказал о своей работе!',
-        text: 'Расскажи о своём рисунке: что ты нарисовал, какое у него настроение и где ты покажешь работу.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i9s1', scene: 'quiz', gate: true, count: 6, gens: ['iqGraf'], title: 'Графика тәсілдері', text: 'Графикада көп тәсіл бар: сызық, штрихтау және нүктелер. Олардың не үшін керек екенін еске түсір.' },
+      { id: 'i9s2', scene: 'artCanvas', gate: true, mode: 'graphic', title: 'Әртүрлі тәсілмен сурет саламыз', tasks: [
+        { t: 'Қарындашпен сызық сал', h: '«Қарындашты» таңда да, парақта саусағыңмен немесе тінтуірмен жүргіз.', ok: S => S.log.some(l => l.t === 'pencil') },
+        { t: 'Фломастермен фигура салып, оны штрихта', h: 'Алдымен «Фломастер», содан кейін «Штрихтау».', ok: S => S.log.some(l => l.t === 'marker') && S.log.some(l => l.t === 'hatch') },
+        { t: 'Нүктелермен аспанды немесе жерді жаса', h: '«Нүктелерді» таңда да, парақта жүргіз.', ok: S => S.log.some(l => l.t === 'dots') },
+        { t: 'Ағашты, үйді немесе жануарды үш түрлі тәсілмен сал', h: 'Әртүрлі құралдар мен түстерді байқап көр: суретшілер әрқашан тәжірибе жасайды.', ok: S => new Set(S.log.map(l => l.t)).size >= 3 && S.log.length >= 7 }],
+        text: 'Енді әртүрлі тәсілмен сурет салайық. Тапсырмаларды ретімен орында. Қарындашты, фломастерді, штрихтауды және нүктелерді байқап көр. Бәрін өшіріп, қайтадан бастауға болады.' },
+      { id: 'i9s3', scene: 'chipCard', gate: true, title: 'Менің жұмысым', q: 'Өз суретің туралы айт.',
+        rows: [{ label: 'Мен нені салдым', opts: ['Ағаш', 'Үй', 'Жануар', 'Өрнек'] }, { label: 'Суреттің көңіл-күйі қандай', opts: ['Көңілді', 'Сабырлы', 'Мұңды', 'Алаңдаулы'] }, { label: 'Жұмысты қайда көрсетемін', opts: ['Сыныптағы көрмеде', 'Альбомда', 'Компьютер экранында', 'Анама сыйлаймын'] }],
+        tpl: v => '<div class="em">🖼️</div><div class="nm">Менің суретім</div><div class="tx">Мен салдым: <b>' + v[0].toLowerCase() + '</b>. Көңіл-күйі: ' + v[1].toLowerCase() + '. Көрсетемін: ' + v[2].toLowerCase() + '.</div>', ok: 'Сен өз жұмысың туралы айттың!',
+        text: 'Өз суретің туралы айт: нені салдың, оның көңіл-күйі қандай және жұмысты қайда көрсетесің.' }
     ] },
-  { id: 'i10', icon: '🎨', title: 'Живопись: мазки и память', goal: 'Использовать приёмы живописи, рисовать по наблюдению и по памяти, показывать живописную работу',
+  { id: 'i10', icon: '🎨', title: 'Кескіндеме: соққылар және жады', goal: 'Кескіндеме тәсілдерін қолдану, бақылау және жады бойынша сурет салу, кескіндемелік жұмысты көрсету',
     steps: [
-      { id: 'i10v0', scene: 'video', gate: true, silent: true, title: 'Видео: Живопись: мазки и память',
+      { id: 'i10v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Кескіндеме: соққылар және жады',
         src: '../../../assets/video/grade1-izo-izo-i10.mp4', poster: '../../../assets/video/grade1-izo-izo-i10.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i10s1', scene: 'quiz', gate: true, count: 6, gens: ['iqPaint'], title: 'Приёмы живописи', text: 'В живописи кисть оставляет разные следы: тонкая линия, широкий мазок и тычок. Вспомни, как рисовать по наблюдению и по памяти.' },
-      { id: 'i10s2', scene: 'artCanvas', gate: true, mode: 'paint', title: 'Рисуем красками', tasks: [
-        { t: 'Залей фон широкой кистью светлым цветом', h: 'Выбери «Широкая кисть» и закрась лист светлым цветом.', ok: S => S.log.some(l => l.t === 'wash') },
-        { t: 'Смешай краски: проведи широкой кистью другого цвета поверх первого', h: 'Жёлтая краска поверх голубой даёт зелёный.', ok: S => new Set(S.log.filter(l => l.t === 'wash').map(l => l.c)).size >= 2 },
-        { t: 'Нарисуй тонкой кистью ствол или стебель', h: 'Выбери «Тонкая кисть» и проведи линию.', ok: S => S.log.some(l => l.t === 'brush') },
-        { t: 'Поставь мазки-тычки: листья или цветы', h: 'Выбери «Мазки-тычки» и веди по листу: получится много мазков.', ok: S => S.dabs >= 8 }],
-        text: 'Теперь порисуем красками. Залей фон, смешай два цвета, нарисуй стебель и поставь мазки-тычки. Так получается картина: цветочная поляна или дерево с листьями.' },
-      { id: 'i10s3', scene: 'memLook', gate: true, title: 'Рисуем по памяти', rounds: [
-        { pic: '☀️<br>🏠 🌳🌳<br>🌼🌼🌼', qs: [{ q: 'Что было в небе?', o: ['☀️', '🌙', '☁️'], a: '☀️' }, { q: 'Сколько деревьев было на картинке?', o: ['1', '2', '3'], a: '2' }, { q: 'Сколько цветочков было на картинке?', o: ['2', '3', '4'], a: '3' }] },
-        { pic: '🌙⭐<br>⛺ 🐎<br>🌲🌲🌲', qs: [{ q: 'Что было на небе ночью?', o: ['🌙', '☀️', '☁️'], a: '🌙' }, { q: 'Какое животное было на картинке?', o: ['🐎', '🐘', '🐟'], a: '🐎' }, { q: 'Сколько ёлок было на картинке?', o: ['2', '3', '4'], a: '3' }] }],
-        text: 'Художники рисуют не только то, что видят, но и то, что помнят. Рассмотри картинку, запомни, потом спрячь её и ответь на вопросы по памяти. Если ошибёшься, посмотри ещё раз.' },
-      { id: 'i10s4', scene: 'infoTap', gate: true, title: 'Как показать картину', cards: [
-        { e: '🖼️', b: 'Рамка', nm: 'Рамка и название', tx: 'Картину вставляют в рамку или оформляют на плотной бумаге и пишут название и имя автора.' },
-        { e: '🏫', b: 'Выставка', nm: 'Выставка в классе', tx: 'Работы вывешивают на стенде, чтобы все могли посмотреть.' },
-        { e: '🗣️', b: 'Рассказ', nm: 'Рассказ автора', tx: 'Автор рассказывает: что нарисовал, какие цвета выбрал и какие чувства передал.' },
-        { e: '💻', b: 'Экран', nm: 'Электронная презентация', tx: 'Работу можно сфотографировать и показать на экране компьютера.' }],
-        text: 'Готовую картину нужно показать. Есть разные способы: рамка, выставка, рассказ автора и показ на экране. Нажимай на картинки.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i10s1', scene: 'quiz', gate: true, count: 6, gens: ['iqPaint'], title: 'Кескіндеме тәсілдері', text: 'Кескіндемеде қылқалам әртүрлі із қалдырады: жіңішке сызық, кең соққы және түрту. Бақылау және жады бойынша қалай сурет салуды еске түсір.' },
+      { id: 'i10s2', scene: 'artCanvas', gate: true, mode: 'paint', title: 'Бояумен сурет саламыз', tasks: [
+        { t: 'Фонды жалпақ қылқаламмен ашық түспен бояп шық', h: '«Жалпақ қылқаламды» таңда да, парақты ашық түспен бояп шық.', ok: S => S.log.some(l => l.t === 'wash') },
+        { t: 'Бояуларды араластыр: жалпақ қылқаламмен бірінші түстің үстінен басқа түспен жүргіз', h: 'Көгілдір бояудың үстіне сары бояу жасыл түс береді.', ok: S => new Set(S.log.filter(l => l.t === 'wash').map(l => l.c)).size >= 2 },
+        { t: 'Жіңішке қылқаламмен діңді немесе сабақты сал', h: '«Жіңішке қылқаламды» таңда да, сызық жүргіз.', ok: S => S.log.some(l => l.t === 'brush') },
+        { t: 'Түртпе соққылар жаса: жапырақтар немесе гүлдер', h: '«Түртпе соққыларды» таңда да, парақта жүргіз: көп соққы шығады.', ok: S => S.dabs >= 8 }],
+        text: 'Енді бояумен сурет салайық. Фонды боя, екі түсті араластыр, сабақ сал және түртпе соққылар жаса. Осылай картина шығады: гүлді алаңқай немесе жапырақты ағаш.' },
+      { id: 'i10s3', scene: 'memLook', gate: true, title: 'Жады бойынша сурет саламыз', rounds: [
+        { pic: '☀️<br>🏠 🌳🌳<br>🌼🌼🌼', qs: [{ q: 'Аспанда не болды?', o: ['☀️', '🌙', '☁️'], a: '☀️' }, { q: 'Суретте неше ағаш болды?', o: ['1', '2', '3'], a: '2' }, { q: 'Суретте неше гүл болды?', o: ['2', '3', '4'], a: '3' }] },
+        { pic: '🌙⭐<br>⛺ 🐎<br>🌲🌲🌲', qs: [{ q: 'Түнде аспанда не болды?', o: ['🌙', '☀️', '☁️'], a: '🌙' }, { q: 'Суретте қандай жануар болды?', o: ['🐎', '🐘', '🐟'], a: '🐎' }, { q: 'Суретте неше шырша болды?', o: ['2', '3', '4'], a: '3' }] }],
+        text: 'Суретшілер тек көргенін ғана емес, есте сақтағанын да салады. Суретті қара, есіңде сақта, содан кейін жасырып, сұрақтарға жады бойынша жауап бер. Қателессең, тағы бір қара.' },
+      { id: 'i10s4', scene: 'infoTap', gate: true, title: 'Картинаны қалай көрсетеді', cards: [
+        { e: '🖼️', b: 'Жақтау', nm: 'Жақтау және атауы', tx: 'Картинаны жақтауға салады немесе қалың қағазға ресімдейді және атауын, автордың атын жазады.' },
+        { e: '🏫', b: 'Көрме', nm: 'Сыныптағы көрме', tx: 'Жұмыстарды стендке іледі, сонда бәрі қарай алады.' },
+        { e: '🗣️', b: 'Әңгіме', nm: 'Автордың әңгімесі', tx: 'Автор айтады: нені салды, қандай түстерді таңдады және қандай сезімдерді жеткізді.' },
+        { e: '💻', b: 'Экран', nm: 'Электрондық презентация', tx: 'Жұмысты суретке түсіріп, компьютер экранынан көрсетуге болады.' }],
+        text: 'Дайын картинаны көрсету керек. Әртүрлі тәсіл бар: жақтау, көрме, автордың әңгімесі және экраннан көрсету. Суреттерді бас.' }
     ] },
-  { id: 'i11', icon: '🧸', title: 'Лепка: наши фигурки', goal: 'Знать виды скульптуры, лепить знакомые образы и выражать через лепку чувства и идеи',
+  { id: 'i11', icon: '🧸', title: 'Мүсіндеу: біздің мүсіншелеріміз', goal: 'Мүсін түрлерін білу, таныс бейнелерді мүсіндеу және мүсіндеу арқылы сезімдер мен идеяларды жеткізу',
     steps: [
-      { id: 'i11v0', scene: 'video', gate: true, silent: true, title: 'Видео: Лепка: наши фигурки',
+      { id: 'i11v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Мүсіндеу: біздің мүсіншелеріміз',
         src: '../../../assets/video/grade1-izo-izo-i11.mp4', poster: '../../../assets/video/grade1-izo-izo-i11.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i11s1', scene: 'infoTap', gate: true, title: 'Виды скульптуры', cards: [
-        { e: '🗿', b: 'Круглая', nm: 'Круглая скульптура', tx: 'Её можно обойти кругом и посмотреть со всех сторон.' },
-        { e: '🪙', b: 'Рельеф', nm: 'Рельеф', tx: 'Фигура выступает из плоской основы, как рисунок на монете.' },
-        { e: '🧸', b: 'Малая', nm: 'Малая скульптура', tx: 'Маленькие фигурки: игрушки и сувениры. Их лепят из пластилина и глины.' },
-        { e: '🏛️', b: 'Памятник', nm: 'Памятник', tx: 'Большая скульптура на площади или в парке в память о людях и событиях.' }],
-        text: 'Скульптура бывает разная. Круглая, которую можно обойти кругом, рельеф на плоскости, малая фигурка и большой памятник. Нажимай на картинки.' },
-      { id: 'i11s2', scene: 'shapeBuild', gate: true, title: 'Лепим фигурку', keys: ['ball', 'sball', 'sausage', 'pancake', 'cone'], bg: '#F3F7FB', tasks: [
-        { t: 'Слепи снеговика: три шарика, самый большой внизу', h: 'Выбери «Шарик» или «Малый шарик» и нажми на лист три раза.', ok: S => S.parts.filter(p => p.k === 'ball' || p.k === 'sball').length >= 3 },
-        { t: 'Добавь колбаску: это будет рука или хвост', h: 'Выбери «Колбаска» и нажми рядом с фигуркой.', ok: S => S.parts.some(p => p.k === 'sausage') },
-        { t: 'Добавь лепёшку и конус: шапка и нос', h: 'Выбери «Лепёшка» и «Конус».', ok: S => S.parts.some(p => p.k === 'pancake') && S.parts.some(p => p.k === 'cone') },
-        { t: 'Раскрась фигурку: используй хотя бы три цвета', h: 'Выбирай цвет, потом нажимай на лист.', ok: S => new Set(S.parts.map(p => p.c)).size >= 3 }],
-        text: 'Теперь слепим фигурку из пластилина, только на экране. Выбери деталь и цвет и нажми на лист. Слепи снеговика, а потом добавь части.' },
-      { id: 'i11s3', scene: 'chipCard', gate: true, title: 'Моя фигурка', q: 'Придумай и расскажи о своей фигурке.',
-        rows: [{ label: 'Кто это', opts: ['Птичка', 'Зверёк', 'Человечек', 'Снеговик'] }, { label: 'Какое у неё настроение', opts: ['Весёлое', 'Спокойное', 'Сердитое', 'Грустное'] }, { label: 'Для кого она', opts: ['Для мамы', 'Для друга', 'Для школьной выставки'] }],
-        tpl: v => '<div class="em">🧸</div><div class="nm">Моя фигурка</div><div class="tx">Это <b>' + v[0].toLowerCase() + '</b>. Настроение: ' + v[1].toLowerCase() + '. Слепил(а) ' + v[2].toLowerCase() + '.</div>', ok: 'Ты придумал фигурку и выразил её настроение!',
-        text: 'В лепке тоже можно выражать чувства. Выбери, кого ты слепил, какое у неё настроение и для кого эта фигурка.' },
-      { id: 'i11s4', scene: 'quiz', gate: true, count: 6, gens: ['iqSculp'], title: 'Вопросы про лепку', text: 'Ответь на вопросы про виды скульптуры и приёмы лепки.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i11s1', scene: 'infoTap', gate: true, title: 'Мүсін түрлері', cards: [
+        { e: '🗿', b: 'Дөңгелек', nm: 'Дөңгелек мүсін', tx: 'Оны айналып өтіп, барлық жағынан қарауға болады.' },
+        { e: '🪙', b: 'Бедер', nm: 'Бедер', tx: 'Фигура жазық негізден шығып тұрады, теңгедегі сурет сияқты.' },
+        { e: '🧸', b: 'Шағын', nm: 'Шағын мүсін', tx: 'Кішкентай мүсіншелер: ойыншықтар мен сувенирлер. Оларды пластилиннен және саз балшықтан мүсіндейді.' },
+        { e: '🏛️', b: 'Ескерткіш', nm: 'Ескерткіш', tx: 'Алаңдағы немесе саябақтағы адамдар мен оқиғалар есінде тұрған үлкен мүсін.' }],
+        text: 'Мүсін әртүрлі болады. Айналып өтуге болатын дөңгелек мүсін, жазықтықтағы бедер, шағын мүсінше және үлкен ескерткіш. Суреттерді бас.' },
+      { id: 'i11s2', scene: 'shapeBuild', gate: true, title: 'Мүсіншені мүсіндейміз', keys: ['ball', 'sball', 'sausage', 'pancake', 'cone'], bg: '#F3F7FB', tasks: [
+        { t: 'Қар адамды мүсінде: үш шар, ең үлкені төменде', h: '«Шарды» немесе «Кіші шарды» таңда да, парақты үш рет бас.', ok: S => S.parts.filter(p => p.k === 'ball' || p.k === 'sball').length >= 3 },
+        { t: 'Таяқша қос: бұл қол немесе құйрық болады', h: '«Таяқшаны» таңда да, мүсіншенің жанын бас.', ok: S => S.parts.some(p => p.k === 'sausage') },
+        { t: 'Жалпақ дөңгелек пен конус қос: қалпақ және мұрын', h: '«Жалпақ дөңгелекті» және «Конусты» таңда.', ok: S => S.parts.some(p => p.k === 'pancake') && S.parts.some(p => p.k === 'cone') },
+        { t: 'Мүсіншені боя: кемінде үш түс қолдан', h: 'Түсті таңда, содан кейін парақты бас.', ok: S => new Set(S.parts.map(p => p.c)).size >= 3 }],
+        text: 'Енді пластилиннен мүсінше жасайық, тек экранда. Бөлшекті және түсті таңда да, парақты бас. Қар адамды мүсінде, содан кейін бөліктерін қос.' },
+      { id: 'i11s3', scene: 'chipCard', gate: true, title: 'Менің мүсінім', q: 'Өз мүсінің туралы ойлап тап та, айт.',
+        rows: [{ label: 'Бұл кім', opts: ['Құс', 'Аңшық', 'Адамша', 'Қар адам'] }, { label: 'Оның көңіл-күйі қандай', opts: ['Көңілді', 'Сабырлы', 'Ашулы', 'Мұңды'] }, { label: 'Ол кімге арналған', opts: ['Анама', 'Досыма', 'Мектеп көрмесіне'] }],
+        tpl: v => '<div class="em">🧸</div><div class="nm">Менің мүсінім</div><div class="tx">Бұл — <b>' + v[0].toLowerCase() + '</b>. Көңіл-күйі: ' + v[1].toLowerCase() + '. Мүсіндеген: ' + v[2].toLowerCase() + '.</div>', ok: 'Сен мүсінше ойлап тап, оның көңіл-күйін білдірдің!',
+        text: 'Мүсіндеу арқылы да сезімдерді білдіруге болады. Кімді мүсіндегеніңді, оның көңіл-күйі қандай екенін және бұл мүсінше кімге арналғанын таңда.' },
+      { id: 'i11s4', scene: 'quiz', gate: true, count: 6, gens: ['iqSculp'], title: 'Мүсіндеу туралы сұрақтар', text: 'Мүсін түрлері және мүсіндеу тәсілдері туралы сұрақтарға жауап бер.' }
     ] },
-  { id: 'i12', icon: '🌼', title: 'Обобщение и свой узор', goal: 'Знать понятие «обобщение» и создавать узор по своему замыслу',
+  { id: 'i12', icon: '🌼', title: 'Жалпылау және өз өрнегің', goal: '«Жалпылау» ұғымын білу және өз ойың бойынша өрнек жасау',
     steps: [
-      { id: 'i12v0', scene: 'video', gate: true, silent: true, title: 'Видео: Обобщение и свой узор',
+      { id: 'i12v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жалпылау және өз өрнегің',
         src: '../../../assets/video/grade1-izo-izo-i12.mp4', poster: '../../../assets/video/grade1-izo-izo-i12.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i12s1', scene: 'infoTap', gate: true, title: 'Что такое обобщение', cards: [
-        { e: '🧩', b: 'Главное', nm: 'Обобщение', tx: 'Обобщить — значит нарисовать предмет просто, главными формами, и убрать лишние мелочи.' },
-        { e: '🎄', b: 'Ёлка', nm: 'Ёлка из треугольников', tx: 'Настоящую ёлку с тысячей иголок упрощают до трёх треугольников.' },
-        { e: '🌳', b: 'Дерево', nm: 'Дерево', tx: 'Крона — круг, ствол — прямоугольник.' },
-        { e: '🌼', b: 'Цветок', nm: 'Цветок', tx: 'Круглая середина и лепестки-капли.' }],
-        text: 'В узорах предметы упрощают. Это называется обобщением. Ёлку рисуют треугольниками, дерево кругом и прямоугольником. Так форму легко повторять. Нажимай на картинки.' },
-      { id: 'i12s2', scene: 'quiz', gate: true, count: 6, gens: ['iqGen'], title: 'Упрощаем формы', text: 'Подумай, из каких простых форм можно составить предмет.' },
-      { id: 'i12s3', scene: 'chipCard', gate: true, title: 'Составь свой узор', q: 'Выбери два элемента, цвета и порядок, и получится узор.',
-        rows: [{ label: 'Первый элемент', opts: ['Капля', 'Круг', 'Ромб', 'Волна'] }, { label: 'Второй элемент', opts: ['Капля', 'Круг', 'Ромб', 'Волна'] }, { label: 'Цвет первого', opts: ['красный', 'синий', 'жёлтый', 'зелёный'] }, { label: 'Цвет второго', opts: ['красный', 'синий', 'жёлтый', 'зелёный'] }, { label: 'Как повторяем', opts: ['А Б А Б', 'А А Б А А Б'] }],
-        tpl: v => patStripSVG(v) + '<div class="tx">Узор из простых форм: повторяются элементы в порядке «' + v[4] + '».</div>', ok: 'Узор готов! Ты придумал его сам.',
-        text: 'Теперь придумай свой узор. Выбери два простых элемента, их цвета и порядок повторения. Узор можно потом нарисовать на одежде, ковре или посуде.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i12s1', scene: 'infoTap', gate: true, title: 'Жалпылау деген не', cards: [
+        { e: '🧩', b: 'Басты нәрсе', nm: 'Жалпылау', tx: 'Жалпылау — затты қарапайым, негізгі формалармен салу және артық ұсақ-түйектерді алып тастау деген сөз.' },
+        { e: '🎄', b: 'Шырша', nm: 'Үшбұрыштардан жасалған шырша', tx: 'Мың инесі бар нағыз шыршаны үш үшбұрышқа дейін қарапайымдайды.' },
+        { e: '🌳', b: 'Ағаш', nm: 'Ағаш', tx: 'Бұтақ — шеңбер, дің — төртбұрыш.' },
+        { e: '🌼', b: 'Гүл', nm: 'Гүл', tx: 'Дөңгелек орта және тамшы тәрізді күлтелер.' }],
+        text: 'Өрнектерде заттарды қарапайымдайды. Бұл жалпылау деп аталады. Шыршаны үшбұрыштармен, ағашты шеңбер және төртбұрышпен салады. Осылай форманы қайталау оңай. Суреттерді бас.' },
+      { id: 'i12s2', scene: 'quiz', gate: true, count: 6, gens: ['iqGen'], title: 'Формаларды қарапайымдаймыз', text: 'Затты қандай қарапайым формалардан құрастыруға болатынын ойла.' },
+      { id: 'i12s3', scene: 'chipCard', gate: true, title: 'Өз өрнегіңді жаса', q: 'Екі элементті, түстерді және ретті таңда, сонда өрнек шығады.',
+        rows: [{ label: 'Бірінші элемент', opts: ['Тамшы', 'Шеңбер', 'Ромб', 'Толқын'] }, { label: 'Екінші элемент', opts: ['Тамшы', 'Шеңбер', 'Ромб', 'Толқын'] }, { label: 'Біріншінің түсі', opts: ['қызыл', 'көк', 'сары', 'жасыл'] }, { label: 'Екіншінің түсі', opts: ['қызыл', 'көк', 'сары', 'жасыл'] }, { label: 'Қалай қайталаймыз', opts: ['А Б А Б', 'А А Б А А Б'] }],
+        tpl: v => patStripSVG(v) + '<div class="tx">Қарапайым формалардан жасалған өрнек: элементтер мына ретпен қайталанады: «' + v[4] + '».</div>', ok: 'Өрнек дайын! Оны өзің ойлап таптың.',
+        text: 'Енді өз өрнегіңді ойлап тап. Екі қарапайым элементті, олардың түстерін және қайталану ретін таңда. Өрнекті кейін киімге, кілемге немесе ыдысқа салуға болады.' }
     ] },
-  { id: 'i13', icon: '🏰', title: 'Дизайн и архитектура', goal: 'Знакомиться с дизайном и архитектурой, конструировать и моделировать из деталей',
+  { id: 'i13', icon: '🏰', title: 'Дизайн және сәулет', goal: 'Дизайнмен және сәулетпен танысу, бөлшектерден құрастыру және модельдеу',
     steps: [
-      { id: 'i13v0', scene: 'video', gate: true, silent: true, title: 'Видео: Дизайн и архитектура',
+      { id: 'i13v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дизайн және сәулет',
         src: '../../../assets/video/grade1-izo-izo-i13.mp4', poster: '../../../assets/video/grade1-izo-izo-i13.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i13s1', scene: 'infoTap', gate: true, title: 'Дизайнер и архитектор', cards: [
-        { e: '🪑', b: 'Дизайн', nm: 'Дизайн', tx: 'Дизайнер придумывает, как будет выглядеть вещь: стул, игрушка, упаковка, одежда. Вещь должна быть красивой и удобной.' },
-        { e: '🏠', b: 'Архитектура', nm: 'Архитектура', tx: 'Архитектор придумывает здания: дома, башни, мосты. Здание состоит из простых форм: квадрат, треугольник, арка.' },
-        { e: '🧱', b: 'Конструирование', nm: 'Конструирование', tx: 'Это значит собирать вещь из готовых деталей, как из кубиков.' },
-        { e: '📐', b: 'Макет', nm: 'Моделирование', tx: 'Модель, или макет, — это уменьшенный образец здания или вещи.' }],
-        text: 'Дизайнер придумывает вещи, а архитектор здания. Они собирают их из простых деталей и делают макеты. Нажимай на картинки.' },
-      { id: 'i13s2', scene: 'shapeBuild', gate: true, title: 'Строим макет дома', keys: ['wall', 'roof', 'door', 'window', 'tower', 'arch'], ground: true, bg: '#EAF6FF', tasks: [
-        { t: 'Построй стену дома и крышу', h: 'Нажми «Стена», потом на лист. Затем «Крыша» и нажми над стеной.', ok: S => S.parts.some(p => p.k === 'wall') && S.parts.some(p => p.k === 'roof') },
-        { t: 'Добавь дверь и два окна', h: 'Выбери «Дверь» и «Окно» и нажми на стену.', ok: S => S.parts.some(p => p.k === 'door') && S.parts.filter(p => p.k === 'window').length >= 2 },
-        { t: 'Добавь башню или арку: пусть дом станет замком', h: 'Выбери «Башню» или «Арку».', ok: S => S.parts.some(p => p.k === 'tower' || p.k === 'arch') }],
-        text: 'Построй макет дома из деталей. Сначала стена и крыша, потом дверь и окна. А для красоты добавь башню или арку.' },
-      { id: 'i13s3', scene: 'shapeBuild', gate: true, title: 'Придумай вещь', keys: ['sq', 'rc', 'ci', 'tr', 'sc', 'st'], bg: '#FFFDF4', tasks: [
-        { t: 'Собери вещь из пяти и более простых фигур', h: 'Это может быть игрушка, робот или упаковка. Выбирай фигуры и нажимай на лист.', ok: S => S.parts.length >= 5 },
-        { t: 'Используй три разных цвета', h: 'Меняй цвет перед тем, как поставить фигуру.', ok: S => new Set(S.parts.map(p => p.c)).size >= 3 }],
-        text: 'Теперь ты дизайнер. Придумай игрушку, робота или упаковку из простых фигур. Используй не меньше пяти фигур и три цвета.' },
-      { id: 'i13s4', scene: 'chipCard', gate: true, title: 'Мой дизайн', q: 'Расскажи о своей вещи.',
-        rows: [{ label: 'Что я придумал', opts: ['Игрушку', 'Упаковку', 'Стул', 'Посуду'] }, { label: 'Для кого', opts: ['Для малыша', 'Для мамы', 'Для друга', 'Для класса'] }, { label: 'Какой характер', opts: ['Весёлый', 'Нежный', 'Строгий'] }],
-        tpl: v => '<div class="em">💡</div><div class="nm">Мой дизайн</div><div class="tx">Я придумал: <b>' + v[0].toLowerCase() + '</b> ' + v[1].toLowerCase() + '. Характер: ' + v[2].toLowerCase() + '.</div>', ok: 'Ты представил свою идею!',
-        text: 'Расскажи об идее. Что ты придумал, для кого и какой у вещи характер.' },
-      { id: 'i13s5', scene: 'quiz', gate: true, count: 7, gens: ['iqDes'], title: 'Дизайн и архитектура', text: 'Ответь на вопросы про дизайн, архитектуру, конструирование и моделирование.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i13s1', scene: 'infoTap', gate: true, title: 'Дизайнер және сәулетші', cards: [
+        { e: '🪑', b: 'Дизайн', nm: 'Дизайн', tx: 'Дизайнер заттың қандай болатынын ойлап табады: орындық, ойыншық, орам, киім. Зат әдемі әрі ыңғайлы болуы керек.' },
+        { e: '🏠', b: 'Сәулет', nm: 'Сәулет', tx: 'Сәулетші ғимараттарды ойлап табады: үйлер, мұнаралар, көпірлер. Ғимарат қарапайым формалардан тұрады: шаршы, үшбұрыш, арка.' },
+        { e: '🧱', b: 'Құрастыру', nm: 'Құрастыру', tx: 'Бұл — затты дайын бөлшектерден жинау деген сөз, текшелерден жинағандай.' },
+        { e: '📐', b: 'Макет', nm: 'Модельдеу', tx: 'Модель, яғни макет — ғимараттың немесе заттың кішірейтілген үлгісі.' }],
+        text: 'Дизайнер заттарды ойлап табады, ал сәулетші ғимараттарды. Олар оларды қарапайым бөлшектерден жинап, макеттер жасайды. Суреттерді бас.' },
+      { id: 'i13s2', scene: 'shapeBuild', gate: true, title: 'Үйдің макетін саламыз', keys: ['wall', 'roof', 'door', 'window', 'tower', 'arch'], ground: true, bg: '#EAF6FF', tasks: [
+        { t: 'Үйдің қабырғасын және төбесін құр', h: '«Қабырғаны» бас, содан кейін парақты бас. Одан кейін «Төбені» бас та, қабырғаның үстін бас.', ok: S => S.parts.some(p => p.k === 'wall') && S.parts.some(p => p.k === 'roof') },
+        { t: 'Есік пен екі терезе қос', h: '«Есікті» және «Терезені» таңда да, қабырғаны бас.', ok: S => S.parts.some(p => p.k === 'door') && S.parts.filter(p => p.k === 'window').length >= 2 },
+        { t: 'Мұнара немесе арка қос: үй қамалға айналсын', h: '«Мұнараны» немесе «Аркені» таңда.', ok: S => S.parts.some(p => p.k === 'tower' || p.k === 'arch') }],
+        text: 'Үйдің макетін бөлшектерден құр. Алдымен қабырға мен төбе, содан кейін есік пен терезелер. Ал әдемі болу үшін мұнара немесе арка қос.' },
+      { id: 'i13s3', scene: 'shapeBuild', gate: true, title: 'Зат ойлап тап', keys: ['sq', 'rc', 'ci', 'tr', 'sc', 'st'], bg: '#FFFDF4', tasks: [
+        { t: 'Затты бес және одан көп қарапайым фигурадан жина', h: 'Бұл ойыншық, робот немесе орам болуы мүмкін. Фигураларды таңда да, парақты бас.', ok: S => S.parts.length >= 5 },
+        { t: 'Үш түрлі түс қолдан', h: 'Фигураны қоярдың алдында түсті ауыстыр.', ok: S => new Set(S.parts.map(p => p.c)).size >= 3 }],
+        text: 'Енді сен дизайнерсің. Қарапайым фигуралардан ойыншық, робот немесе орам ойлап тап. Кемінде бес фигура және үш түс қолдан.' },
+      { id: 'i13s4', scene: 'chipCard', gate: true, title: 'Менің дизайным', q: 'Өз заттың туралы айт.',
+        rows: [{ label: 'Мен не ойлап таптым', opts: ['Ойыншық', 'Орам', 'Орындық', 'Ыдыс'] }, { label: 'Кімге арналған', opts: ['Нәрестеге', 'Анама', 'Досыма', 'Сыныпқа'] }, { label: 'Қандай мінез', opts: ['Көңілді', 'Нәзік', 'Қатаң'] }],
+        tpl: v => '<div class="em">💡</div><div class="nm">Менің дизайным</div><div class="tx">Мен ойлап таптым: <b>' + v[0].toLowerCase() + '</b> ' + v[1].toLowerCase() + '. Мінезі: ' + v[2].toLowerCase() + '.</div>', ok: 'Сен өз идеяңды көрсеттің!',
+        text: 'Идея туралы айт. Не ойлап тапқаныңды, кімге арналғанын және заттың мінезі қандай екенін айт.' },
+      { id: 'i13s5', scene: 'quiz', gate: true, count: 7, gens: ['iqDes'], title: 'Дизайн және сәулет', text: 'Дизайн, сәулет, құрастыру және модельдеу туралы сұрақтарға жауап бер.' }
     ] },
-  { id: 'i14', icon: '🌟', title: 'Моя галерея', goal: 'Различные виды презентаций своих работ',
+  { id: 'i14', icon: '🌟', title: 'Менің галереям', goal: 'Өз жұмыстарыңды көрсетудің әртүрлі түрлері',
     steps: [
-      { id: 'i14v0', scene: 'video', gate: true, silent: true, title: 'Видео: Моя галерея',
+      { id: 'i14v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Менің галереям',
         src: '../../../assets/video/grade1-izo-izo-i14.mp4', poster: '../../../assets/video/grade1-izo-izo-i14.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'i14s1', scene: 'quiz', gate: true, count: 6, gens: ['iqPres'], title: 'Как показать работу', text: 'Готовую работу можно показать по-разному. Вспомни способы и правила.' },
-      { id: 'i14s2', scene: 'chipCard', gate: true, title: 'Моя галерея', q: 'Выбери работу и способ показа.',
-        rows: [{ label: 'Какую работу показываю', opts: ['Рисунок', 'Картину красками', 'Фигурку', 'Узор', 'Макет'] }, { label: 'Как покажу', opts: ['Выставка в классе', 'Альбом', 'Рассказ автора', 'Показ на экране'] }, { label: 'Что расскажу', opts: ['Название', 'Какие чувства передал', 'Как делал'] }],
-        tpl: v => '<div class="em">🌟</div><div class="nm">Моя галерея</div><div class="tx">Показываю: <b>' + v[0].toLowerCase() + '</b>. Способ: ' + v[1].toLowerCase() + '. Расскажу: ' + v[2].toLowerCase() + '.</div>', ok: 'Ты готов показать свою работу!',
-        text: 'Ты уже сделал много работ. Выбери одну и подумай, как её показать и что рассказать.' },
-      { id: 'i14s3', scene: 'quiz', gate: true, count: 12, gens: ['matName', 'linThing', 'colMix', 'genreName', 'sclFor', 'ornNext', 'bldName', 'ynExh', 'iqFeel', 'iqGraf', 'iqPaint', 'iqSculp', 'iqGen', 'iqDes', 'iqPres', 'iqArt'], title: 'Смешанные задания', text: 'Последняя проверка курса: материалы, приёмы, цвета, лепка, узор, дизайн и показ работ.' },
-      { id: 'i14s4', scene: 'finale', title: 'Курс пройден!', text: 'Теперь ты знаешь виды искусства, приёмы графики и живописи, умеешь лепить, придумывать узоры и макеты и показывать свои работы. Рисуй, лепи и показывай свои работы. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'i14s1', scene: 'quiz', gate: true, count: 6, gens: ['iqPres'], title: 'Жұмысты қалай көрсету керек', text: 'Дайын жұмысты әртүрлі тәсілмен көрсетуге болады. Тәсілдер мен ережелерді еске түсір.' },
+      { id: 'i14s2', scene: 'chipCard', gate: true, title: 'Менің галереям', q: 'Жұмысты және көрсету тәсілін таңда.',
+        rows: [{ label: 'Қай жұмысты көрсетемін', opts: ['Сурет', 'Бояумен салынған картина', 'Мүсінше', 'Өрнек', 'Макет'] }, { label: 'Қалай көрсетемін', opts: ['Сыныптағы көрме', 'Альбом', 'Автордың әңгімесі', 'Экраннан көрсету'] }, { label: 'Не айтамын', opts: ['Атауы', 'Қандай сезімдерді жеткіздім', 'Қалай жасадым'] }],
+        tpl: v => '<div class="em">🌟</div><div class="nm">Менің галереям</div><div class="tx">Көрсетемін: <b>' + v[0].toLowerCase() + '</b>. Тәсілі: ' + v[1].toLowerCase() + '. Айтамын: ' + v[2].toLowerCase() + '.</div>', ok: 'Сен өз жұмысыңды көрсетуге дайынсың!',
+        text: 'Сен көп жұмыс жасадың. Біреуін таңда да, оны қалай көрсетуді және не айтуды ойла.' },
+      { id: 'i14s3', scene: 'quiz', gate: true, count: 12, gens: ['matName', 'linThing', 'colMix', 'genreName', 'sclFor', 'ornNext', 'bldName', 'ynExh', 'iqFeel', 'iqGraf', 'iqPaint', 'iqSculp', 'iqGen', 'iqDes', 'iqPres', 'iqArt'], title: 'Аралас тапсырмалар', text: 'Курстың соңғы тексеруі: материалдар, тәсілдер, түстер, мүсіндеу, өрнек, дизайн және жұмыстарды көрсету.' },
+      { id: 'i14s4', scene: 'finale', title: 'Курс аяқталды!', text: 'Енді сен өнер түрлерін, графика және кескіндеме тәсілдерін білесің, мүсіндеуді, өрнек пен макет ойлап табуды және жұмыстарыңды көрсетуді үйрендің. Сурет сал, мүсінде және жұмыстарыңды көрсет. Мен жанымда боламын!' }
     ] }
 ];
 (function(){
@@ -1342,9 +1342,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -1356,7 +1356,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -1367,7 +1367,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по ИЗО →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Бейнелеу өнері бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -1380,11 +1380,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -1397,15 +1397,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -1430,7 +1430,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1440,10 +1440,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
