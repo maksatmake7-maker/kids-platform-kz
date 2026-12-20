@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Монеты и покупки — Білім Аралы</title>
+<title>Курс: Монеталар және сатып алу — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -285,12 +285,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Монеты и покупки</h1>
-      <p class="ac-sub">4 урока · монеты 1, 2, 5, 10, 20 тенге, счёт денег, покупки и сдача · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Монеталар және сатып алу</h1>
+      <p class="ac-sub">4 сабақ · 1, 2, 5, 10, 20 тенгелік монеталар, ақша санау, сатып алу және қалған ақша · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 4</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -299,7 +299,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -313,14 +313,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -329,12 +329,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -359,7 +359,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -400,7 +400,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -461,7 +461,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -477,12 +477,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -491,7 +491,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -523,55 +523,55 @@ function coinSVG(v, size){
 }
 const coinsRow = (arr, size) => '<div class="cn-row">' + arr.map(v => coinSVG(v, size || 52)).join('') + '</div>';
 const tg = n => n + ' ' + 'тг';
-const ITEMS = [['🍬', 'леденец', 'леденец'], ['🥖', 'булочка', 'булочку'], ['🍎', 'яблоко', 'яблоко'], ['🍪', 'печенье', 'печенье'], ['🎈', 'шарик', 'шарик'], ['✏️', 'карандаш', 'карандаш'], ['🍦', 'мороженое', 'мороженое']];
+const ITEMS = [['🍬', 'кәмпит', 'кәмпит'], ['🥖', 'тоқаш', 'тоқаш'], ['🍎', 'алма', 'алма'], ['🍪', 'печенье', 'печенье'], ['🎈', 'шар', 'шар'], ['✏️', 'қарындаш', 'қарындаш'], ['🍦', 'балмұздақ', 'балмұздақ']];
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   coinBig(){
     let a = pick(COIN_VALUES), b; do { b = pick(COIN_VALUES); } while (b === a);
     const bigger = Math.random() < .5, w = bigger ? Math.max(a, b) : Math.min(a, b);
-    return { html: '<div class="ac-qtxt">Какая монета ' + (bigger ? '<b>дороже</b>' : '<b>дешевле</b>') + '?</div><div class="cn-row">' + coinSVG(a, 80) + '<span class="cn-vs">или</span>' + coinSVG(b, 80) + '</div>', opts: shuffle([a, b]).map(tg), ans: tg(w),
-      hint: 'Сравни числа на монетах: ' + a + ' и ' + b + '. ' + (bigger ? 'Дороже та, где число больше' : 'Дешевле та, где число меньше') + ' — это <b>' + tg(w) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай монета ' + (bigger ? '<b>қымбатырақ</b>' : '<b>арзанырақ</b>') + '?</div><div class="cn-row">' + coinSVG(a, 80) + '<span class="cn-vs">немесе</span>' + coinSVG(b, 80) + '</div>', opts: shuffle([a, b]).map(tg), ans: tg(w),
+      hint: 'Монеталардағы сандарды салыстыр: ' + a + ' және ' + b + '. ' + (bigger ? 'Саны үлкен монета қымбатырақ' : 'Саны кіші монета арзанырақ') + ': <b>' + tg(w) + '</b>.' };
   },
   coinCount(){
     const pool = [1, 2, 5, 10], n = rnd(2, 4); let arr, s;
     do { arr = Array.from({ length: n }, () => pick(pool)); s = arr.reduce((x, y) => x + y, 0); } while (s > 20 || s < 3);
     arr.sort((x, y) => y - x);
-    return { html: '<div class="ac-qtxt">Сколько всего тенге?</div>' + coinsRow(arr), opts: nums(s, 1, 25), ans: s,
-      hint: 'Сложи номиналы монет: <b>' + arr.join(' + ') + ' = ' + s + '</b> (тг).' };
+    return { html: '<div class="ac-qtxt">Барлығы неше тенге?</div>' + coinsRow(arr), opts: nums(s, 1, 25), ans: s,
+      hint: 'Монеталардың мәндерін қос: <b>' + arr.join(' + ') + ' = ' + s + '</b> (тг).' };
   },
   exchange(){
-    if (Math.random() < .4) return { html: '<div class="ac-qtxt">Сколько монет по 10 тенге нужно, чтобы получить 20 тенге?</div>' + coinsRow([20], 64), opts: nums(2, 1, 5), ans: 2,
-      hint: 'Монета в 20 тенге — это два десятка: <b>10 + 10 = 20</b>. Нужно 2 монеты.' };
+    if (Math.random() < .4) return { html: '<div class="ac-qtxt">20 тенге алу үшін 10 тенгелік неше монета керек?</div>' + coinsRow([20], 64), opts: nums(2, 1, 5), ans: 2,
+      hint: '20 тенгелік монета — екі ондық: <b>10 + 10 = 20</b>. 2 монета керек.' };
     const good = pick([[10, 10], [10, 5, 5], [10, 5, 2, 2, 1], [5, 5, 5, 5], [10, 5, 2, 2, 1]]), g = good.reduce((x, y) => x + y, 0);
     const bad = shuffle([[10, 5], [10, 5, 2], [5, 5, 5], [10, 10, 1], [10, 5, 5, 1], [5, 5, 2, 2], [10, 2, 2]].filter(a => a.reduce((x, y) => x + y, 0) !== 20)).slice(0, 3);
     const toS = a => a.join(' + ');
-    return { html: '<div class="ac-qtxt">Продавец разменивает монету в 20 тенге. Какой набор монет равен 20 тенге?</div>' + coinsRow([20], 64), opts: shuffle(bad.map(toS).concat([toS(good)])), ans: toS(good), wide: false,
-      hint: 'Сложи монеты в каждом варианте. Нужно получить 20: <b>' + toS(good) + ' = 20</b>.' };
+    return { html: '<div class="ac-qtxt">Сатушы 20 тенгелік монетаны ұсақтайды. Қай монеталар жиынтығы 20 тенгеге тең?</div>' + coinsRow([20], 64), opts: shuffle(bad.map(toS).concat([toS(good)])), ans: toS(good), wide: false,
+      hint: 'Әр нұсқадағы монеталарды қос. Мынау шығуы керек: 20: <b>' + toS(good) + ' = 20</b>.' };
   },
   priceTotal(){
     const a = rnd(1, 8), b = rnd(1, 9 - a), i = shuffle(ITEMS), s = a + b;
-    return { html: '<div class="ac-qtxt">' + i[0][0] + ' ' + i[0][1][0].toUpperCase() + i[0][1].slice(1) + ' стоит ' + tg(a) + ', ' + i[1][0] + ' ' + i[1][1] + ' — ' + tg(b) + '. Сколько нужно заплатить за обе покупки?</div>', opts: nums(s, 1, 10), ans: s,
-      hint: 'Сложи цены: <b>' + a + ' + ' + b + ' = ' + s + '</b> (тг).' };
+    return { html: '<div class="ac-qtxt">' + i[0][0] + ' ' + i[0][1][0].toUpperCase() + i[0][1].slice(1) + ' — ' + tg(a) + ', ' + i[1][0] + ' ' + i[1][1] + ' — ' + tg(b) + '. Екі сатып алу үшін барлығы қанша төлеу керек?</div>', opts: nums(s, 1, 10), ans: s,
+      hint: 'Бағаларды қос: <b>' + a + ' + ' + b + ' = ' + s + '</b> (тг).' };
   },
   canBuy(){
     const i = pick(ITEMS), price = rnd(3, 14); let have; do { have = rnd(2, 20); } while (have === price);
     const ok = have >= price;
-    return { html: '<div class="ac-qtxt">У Барсика ' + tg(have) + '. ' + i[0] + ' ' + i[1][0].toUpperCase() + i[1].slice(1) + ' стоит ' + tg(price) + '. Хватит ли денег?</div>', opts: ['Да', 'Нет'], ans: ok ? 'Да' : 'Нет',
-      hint: 'Сравни: у Барсика ' + have + ', нужно ' + price + '. ' + (ok ? have + ' больше, чем ' + price + ', денег хватит.' : have + ' меньше, чем ' + price + ', денег не хватит.') };
+    return { html: '<div class="ac-qtxt">Барсикте ' + tg(have) + '. ' + i[0] + ' ' + i[1][0].toUpperCase() + i[1].slice(1) + ' — ' + tg(price) + '. Ақша жете ме?</div>', opts: ['Иә', 'Жоқ'], ans: ok ? 'Иә' : 'Жоқ',
+      hint: 'Салыстыр: Барсикте ' + have + ', керегі ' + price + '. ' + (ok ? have + ' > ' + price + ', ақша жетеді.' : have + ' < ' + price + ', ақша жетпейді.') };
   },
   change(){
     const i = pick(ITEMS), big = Math.random() < .4, pay = big ? 20 : 10, price = big ? rnd(11, 19) : rnd(2, 9), ch = pay - price;
-    return { html: '<div class="ac-qtxt">Барсик купил ' + i[2] + ' за ' + tg(price) + ' и заплатил монетой в ' + pay + ' тенге. Сколько тенге ему вернут сдачи?</div>' + coinsRow([pay], 64), opts: nums(ch, 1, 9), ans: ch,
-      hint: 'Сдача — это то, что останется от ' + pay + ' тенге: <b>' + pay + ' − ' + price + ' = ' + ch + '</b> (тг).' };
+    return { html: '<div class="ac-qtxt">Барсик ' + i[2] + ' сатып алды, бағасы ' + tg(price) + '. Ол ' + pay + ' тенгелік монетамен төледі. Оған қанша тенге қайтарылады?</div>' + coinsRow([pay], 64), opts: nums(ch, 1, 9), ans: ch,
+      hint: 'Қалған ақша — төленген ақша (' + pay + ' тенге) мен баға айырмасы: <b>' + pay + ' − ' + price + ' = ' + ch + '</b> (тг).' };
   },
   whichCoins(){
     const targets = [[7, [5, 2]], [8, [5, 2, 1]], [12, [10, 2]], [15, [10, 5]], [6, [5, 1]], [11, [10, 1]], [17, [10, 5, 2]], [13, [10, 2, 1]], [20, [10, 5, 5]]];
     const t = pick(targets), s = t[0];
     const wrong = shuffle([[5, 1], [2, 2, 1], [10, 5], [10, 1], [5, 2], [5, 5], [10, 2], [10, 5, 1], [10, 5, 5, 1]].filter(a => a.reduce((x, y) => x + y, 0) !== s)).slice(0, 3);
     const toS = a => a.join(' + ');
-    return { html: '<div class="ac-qtxt">Чем можно заплатить ровно ' + tg(s) + '?</div>', opts: shuffle(wrong.map(toS).concat([toS(t[1])])), ans: toS(t[1]), wide: false,
-      hint: 'Сложи монеты в каждом варианте. Нужно получить ' + s + ': <b>' + toS(t[1]) + ' = ' + s + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қандай монеталармен дәл ' + tg(s) + '?</div>', opts: shuffle(wrong.map(toS).concat([toS(t[1])])), ans: toS(t[1]), wide: false,
+      hint: 'Әр нұсқадағы монеталарды қос. Мынау шығуы керек: ' + s + ': <b>' + toS(t[1]) + ' = ' + s + '</b>.' };
   }
 };
 
@@ -582,7 +582,7 @@ SCENES.video = window.LessonVideoScene;
 /* --- Урок 1: знакомство с монетами --- */
 SCENES.coinTap = function(stage, st, ctx){
   const seen = {}; let n = 0;
-  stage.innerHTML = '<div class="cn-purse" id="c-purse"></div><div class="cn-big" id="c-big" style="min-height:130px"></div><div class="ac-qtxt" id="c-txt" style="min-height:3em;max-width:480px;margin:6px auto">Нажми на монету 👆</div>';
+  stage.innerHTML = '<div class="cn-purse" id="c-purse"></div><div class="cn-big" id="c-big" style="min-height:130px"></div><div class="ac-qtxt" id="c-txt" style="min-height:3em;max-width:480px;margin:6px auto">Монетаны бас 👆</div>';
   const purse = $('#c-purse', stage);
   purse.innerHTML = COIN_VALUES.map(v => '<button class="cn-pk" data-v="' + v + '" aria-label="монета">' + coinSVG(v, 58) + '</button>').join('');
   $$('.cn-pk', purse).forEach(b => b.onclick = function(){
@@ -590,26 +590,26 @@ SCENES.coinTap = function(stage, st, ctx){
     $$('.cn-pk', purse).forEach(x => x.classList.remove('cur')); b.classList.add('cur');
     if (!seen[v]){ seen[v] = 1; n++; }
     $('#c-big', stage).innerHTML = coinSVG(v, 120);
-    $('#c-txt', stage).innerHTML = 'Монета в <b>' + v + ' тенге</b>. ' + (v === 1 ? 'Это самая маленькая монета.' : v === 20 ? 'Из этих монет 20 тенге — самая дорогая. Это два десятка.' : v === 10 ? '10 тенге — это один десяток.' : 'Чем больше число на монете, тем она дороже.');
-    if (n >= 5){ ctx.fb('Деньги Казахстана называются тенге.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено монет: ' + n + '. Нужно осмотреть все 5.', 'info');
+    $('#c-txt', stage).innerHTML = 'Монета <b>' + v + ' тенге</b>. ' + (v === 1 ? 'Бұл ең кішкентай монета.' : v === 20 ? 'Осы монеталардың ішінде 20 тенге — ең қымбаты. Бұл екі ондық.' : v === 10 ? '10 тенге — бір ондық.' : 'Монетадағы сан неғұрлым үлкен болса, ол соғұрлым қымбат.');
+    if (n >= 5){ ctx.fb('Қазақстанның ақшасы тенге деп аталады.', 'ok'); ctx.done(); } else ctx.fb('Қаралған монета: ' + n + '. Барлық 5 монетаны қарау керек.', 'info');
   });
 };
 
 /* --- Урок 3: заплати ровно --- */
 SCENES.coinPay = function(stage, st, ctx){
   let rounds = 0, price, item, sum = 0, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="p-cnt"></div><div class="ac-qtxt" id="p-q"></div><div class="cn-shop" id="p-shop"></div><div class="cn-purse" id="p-purse"></div><div class="cn-tray" id="p-tray"></div><div class="ac-bigeq" id="p-sum" style="min-height:1.5em"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="p-clear">Убрать монеты</button><button class="ac-btn" id="p-go">Заплатить</button><button class="ac-btn ac-alt" id="p-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="p-cnt"></div><div class="ac-qtxt" id="p-q"></div><div class="cn-shop" id="p-shop"></div><div class="cn-purse" id="p-purse"></div><div class="cn-tray" id="p-tray"></div><div class="ac-bigeq" id="p-sum" style="min-height:1.5em"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="p-clear">Монеталарды алып тастау</button><button class="ac-btn" id="p-go">Төлеу</button><button class="ac-btn ac-alt" id="p-more" style="display:none">Тағы бір рет ↻</button></div>';
   const tray = $('#p-tray', stage), purse = $('#p-purse', stage), more = $('#p-more', stage), go = $('#p-go', stage), clr = $('#p-clear', stage);
   let paid = [];
   function show(){
-    tray.innerHTML = paid.length ? paid.map(v => coinSVG(v, 46)).join('') : '<span class="cn-hint">Положи монеты сюда</span>';
-    $('#p-sum', stage).innerHTML = 'Выложено: <span class="ac-red">' + sum + ' тг</span>';
+    tray.innerHTML = paid.length ? paid.map(v => coinSVG(v, 46)).join('') : '<span class="cn-hint">Монеталарды осы жерге қой</span>';
+    $('#p-sum', stage).innerHTML = 'Салынды: <span class="ac-red">' + sum + ' тг</span>';
   }
   function fresh(){
     const left = [7, 12, 15, 9, 13].filter(x => !used[x]); price = pick(left); used[price] = 1; item = pick(ITEMS); paid = []; sum = 0; locked = false;
     more.style.display = 'none'; go.style.display = ''; clr.style.display = ''; ctx.fb('', 'info');
-    $('#p-cnt', stage).textContent = 'Покупка ' + (rounds + 1) + ' из 3';
-    $('#p-q', stage).innerHTML = 'Купи: ' + item[0] + ' ' + item[1] + ' за <b>' + tg(price) + '</b>. Нажимай на монеты в кошельке, чтобы заплатить ровно столько.';
+    $('#p-cnt', stage).textContent = 'Сатып алу ' + (rounds + 1) + ' / 3';
+    $('#p-q', stage).innerHTML = 'Сатып ал: ' + item[0] + ' ' + item[1] + ' — <b>' + tg(price) + '</b>. Қапшықтағы монеталарды басып, дәл сонша төле.';
     $('#p-shop', stage).innerHTML = '<span class="cn-it">' + item[0] + '</span><span class="cn-pr">' + tg(price) + '</span>';
     show();
   }
@@ -618,59 +618,59 @@ SCENES.coinPay = function(stage, st, ctx){
   clr.onclick = function(){ if (locked) return; paid = []; sum = 0; show(); };
   go.onclick = function(){
     if (locked) return;
-    if (sum === price){ locked = true; rounds++; go.style.display = 'none'; clr.style.display = 'none'; ctx.fb('Верно! Заплачено ровно ' + tg(price) + '.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
-    else { ctx.miss(); ctx.fb(sum < price ? 'Не хватает ' + (price - sum) + ' тг. Добавь монеты.' : 'Выложено на ' + (sum - price) + ' тг больше, чем нужно. Нажми «Убрать монеты» и попробуй ещё.', 'bad'); }
+    if (sum === price){ locked = true; rounds++; go.style.display = 'none'; clr.style.display = 'none'; ctx.fb('Дұрыс! Дәл төленді: ' + tg(price) + '.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
+    else { ctx.miss(); ctx.fb(sum < price ? 'Жетпейді: ' + (price - sum) + ' тг. Монета қос.' : 'Керектіден ' + (sum - price) + ' тг артық салынды. «Монеталарды алып тастау» түймесін бас та, қайта көр.', 'bad'); }
   };
   more.onclick = fresh; fresh();
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'c1', icon: '💰', title: 'Монеты Казахстана', goal: 'Знать монеты в 1, 2, 5, 10 и 20 тенге',
+  { id: 'c1', icon: '💰', title: 'Қазақстанның монеталары', goal: '1, 2, 5, 10 және 20 тенгелік монеталарды білу',
     steps: [
-      { id: 'c1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Монеты Казахстана',
+      { id: 'c1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қазақстанның монеталары',
         src: '../../../assets/video/grade1-math-coins-c1.mp4', poster: '../../../assets/video/grade1-math-coins-c1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c1s1', scene: 'coinTap', gate: true, title: 'Знакомимся с монетами',
-        text: 'Привет! Это Барсик. В Казахстане платят тенге. Есть монеты в 1, 2, 5, 10 и 20 тенге. Нажимай на каждую монету и смотри.' },
-      { id: 'c1s2', scene: 'quiz', gate: true, count: 6, gens: ['coinBig'], title: 'Какая дороже?',
-        text: 'Чем больше число на монете, тем монета дороже. Сравни числа и выбери нужную монету.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c1s1', scene: 'coinTap', gate: true, title: 'Монеталармен танысамыз',
+        text: 'Сәлем! Бұл — Барсик. Қазақстанда тенгемен төлейді. 1, 2, 5, 10 және 20 тенгелік монеталар бар. Әр монетаны бас та, қара.' },
+      { id: 'c1s2', scene: 'quiz', gate: true, count: 6, gens: ['coinBig'], title: 'Қайсысы қымбатырақ?',
+        text: 'Монетадағы сан неғұрлым үлкен болса, монета соғұрлым қымбат. Сандарды салыстырып, қажетті монетаны таңда.' }
     ] },
-  { id: 'c2', icon: '🧮', title: 'Сколько денег?', goal: 'Считать, сколько тенге в нескольких монетах',
+  { id: 'c2', icon: '🧮', title: 'Қанша ақша?', goal: 'Бірнеше монетада қанша тенге бар екенін санау',
     steps: [
-      { id: 'c2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сколько денег?',
+      { id: 'c2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қанша ақша?',
         src: '../../../assets/video/grade1-math-coins-c2.mp4', poster: '../../../assets/video/grade1-math-coins-c2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c2s1', scene: 'quiz', gate: true, count: 6, gens: ['coinCount'], title: 'Считаем монеты',
-        text: 'Чтобы узнать, сколько всего денег, сложи числа на монетах. Начни с самых больших монет.' },
-      { id: 'c2s2', scene: 'quiz', gate: true, count: 5, gens: ['exchange'], title: 'Разменяем монету',
-        text: 'Монета в 20 тенге — это два десятка. Её можно разменять на монеты поменьше. Сколько денег получится, всегда должно сойтись.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c2s1', scene: 'quiz', gate: true, count: 6, gens: ['coinCount'], title: 'Монеталарды санаймыз',
+        text: 'Барлығы қанша ақша екенін білу үшін, монеталардағы сандарды қос. Ең үлкен монеталардан баста.' },
+      { id: 'c2s2', scene: 'quiz', gate: true, count: 5, gens: ['exchange'], title: 'Монетаны ұсақтаймыз',
+        text: '20 тенгелік монета — екі ондық. Оны кішірек монеталарға ұсақтауға болады. Ақшаның жалпы сомасы әрқашан сәйкес келуі керек.' }
     ] },
-  { id: 'c3', icon: '🛒', title: 'Покупаем', goal: 'Платить ровно столько, сколько стоит покупка',
+  { id: 'c3', icon: '🛒', title: 'Сатып аламыз', goal: 'Сатып алудың бағасына дәл сонша төлеу',
     steps: [
-      { id: 'c3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Покупаем',
+      { id: 'c3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сатып аламыз',
         src: '../../../assets/video/grade1-math-coins-c3.mp4', poster: '../../../assets/video/grade1-math-coins-c3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c3s1', scene: 'coinPay', gate: true, title: 'Заплати ровно',
-        text: 'В магазине у каждой вещи есть цена. Выбирай монеты из кошелька так, чтобы вышла ровно цена, и нажимай «Заплатить».' },
-      { id: 'c3s2', scene: 'quiz', gate: true, count: 5, gens: ['whichCoins'], title: 'Чем заплатить?',
-        text: 'Сложи числа на монетах в каждом варианте. Нужен тот вариант, где получается ровно цена.' },
-      { id: 'c3s3', scene: 'quiz', gate: true, count: 5, gens: ['priceTotal'], title: 'Две покупки',
-        text: 'Если покупаешь две вещи, цены складывают. Узнай, сколько всего нужно заплатить.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c3s1', scene: 'coinPay', gate: true, title: 'Дәл төле',
+        text: 'Дүкенде әр заттың бағасы бар. Қапшықтағы монеталарды таңда да, дәл баға шықсын, содан кейін «Төлеу» түймесін бас.' },
+      { id: 'c3s2', scene: 'quiz', gate: true, count: 5, gens: ['whichCoins'], title: 'Немен төлейміз?',
+        text: 'Әр нұсқадағы монеталардағы сандарды қос. Дәл баға шығатын нұсқа керек.' },
+      { id: 'c3s3', scene: 'quiz', gate: true, count: 5, gens: ['priceTotal'], title: 'Екі сатып алу',
+        text: 'Екі зат сатып алсаң, бағаларды қосады. Барлығы қанша төлеу керегін біл.' }
     ] },
-  { id: 'c4', icon: '💱', title: 'Хватит ли денег? Сдача', goal: 'Сравнивать деньги с ценой и находить сдачу',
+  { id: 'c4', icon: '💱', title: 'Ақша жете ме? Қалған ақша', goal: 'Ақшаны бағамен салыстыру және қалған ақшаны табу',
     steps: [
-      { id: 'c4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Хватит ли денег? Сдача',
+      { id: 'c4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ақша жете ме? Қалған ақша',
         src: '../../../assets/video/grade1-math-coins-c4.mp4', poster: '../../../assets/video/grade1-math-coins-c4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'c4s1', scene: 'quiz', gate: true, count: 6, gens: ['canBuy'], title: 'Хватит ли денег?',
-        text: 'Сравни, сколько денег есть и сколько стоит вещь. Если денег не меньше, чем цена, то хватит.' },
-      { id: 'c4s2', scene: 'quiz', gate: true, count: 6, gens: ['change'], title: 'Сдача',
-        text: 'Если заплатить больше, чем стоит покупка, продавец вернёт сдачу. Чтобы найти сдачу, вычти цену из заплаченных денег.' },
-      { id: 'c4s3', scene: 'quiz', gate: true, count: 8, gens: ['coinBig', 'coinCount', 'exchange', 'priceTotal', 'canBuy', 'change', 'whichCoins'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: монеты, счёт денег, покупки и сдача.' },
-      { id: 'c4s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь наши монеты, умеешь считать деньги, платить за покупки и находить сдачу. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'c4s1', scene: 'quiz', gate: true, count: 6, gens: ['canBuy'], title: 'Ақша жете ме?',
+        text: 'Қанша ақшаң бар екенін және заттың бағасын салыстыр. Ақша бағадан кем болмаса, жетеді.' },
+      { id: 'c4s2', scene: 'quiz', gate: true, count: 6, gens: ['change'], title: 'Қайтарым',
+        text: 'Сатып алудың бағасынан артық төлесең, сатушы қалған ақшаны қайтарады. Қалған ақшаны табу үшін, төленген ақшадан бағаны азайт.' },
+      { id: 'c4s3', scene: 'quiz', gate: true, count: 8, gens: ['coinBig', 'coinCount', 'exchange', 'priceTotal', 'canBuy', 'change', 'whichCoins'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: монеталар, ақшаны санау, сатып алу және қалған ақша.' },
+      { id: 'c4s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен біздің монеталарды білесің, ақшаны санауды, сатып алуға төлеуді және қалған ақшаны табуды үйрендің. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -680,9 +680,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -694,7 +694,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -705,7 +705,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="coins.html">Тренажёр «Монеты» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="coins.html">«Монеталар» тренажёрі →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -718,11 +718,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -735,15 +735,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -768,7 +768,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -778,10 +778,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
