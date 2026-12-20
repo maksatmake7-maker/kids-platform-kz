@@ -305,12 +305,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Музыка</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Музыка</h1>
-      <p class="ac-sub">13 уроков · инструменты, пение и дирижёр, куплет и припев, жанры, ноты, игра в ансамбле, свои мелодии · со звуками</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Музыка</h1>
+      <p class="ac-sub">13 сабақ · аспаптар, ән, жанрлар, ноталар · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 13</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -319,7 +319,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -333,14 +333,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -349,12 +349,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -379,7 +379,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -420,7 +420,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -481,7 +481,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -497,12 +497,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -511,7 +511,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -572,12 +572,12 @@ function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); 
       var synth = SOUND.dombra, buf = null, url = '../../../assets/audio/muz/dombra-aday-short.mp3';
       try { var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (OC) { fetch(url).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(res, rej){ new OC(1, 1, 44100).decodeAudioData(b, res, rej); }); }).then(function(d){ buf = d; }).catch(function(){}); } } catch(e){}
       SOUND.dombra = function(c, o, t){ if (!buf) return synth(c, o, t); var s = c.createBufferSource(); s.buffer = buf; var g = c.createGain(); g.gain.value = .9; s.connect(g); g.connect(o); s.start(t); };
-      var kuy = null, LBL = '🎶 Послушать кюй «Адай»';
+      var kuy = null, LBL = '🎶 «Адай» күйін тыңдау';
       window.muKuy = function(btn){ try {
         if (kuy && !kuy.paused){ kuy.pause(); kuy = null; if (btn) btn.textContent = LBL; return; }
         stopSpeak(); kuy = new Audio('../../../assets/audio/muz/dombra-aday-long.mp3');
         kuy.onended = function(){ if (btn) btn.textContent = LBL; };
-        kuy.play(); if (btn) btn.textContent = '⏹ Остановить';
+        kuy.play(); if (btn) btn.textContent = '⏹ Тоқтату';
       } catch(e){} };
     })();
     var CLS = { drum:'a', maracas:'b', tambourine:'b', triangle:'c', konyrau:'c', xylophone:'d', piano:'d', dombra:'e', violin:'f' };
@@ -594,12 +594,12 @@ SOUND.violin = function(c, o, t){ [440, 494, 523, 494].forEach(function(f, i){ v
   var buf = null, url = '../../../assets/audio/muz/violin-short.mp3';
   try { var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (OC) { fetch(url).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Promise(function(res, rej){ new OC(1, 1, 44100).decodeAudioData(b, res, rej); }); }).then(function(d){ buf = d; }).catch(function(){}); } } catch(e){}
   SOUND.violin = function(c, o, t){ if (!buf) return synth(c, o, t); var s = c.createBufferSource(); s.buffer = buf; var g = c.createGain(); g.gain.value = 1.5; s.connect(g); g.connect(o); s.start(t); };
-  var vl = null, LBL = '🎻 Послушать мелодию';
+  var vl = null, LBL = '🎻 Әуенді тыңдау';
   window.muVln = function(btn){ try {
     if (vl && !vl.paused){ vl.pause(); vl = null; if (btn) btn.textContent = LBL; return; }
     stopSpeak(); vl = new Audio('../../../assets/audio/muz/violin-long.mp3');
     vl.onended = function(){ if (btn) btn.textContent = LBL; };
-    vl.play(); if (btn) btn.textContent = '⏹ Остановить';
+    vl.play(); if (btn) btn.textContent = '⏹ Тоқтату';
   } catch(e){} };
 })();
 function master(){ var c = actx(); if (!c) return null; var m = c.createGain(); m.gain.value = .6; m.connect(c.destination); return { c: c, m: m, t: c.currentTime + .03 }; }
@@ -624,7 +624,7 @@ function muNote(f){ stopSpeak(); var x = master(); if (!x) return; try { tone(x.
 window.__muSound = { SOUND: SOUND, env: env }; window.muInst = muInst; window.muPair = muPair; window.muRhythm = muRhythm; window.muNote = muNote;
 
 /* ================= данные ================= */
-const INST = [['piano', 'Фортепиано', 'У фортепиано много клавиш. Нажимаешь клавишу, и звучит нота.'], ['violin', 'Скрипка', 'На скрипке играют смычком по струнам.'], ['dombra', 'Домбра', 'Казахский народный инструмент с двумя струнами.'], ['drum', 'Барабан', 'По барабану бьют палочками, и он гремит.'], ['tambourine', 'Бубен', 'Бубен звенит и гремит, если его трясти или стучать по нему.'], ['xylophone', 'Ксилофон', 'На ксилофоне играют палочками по цветным пластинкам.'], ['triangle', 'Треугольник', 'Треугольник звенит тонко и чисто, если ударить по нему палочкой.'], ['konyrau', 'Конырау', 'Казахский народный инструмент: он звенит, как колокольчик.'], ['maracas', 'Маракасы', 'Маракасы шуршат и гремят, если их трясти.']];
+const INST = [['piano', 'Фортепиано', 'Фортепианода пернелер көп. Пернені бассаң, нота дыбысталады.'], ['violin', 'Скрипка', 'Скрипкада ысқышпен ішектерді тартып ойнайды.'], ['dombra', 'Домбыра', 'Қазақтың екі ішекті халық аспабы.'], ['drum', 'Барабан', 'Барабанды таяқшалармен ұрады, ол гүрсілдейді.'], ['tambourine', 'Бубен', 'Бубенді сілкісең немесе ұрсаң, ол сыңғырлап, сылдырлайды.'], ['xylophone', 'Ксилофон', 'Ксилофонда түрлі-түсті пластинкаларды таяқшалармен ұрып ойнайды.'], ['triangle', 'Үшбұрыш', 'Үшбұрышты таяқшамен ұрсаң, ол жіңішке әрі таза сыңғырлайды.'], ['konyrau', 'Қоңырау', 'Қазақтың халық аспабы: ол қоңырау сияқты сыңғырлайды.'], ['maracas', 'Маракас', 'Маракасты сілкісе, ол сылдырлап, шуылдайды.']];
 const NM = {}, DS = {}; INST.forEach(x => { NM[x[0]] = x[1]; DS[x[0]] = x[2]; });
 const KEYS = INST.map(x => x[0]), SOUNDED = Object.keys(SOUND);
 const NOISY = ['drum', 'tambourine', 'xylophone', 'triangle', 'maracas'], OTHERS = ['piano', 'violin', 'dombra', 'konyrau'];
@@ -632,9 +632,9 @@ const FOLK = ['dombra', 'konyrau'];
 const NOTES = [['До', 261.6], ['Ре', 293.7], ['Ми', 329.6], ['Фа', 349.2], ['Соль', 392], ['Ля', 440], ['Си', 493.9], ['До', 523.3]];
 const SYM = { s: '●', l: '▬' };
 const rsym = p => p.split('').map(c => SYM[c]).join(' ');
-const rdesc = p => { const s = p.split('').filter(c => c === 's').length, l = p.length - s; return 'Коротких: ' + s + ', длинных: ' + l + '.'; };
+const rdesc = p => { const s = p.split('').filter(c => c === 's').length, l = p.length - s; return 'Қысқа: ' + s + ', ұзын: ' + l + '.'; };
 function rpat(){ for (;;){ let p = ''; for (let i = 0; i < 4; i++) p += Math.random() < .5 ? 's' : 'l'; if (p.indexOf('s') >= 0 && p.indexOf('l') >= 0) return p; } }
-const spkBtn = js => '<button class="mu-spk" onclick="' + js + '">🔊 Послушать</button>';
+const spkBtn = js => '<button class="mu-spk" onclick="' + js + '">🔊 Тыңдау</button>';
 const picBox = (k, w) => '<div class="mu-pic">' + pic(k, w || 130) + '</div>';
 const svgP = k => pic(k, 80);
 
@@ -642,51 +642,51 @@ const svgP = k => pic(k, 80);
 const GENS = {
   instName(){
     const k = pick(KEYS), set = shuffle([k].concat(shuffle(KEYS.filter(x => x !== k)).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Как называется этот инструмент?</div><div class="es-card">' + picBox(k, 150) + '</div>', opts: set.map(x => NM[x]), ans: NM[k], hint: NM[k] + '. ' + DS[k] };
+    return { html: '<div class="ac-qtxt">Бұл аспап қалай аталады?</div><div class="es-card">' + picBox(k, 150) + '</div>', opts: set.map(x => NM[x]), ans: NM[k], hint: NM[k] + '. ' + DS[k] };
   },
   instFind(){
     const k = pick(KEYS), set = shuffle([k].concat(shuffle(KEYS.filter(x => x !== k)).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Найди инструмент</div><div class="es-card"><div class="nm">' + NM[k] + '</div></div>', svgopts: true, opts: set.map(svgP), ans: svgP(k), hint: NM[k] + '. ' + DS[k] };
+    return { html: '<div class="ac-qtxt">Аспапты тап</div><div class="es-card"><div class="nm">' + NM[k] + '</div></div>', svgopts: true, opts: set.map(svgP), ans: svgP(k), hint: NM[k] + '. ' + DS[k] };
   },
   instListen(){
     const k = pick(SOUNDED), cls = {}; cls[CLS[k]] = 1; const set = [k];
     shuffle(KEYS.filter(x => x !== k)).forEach(x => { if (set.length < 4 && SOUND[x] && !cls[CLS[x]]){ cls[CLS[x]] = 1; set.push(x); } });
-    return { html: '<div class="ac-qtxt">Послушай и найди инструмент</div><div class="es-card">' + spkBtn("muInst('" + k + "')") + '</div>', svgopts: true, opts: shuffle(set).map(svgP), ans: svgP(k), hint: 'Это ' + NM[k].toLowerCase() + '. ' + DS[k] + ' ' + spkBtn("muInst('" + k + "')") };
+    return { html: '<div class="ac-qtxt">Тыңдап, аспапты тап</div><div class="es-card">' + spkBtn("muInst('" + k + "')") + '</div>', svgopts: true, opts: shuffle(set).map(svgP), ans: svgP(k), hint: 'Бұл — ' + NM[k].toLowerCase() + '. ' + DS[k] + ' ' + spkBtn("muInst('" + k + "')") };
   },
   noiseYN(){
     const k = pick(KEYS), y = NOISY.indexOf(k) >= 0;
-    return { html: '<div class="ac-qtxt">Это шумовой инструмент?</div><div class="es-card">' + picBox(k, 120) + '<div class="nm">' + NM[k] + '</div></div>', opts: ['Да', 'Нет'], ans: y ? 'Да' : 'Нет',
-      hint: NM[k] + (y ? ' — шумовой инструмент.' : ' — не шумовой инструмент.') + ' Шумовые: барабан, бубен, ксилофон, треугольник и маракасы.' };
+    return { html: '<div class="ac-qtxt">Бұл шулы аспап па?</div><div class="es-card">' + picBox(k, 120) + '<div class="nm">' + NM[k] + '</div></div>', opts: ['Иә', 'Жоқ'], ans: y ? 'Иә' : 'Жоқ',
+      hint: NM[k] + (y ? ' — шулы аспап.' : ' — шулы аспап емес.') + ' Шулы аспаптар: барабан, бубен, ксилофон, үшбұрыш және маракас.' };
   },
   folkWho(){
     const k = pick(FOLK), set = shuffle([k].concat(shuffle(['piano', 'violin', 'xylophone', 'triangle', 'maracas']).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Какой инструмент — казахский народный?</div>', svgopts: true, opts: set.map(svgP), ans: svgP(k), hint: NM[k] + ' — казахский народный инструмент. ' + DS[k] };
+    return { html: '<div class="ac-qtxt">Қай аспап — қазақтың халық аспабы?</div>', svgopts: true, opts: set.map(svgP), ans: svgP(k), hint: NM[k] + ' — қазақтың халық аспабы. ' + DS[k] };
   },
   folkDesc(){
-    const q = pick([['dombra', 'У этого казахского инструмента две струны.'], ['konyrau', 'Этот казахский инструмент звенит, как колокольчик.']]), k = q[0];
+    const q = pick([['dombra', 'Бұл қазақ аспабының екі ішегі бар.'], ['konyrau', 'Бұл қазақ аспабы қоңырау сияқты сыңғырлайды.']]), k = q[0];
     const set = shuffle([k, k === 'dombra' ? 'konyrau' : 'dombra'].concat(shuffle(['piano', 'violin', 'drum', 'maracas']).slice(0, 2)));
-    return { html: '<div class="ac-qtxt">Угадай инструмент</div><div class="es-card"><div class="em">🤔</div><div class="tx">' + q[1] + '</div></div>', opts: set.map(x => NM[x]), ans: NM[k], hint: NM[k] + ': ' + DS[k] + ' ' + spkBtn("muInst('" + k + "')") };
+    return { html: '<div class="ac-qtxt">Аспапты тап</div><div class="es-card"><div class="em">🤔</div><div class="tx">' + q[1] + '</div></div>', opts: set.map(x => NM[x]), ans: NM[k], hint: NM[k] + ': ' + DS[k] + ' ' + spkBtn("muInst('" + k + "')") };
   },
   cmpPitch(){
     const P = [262, 330, 392, 523, 659, 784]; let a, b; do { a = pick(P); b = pick(P); } while (Math.max(a, b) / Math.min(a, b) < 1.5);
-    const hi = Math.random() < .5; const ans = (hi ? a > b : a < b) ? 'Первый' : 'Второй';
-    return { html: '<div class="ac-qtxt">Какой звук <b>' + (hi ? 'выше' : 'ниже') + '</b>?</div><div class="es-card">' + spkBtn("muPair('pitch'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Первый', 'Второй'], ans,
-      hint: 'Первый звук ' + (a > b ? 'выше' : 'ниже') + ', чем второй. Высокие звуки звенят тонко, низкие гудят. ' + spkBtn("muPair('pitch'," + a + ',' + b + ')') };
+    const hi = Math.random() < .5; const ans = (hi ? a > b : a < b) ? 'Бірінші' : 'Екінші';
+    return { html: '<div class="ac-qtxt">Қай дыбыс <b>' + (hi ? 'жоғарырақ' : 'төменірек') + '</b>?</div><div class="es-card">' + spkBtn("muPair('pitch'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Бірінші', 'Екінші'], ans,
+      hint: 'Бірінші дыбыс екіншіден ' + (a > b ? 'жоғарырақ' : 'төменірек') + '. Жоғары дыбыстар жіңішке сыңғырлайды, төмен дыбыстар гүрілдейді. ' + spkBtn("muPair('pitch'," + a + ',' + b + ')') };
   },
   cmpLoud(){
-    const a = pick([.6, .12]), b = a > .3 ? .12 : .6, loud = Math.random() < .5; const ans = (loud ? a > b : a < b) ? 'Первый' : 'Второй';
-    return { html: '<div class="ac-qtxt">Какой звук <b>' + (loud ? 'громче' : 'тише') + '</b>?</div><div class="es-card">' + spkBtn("muPair('loud'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Первый', 'Второй'], ans,
-      hint: 'Первый звук ' + (a > b ? 'громче' : 'тише') + ', чем второй. ' + spkBtn("muPair('loud'," + a + ',' + b + ')') };
+    const a = pick([.6, .12]), b = a > .3 ? .12 : .6, loud = Math.random() < .5; const ans = (loud ? a > b : a < b) ? 'Бірінші' : 'Екінші';
+    return { html: '<div class="ac-qtxt">Қай дыбыс <b>' + (loud ? 'қаттырақ' : 'ақырынырақ') + '</b>?</div><div class="es-card">' + spkBtn("muPair('loud'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Бірінші', 'Екінші'], ans,
+      hint: 'Бірінші дыбыс екіншіден ' + (a > b ? 'қаттырақ' : 'ақырынырақ') + '. ' + spkBtn("muPair('loud'," + a + ',' + b + ')') };
   },
   cmpTempo(){
-    const a = pick([.2, .55]), b = a < .3 ? .55 : .2, fast = Math.random() < .5; const ans = (fast ? a < b : a > b) ? 'Первое' : 'Второе';
-    return { html: '<div class="ac-qtxt">Где музыка <b>' + (fast ? 'быстрее' : 'медленнее') + '</b>?</div><div class="es-card">' + spkBtn("muPair('tempo'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Первое', 'Второе'], ans,
-      hint: 'В первом звучании звуки идут ' + (a < b ? 'быстрее' : 'медленнее') + ', чем во втором. ' + spkBtn("muPair('tempo'," + a + ',' + b + ')') };
+    const a = pick([.2, .55]), b = a < .3 ? .55 : .2, fast = Math.random() < .5; const ans = (fast ? a < b : a > b) ? 'Бірінші' : 'Екінші';
+    return { html: '<div class="ac-qtxt">Қай әуен <b>' + (fast ? 'жылдамырақ' : 'баяуырақ') + '</b>?</div><div class="es-card">' + spkBtn("muPair('tempo'," + a + ',' + b + ')') + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Бірінші', 'Екінші'], ans,
+      hint: 'Бірінші әуенде дыбыстар екіншісіне қарағанда ' + (a < b ? 'жылдамырақ' : 'баяуырақ') + ' келеді. ' + spkBtn("muPair('tempo'," + a + ',' + b + ')') };
   },
   rhythmQ(){
     const p = rpat(), set = [p]; while (set.length < 3){ const q = rpat(); if (set.indexOf(q) < 0) set.push(q); }
-    return { html: '<div class="ac-qtxt">Какой ритм ты слышишь?</div><div class="es-card">' + spkBtn("muRhythm('" + p + "')") + '<div class="tx">● — короткий звук, ▬ — длинный звук</div></div>', opts: shuffle(set).map(rsym), ans: rsym(p),
-      hint: 'Ты слышал такой ритм: ' + rsym(p) + '. ' + rdesc(p) + ' ' + spkBtn("muRhythm('" + p + "')") };
+    return { html: '<div class="ac-qtxt">Қандай ырғақты естіп тұрсың?</div><div class="es-card">' + spkBtn("muRhythm('" + p + "')") + '<div class="tx">● — қысқа дыбыс, ▬ — ұзын дыбыс</div></div>', opts: shuffle(set).map(rsym), ans: rsym(p),
+      hint: 'Сен мынадай ырғақты естідің: ' + rsym(p) + '. ' + rdesc(p) + ' ' + spkBtn("muRhythm('" + p + "')") };
   }
 };
 
@@ -695,96 +695,96 @@ const SCENES = {};
 SCENES.video = window.LessonVideoScene;
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на карточку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Карточканы бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card; if (it.play) it.play();
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
-const icard = k => picBox(k, 120) + '<div class="nm">' + NM[k] + '</div><div class="tx">' + DS[k] + '</div>' + spkBtn("muInst('" + k + "')") + (k === 'dombra' ? '<button class="mu-spk" onclick="muKuy(this)">🎶 Послушать кюй «Адай»</button><div class="tx" style="font-size:.85em;opacity:.8">Кюй «Адай», композитор Курмангазы (1818–1889).</div>' : '') + (k === 'violin' ? '<button class="mu-spk" onclick="muVln(this)">🎻 Послушать мелодию</button>' : '');
-SCENES.instTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 7, done: 'Ты познакомился с музыкальными инструментами!',
+const icard = k => picBox(k, 120) + '<div class="nm">' + NM[k] + '</div><div class="tx">' + DS[k] + '</div>' + spkBtn("muInst('" + k + "')") + (k === 'dombra' ? '<button class="mu-spk" onclick="muKuy(this)">🎶 «Адай» күйін тыңдау</button><div class="tx" style="font-size:.85em;opacity:.8">«Адай» күйі, композиторы Құрманғазы (1818–1889).</div>' : '') + (k === 'violin' ? '<button class="mu-spk" onclick="muVln(this)">🎻 Әуенді тыңдау</button>' : '');
+SCENES.instTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 7, done: 'Сен музыкалық аспаптармен таныстың!',
   items: INST.map(x => ({ k: x[0], b: pic(x[0], 56), small: x[1], play: SOUND[x[0]] ? () => muInst(x[0]) : null, card: icard(x[0]) })) });
-SCENES.folkTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 2, done: 'Домбра и конырау — казахские народные инструменты.',
+SCENES.folkTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 2, done: 'Домбыра мен қоңырау — қазақтың халық аспаптары.',
   items: FOLK.map(k => ({ k, b: pic(k, 70), small: NM[k], play: () => muInst(k), card: icard(k) })) });
-SCENES.rhythmTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Ритм — это короткие и длинные звуки по порядку.',
+SCENES.rhythmTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Ырғақ — қысқа және ұзын дыбыстардың ретімен келуі.',
   items: ['ssll', 'lsls', 'slss', 'llss'].map((p, i) => ({ k: p, b: '<span style="font-size:1.1rem">' + rsym(p) + '</span>', play: () => muRhythm(p), card: '<div class="mu-rh">' + rsym(p) + '</div><div class="tx">' + rdesc(p) + '</div>' + spkBtn("muRhythm('" + p + "')") })) });
 /* --- клавиши и высота звука --- */
 SCENES.pianoKeys = function(stage, st, ctx){
   const got = { low: 0, high: 0, keys: {} };
-  stage.innerHTML = '<div class="mu-lh"><button class="mu-spk" data-w="low">🐻 Низкий звук</button><button class="mu-spk" data-w="high">🐦 Высокий звук</button></div><div class="mu-keys" id="k-k"></div><div class="es-card" id="k-c"><div class="tx">Нажми на низкий и высокий звук, а потом поиграй на клавишах: слева звуки ниже, справа выше.</div></div>';
-  $('#k-k', stage).innerHTML = NOTES.map((n, i) => '<button class="mu-key" data-i="' + i + '" aria-label="клавиша">' + n[0] + '</button>').join('');
-  function chk(){ const n = Object.keys(got.keys).length; if (got.low && got.high && n >= 6){ ctx.fb('Слева звуки низкие, справа высокие!', 'ok'); ctx.done(); } else ctx.fb('Нужно: низкий звук, высокий звук и 6 разных клавиш (сейчас клавиш: ' + n + ').', 'info'); }
-  $$('.mu-spk', stage).forEach(b => b.onclick = function(){ if (b.dataset.w === 'low'){ muNote(130.8); got.low = 1; $('#k-c', stage).innerHTML = '<div class="tx">Это низкий звук. Он гудит.</div>'; } else { muNote(1046.5); got.high = 1; $('#k-c', stage).innerHTML = '<div class="tx">Это высокий звук. Он звенит тонко.</div>'; } chk(); });
+  stage.innerHTML = '<div class="mu-lh"><button class="mu-spk" data-w="low">🐻 Төмен дыбыс</button><button class="mu-spk" data-w="high">🐦 Жоғары дыбыс</button></div><div class="mu-keys" id="k-k"></div><div class="es-card" id="k-c"><div class="tx">Төмен және жоғары дыбысты бас, содан кейін пернелерде ойна: сол жақта дыбыстар төмен, оң жақта жоғары.</div></div>';
+  $('#k-k', stage).innerHTML = NOTES.map((n, i) => '<button class="mu-key" data-i="' + i + '" aria-label="перне">' + n[0] + '</button>').join('');
+  function chk(){ const n = Object.keys(got.keys).length; if (got.low && got.high && n >= 6){ ctx.fb('Сол жақта дыбыстар төмен, оң жақта жоғары!', 'ok'); ctx.done(); } else ctx.fb('Керегі: төмен дыбыс, жоғары дыбыс және 6 әртүрлі перне (қазір пернелер: ' + n + ').', 'info'); }
+  $$('.mu-spk', stage).forEach(b => b.onclick = function(){ if (b.dataset.w === 'low'){ muNote(130.8); got.low = 1; $('#k-c', stage).innerHTML = '<div class="tx">Бұл төмен дыбыс. Ол гүрілдейді.</div>'; } else { muNote(1046.5); got.high = 1; $('#k-c', stage).innerHTML = '<div class="tx">Бұл жоғары дыбыс. Ол жіңішке сыңғырлайды.</div>'; } chk(); });
   $$('.mu-key', stage).forEach(b => b.onclick = function(){ const i = +b.dataset.i; muNote(NOTES[i][1]); got.keys[i] = 1; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 250); chk(); });
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'u1', icon: '🎻', title: 'Музыкальные инструменты', goal: 'Знать музыкальные инструменты',
+  { id: 'u1', icon: '🎻', title: 'Музыкалық аспаптар', goal: 'Музыкалық аспаптарды білу',
     steps: [
-      { id: 'u1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Музыкальные инструменты',
+      { id: 'u1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Музыкалық аспаптар',
         src: '../../../assets/video/grade1-muzyka-muz-u1.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u1s1', scene: 'instTap', gate: true, title: 'Знакомимся с инструментами',
-        text: 'Привет! Это Барсик. Сегодня мы поговорим о музыке. Музыку играют на разных инструментах. Есть фортепиано, скрипка, домбра, барабан, бубен, ксилофон, треугольник, конырау и маракасы. Нажимай на инструменты, и я покажу, как каждый из них звучит.' },
-      { id: 'u1s2', scene: 'quiz', gate: true, count: 6, gens: ['instName'], title: 'Как называется инструмент?',
-        text: 'Посмотри на картинку и выбери название инструмента.' },
-      { id: 'u1s3', scene: 'quiz', gate: true, count: 6, gens: ['instFind'], title: 'Найди инструмент',
-        text: 'Теперь наоборот. Прочитай название и найди нужную картинку.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u1s1', scene: 'instTap', gate: true, title: 'Аспаптармен танысамыз',
+        text: 'Сәлем! Бұл — Барсик. Бүгін музыка туралы айтамыз. Музыканы әртүрлі аспаптарда ойнайды. Фортепиано, скрипка, домбыра, барабан, бубен, ксилофон, үшбұрыш, қоңырау және маракас бар. Аспаптарды бас, мен олардың қалай дыбысталатынын көрсетемін.' },
+      { id: 'u1s2', scene: 'quiz', gate: true, count: 6, gens: ['instName'], title: 'Аспап қалай аталады?',
+        text: 'Суретке қарап, аспаптың атын таңда.' },
+      { id: 'u1s3', scene: 'quiz', gate: true, count: 6, gens: ['instFind'], title: 'Аспапты тап',
+        text: 'Енді керісінше. Атауын оқы да, керекті суретті тап.' }
     ] },
-  { id: 'u2', icon: '🎧', title: 'Слушаем инструменты', goal: 'Узнавать инструменты по звучанию; знать шумовые инструменты',
+  { id: 'u2', icon: '🎧', title: 'Аспаптарды тыңдаймыз', goal: 'Аспаптарды дыбысынан тану; шулы аспаптарды білу',
     steps: [
-      { id: 'u2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Слушаем инструменты',
+      { id: 'u2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Аспаптарды тыңдаймыз',
         src: '../../../assets/video/grade1-muzyka-muz-u2.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u2s1', scene: 'quiz', gate: true, count: 6, gens: ['instListen'], title: 'Послушай и найди',
-        text: 'Теперь слушай внимательно. Нажми на кнопку с динамиком, послушай звук и найди инструмент, который так звучит. Не забудь включить звук.' },
-      { id: 'u2s2', scene: 'quiz', gate: true, count: 6, gens: ['noiseYN'], title: 'Шумовые инструменты',
-        text: 'Некоторые инструменты называют шумовыми. Это барабан, бубен, ксилофон, треугольник и маракасы. Остальные инструменты: фортепиано, скрипка, домбра и конырау. Реши, шумовой ли этот инструмент.' },
-      { id: 'u2s3', scene: 'quiz', gate: true, count: 8, gens: ['instListen', 'noiseYN', 'instName'], title: 'Проверим себя',
-        text: 'Повторим всё вместе: звуки, названия и шумовые инструменты.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u2s1', scene: 'quiz', gate: true, count: 6, gens: ['instListen'], title: 'Тыңда да, тап',
+        text: 'Енді мұқият тыңда. Динамик белгісі бар түймені бас, дыбысты тыңда және осылай дыбысталатын аспапты тап. Дыбысты қосуды ұмытпа.' },
+      { id: 'u2s2', scene: 'quiz', gate: true, count: 6, gens: ['noiseYN'], title: 'Шулы аспаптар',
+        text: 'Кейбір аспаптарды шулы деп атайды. Бұлар: барабан, бубен, ксилофон, үшбұрыш және маракас. Қалған аспаптар: фортепиано, скрипка, домбыра және қоңырау. Бұл аспаптың шулы екенін шеш.' },
+      { id: 'u2s3', scene: 'quiz', gate: true, count: 8, gens: ['instListen', 'noiseYN', 'instName'], title: 'Өзімізді тексерейік',
+        text: 'Бәрін бірге қайталайық: дыбыстар, атаулар және шулы аспаптар.' }
     ] },
-  { id: 'u3', icon: '🎶', title: 'Домбра и конырау', goal: 'Знать казахские народные инструменты',
+  { id: 'u3', icon: '🎶', title: 'Домбыра және қоңырау', goal: 'Қазақтың халық аспаптарын білу',
     steps: [
-      { id: 'u3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Домбра и конырау',
+      { id: 'u3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Домбыра және қоңырау',
         src: '../../../assets/video/grade1-muzyka-muz-u3.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u3s1', scene: 'folkTap', gate: true, title: 'Народные инструменты',
-        text: 'У казахского народа есть свои народные инструменты. Это домбра, у неё две струны, и конырау, который звенит, как колокольчик. Нажми на каждый, послушай и рассмотри.' },
-      { id: 'u3s2', scene: 'quiz', gate: true, count: 6, gens: ['folkWho'], title: 'Какой инструмент народный?',
-        text: 'Найди среди инструментов казахский народный.' },
-      { id: 'u3s3', scene: 'quiz', gate: true, count: 6, gens: ['folkDesc'], title: 'Угадай инструмент',
-        text: 'Прочитай описание и угадай, о каком инструменте идёт речь.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u3s1', scene: 'folkTap', gate: true, title: 'Халық аспаптары',
+        text: 'Қазақ халқының өз халық аспаптары бар. Бұл — домбыра, оның екі ішегі бар, және қоңырау, ол қоңырау сияқты сыңғырлайды. Әрқайсысын бас, тыңда және қара.' },
+      { id: 'u3s2', scene: 'quiz', gate: true, count: 6, gens: ['folkWho'], title: 'Қай аспап халықтық?',
+        text: 'Аспаптардың ішінен қазақтың халық аспабын тап.' },
+      { id: 'u3s3', scene: 'quiz', gate: true, count: 6, gens: ['folkDesc'], title: 'Аспапты тап',
+        text: 'Сипаттаманы оқы да, қай аспап туралы айтылғанын тап.' }
     ] },
-  { id: 'u4', icon: '🎹', title: 'Высоко, громко, быстро', goal: 'Различать высокие и низкие, громкие и тихие, быстрые и медленные звуки',
+  { id: 'u4', icon: '🎹', title: 'Жоғары, қатты, жылдам', goal: 'Жоғары және төмен, қатты және ақырын, жылдам және баяу дыбыстарды ажырату',
     steps: [
-      { id: 'u4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Высоко, громко, быстро',
+      { id: 'u4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жоғары, қатты, жылдам',
         src: '../../../assets/video/grade1-muzyka-muz-u4.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u4s1', scene: 'pianoKeys', gate: true, title: 'Высокие и низкие звуки',
-        text: 'Звуки бывают высокие и низкие. Низкий звук гудит, как большой медведь, а высокий звенит тонко, как птичка. На фортепиано слева звуки ниже, а справа выше. Нажми на низкий и высокий звук, а потом поиграй на клавишах.' },
-      { id: 'u4s2', scene: 'quiz', gate: true, count: 6, gens: ['cmpPitch', 'cmpLoud'], title: 'Выше или ниже, громче или тише',
-        text: 'Нажми на кнопку и послушай два звука по очереди. Потом ответь на вопрос: какой из них первый, а какой второй.' },
-      { id: 'u4s3', scene: 'quiz', gate: true, count: 8, gens: ['cmpTempo', 'cmpPitch', 'cmpLoud'], title: 'Быстрее или медленнее',
-        text: 'Музыка бывает быстрой и медленной. Послушай два звучания и ответь, где быстрее или медленнее.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u4s1', scene: 'pianoKeys', gate: true, title: 'Жоғары және төмен дыбыстар',
+        text: 'Дыбыстар жоғары және төмен болады. Төмен дыбыс үлкен аю сияқты гүрілдейді, ал жоғары дыбыс құс сияқты жіңішке сыңғырлайды. Фортепианода сол жақта дыбыстар төмен, ал оң жақта жоғары. Төмен және жоғары дыбысты бас, содан кейін пернелерде ойна.' },
+      { id: 'u4s2', scene: 'quiz', gate: true, count: 6, gens: ['cmpPitch', 'cmpLoud'], title: 'Жоғарырақ па, төменірек пе, қаттырақ па, ақырынырақ па',
+        text: 'Түймені бас та, екі дыбысты кезегімен тыңда. Содан кейін сұраққа жауап бер: қайсысы бірінші, қайсысы екінші.' },
+      { id: 'u4s3', scene: 'quiz', gate: true, count: 8, gens: ['cmpTempo', 'cmpPitch', 'cmpLoud'], title: 'Жылдамырақ па, баяуырақ па',
+        text: 'Музыка жылдам және баяу болады. Екі әуенді тыңда да, қайсысы жылдамырақ немесе баяуырақ екеніне жауап бер.' }
     ] },
-  { id: 'u5', icon: '🥁', title: 'Ритм', goal: 'Слышать ритм: короткие и длинные звуки',
+  { id: 'u5', icon: '🥁', title: 'Ырғақ', goal: 'Ырғақты есту: қысқа және ұзын дыбыстар',
     steps: [
-      { id: 'u5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Ритм',
+      { id: 'u5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ырғақ',
         src: '../../../assets/video/grade1-muzyka-muz-u5.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u5s1', scene: 'rhythmTap', gate: true, title: 'Что такое ритм',
-        text: 'У музыки есть ритм. Звуки бывают короткие и длинные. Короткий звук мы рисуем точкой, а длинный чёрточкой. Нажимай на карточки и слушай ритм.' },
-      { id: 'u5s2', scene: 'quiz', gate: true, count: 6, gens: ['rhythmQ'], title: 'Какой ритм?',
-        text: 'Послушай ритм и найди картинку, которая ему подходит. Нажми на кнопку и слушай внимательно.' },
-      { id: 'u5s3', scene: 'quiz', gate: true, count: 10, gens: ['instName', 'instFind', 'instListen', 'noiseYN', 'folkWho', 'folkDesc', 'cmpPitch', 'cmpLoud', 'cmpTempo', 'rhythmQ'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса. Инструменты, народные инструменты, высота, громкость, темп и ритм.' },
-      { id: 'u5s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь музыкальные инструменты, умеешь отличать высокие и низкие, громкие и тихие, быстрые и медленные звуки и слышишь ритм. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u5s1', scene: 'rhythmTap', gate: true, title: 'Ырғақ дегеніміз не',
+        text: 'Музыканың ырғағы бар. Дыбыстар қысқа және ұзын болады. Қысқа дыбысты нүктемен, ал ұзын дыбысты сызықпен саламыз. Карточкаларды бас та, ырғақты тыңда.' },
+      { id: 'u5s2', scene: 'quiz', gate: true, count: 6, gens: ['rhythmQ'], title: 'Қандай ырғақ?',
+        text: 'Ырғақты тыңда да, оған сай келетін суретті тап. Түймені бас та, мұқият тыңда.' },
+      { id: 'u5s3', scene: 'quiz', gate: true, count: 10, gens: ['instName', 'instFind', 'instListen', 'noiseYN', 'folkWho', 'folkDesc', 'cmpPitch', 'cmpLoud', 'cmpTempo', 'rhythmQ'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі. Аспаптар, халық аспаптары, дыбыс биіктігі, қаттылығы, қарқыны және ырғақ.' },
+      { id: 'u5s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен музыкалық аспаптарды білесің, жоғары және төмен, қатты және ақырын, жылдам және баяу дыбыстарды ажырата аласың және ырғақты естисің. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -851,90 +851,90 @@ function qaGen(arr){
 }
 const M = {};
 M.sing = [
-  ['Петь, стоя или сидя прямо', 1, 'Прямая спина помогает дышать и петь красиво.'], ['Перед песней спокойно вдохнуть', 1, 'Вдох перед началом нужен всем певцам.'],
-  ['Петь красиво, открывая рот', 1, 'Когда рот открыт, звук получается чистым.'], ['Начинать и заканчивать песню вместе со всеми', 1, 'В хоре все поют вместе, по жесту дирижёра.'],
-  ['Петь негромким, чистым голосом', 1, 'Красиво петь можно и без крика.'], ['Беречь горло: не пить ледяную воду перед пением', 1, 'Горло нужно беречь, это наш инструмент.'],
-  ['Кричать как можно громче', 0, 'Крик вредит горлу и портит песню.'], ['Петь сгорбившись или лёжа', 0, 'Сгорбившись дышать трудно, голос получается слабым.'],
-  ['Петь на морозе с открытым ртом', 0, 'Холодный воздух вредит горлу.'], ['Петь, когда болит горло', 0, 'Если горло болит, пению нужно дать отдых.'],
-  ['Петь громче всех, заглушая друзей', 0, 'В хоре мы слушаем друг друга.'], ['Закрывать рот и бормотать', 0, 'Слова нужно петь чётко.']
+  ['Түзу тұрып немесе түзу отырып ән айту', 1, 'Түзу арқа дем алуға және әдемі ән айтуға көмектеседі.'], ['Әнді бастамас бұрын тыныш дем алу', 1, 'Бастамас бұрын дем алу барлық әнші үшін керек.'],
+  ['Әдемі ән айту үшін аузыңды ашу', 1, 'Ауыз ашық болғанда, дыбыс таза шығады.'], ['Әнді бәрімен бірге бастап, бірге аяқтау', 1, 'Хорда бәрі дирижёрдің ишарасымен бірге ән айтады.'],
+  ['Ақырын, таза дауыспен ән айту', 1, 'Әдемі ән айтуға айғайламай да болады.'], ['Тамақты қорғау: ән айтар алдында мұздай су ішпеу', 1, 'Тамақты қорғау керек, ол — біздің аспабымыз.'],
+  ['Мүмкіндігінше қатты айғайлау', 0, 'Айғай тамаққа зиян, әнді бұзады.'], ['Бүкірейіп немесе жатып ән айту', 0, 'Бүкірейіп дем алу қиын, дауыс әлсіз шығады.'],
+  ['Аяз күні ауызды ашып ән айту', 0, 'Суық ауа тамаққа зиян.'], ['Тамағың ауырғанда ән айту', 0, 'Тамақ ауырса, әнге демалыс беру керек.'],
+  ['Достарыңның дауысын басып, бәрінен қатты ән айту', 0, 'Хорда біз бір-бірімізді тыңдаймыз.'], ['Аузыңды жауып, міңгірлеу', 0, 'Сөздерді анық айту керек.']
 ];
 GENS.singYN = function(){
   const r = pick(M.sing);
-  return { html: '<div class="ac-qtxt">Это правило пения верное?</div><div class="es-card"><div class="em">🎤</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Верно', 'Неверно'], ans: r[1] ? 'Верно' : 'Неверно', hint: r[2] };
+  return { html: '<div class="ac-qtxt">Бұл ән айту ережесі дұрыс па?</div><div class="es-card"><div class="em">🎤</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Дұрыс', 'Бұрыс'], ans: r[1] ? 'Дұрыс' : 'Бұрыс', hint: r[2] };
 };
 M.gest = [
-  { q: 'Дирижёр поднял руки и вдохнул. Что это значит?', e: '🙌', a: 'Приготовиться и вдохнуть', w: ['Закончить песню', 'Петь громче', 'Петь тише'], wide: true, h: 'Поднятые руки: внимание и вдох перед началом.' },
-  { q: 'Дирижёр сделал чёткий взмах рукой. Что делаем?', e: '👆', a: 'Начинаем петь вместе', w: ['Замолкаем', 'Поём тише', 'Уходим'], wide: true, h: 'Чёткий взмах — вступление: все начинают вместе.' },
-  { q: 'Дирижёр сжал руки в кулак. Что делаем?', e: '✊', a: 'Заканчиваем пение', w: ['Начинаем петь', 'Поём громче', 'Поём быстрее'], wide: true, h: 'Кулак означает конец: заканчиваем петь.' },
-  { q: 'Руки дирижёра стали шире, взмахи большие. Как петь?', e: '🙆', a: 'Громче', w: ['Тише', 'Молча', 'Тоньше'], h: 'Большие широкие жесты — громче.' },
-  { q: 'Дирижёр свёл ладони, движения маленькие. Как петь?', e: '🤏', a: 'Тише', w: ['Громче', 'Быстрее', 'Выше'], h: 'Маленькие жесты — тише.' },
-  { q: 'Дирижёр машет медленно и плавно. Как петь?', e: '🐢', a: 'Медленно', w: ['Быстро', 'Очень громко', 'Громко и быстро'], wide: true, h: 'Медленные взмахи показывают медленный темп.' },
-  { q: 'Дирижёр машет быстро. Как петь?', e: '🐇', a: 'Быстро', w: ['Медленно', 'Тихо', 'Не петь'], h: 'Быстрые взмахи — быстрый темп.' },
-  { q: 'Кто управляет хором и оркестром?', e: '🧑🏫', a: 'Дирижёр', w: ['Композитор', 'Слушатель', 'Зритель'], h: 'Хором или оркестром управляет дирижёр.' }
+  { q: 'Дирижёр қолдарын көтеріп, дем алды. Бұл не білдіреді?', e: '🙌', a: 'Дайындалу және дем алу', w: ['Әнді аяқтау', 'Қаттырақ айту', 'Ақырынырақ айту'], wide: true, h: 'Көтерілген қолдар: назар аудар және бастамас бұрын дем ал.' },
+  { q: 'Дирижёр қолын анық сермеді. Не істейміз?', e: '👆', a: 'Бірге ән айта бастаймыз', w: ['Үнсіз қаламыз', 'Ақырынырақ айтамыз', 'Кетіп қаламыз'], wide: true, h: 'Анық сілтеу — бастау: бәрі бірге бастайды.' },
+  { q: 'Дирижёр қолдарын жұдырықтап түйді. Не істейміз?', e: '✊', a: 'Әнді аяқтаймыз', w: ['Ән айта бастаймыз', 'Қаттырақ айтамыз', 'Жылдамырақ айтамыз'], wide: true, h: 'Жұдырық — аяқтау белгісі: ән айтуды аяқтаймыз.' },
+  { q: 'Дирижёрдің қолдары кеңейді, сілтеулері үлкен. Қалай айту керек?', e: '🙆', a: 'Қаттырақ', w: ['Ақырынырақ', 'Үнсіз', 'Жіңішкерек'], h: 'Үлкен кең қимылдар — қаттырақ.' },
+  { q: 'Дирижёр алақандарын жақындатты, қимылдары кішкентай. Қалай айту керек?', e: '🤏', a: 'Ақырынырақ', w: ['Қаттырақ', 'Жылдамырақ', 'Жоғарырақ'], h: 'Кішкентай қимылдар — ақырынырақ.' },
+  { q: 'Дирижёр баяу әрі жайлап қолын сілтейді. Қалай айту керек?', e: '🐢', a: 'Баяу', w: ['Жылдам', 'Өте қатты', 'Қатты және жылдам'], wide: true, h: 'Баяу сілтеулер баяу қарқынды көрсетеді.' },
+  { q: 'Дирижёр жылдам сілтейді. Қалай айту керек?', e: '🐇', a: 'Жылдам', w: ['Баяу', 'Ақырын', 'Ән айтпау'], h: 'Жылдам сілтеулер — жылдам қарқын.' },
+  { q: 'Хорды және оркестрді кім басқарады?', e: '🧑🏫', a: 'Дирижёр', w: ['Композитор', 'Тыңдаушы', 'Көрермен'], h: 'Хорды немесе оркестрді дирижёр басқарады.' }
 ];
 M.struct = [
-  { q: 'Как называется часть песни, которая повторяется с одинаковыми словами?', a: 'Припев', w: ['Куплет', 'Пауза', 'Нота'], wide: true, h: 'Припев повторяется после каждого куплета.' },
-  { q: 'Как называется часть песни, в которой слова каждый раз новые?', a: 'Куплет', w: ['Припев', 'Пауза', 'Ритм'], wide: true, h: 'В каждом куплете слова новые.' },
-  { q: 'Песня: куплет, припев, куплет, припев. Сколько раз пели припев?', a: '2', w: ['1', '3', '4'], h: 'Припев пели после первого куплета и после второго: два раза.' },
-  { q: 'Какая часть песни повторяется и легко запоминается?', a: 'Припев', w: ['Куплет'], h: 'Припев повторяется, поэтому его легко запомнить.' },
-  { q: 'Из каких частей состоит песня?', a: 'Из куплетов и припева', w: ['Из одних нот', 'Из одних пауз'], wide: true, h: 'Песню составляют куплеты и припев.' },
-  { q: 'Песня начинается обычно с ...', a: 'куплета', w: ['паузы', 'аплодисментов'], h: 'Чаще всего песня начинается с куплета, а потом звучит припев.' }
+  { q: 'Әннің бірдей сөздермен қайталанатын бөлігі қалай аталады?', a: 'Қайырма', w: ['Шумақ', 'Үзіліс', 'Нота'], wide: true, h: 'Қайырма әр шумақтан кейін қайталанады.' },
+  { q: 'Әннің сөздері әр жолы жаңа болатын бөлігі қалай аталады?', a: 'Шумақ', w: ['Қайырма', 'Үзіліс', 'Ырғақ'], wide: true, h: 'Әр шумақта сөздер жаңа болады.' },
+  { q: 'Ән: шумақ, қайырма, шумақ, қайырма. Қайырманы неше рет айтты?', a: '2', w: ['1', '3', '4'], h: 'Қайырманы бірінші шумақтан кейін және екінші шумақтан кейін айтты: екі рет.' },
+  { q: 'Әннің қай бөлігі қайталанады және оңай есте қалады?', a: 'Қайырма', w: ['Шумақ'], h: 'Қайырма қайталанады, сондықтан оны есте сақтау оңай.' },
+  { q: 'Ән қандай бөліктерден тұрады?', a: 'Шумақтардан және қайырмадан', w: ['Тек ноталардан', 'Тек үзілістерден'], wide: true, h: 'Әнді шумақтар мен қайырма құрайды.' },
+  { q: 'Ән әдетте ... басталады.', a: 'шумақтан', w: ['үзілістен', 'қол шапалақтаудан'], h: 'Көбіне ән шумақтан басталады, содан кейін қайырма шырқалады.' }
 ];
 M.genre = [
-  { q: 'Послушай музыку. Какой это жанр?', snd: 'march', a: 'Марш', w: ['Танец', 'Песня'], h: 'Чёткий, ровный шаг: это марш. Под него шагают.' },
-  { q: 'Послушай музыку. Какой это жанр?', snd: 'waltz', a: 'Танец', w: ['Марш', 'Песня'], h: 'Лёгкая кружащаяся музыка: это танец (вальс). Под неё танцуют.' },
-  { q: 'Послушай музыку. Какой это жанр?', snd: 'lullaby', a: 'Песня', w: ['Марш', 'Танец'], h: 'Плавная напевная мелодия: это песня (колыбельная). Её можно петь.' },
-  { q: 'Под какую музыку шагают строем?', e: '🥁', a: 'Марш', w: ['Танец', 'Колыбельная'], h: 'Под марш шагают в ногу.' },
-  { q: 'Под какую музыку танцуют?', e: '💃', a: 'Танец', w: ['Марш', 'Песня без мелодии'], wide: true, h: 'Танцуют под танцевальную музыку.' },
-  { q: 'Какой жанр можно петь со словами?', e: '🎤', a: 'Песня', w: ['Марш', 'Танец'], h: 'Песню поют со словами.' }
+  { q: 'Музыканы тыңда. Бұл қандай жанр?', snd: 'march', a: 'Марш', w: ['Би', 'Ән'], h: 'Анық, тегіс қадам: бұл — марш. Оған қадам басады.' },
+  { q: 'Музыканы тыңда. Бұл қандай жанр?', snd: 'waltz', a: 'Би', w: ['Марш', 'Ән'], h: 'Жеңіл айналатын музыка: бұл — би (вальс). Оған билейді.' },
+  { q: 'Музыканы тыңда. Бұл қандай жанр?', snd: 'lullaby', a: 'Ән', w: ['Марш', 'Би'], h: 'Жайлап ән салатын әуен: бұл — ән (бесік жыры). Оны айтуға болады.' },
+  { q: 'Қандай музыкаға сап түзеп қадам басады?', e: '🥁', a: 'Марш', w: ['Би', 'Бесік жыры'], h: 'Маршқа аяқты қағыстырып қадам басады.' },
+  { q: 'Қандай музыкаға билейді?', e: '💃', a: 'Би', w: ['Марш', 'Әуені жоқ ән'], wide: true, h: 'Би музыкасына билейді.' },
+  { q: 'Қандай жанрды сөздермен айтуға болады?', e: '🎤', a: 'Ән', w: ['Марш', 'Би'], h: 'Әнді сөздермен айтады.' }
 ];
-const TN = { bday: 'С днём рождения', jingle: 'Бубенчики', twinkle: 'Звёздочка', ode: 'Ода к радости', jacques: 'Братец Яков' };
+const TN = { bday: 'Туған күніңмен', jingle: 'Қоңыраулар', twinkle: 'Жұлдызша', ode: 'Қуаныш әні', jacques: 'Жақып аға' };
 GENS.tuneName = function(){
   const k = pick(Object.keys(TN)), set = shuffle([k].concat(shuffle(Object.keys(TN).filter(x => x !== k)).slice(0, 3)));
-  return { html: '<div class="ac-qtxt">Послушай мелодию. Как она называется?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: set.map(x => TN[x]), ans: TN[k], wide: true, hint: 'Эта мелодия называется «' + TN[k] + '». ' + spkBtn("muPlay('" + k + "')") };
+  return { html: '<div class="ac-qtxt">Әуенді тыңда. Ол қалай аталады?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: set.map(x => TN[x]), ans: TN[k], wide: true, hint: 'Бұл әуен «' + TN[k] + '» деп аталады. ' + spkBtn("muPlay('" + k + "')") };
 };
-const MOOD = { happy: ['Весёлая', '☀️ Солнечный день'], sad: ['Грустная', '🌧️ Дождик'], scary: ['Тревожная', '⛈️ Гроза'], calm: ['Спокойная', '🌙 Тихая ночь'] };
+const MOOD = { happy: ['Көңілді', '☀️ Шуақты күн'], sad: ['Мұңды', '🌧️ Жаңбыр'], scary: ['Мазасыз', '⛈️ Найзағай'], calm: ['Тыныш', '🌙 Тыныш түн'] };
 GENS.mood = function(){
   const k = pick(Object.keys(MOOD));
-  return { html: '<div class="ac-qtxt">Послушай музыку. Какой у неё характер?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: shuffle(Object.keys(MOOD).map(x => MOOD[x][0])), ans: MOOD[k][0], hint: 'Эта музыка ' + MOOD[k][0].toLowerCase() + '. ' + spkBtn("muPlay('" + k + "')") };
+  return { html: '<div class="ac-qtxt">Музыканы тыңда. Оның сипаты қандай?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: shuffle(Object.keys(MOOD).map(x => MOOD[x][0])), ans: MOOD[k][0], hint: 'Бұл музыка ' + MOOD[k][0].toLowerCase() + '. ' + spkBtn("muPlay('" + k + "')") };
 };
 GENS.moodPic = function(){
   const k = pick(Object.keys(MOOD));
-  return { html: '<div class="ac-qtxt">Какая картинка подходит к этой музыке?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: shuffle(Object.keys(MOOD).map(x => MOOD[x][1])), ans: MOOD[k][1], wide: true, hint: 'К такой музыке подходит: ' + MOOD[k][1] + '. ' + spkBtn("muPlay('" + k + "')") };
+  return { html: '<div class="ac-qtxt">Бұл музыкаға қандай сурет сәйкес келеді?</div><div class="es-card">' + spkBtn("muPlay('" + k + "')") + '</div>', opts: shuffle(Object.keys(MOOD).map(x => MOOD[x][1])), ans: MOOD[k][1], wide: true, hint: 'Мұндай музыкаға мынау сәйкес келеді: ' + MOOD[k][1] + '. ' + spkBtn("muPlay('" + k + "')") };
 };
 M.expr = [
-  { q: 'Быстро или медленно звучит музыка — это ...', a: 'темп', w: ['ритм', 'ноты', 'жанр'], h: 'Темп — это скорость музыки.' },
-  { q: 'Громко или тихо звучит музыка — это ...', a: 'динамика', w: ['темп', 'мелодия', 'жанр'], h: 'Громко и тихо — это динамика.' },
-  { q: 'Высокие и низкие звуки — это ...', a: 'регистр', w: ['темп', 'динамика', 'жанр'], h: 'Регистр — высота звука: высокий или низкий.' },
-  { q: 'Чередование длинных и коротких звуков — это ...', a: 'ритм', w: ['темп', 'динамика', 'регистр'], h: 'Ритм — порядок длинных и коротких звуков.' },
-  { q: 'Какая музыка звучит быстро и легко?', e: '🐇', a: 'Весёлая', w: ['Грустная', 'Колыбельная'], h: 'Весёлая музыка обычно быстрая и лёгкая.' },
-  { q: 'Какая музыка звучит медленно и тихо?', e: '🌙', a: 'Колыбельная', w: ['Марш', 'Весёлая плясовая'], wide: true, h: 'Колыбельная звучит медленно и тихо.' }
+  { q: 'Музыканың жылдам немесе баяу дыбысталуы — бұл ...', a: 'қарқын', w: ['ырғақ', 'ноталар', 'жанр'], h: 'Қарқын — музыканың жылдамдығы.' },
+  { q: 'Музыканың қатты немесе ақырын дыбысталуы — бұл ...', a: 'динамика', w: ['қарқын', 'әуен', 'жанр'], h: 'Қатты және ақырын — бұл динамика.' },
+  { q: 'Жоғары және төмен дыбыстар — бұл ...', a: 'регистр', w: ['қарқын', 'динамика', 'жанр'], h: 'Регистр — дыбыстың биіктігі: жоғары немесе төмен.' },
+  { q: 'Ұзын және қысқа дыбыстардың кезектесуі — бұл ...', a: 'ырғақ', w: ['қарқын', 'динамика', 'регистр'], h: 'Ырғақ — ұзын және қысқа дыбыстардың реті.' },
+  { q: 'Қандай музыка жылдам әрі жеңіл дыбысталады?', e: '🐇', a: 'Көңілді', w: ['Мұңды', 'Бесік жыры'], h: 'Көңілді музыка әдетте жылдам әрі жеңіл болады.' },
+  { q: 'Қандай музыка баяу әрі ақырын дыбысталады?', e: '🌙', a: 'Бесік жыры', w: ['Марш', 'Көңілді би'], wide: true, h: 'Бесік жыры баяу әрі ақырын дыбысталады.' }
 ];
 M.terms = [
-  { q: 'Главная «линия» музыки, которую можно напеть, называется ...', a: 'мелодия', w: ['ритм', 'темп', 'ноты'], h: 'Мелодия — то, что мы напеваем.' },
-  { q: 'Кто сочиняет музыку?', a: 'Композитор', w: ['Исполнитель', 'Дирижёр', 'Слушатель'], h: 'Композитор — тот, кто сочиняет музыку.' },
-  { q: 'Кто играет или поёт музыку?', a: 'Исполнитель', w: ['Композитор', 'Художник', 'Слушатель'], h: 'Исполнитель играет или поёт.' },
-  { q: 'Много певцов, которые поют вместе, — это ...', a: 'хор', w: ['оркестр', 'нота', 'ритм'], h: 'Хор — это певцы, которые поют вместе.' },
-  { q: 'Много музыкантов с инструментами, которые играют вместе, — это ...', a: 'оркестр', w: ['хор', 'нота', 'куплет'], h: 'Оркестр — музыканты с инструментами.' },
-  { q: 'Значки, которыми записывают музыку, называются ...', a: 'ноты', w: ['буквы', 'цифры', 'паузы'], h: 'Музыку записывают нотами.' },
-  { q: 'Скорость музыки называют ...', a: 'темпом', w: ['ритмом', 'жанром', 'нотой'], h: 'Темп — быстро или медленно.' },
-  { q: 'Громкость музыки называют ...', a: 'динамикой', w: ['мелодией', 'жанром', 'хором'], h: 'Динамика — громко или тихо.' }
+  { q: 'Айтуға болатын музыканың басты «сызығы» ... деп аталады.', a: 'әуен', w: ['ырғақ', 'қарқын', 'ноталар'], h: 'Әуен — біз ән салатын нәрсе.' },
+  { q: 'Музыканы кім шығарады?', a: 'Композитор', w: ['Орындаушы', 'Дирижёр', 'Тыңдаушы'], h: 'Композитор — музыка шығаратын адам.' },
+  { q: 'Музыканы кім ойнайды немесе айтады?', a: 'Орындаушы', w: ['Композитор', 'Суретші', 'Тыңдаушы'], h: 'Орындаушы музыканы ойнайды немесе айтады.' },
+  { q: 'Бірге ән айтатын көп әнші — бұл ...', a: 'хор', w: ['оркестр', 'нота', 'ырғақ'], h: 'Хор — бірге ән айтатын әншілер.' },
+  { q: 'Аспаптарымен бірге ойнайтын көп музыкант — бұл ...', a: 'оркестр', w: ['хор', 'нота', 'шумақ'], h: 'Оркестр — аспаптары бар музыканттар.' },
+  { q: 'Музыканы жазатын белгілер ... деп аталады.', a: 'ноталар', w: ['әріптер', 'цифрлар', 'үзілістен'], h: 'Музыканы нотамен жазады.' },
+  { q: 'Музыканың жылдамдығын ... деп атайды.', a: 'қарқын', w: ['ырғақ', 'жанр', 'нота'], h: 'Қарқын — жылдам немесе баяу.' },
+  { q: 'Музыканың қаттылығын ... деп атайды.', a: 'динамика', w: ['әуен', 'жанр', 'хор'], h: 'Динамика — қатты немесе ақырын.' }
 ];
 M.staff = [
-  { q: 'Сколько линеек в нотном стане?', a: '5', w: ['3', '4', '6'], h: 'Нотный стан — пять линеек.' },
-  { q: 'Как называется знак в начале нотного стана?', a: 'Скрипичный ключ', w: ['Нотный стан', 'Пауза'], wide: true, h: 'В начале стана стоит скрипичный ключ.' },
-  { q: 'Сколько всего основных нот?', a: 'Семь', w: ['Пять', 'Десять', 'Три'], h: 'Семь нот: до, ре, ми, фа, соль, ля, си.' },
-  { q: 'Назови ноты по порядку: до, ре, ми, ... Какая следующая?', a: 'Фа', w: ['Ля', 'Си', 'Ре'], h: 'Порядок: до, ре, ми, фа, соль, ля, си.' },
-  { q: 'Какая нота идёт после соль?', a: 'Ля', w: ['Фа', 'До', 'Ре'], h: 'После соль идёт ля.' },
-  { q: 'Какая нота идёт перед ми?', a: 'Ре', w: ['Фа', 'Соль', 'До'], h: 'Перед ми стоит ре.' },
-  { q: 'Какая нота последняя в ряду?', a: 'Си', w: ['До', 'Ля', 'Фа'], h: 'Ряд заканчивается нотой си.' }
+  { q: 'Нота жолағында неше сызық бар?', a: '5', w: ['3', '4', '6'], h: 'Нота жолағы — бес сызық.' },
+  { q: 'Нота жолағының басындағы белгі қалай аталады?', a: 'Скрипка кілті', w: ['Нота жолағы', 'Үзіліс'], wide: true, h: 'Жолақтың басында скрипка кілті тұрады.' },
+  { q: 'Барлығы неше негізгі нота бар?', a: 'Жеті', w: ['Бес', 'Он', 'Үш'], h: 'Жеті нота: до, ре, ми, фа, соль, ля, си.' },
+  { q: 'Ноталарды ретімен ата: до, ре, ми, ... Келесісі қайсы?', a: 'Фа', w: ['Ля', 'Си', 'Ре'], h: 'Реті: до, ре, ми, фа, соль, ля, си.' },
+  { q: 'Соль нотасынан кейін қай нота келеді?', a: 'Ля', w: ['Фа', 'До', 'Ре'], h: 'Соль нотасынан кейін ля келеді.' },
+  { q: 'Ми нотасының алдында қай нота тұр?', a: 'Ре', w: ['Фа', 'Соль', 'До'], h: 'Ми нотасының алдында ре тұр.' },
+  { q: 'Қатардағы соңғы нота қайсы?', a: 'Си', w: ['До', 'Ля', 'Фа'], h: 'Қатар си нотасымен аяқталады.' }
 ];
 Object.assign(GENS, { gest: qaGen(M.gest), struct: qaGen(M.struct), genre: qaGen(M.genre), expr: qaGen(M.expr), terms: qaGen(M.terms), staffQ: qaGen(M.staff) });
 /* ---- ноты на стане ---- */
 const SN = [['До', 'C4', -2], ['Ре', 'D4', -1], ['Ми', 'E4', 0], ['Фа', 'F4', 1], ['Соль', 'G4', 2], ['Ля', 'A4', 3], ['Си', 'B4', 4]];
 function staffSVG(notes, w){
   /* notes: [[step, filled, x]], ступень 0 = нижняя линейка (ми) */
-  const Y = n => 94 - n * 6; let h = '<svg viewBox="0 0 ' + w + ' 130" width="100%" style="max-width:' + w + 'px" role="img" aria-label="Нотный стан">';
+  const Y = n => 94 - n * 6; let h = '<svg viewBox="0 0 ' + w + ' 130" width="100%" style="max-width:' + w + 'px" role="img" aria-label="Нота жолағы">';
   for (let i = 0; i < 5; i++) h += '<line x1="6" x2="' + (w - 6) + '" y1="' + Y(i * 2) + '" y2="' + Y(i * 2) + '" stroke="#1D3557" stroke-width="1.6"/>';
   h += '<path transform="translate(0,-5)" d="M30,112 C34,122 22,126 18,118 C16,112 24,110 25,116 M30,112 L30,30 C30,16 38,12 40,20 C42,30 30,42 28,56 C26,70 32,92 33,96 C34,100 24,100 22,92 C21,84 30,78 38,82 C46,86 44,98 36,98" fill="none" stroke="#1D3557" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
   notes.forEach(function(n){
@@ -947,40 +947,40 @@ function staffSVG(notes, w){
 }
 GENS.noteName = function(){
   const n = pick(SN), set = shuffle([n].concat(shuffle(SN.filter(x => x !== n)).slice(0, 3)));
-  return { html: '<div class="ac-qtxt">Как называется эта нота?</div><div class="es-card">' + staffSVG([[n[2], 1, 190]], 300) + '<button class="mu-spk" onclick="muNote(' + NF[n[1]] + ')">🔊 Послушать</button></div>', opts: set.map(x => x[0]), ans: n[0],
-    hint: 'Это нота ' + n[0] + '. Чем выше нота на стане, тем выше звук. <button class="mu-spk" onclick="muNote(' + NF[n[1]] + ')">🔊 Послушать</button>' };
+  return { html: '<div class="ac-qtxt">Бұл нота қалай аталады?</div><div class="es-card">' + staffSVG([[n[2], 1, 190]], 300) + '<button class="mu-spk" onclick="muNote(' + NF[n[1]] + ')">🔊 Тыңдау</button></div>', opts: set.map(x => x[0]), ans: n[0],
+    hint: 'Бұл нотаның аты: ' + n[0] + '. Нота жолағында нота неғұрлым жоғары тұрса, дыбыс соғұрлым жоғары болады. <button class="mu-spk" onclick="muNote(' + NF[n[1]] + ')">🔊 Тыңдау</button>' };
 };
 GENS.noteDur = function(){
   const long = Math.random() < .5, a = Math.random() < .5; /* a: первая нота половинная */
   const first = a ? 0 : 1, second = a ? 1 : 0; /* filled flags: половинная — пустая (0), четвертная — закрашенная (1) */
   const svg = staffSVG([[2, first, 120, ''], [2, second, 240, '']], 360);
   const ansFirst = long ? first === 0 : first === 1;
-  return { html: '<div class="ac-qtxt">Какая нота звучит <b>' + (long ? 'дольше' : 'короче') + '</b>?</div><div class="es-card">' + svg + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Первая', 'Вторая'], ans: ansFirst ? 'Первая' : 'Вторая',
-    hint: 'Белая нота — половинная, она звучит дольше (2 доли). Чёрная нота — четвертная, она короче (1 доля).' };
+  return { html: '<div class="ac-qtxt">Қай нота <b>' + (long ? 'ұзағырақ дыбысталады' : 'қысқарақ дыбысталады') + '</b>?</div><div class="es-card">' + svg + '<div class="mu-12"><b>1</b><b>2</b></div></div>', opts: ['Бірінші', 'Екінші'], ans: ansFirst ? 'Бірінші' : 'Екінші',
+    hint: 'Ақ нота — жартылай, ол ұзағырақ дыбысталады (2 бөлік). Қара нота — ширек, ол қысқарақ (1 бөлік).' };
 };
 SCENES.staffTap = function(stage, st, ctx){
   const seen = {};
-  stage.innerHTML = '<div class="es-card" id="sf-c"><div class="tx">Нажимай на ноты и слушай, как они звучат.</div></div><div class="mx-staff" id="sf-s"></div><div class="es-pick" id="sf-b"></div>';
+  stage.innerHTML = '<div class="es-card" id="sf-c"><div class="tx">Ноталарды бас та, олардың қалай дыбысталатынын тыңда.</div></div><div class="mx-staff" id="sf-s"></div><div class="es-pick" id="sf-b"></div>';
   const xs = [70, 110, 150, 190, 230, 270, 310];
   $('#sf-s', stage).innerHTML = staffSVG(SN.map((n, i) => [n[2], 1, xs[i]]), 340);
   $('#sf-b', stage).innerHTML = SN.map((n, i) => '<button class="es-pb" data-i="' + i + '" aria-label="' + n[0] + '" style="font-size:1.1rem;padding:8px 10px">' + n[0] + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const n = SN[+b.dataset.i]; seen[n[0]] = 1; muNote(NF[n[1]]); $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
-    $('#sf-c', stage).innerHTML = '<div class="nm">' + n[0] + '</div><div class="tx">' + (n[2] < 0 ? 'Эта нота стоит под нотным станом.' : n[2] === 0 ? 'Эта нота стоит на первой линейке снизу.' : n[2] % 2 ? 'Эта нота стоит между линейками.' : 'Эта нота стоит на линейке.') + '</div>';
-    const c = Object.keys(seen).length; if (c >= 7){ ctx.fb('Ты познакомился со всеми семью нотами!', 'ok'); ctx.done(); } else ctx.fb('Прослушано нот: ' + c + ' из 7.', 'info');
+    $('#sf-c', stage).innerHTML = '<div class="nm">' + n[0] + '</div><div class="tx">' + (n[2] < 0 ? 'Бұл нота нота жолағының астында тұр.' : n[2] === 0 ? 'Бұл нота астынан санағанда бірінші сызықта тұр.' : n[2] % 2 ? 'Бұл нота сызықтардың арасында тұр.' : 'Бұл нота сызықта тұр.') + '</div>';
+    const c = Object.keys(seen).length; if (c >= 7){ ctx.fb('Сен жеті нотаның бәрімен таныстың!', 'ok'); ctx.done(); } else ctx.fb('Тыңдалған ноталар: ' + c + ' / 7.', 'info');
   });
 };
 /* ---- сцены ---- */
 SCENES.infoTap = function(stage, st, ctx){
   const seen = {}, need = st.need || st.cards.length;
-  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Нажми на картинку 👆</div></div>';
+  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Суретті бас 👆</div></div>';
   $('#i-p', stage).innerHTML = st.cards.map((c, i) => '<button class="es-pb" data-i="' + i + '" aria-label="' + c.b + '">' + c.e + '<small>' + c.b + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const c = st.cards[+b.dataset.i]; seen[b.dataset.i] = 1; $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#i-c', stage).innerHTML = '<div class="em">' + c.e + '</div><div class="nm">' + (c.nm || c.b) + '</div><div class="tx">' + c.tx + '</div>' + (c.snd ? spkBtn("muPlay('" + c.snd + "')") : '');
     if (c.snd) muPlay(c.snd);
     const n = Object.keys(seen).length;
-    if (n >= need){ ctx.fb('Здорово! Всё послушали и посмотрели.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + ' из ' + need + '.', 'info');
+    if (n >= need){ ctx.fb('Тамаша! Бәрін тыңдап, қарап шықтық.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / ' + need + '.', 'info');
   });
 };
 SCENES.seqBuild = function(stage, st, ctx){
@@ -994,8 +994,8 @@ SCENES.seqBuild = function(stage, st, ctx){
         b.disabled = true; b.style.visibility = 'hidden'; pos++;
         const li = document.createElement('li'); li.innerHTML = (it.e ? '<span class="mx-sqe">' + it.e + '</span> ' : '') + it.t; done.appendChild(li);
         if (it.snd) muPlay(it.snd);
-        if (pos >= st.items.length){ ctx.fb(st.ok || 'Всё верно!', 'ok'); ctx.done(); } else ctx.fb('Верно! Что дальше?', 'ok');
-      } else { ctx.miss(); ctx.fb('Пока не сюда. ' + (st.hint || 'Подумай, что идёт раньше.'), 'bad'); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); }
+        if (pos >= st.items.length){ ctx.fb(st.ok || 'Бәрі дұрыс!', 'ok'); ctx.done(); } else ctx.fb('Дұрыс! Әрі қарай не?', 'ok');
+      } else { ctx.miss(); ctx.fb('Бұл жерге емес. ' + (st.hint || 'Бұрын не келетінін ойла.'), 'bad'); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); }
     };
     pool.appendChild(b);
   });
@@ -1003,12 +1003,12 @@ SCENES.seqBuild = function(stage, st, ctx){
 /* --- играем в ансамбле: сопровождаем мелодию --- */
 SCENES.padPlay = function(stage, st, ctx){
   let ri = 0, run = null;
-  const PADS = ['drum', 'tambourine', 'triangle', 'maracas'], PN = { drum: 'Барабан', tambourine: 'Бубен', triangle: 'Треугольник', maracas: 'Маракасы' };
+  const PADS = ['drum', 'tambourine', 'triangle', 'maracas'], PN = { drum: 'Барабан', tambourine: 'Бубен', triangle: 'Үшбұрыш', maracas: 'Маракас' };
   function round(){
     const R = st.rounds[ri]; let inst = 'drum'; const nb = 16, sec = 60 / R.bpm;
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Раунд ' + (ri + 1) + ' из ' + st.rounds.length + '. ' + R.task + '</div><div class="mx-dots" id="p-d">' + Array.from({ length: nb }, (_, i) => '<i class="' + (R.strong && i % 4 === 0 ? 'str' : '') + '"></i>').join('') + '</div>' +
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Айналым ' + (ri + 1) + ' / ' + st.rounds.length + '. ' + R.task + '</div><div class="mx-dots" id="p-d">' + Array.from({ length: nb }, (_, i) => '<i class="' + (R.strong && i % 4 === 0 ? 'str' : '') + '"></i>').join('') + '</div>' +
       '<div class="es-pick" id="p-p">' + PADS.map(k => '<button class="es-pb mx-pad' + (k === inst ? ' cur' : '') + '" data-k="' + k + '">' + pic(k, 56) + '<small>' + PN[k] + '</small></button>').join('') + '</div>' +
-      '<div class="dg-tb" style="display:flex;justify-content:center"><button class="mu-spk" id="p-go">▶️ Начать</button></div>';
+      '<div class="dg-tb" style="display:flex;justify-content:center"><button class="mu-spk" id="p-go">▶️ Бастау</button></div>';
     const dots = $$('#p-d i', stage);
     $$('.mx-pad', stage).forEach(b => b.onclick = function(){
       inst = b.dataset.k; $$('.mx-pad', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur'); muHit(inst);
@@ -1026,8 +1026,8 @@ SCENES.padPlay = function(stage, st, ctx){
         need.forEach(bt => { const k = run.taps.findIndex((t, j) => !used[j] && Math.abs(t - bt) <= 280); if (k >= 0){ used[k] = 1; hit++; } });
         const extra = run.taps.length - hit, goal = R.strong ? 3 : 12, okx = hit >= goal && (!R.strong || extra <= 4);
         run = null; dots.forEach(d => d.classList.remove('on'));
-        if (okx){ ri++; if (ri >= st.rounds.length){ ctx.fb('Ты отлично сопровождал мелодию!', 'ok'); ctx.done(); } else { ctx.fb('В такт! Попали: ' + hit + '. Следующий раунд.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1200); } }
-        else { ctx.miss(); ctx.fb('Попал в такт: ' + hit + ' из ' + need.length + (R.strong ? ', лишних ударов: ' + extra : '') + '. Нужно ' + goal + '. Попробуй ещё раз!', 'bad'); }
+        if (okx){ ri++; if (ri >= st.rounds.length){ ctx.fb('Сен әуенге тамаша сүйемелдедің!', 'ok'); ctx.done(); } else { ctx.fb('Дәл түсті! Дәл түскені: ' + hit + '. Келесі айналым.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1200); } }
+        else { ctx.miss(); ctx.fb('Дәл түскені: ' + hit + ' / ' + need.length + (R.strong ? ', артық соққы: ' + extra : '') + '. Керегі: ' + goal + '. Қайта байқап көр!', 'bad'); }
       }, (nb * sec * 1000) + 1300);
     };
   }
@@ -1038,15 +1038,15 @@ const CROWS = [['Соль', 'G4'], ['Фа', 'F4'], ['Ми', 'E4'], ['Ре', 'D4'
 let COMP = null;
 SCENES.composer = function(stage, st, ctx){
   const sel = Array(8).fill(-1); let played = false, bpm = 100;
-  stage.innerHTML = '<div class="ac-qtxt">Нажимай на клетки: в каждом столбце выбери одну ноту.</div><div class="mx-grid" id="c-g"></div><div class="dg-tb" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap"><button class="mu-spk" id="c-pl">▶️ Сыграть</button><button class="dg-b" id="c-sl">🐢 Медленно</button><button class="dg-b" id="c-fa">🐇 Быстро</button><button class="dg-b" id="c-cl">🗑️ Очистить</button></div>';
+  stage.innerHTML = '<div class="ac-qtxt">Торларды бас: әр бағанда бір нотаны таңда.</div><div class="mx-grid" id="c-g"></div><div class="dg-tb" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap"><button class="mu-spk" id="c-pl">▶️ Ойнау</button><button class="dg-b" id="c-sl">🐢 Баяу</button><button class="dg-b" id="c-fa">🐇 Жылдам</button><button class="dg-b" id="c-cl">🗑️ Тазалау</button></div>';
   function draw(){
     let h = ''; CROWS.forEach((r, ri) => { h += '<span class="mx-rl">' + r[0] + '</span>'; for (let c = 0; c < 8; c++) h += '<button class="mx-cell' + (sel[c] === ri ? ' on' : '') + '" data-c="' + c + '" data-r="' + ri + '" aria-label="' + r[0] + ' ' + (c + 1) + '"></button>'; });
     $('#c-g', stage).innerHTML = h;
     $$('.mx-cell', stage).forEach(b => b.onclick = function(){ const c = +b.dataset.c, r = +b.dataset.r; sel[c] = sel[c] === r ? -1 : r; if (sel[c] >= 0) muNote(NF[CROWS[r][1]]); draw(); chk(); });
   }
   const filled = () => sel.filter(x => x >= 0).length;
-  function chk(){ COMP = sel.map(x => x < 0 ? 'R' : CROWS[x][1]); if (filled() >= 6 && played){ ctx.fb('Мелодия готова! Ты композитор.', 'ok'); ctx.done(); } else ctx.fb('Нот в мелодии: ' + filled() + ' из 8. Нужно не меньше 6 и нажать «Сыграть».', 'info'); }
-  $('#c-pl', stage).onclick = function(){ if (!filled()){ ctx.fb('Сначала выбери хотя бы несколько нот.', 'bad'); return; } muTune(sel.map(x => [x < 0 ? 'R' : CROWS[x][1], 1]), { bpm: bpm }); played = true; chk(); };
+  function chk(){ COMP = sel.map(x => x < 0 ? 'R' : CROWS[x][1]); if (filled() >= 6 && played){ ctx.fb('Әуен дайын! Сен — композиторсың.', 'ok'); ctx.done(); } else ctx.fb('Әуендегі ноталар: ' + filled() + ' / 8. Кемінде 6 нота керек және «Ойнау» түймесін бас.', 'info'); }
+  $('#c-pl', stage).onclick = function(){ if (!filled()){ ctx.fb('Алдымен бірнеше нотаны таңда.', 'bad'); return; } muTune(sel.map(x => [x < 0 ? 'R' : CROWS[x][1], 1]), { bpm: bpm }); played = true; chk(); };
   $('#c-sl', stage).onclick = () => { bpm = 70; }; $('#c-fa', stage).onclick = () => { bpm = 140; };
   $('#c-cl', stage).onclick = () => { sel.fill(-1); played = false; draw(); chk(); };
   window.__cp = { sel: sel }; draw(); chk();
@@ -1055,139 +1055,139 @@ SCENES.composer = function(stage, st, ctx){
 SCENES.present = function(stage, st, ctx){
   const comp = (COMP && COMP.some(x => x !== 'R')) ? COMP : ['C4', 'E4', 'G4', 'E4', 'C4', 'E4', 'G4', 'G4'];
   const S2 = { name: '', mood: '', dyn: '', played: false };
-  const NAMES = ['Весёлый ветерок', 'Тихая звёздочка', 'Барсик идёт гулять', 'Утренний дождик'], MOODS = ['весёлая', 'спокойная', 'грустная', 'тревожная'], DYN = ['громко', 'тихо'];
+  const NAMES = ['Көңілді самал', 'Тыныш жұлдызша', 'Барсик серуендеуге шықты', 'Таңертеңгі жаңбыр'], MOODS = ['көңілді', 'тыныш', 'мұңды', 'мазасыз'], DYN = ['қатты', 'ақырын'];
   const row = (id, label, arr) => '<div class="mx-q">' + label + '</div><div class="dg-tb" id="' + id + '">' + arr.map(x => '<button class="dg-b" data-v="' + x + '">' + x + '</button>').join('') + '</div>';
-  stage.innerHTML = row('pr-n', 'Название мелодии:', NAMES) + row('pr-m', 'Какая она по характеру?', MOODS) + row('pr-d', 'Как её нужно играть?', DYN) + '<div class="dg-tb" style="display:flex;justify-content:center"><button class="mu-spk" id="pr-go">🎤 Сыграть для всех</button></div><div class="es-card" id="pr-c"><div class="tx">Выбери название, характер и громкость, а потом сыграй для всех.</div></div>';
+  stage.innerHTML = row('pr-n', 'Әуеннің атауы:', NAMES) + row('pr-m', 'Оның сипаты қандай?', MOODS) + row('pr-d', 'Оны қалай ойнау керек?', DYN) + '<div class="dg-tb" style="display:flex;justify-content:center"><button class="mu-spk" id="pr-go">🎤 Бәріне ойнап беру</button></div><div class="es-card" id="pr-c"><div class="tx">Атауын, сипатын және қаттылығын таңда да, бәріне ойнап бер.</div></div>';
   [['pr-n', 'name'], ['pr-m', 'mood'], ['pr-d', 'dyn']].forEach(p => $$('#' + p[0] + ' .dg-b', stage).forEach(b => b.onclick = function(){ S2[p[1]] = b.dataset.v; $$('#' + p[0] + ' .dg-b', stage).forEach(x => x.classList.remove('on')); b.classList.add('on'); show(); }));
   function show(){
-    if (S2.name && S2.mood && S2.dyn) $('#pr-c', stage).innerHTML = '<div class="em">🎼</div><div class="nm">«' + S2.name + '»</div><div class="tx">Моя мелодия ' + S2.mood + '. Её нужно играть ' + S2.dyn + '.</div>';
-    if (S2.name && S2.mood && S2.dyn && S2.played){ ctx.fb('Ты представил свою мелодию!', 'ok'); ctx.done(); }
+    if (S2.name && S2.mood && S2.dyn) $('#pr-c', stage).innerHTML = '<div class="em">🎼</div><div class="nm">«' + S2.name + '»</div><div class="tx">Менің әуенім ' + S2.mood + '. Оны мына түрде ойнау керек: ' + S2.dyn + '.</div>';
+    if (S2.name && S2.mood && S2.dyn && S2.played){ ctx.fb('Сен өз әуеніңді таныстырдың!', 'ok'); ctx.done(); }
   }
   $('#pr-go', stage).onclick = function(){
-    if (!(S2.name && S2.mood && S2.dyn)){ ctx.fb('Сначала выбери название, характер и громкость.', 'bad'); return; }
-    muTune(comp.map(n => [n, 1]), { bpm: S2.mood === 'весёлая' ? 140 : S2.mood === 'тревожная' ? 120 : 76, vol: S2.dyn === 'громко' ? .6 : .18, wave: S2.mood === 'тревожная' ? 'sawtooth' : 'triangle' });
+    if (!(S2.name && S2.mood && S2.dyn)){ ctx.fb('Алдымен атауын, сипатын және қаттылығын таңда.', 'bad'); return; }
+    muTune(comp.map(n => [n, 1]), { bpm: S2.mood === 'көңілді' ? 140 : S2.mood === 'мазасыз' ? 120 : 76, vol: S2.dyn === 'қатты' ? .6 : .18, wave: S2.mood === 'мазасыз' ? 'sawtooth' : 'triangle' });
     S2.played = true; show();
   };
 };
 /* ---- уроки ---- */
 const NEW_LESSONS = [
-  { id: 'u6', icon: '🎤', title: 'Как правильно петь', goal: 'Исполнять песни по правилам пения и понимать жесты дирижёра',
+  { id: 'u6', icon: '🎤', title: 'Дұрыс ән айту', goal: 'Ән айту ережелерін орындау және дирижёрдің ишараларын түсіну',
     steps: [
-      { id: 'u6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Как правильно петь',
+      { id: 'u6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дұрыс ән айту',
         src: '../../../assets/video/grade1-muzyka-muz-u6.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u6s1', scene: 'quiz', gate: true, count: 8, gens: ['singYN'], title: 'Правила пения', text: 'Чтобы красиво петь, нужно знать правила. Сиди или стой прямо, вдохни спокойно, открывай рот и пой чистым голосом. Не кричи и береги горло. Реши, верное ли правило.' },
-      { id: 'u6s2', scene: 'infoTap', gate: true, title: 'Жесты дирижёра', cards: [
-        { e: '🙌', b: 'Приготовиться', nm: 'Приготовиться', tx: 'Дирижёр поднимает руки. Это значит: внимание и вдох перед началом.' },
-        { e: '👆', b: 'Начинаем', nm: 'Начинаем', tx: 'Чёткий взмах: все начинают петь вместе.' },
-        { e: '🙆', b: 'Громче', nm: 'Громче', tx: 'Руки шире, движения большие: петь громче.' },
-        { e: '🤏', b: 'Тише', nm: 'Тише', tx: 'Ладони ближе, движения маленькие: петь тише.' },
-        { e: '🐢', b: 'Медленно', nm: 'Медленно и быстро', tx: 'Медленные взмахи: петь медленно. Быстрые взмахи: петь быстро.' },
-        { e: '✊', b: 'Конец', nm: 'Заканчиваем', tx: 'Руки сжимаются в кулак: закончить пение.' }],
-        text: 'Хором управляет дирижёр. Он показывает жестами, когда начинать, когда петь громче или тише и когда закончить. Нажимай на картинки и запоминай жесты.' },
-      { id: 'u6s3', scene: 'quiz', gate: true, count: 8, gens: ['gest'], title: 'Что показал дирижёр?', text: 'Посмотри, какой жест показал дирижёр, и скажи, что делать хору.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u6s1', scene: 'quiz', gate: true, count: 8, gens: ['singYN'], title: 'Ән айту ережелері', text: 'Әдемі ән айту үшін ережелерді білу керек. Түзу отыр немесе түзу тұр, тыныш дем ал, аузыңды аш және таза дауыспен ән айт. Айғайлама және тамағыңды сақта. Ереженің дұрыс екенін шеш.' },
+      { id: 'u6s2', scene: 'infoTap', gate: true, title: 'Дирижёр ишаралары', cards: [
+        { e: '🙌', b: 'Дайындалу', nm: 'Дайындалу', tx: 'Дирижёр қолдарын көтереді. Бұл: назар аудар және бастамас бұрын дем ал.' },
+        { e: '👆', b: 'Бастаймыз', nm: 'Бастаймыз', tx: 'Анық сілтеу: бәрі бірге ән айта бастайды.' },
+        { e: '🙆', b: 'Қаттырақ', nm: 'Қаттырақ', tx: 'Қолдар кеңірек, қимылдар үлкен: қаттырақ айту.' },
+        { e: '🤏', b: 'Ақырынырақ', nm: 'Ақырынырақ', tx: 'Алақандар жақынырақ, қимылдар кішкентай: ақырынырақ айту.' },
+        { e: '🐢', b: 'Баяу', nm: 'Баяу және жылдам', tx: 'Баяу сілтеулер: баяу айту. Жылдам сілтеулер: жылдам айту.' },
+        { e: '✊', b: 'Соңы', nm: 'Аяқтаймыз', tx: 'Қолдар жұдырыққа түйіледі: ән айтуды аяқта.' }],
+        text: 'Хорды дирижёр басқарады. Ол ишарамен қашан бастау керек, қашан қаттырақ немесе ақырынырақ айту керек және қашан аяқтау керек екенін көрсетеді. Суреттерді бас та, ишараларды есте сақта.' },
+      { id: 'u6s3', scene: 'quiz', gate: true, count: 8, gens: ['gest'], title: 'Дирижёр не көрсетті?', text: 'Дирижёрдің қандай ишара көрсеткеніне қара да, хор не істеу керек екенін айт.' }
     ] },
-  { id: 'u7', icon: '🎶', title: 'Куплет и припев', goal: 'Различать строение песни: куплет и припев',
+  { id: 'u7', icon: '🎶', title: 'Шумақ және қайырма', goal: 'Әннің құрылысын ажырату: шумақ және қайырма',
     steps: [
-      { id: 'u7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Куплет и припев',
+      { id: 'u7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Шумақ және қайырма',
         src: '../../../assets/video/grade1-muzyka-muz-u7.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u7s1', scene: 'infoTap', gate: true, title: 'Из чего состоит песня', cards: [
-        { e: '📖', b: 'Куплет', nm: 'Куплет', tx: 'В куплете рассказывается история. В каждом куплете слова новые. Например: «Утром солнышко встаёт, Барсик весело поёт».', snd: 'verse' },
-        { e: '🔁', b: 'Припев', nm: 'Припев', tx: 'Припев повторяется после каждого куплета. Слова те же, и его легко запомнить. Например: «Ля-ля-ля, ля-ля-ля, здравствуй, новый день, земля!»', snd: 'chorus' }],
-        text: 'Песня состоит из частей. Куплет — это часть, где слова каждый раз новые. Припев — часть, которая повторяется после каждого куплета. Нажми на картинки и послушай, как они звучат.' },
-      { id: 'u7s2', scene: 'seqBuild', gate: true, title: 'Собери песню', q: 'Расставь части песни по порядку: куплет, припев, куплет, припев.', hint: 'Песня начинается с куплета, а после него звучит припев.', ok: 'Песня собрана!',
-        items: [{ e: '📖', t: 'Куплет 1', snd: 'verse' }, { e: '🔁', t: 'Припев', snd: 'chorus' }, { e: '📖', t: 'Куплет 2', snd: 'verse' }, { e: '🔁', t: 'Припев (снова)', snd: 'chorus' }],
-        text: 'Собери песню из частей. Сначала куплет, потом припев, потом снова куплет и снова припев.' },
-      { id: 'u7s3', scene: 'quiz', gate: true, count: 6, gens: ['struct'], title: 'Куплет или припев?', text: 'Ответь на вопросы о строении песни.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u7s1', scene: 'infoTap', gate: true, title: 'Ән неден тұрады', cards: [
+        { e: '📖', b: 'Шумақ', nm: 'Шумақ', tx: 'Шумақта оқиға айтылады. Әр шумақта сөздер жаңа болады. Мысалы: «Таңертең күн шығады, Барсик көңілді ән салады».', snd: 'verse' },
+        { e: '🔁', b: 'Қайырма', nm: 'Қайырма', tx: 'Қайырма әр шумақтан кейін қайталанады. Сөздері сол күйінде, оны есте сақтау оңай. Мысалы: «Ля-ля-ля, ля-ля-ля, сәлем, жаңа күн, дүние!»', snd: 'chorus' }],
+        text: 'Ән бөліктерден тұрады. Шумақ — сөздері әр жолы жаңа болатын бөлік. Қайырма — әр шумақтан кейін қайталанатын бөлік. Суреттерді бас та, олардың қалай дыбысталатынын тыңда.' },
+      { id: 'u7s2', scene: 'seqBuild', gate: true, title: 'Әнді құрастыр', q: 'Ән бөліктерін ретімен қой: шумақ, қайырма, шумақ, қайырма.', hint: 'Ән шумақтан басталады, содан кейін қайырма шырқалады.', ok: 'Ән құрастырылды!',
+        items: [{ e: '📖', t: 'Шумақ 1', snd: 'verse' }, { e: '🔁', t: 'Қайырма', snd: 'chorus' }, { e: '📖', t: 'Шумақ 2', snd: 'verse' }, { e: '🔁', t: 'Қайырма (қайта)', snd: 'chorus' }],
+        text: 'Әнді бөліктерден құрастыр. Алдымен шумақ, содан кейін қайырма, содан кейін қайтадан шумақ және қайтадан қайырма.' },
+      { id: 'u7s3', scene: 'quiz', gate: true, count: 6, gens: ['struct'], title: 'Шумақ па, әлде қайырма ма?', text: 'Әннің құрылысы туралы сұрақтарға жауап бер.' }
     ] },
-  { id: 'u8', icon: '🥁', title: 'Песня, танец, марш', goal: 'Знать музыкальные жанры',
+  { id: 'u8', icon: '🥁', title: 'Ән, би, марш', goal: 'Музыкалық жанрларды білу',
     steps: [
-      { id: 'u8v0', scene: 'video', gate: true, silent: true, title: 'Видео: Песня, танец, марш',
+      { id: 'u8v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ән, би, марш',
         src: '../../../assets/video/grade1-muzyka-muz-u8.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u8.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u8s1', scene: 'infoTap', gate: true, title: 'Три жанра', cards: [
-        { e: '🎤', b: 'Песня', nm: 'Песня', tx: 'Песню можно петь. Её мелодия плавная, напевная. Например, колыбельная.', snd: 'lullaby' },
-        { e: '💃', b: 'Танец', nm: 'Танец', tx: 'Под танец можно кружиться и двигаться. Например, вальс.', snd: 'waltz' },
-        { e: '🥁', b: 'Марш', nm: 'Марш', tx: 'Под марш шагают в ногу. Музыка ровная и чёткая.', snd: 'march' }],
-        text: 'Музыка бывает разных жанров. Песня, танец и марш. Нажимай на картинки и слушай.' },
-      { id: 'u8s2', scene: 'quiz', gate: true, count: 6, gens: ['genre'], title: 'Какой это жанр?', text: 'Послушай музыку и определи жанр: песня, танец или марш.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u8s1', scene: 'infoTap', gate: true, title: 'Үш жанр', cards: [
+        { e: '🎤', b: 'Ән', nm: 'Ән', tx: 'Әнді айтуға болады. Оның әуені жайлап ән салады. Мысалы, бесік жыры.', snd: 'lullaby' },
+        { e: '💃', b: 'Би', nm: 'Би', tx: 'Биге айналып, қозғалуға болады. Мысалы, вальс.', snd: 'waltz' },
+        { e: '🥁', b: 'Марш', nm: 'Марш', tx: 'Маршқа аяқты қағыстырып қадам басады. Музыка тегіс және анық.', snd: 'march' }],
+        text: 'Музыка әртүрлі жанрда болады. Ән, би және марш. Суреттерді бас та, тыңда.' },
+      { id: 'u8s2', scene: 'quiz', gate: true, count: 6, gens: ['genre'], title: 'Бұл қандай жанр?', text: 'Музыканы тыңда да, жанрды анықта: ән, би немесе марш.' }
     ] },
-  { id: 'u9', icon: '🎭', title: 'Музыка и настроение', goal: 'Определять на слух средства выразительности и передавать характер музыки',
+  { id: 'u9', icon: '🎭', title: 'Музыка және көңіл-күй', goal: 'Музыканың көркемдеу құралдарын құлақпен анықтау және музыканың сипатын жеткізу',
     steps: [
-      { id: 'u9v0', scene: 'video', gate: true, silent: true, title: 'Видео: Музыка и настроение',
+      { id: 'u9v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Музыка және көңіл-күй',
         src: '../../../assets/video/grade1-muzyka-muz-u9.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u9.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u9s1', scene: 'infoTap', gate: true, title: 'Какая бывает музыка', cards: [
-        { e: '☀️', b: 'Весёлая', nm: 'Весёлая музыка', tx: 'Она быстрая, звонкая и лёгкая.', snd: 'happy' },
-        { e: '🌧️', b: 'Грустная', nm: 'Грустная музыка', tx: 'Она медленная и тихая, как дождик.', snd: 'sad' },
-        { e: '⛈️', b: 'Тревожная', nm: 'Тревожная музыка', tx: 'Она низкая и громкая, как гроза.', snd: 'scary' },
-        { e: '🌙', b: 'Спокойная', nm: 'Спокойная музыка', tx: 'Она медленная и нежная, как колыбельная.', snd: 'calm' }],
-        text: 'Музыка умеет рассказывать о настроении. Она бывает весёлой, грустной, тревожной и спокойной. Помогают темп, громкость и высота звука. Нажимай на картинки и слушай.' },
-      { id: 'u9s2', scene: 'quiz', gate: true, count: 6, gens: ['mood'], title: 'Какой характер?', text: 'Послушай музыку и скажи, какой у неё характер.' },
-      { id: 'u9s3', scene: 'quiz', gate: true, count: 6, gens: ['moodPic'], title: 'Нарисуй музыку картинкой', text: 'Послушай музыку и выбери картинку, которая лучше всего передаёт её настроение.' },
-      { id: 'u9s4', scene: 'quiz', gate: true, count: 6, gens: ['expr'], title: 'Темп, динамика, регистр', text: 'Вспомни слова: темп — быстро или медленно, динамика — громко или тихо, регистр — высоко или низко, ритм — длинные и короткие звуки.' },
-      { id: 'u9s5', scene: 'infoTap', gate: true, title: 'Знакомые мелодии', cards: [
-        { e: '🎂', b: 'С днём рождения', tx: 'Эту песню поют на празднике.', snd: 'bday' },
-        { e: '🔔', b: 'Бубенчики', tx: 'Весёлая новогодняя песня про бубенчики.', snd: 'jingle' },
-        { e: '⭐', b: 'Звёздочка', tx: 'Простая колыбельная мелодия про звёздочку.', snd: 'twinkle' },
-        { e: '😊', b: 'Ода к радости', tx: 'Мелодия композитора Бетховена.', snd: 'ode' },
-        { e: '👬', b: 'Братец Яков', tx: 'Старая детская песенка-канон.', snd: 'jacques' }],
-        text: 'Послушай пять знакомых мелодий. Потом ты будешь узнавать их на слух.' },
-      { id: 'u9s6', scene: 'quiz', gate: true, count: 6, gens: ['tuneName'], title: 'Узнай мелодию', text: 'Послушай мелодию и узнай, как она называется.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u9s1', scene: 'infoTap', gate: true, title: 'Музыка қандай болады', cards: [
+        { e: '☀️', b: 'Көңілді', nm: 'Көңілді музыка', tx: 'Ол жылдам, сыңғырлаған және жеңіл.', snd: 'happy' },
+        { e: '🌧️', b: 'Мұңды', nm: 'Мұңды музыка', tx: 'Ол баяу әрі ақырын, жаңбыр сияқты.', snd: 'sad' },
+        { e: '⛈️', b: 'Мазасыз', nm: 'Мазасыз музыка', tx: 'Ол төмен әрі қатты, найзағай сияқты.', snd: 'scary' },
+        { e: '🌙', b: 'Тыныш', nm: 'Тыныш музыка', tx: 'Ол баяу әрі нәзік, бесік жыры сияқты.', snd: 'calm' }],
+        text: 'Музыка көңіл-күй туралы айта алады. Ол көңілді, мұңды, мазасыз және тыныш болады. Қарқын, қаттылық және дыбыс биіктігі көмектеседі. Суреттерді бас та, тыңда.' },
+      { id: 'u9s2', scene: 'quiz', gate: true, count: 6, gens: ['mood'], title: 'Қандай сипат?', text: 'Музыканы тыңда да, оның сипаты қандай екенін айт.' },
+      { id: 'u9s3', scene: 'quiz', gate: true, count: 6, gens: ['moodPic'], title: 'Музыканы суретпен сыз', text: 'Музыканы тыңда да, оның көңіл-күйін ең жақсы жеткізетін суретті таңда.' },
+      { id: 'u9s4', scene: 'quiz', gate: true, count: 6, gens: ['expr'], title: 'Қарқын, динамика, регистр', text: 'Сөздерді еске түсір: қарқын — жылдам немесе баяу, динамика — қатты немесе ақырын, регистр — жоғары немесе төмен, ырғақ — ұзын және қысқа дыбыстар.' },
+      { id: 'u9s5', scene: 'infoTap', gate: true, title: 'Таныс әуендер', cards: [
+        { e: '🎂', b: 'Туған күніңмен', tx: 'Бұл әнді мерекеде айтады.', snd: 'bday' },
+        { e: '🔔', b: 'Қоңыраулар', tx: 'Қоңыраулар туралы көңілді жаңажылдық ән.', snd: 'jingle' },
+        { e: '⭐', b: 'Жұлдызша', tx: 'Жұлдызша туралы қарапайым бесік әуені.', snd: 'twinkle' },
+        { e: '😊', b: 'Қуаныш әні', tx: 'Композитор Бетховеннің әуені.', snd: 'ode' },
+        { e: '👬', b: 'Жақып аға', tx: 'Баяғы балалар әні-канон.', snd: 'jacques' }],
+        text: 'Бес таныс әуенді тыңда. Содан кейін оларды құлақпен танисың.' },
+      { id: 'u9s6', scene: 'quiz', gate: true, count: 6, gens: ['tuneName'], title: 'Әуенді тап', text: 'Әуенді тыңда да, оның қалай аталатынын тап.' }
     ] },
-  { id: 'u10', icon: '📚', title: 'Музыкальные слова', goal: 'Знать основные музыкальные понятия',
+  { id: 'u10', icon: '📚', title: 'Музыкалық сөздер', goal: 'Негізгі музыкалық ұғымдарды білу',
     steps: [
-      { id: 'u10v0', scene: 'video', gate: true, silent: true, title: 'Видео: Музыкальные слова',
+      { id: 'u10v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Музыкалық сөздер',
         src: '../../../assets/video/grade1-muzyka-muz-u10.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u10.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u10s1', scene: 'infoTap', gate: true, title: 'Слова о музыке', cards: [
-        { e: '🎵', b: 'Мелодия', tx: 'Главная «линия» музыки, которую можно напеть.' },
-        { e: '🥁', b: 'Ритм', tx: 'Порядок длинных и коротких звуков.' },
-        { e: '⏱️', b: 'Темп', tx: 'Скорость музыки: быстро или медленно.' },
-        { e: '🔊', b: 'Динамика', tx: 'Громкость музыки: громко или тихо.' },
-        { e: '🎼', b: 'Ноты', tx: 'Значки, которыми записывают музыку.' },
-        { e: '✍️', b: 'Композитор', tx: 'Тот, кто сочиняет музыку.' },
-        { e: '🎻', b: 'Исполнитель', tx: 'Тот, кто играет или поёт.' },
-        { e: '👥', b: 'Хор', tx: 'Много певцов, которые поют вместе.' },
-        { e: '🎺', b: 'Оркестр', tx: 'Много музыкантов с инструментами, которые играют вместе.' }],
-        text: 'Узнай важные слова о музыке: мелодия, ритм, темп, динамика, ноты, композитор, исполнитель, хор и оркестр. Нажимай на картинки.' },
-      { id: 'u10s2', scene: 'quiz', gate: true, count: 8, gens: ['terms'], title: 'Что это значит?', text: 'Вспомни музыкальные слова и ответь на вопросы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u10s1', scene: 'infoTap', gate: true, title: 'Музыка туралы сөздер', cards: [
+        { e: '🎵', b: 'Әуен', tx: 'Айтуға болатын музыканың басты «сызығы».' },
+        { e: '🥁', b: 'Ырғақ', tx: 'Ұзын және қысқа дыбыстардың реті.' },
+        { e: '⏱️', b: 'Қарқын', tx: 'Музыканың жылдамдығы: жылдам немесе баяу.' },
+        { e: '🔊', b: 'Динамика', tx: 'Музыканың қаттылығы: қатты немесе ақырын.' },
+        { e: '🎼', b: 'Ноталар', tx: 'Музыканы жазатын белгілер.' },
+        { e: '✍️', b: 'Композитор', tx: 'Музыканы шығаратын адам.' },
+        { e: '🎻', b: 'Орындаушы', tx: 'Музыканы ойнайтын немесе айтатын адам.' },
+        { e: '👥', b: 'Хор', tx: 'Бірге ән айтатын көп әнші.' },
+        { e: '🎺', b: 'Оркестр', tx: 'Аспаптарымен бірге ойнайтын көп музыкант.' }],
+        text: 'Музыка туралы маңызды сөздерді біл: әуен, ырғақ, қарқын, динамика, ноталар, композитор, орындаушы, хор және оркестр. Суреттерді бас.' },
+      { id: 'u10s2', scene: 'quiz', gate: true, count: 8, gens: ['terms'], title: 'Бұл не білдіреді?', text: 'Музыкалық сөздерді еске түсір де, сұрақтарға жауап бер.' }
     ] },
-  { id: 'u11', icon: '🎼', title: 'Знакомство с нотами', goal: 'Знать основы нотной грамоты',
+  { id: 'u11', icon: '🎼', title: 'Ноталармен танысу', goal: 'Нота сауатының негіздерін білу',
     steps: [
-      { id: 'u11v0', scene: 'video', gate: true, silent: true, title: 'Видео: Знакомство с нотами',
+      { id: 'u11v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ноталармен танысу',
         src: '../../../assets/video/grade1-muzyka-muz-u11.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u11.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u11s1', scene: 'infoTap', gate: true, title: 'Нотный стан', cards: [
-        { e: '📏', b: 'Нотный стан', nm: 'Нотный стан', tx: 'Это пять линеек. На них и между ними записывают ноты.' },
-        { e: '🎼', b: 'Ключ', nm: 'Скрипичный ключ', tx: 'Скрипичный ключ стоит в начале нотного стана.' },
-        { e: '🔢', b: 'Семь нот', nm: 'Семь нот', tx: 'До, ре, ми, фа, соль, ля, си. Чем выше нота на стане, тем выше звук.' },
-        { e: '⚪', b: 'Длительность', nm: 'Длительности нот', tx: 'Чёрная нота — четвертная, звучит одну долю. Белая нота — половинная, звучит две доли: вдвое дольше.' }],
-        text: 'Музыку записывают нотами на нотном стане. Нотный стан — это пять линеек. В начале стоит скрипичный ключ. Всего семь нот. А ещё ноты бывают длинные и короткие.' },
-      { id: 'u11s2', scene: 'staffTap', gate: true, title: 'Слушаем ноты', text: 'Нажимай на кнопки и слушай, как звучит каждая нота. Чем выше нота стоит на стане, тем выше звук.' },
-      { id: 'u11s3', scene: 'quiz', gate: true, count: 6, gens: ['noteName'], title: 'Как называется нота?', text: 'Посмотри, где стоит нота на нотном стане, и назови её.' },
-      { id: 'u11s4', scene: 'quiz', gate: true, count: 6, gens: ['noteDur', 'staffQ'], title: 'Длинная и короткая', text: 'Белая нота звучит дольше, чем чёрная. Ответь на вопросы.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u11s1', scene: 'infoTap', gate: true, title: 'Нота жолағы', cards: [
+        { e: '📏', b: 'Нота жолағы', nm: 'Нота жолағы', tx: 'Бұл — бес сызық. Нота олардың үстіне және арасына жазылады.' },
+        { e: '🎼', b: 'Кілт', nm: 'Скрипка кілті', tx: 'Скрипка кілті нота жолағының басында тұрады.' },
+        { e: '🔢', b: 'Жеті нота', nm: 'Жеті нота', tx: 'До, ре, ми, фа, соль, ля, си. Нота жолақта неғұрлым жоғары тұрса, дыбыс соғұрлым жоғары болады.' },
+        { e: '⚪', b: 'Ұзақтық', nm: 'Ноталардың ұзақтығы', tx: 'Қара нота — ширек, бір бөлік дыбысталады. Ақ нота — жартылай, екі бөлік дыбысталады: екі есе ұзағырақ.' }],
+        text: 'Музыканы нота жолағына ноталармен жазады. Нота жолағы — бес сызық. Басында скрипка кілті тұрады. Барлығы жеті нота. Және де ноталар ұзын және қысқа болады.' },
+      { id: 'u11s2', scene: 'staffTap', gate: true, title: 'Ноталарды тыңдаймыз', text: 'Түймелерді бас та, әр нотаның қалай дыбысталатынын тыңда. Нота жолақта неғұрлым жоғары тұрса, дыбыс соғұрлым жоғары.' },
+      { id: 'u11s3', scene: 'quiz', gate: true, count: 6, gens: ['noteName'], title: 'Нота қалай аталады?', text: 'Нотаның нота жолағының қай жерінде тұрғанына қара да, атын ата.' },
+      { id: 'u11s4', scene: 'quiz', gate: true, count: 6, gens: ['noteDur', 'staffQ'], title: 'Ұзын және қысқа', text: 'Ақ нота қара нотадан ұзағырақ дыбысталады. Сұрақтарға жауап бер.' }
     ] },
-  { id: 'u12', icon: '🪘', title: 'Играем вместе', goal: 'Сопровождать исполнение музыки игрой на музыкальных инструментах',
+  { id: 'u12', icon: '🪘', title: 'Бірге ойнаймыз', goal: 'Музыканы аспаптарда ойнап сүйемелдеу',
     steps: [
-      { id: 'u12v0', scene: 'video', gate: true, silent: true, title: 'Видео: Играем вместе',
+      { id: 'u12v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Бірге ойнаймыз',
         src: '../../../assets/video/grade1-muzyka-muz-u12.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u12.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u12s1', scene: 'padPlay', gate: true, title: 'Сопровождаем мелодию', rounds: [
-        { bpm: 80, tune: 'jacques', task: 'Играй на каждую долю, когда загорается кружок.', strong: false },
-        { bpm: 80, tune: 'twinkle', task: 'Теперь играй только на первую долю (отмечена жёлтым), раз в четыре кружка.', strong: true }],
-        text: 'Сейчас ты будешь оркестром. Звучит мелодия, а ты играешь на шумовом инструменте вместе с ней, в такт. Выбери инструмент и нажми «Начать». Когда загорается кружок, нажимай на инструмент.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u12s1', scene: 'padPlay', gate: true, title: 'Әуенді сүйемелдейміз', rounds: [
+        { bpm: 80, tune: 'jacques', task: 'Шеңбер жанған сайын әр бөлікке ойна.', strong: false },
+        { bpm: 80, tune: 'twinkle', task: 'Енді тек бірінші бөлікке ғана ойна (сары түспен белгіленген), төрт шеңберде бір рет.', strong: true }],
+        text: 'Қазір сен оркестр боласың. Әуен шырқалады, ал сен оған шулы аспапта ырғақпен бірге ойнайсың. Аспапты таңда да, «Бастау» түймесін бас. Шеңбер жанғанда, аспапты бас.' }
     ] },
-  { id: 'u13', icon: '🌟', title: 'Я композитор', goal: 'Сочинять простые музыкальные работы и представлять свою работу',
+  { id: 'u13', icon: '🌟', title: 'Мен — композитормын', goal: 'Қарапайым музыкалық жұмыстар шығару және өз жұмысыңды таныстыру',
     steps: [
-      { id: 'u13v0', scene: 'video', gate: true, silent: true, title: 'Видео: Я композитор',
+      { id: 'u13v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Мен — композитормын',
         src: '../../../assets/video/grade1-muzyka-muz-u13.mp4', poster: '../../../assets/video/grade1-muzyka-muz-u13.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'u13s1', scene: 'composer', gate: true, title: 'Сочини мелодию', text: 'Теперь ты композитор! Выбери в каждом столбце по одной ноте. Чем выше клетка, тем выше звук. Потом нажми «Сыграть».' },
-      { id: 'u13s2', scene: 'present', gate: true, title: 'Представь свою мелодию', text: 'Композитор представляет свою мелодию слушателям. Придумай название, скажи, какая она по характеру и как её играть. Потом сыграй для всех.' },
-      { id: 'u13s3', scene: 'quiz', gate: true, count: 12, gens: ['instName', 'instListen', 'noiseYN', 'cmpPitch', 'rhythmQ', 'singYN', 'gest', 'struct', 'genre', 'mood', 'tuneName', 'terms', 'noteName', 'noteDur'], title: 'Смешанные задания', text: 'Последняя проверка курса: инструменты, песня, жанры, настроение и ноты.' },
-      { id: 'u13s4', scene: 'finale', title: 'Курс пройден!', text: 'Теперь ты знаешь музыкальные инструменты, умеешь петь по правилам, понимаешь жесты дирижёра, знаешь жанры, ноты и можешь сочинить свою мелодию. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'u13s1', scene: 'composer', gate: true, title: 'Әуен шығар', text: 'Енді сен композиторсың! Әр бағанда бір нотадан таңда. Тор неғұрлым жоғары болса, дыбыс соғұрлым жоғары. Содан кейін «Ойнау» түймесін бас.' },
+      { id: 'u13s2', scene: 'present', gate: true, title: 'Өз әуеніңді таныстыр', text: 'Композитор өз әуенін тыңдаушыларға таныстырады. Атауын ойлап тап, оның сипаты қандай екенін және оны қалай ойнау керек екенін айт. Содан кейін бәріне ойнап бер.' },
+      { id: 'u13s3', scene: 'quiz', gate: true, count: 12, gens: ['instName', 'instListen', 'noiseYN', 'cmpPitch', 'rhythmQ', 'singYN', 'gest', 'struct', 'genre', 'mood', 'tuneName', 'terms', 'noteName', 'noteDur'], title: 'Аралас тапсырмалар', text: 'Курстың соңғы тексеруі: аспаптар, ән, жанрлар, көңіл-күй және ноталар.' },
+      { id: 'u13s4', scene: 'finale', title: 'Курс аяқталды!', text: 'Енді сен музыкалық аспаптарды білесің, ережемен ән айта аласың, дирижёрдің ишараларын түсінесің, жанрларды, ноталарды білесің және өз әуеніңді шығара аласың. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 (function(){
@@ -1200,9 +1200,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -1214,7 +1214,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -1225,7 +1225,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по музыке →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Музыка бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -1238,11 +1238,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -1255,15 +1255,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -1288,7 +1288,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1298,10 +1298,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
