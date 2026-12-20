@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Измерение — Білім Аралы</title>
+<title>Курс: Өлшеу — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -285,12 +285,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Измерение</h1>
-      <p class="ac-sub">5 уроков · сантиметр, дециметр, килограмм, литр · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Өлшеу</h1>
+      <p class="ac-sub">5 сабақ · сантиметр, дециметр, килограмм, литр · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -299,7 +299,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -313,14 +313,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -329,12 +329,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -359,7 +359,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -400,7 +400,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -461,7 +461,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -477,12 +477,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -491,7 +491,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -517,7 +517,7 @@ function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 const CM = 50, X0 = 28;
 function rulerSVG(bars, click){
   const W = X0 * 2 + CM * 10, by = 8, bh = 26, gap = 38, ry = by + bars.length * gap + 6, H = ry + 62;
-  let s = '<svg class="ms-ruler" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Линейка">';
+  let s = '<svg class="ms-ruler" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Сызғыш">';
   bars.forEach(function(b, i){
     const y = by + i * gap, w = b.len * CM, x1 = X0 + w;
     s += '<rect x="' + X0 + '" y="' + y + '" width="' + Math.max(0, w - 16) + '" height="' + bh + '" fill="' + b.color + '" stroke="#1D3557" stroke-width="2.5"/>';
@@ -541,7 +541,7 @@ const PENCIL = ['#F5B400', '#E8453C', '#4DA3FF', '#3FAE5A', '#C77DD9'];
 function scaleSVG(goodsIcon, target, cur){
   const d = target - cur, th = Math.max(-16, Math.min(16, d * 5)) * Math.PI / 180;
   const cx = 210, cy = 70, L = 140, lx = cx - L * Math.cos(th), ly = cy + L * Math.sin(th), rx = cx + L * Math.cos(th), ry = cy - L * Math.sin(th);
-  let s = '<svg class="ms-scale" viewBox="0 0 420 250" role="img" aria-label="Весы">';
+  let s = '<svg class="ms-scale" viewBox="0 0 420 250" role="img" aria-label="Таразы">';
   s += '<path d="M190 230 L230 230 L214 80 L206 80 Z" fill="#9DB9D8" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>';
   s += '<line x1="' + lx + '" y1="' + ly + '" x2="' + rx + '" y2="' + ry + '" stroke="#1D3557" stroke-width="7" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#E8453C" stroke="#1D3557" stroke-width="3"/>';
   [[lx, ly], [rx, ry]].forEach(function(p){
@@ -560,7 +560,7 @@ function scaleSVG(goodsIcon, target, cur){
 function bucketSVG(cap, cur){
   const W = 220, H = 230, top = 20, bot = 200, hh = bot - top, wl = 150, wr = 170;
   const lvl = bot - hh * cur / cap;
-  let s = '<svg class="ms-bucket" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ведро">';
+  let s = '<svg class="ms-bucket" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Шелек">';
   s += '<defs><clipPath id="bk"><path d="M40 ' + top + ' H180 L168 ' + bot + ' H52 Z"/></clipPath></defs>';
   if (cur > 0) s += '<rect x="30" y="' + lvl + '" width="160" height="' + (bot - lvl + 2) + '" fill="#6EC1F5" clip-path="url(#bk)"/><rect x="30" y="' + lvl + '" width="160" height="5" fill="#A8DDFB" clip-path="url(#bk)"/>';
   s += '<path d="M40 ' + top + ' H180 L168 ' + bot + ' H52 Z" fill="none" stroke="#1D3557" stroke-width="5" stroke-linejoin="round"/>';
@@ -568,7 +568,7 @@ function bucketSVG(cap, cur){
     const y = bot - hh * k / cap;
     s += '<line x1="' + (k === cap ? 40 : 46) + '" y1="' + y + '" x2="' + (k === cap ? 62 : 58) + '" y2="' + y + '" stroke="#1D3557" stroke-width="3"/><text x="32" y="' + (y + 5) + '" text-anchor="end" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#1D3557">' + k + '</text>';
   }
-  s += '<text x="110" y="222" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#5C7690">литры (л)</text>';
+  s += '<text x="110" y="222" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#5C7690">литр (л)</text>';
   return s + '</svg>';
 }
 
@@ -576,72 +576,72 @@ function bucketSVG(cap, cur){
 const GENS = {
   lenRead(){
     const n = rnd(1, 10), col = pick(PENCIL);
-    return { html: '<div class="ac-qtxt">Какова длина карандаша?</div>' + rulerSVG([{ len: n, color: col }]), opts: nums(n, 1, 10).map(x => x + ' см'), ans: n + ' см',
-      hint: 'Карандаш начинается с нуля. Его конец у числа <b>' + n + '</b>. Значит, длина <b>' + n + ' см</b>.' };
+    return { html: '<div class="ac-qtxt">Қарындаштың ұзындығы қанша?</div>' + rulerSVG([{ len: n, color: col }]), opts: nums(n, 1, 10).map(x => x + ' см'), ans: n + ' см',
+      hint: 'Қарындаш нөлден басталады. Оның ұшы мына санда: <b>' + n + '</b>. Демек, ұзындығы <b>' + n + ' см</b>.' };
   },
   lenCompare(){
     let a = rnd(2, 10), b; do { b = rnd(2, 10); } while (b === a);
     const longer = Math.random() < .5, bars = [{ len: a, color: '#E8453C' }, { len: b, color: '#4DA3FF' }];
-    const win = longer ? (a > b ? 'Красный' : 'Синий') : (a < b ? 'Красный' : 'Синий');
-    return { html: '<div class="ac-qtxt">Какой карандаш ' + (longer ? '<b>длиннее</b>' : '<b>короче</b>') + '?</div>' + rulerSVG(bars), opts: ['Красный', 'Синий'], ans: win,
-      hint: 'Красный — ' + a + ' см, синий — ' + b + ' см. ' + (longer ? 'Больше число — длиннее карандаш.' : 'Меньше число — короче карандаш.') };
+    const win = longer ? (a > b ? 'Қызыл' : 'Көк') : (a < b ? 'Қызыл' : 'Көк');
+    return { html: '<div class="ac-qtxt">Қай қарындаш ' + (longer ? '<b>ұзынырақ</b>' : '<b>қысқарақ</b>') + '?</div>' + rulerSVG(bars), opts: ['Қызыл', 'Көк'], ans: win,
+      hint: 'Қызыл — ' + a + ' см, көк — ' + b + ' см. ' + (longer ? 'Сан үлкен болса, қарындаш ұзынырақ.' : 'Сан кіші болса, қарындаш қысқарақ.') };
   },
   lenDiff(){
     const a = rnd(4, 10), b = rnd(1, a - 1), d = a - b;
-    return { html: '<div class="ac-qtxt">На сколько сантиметров красный карандаш длиннее синего?</div>' + rulerSVG([{ len: a, color: '#E8453C' }, { len: b, color: '#4DA3FF' }]), opts: nums(d, 1, 9), ans: d,
-      hint: 'Красный — ' + a + ' см, синий — ' + b + ' см. Разница: <b>' + a + ' − ' + b + ' = ' + d + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қызыл қарындаш көкке қарағанда неше сантиметр ұзын?</div>' + rulerSVG([{ len: a, color: '#E8453C' }, { len: b, color: '#4DA3FF' }]), opts: nums(d, 1, 9), ans: d,
+      hint: 'Қызыл — ' + a + ' см, көк — ' + b + ' см. Айырмасы: <b>' + a + ' − ' + b + ' = ' + d + '</b>.' };
   },
   dmcm(){
     if (Math.random() < .5){
       const n = rnd(1, 5), v = n * 10;
-      return { html: '<div class="ac-qtxt">В одном дециметре 10 сантиметров.</div><div class="ac-bigeq">' + n + ' дм = ? см</div>', opts: shuffle(shuffle([10, 20, 30, 40, 50].filter(x => x !== v)).slice(0, 3).concat([v])), ans: v,
-        hint: '1 дм — это 10 см. ' + n + ' дм — это ' + n + ' раз по 10 см: <b>' + v + ' см</b>.' };
+      return { html: '<div class="ac-qtxt">Бір дециметрде 10 сантиметр бар.</div><div class="ac-bigeq">' + n + ' дм = ? см</div>', opts: shuffle(shuffle([10, 20, 30, 40, 50].filter(x => x !== v)).slice(0, 3).concat([v])), ans: v,
+        hint: '1 дм — бұл 10 см. ' + n + ' дм — бұл ' + n + ' рет 10 см: <b>' + v + ' см</b>.' };
     }
     const n = rnd(1, 5), v = n * 10;
-    return { html: '<div class="ac-qtxt">В одном дециметре 10 сантиметров.</div><div class="ac-bigeq">' + v + ' см = ? дм</div>', opts: nums(n, 1, 5), ans: n,
-      hint: 'Каждые 10 см — это 1 дм. В ' + v + ' см таких десятков <b>' + n + '</b>, значит, <b>' + n + ' дм</b>.' };
+    return { html: '<div class="ac-qtxt">Бір дециметрде 10 сантиметр бар.</div><div class="ac-bigeq">' + v + ' см = ? дм</div>', opts: nums(n, 1, 5), ans: n,
+      hint: 'Әрбір 10 см — бұл 1 дм. ' + v + ' см ішінде ондықтар саны: <b>' + n + '</b>, демек, <b>' + n + ' дм</b>.' };
   },
   heavier(){
-    const bank = [['арбуз', 'яблоко'], ['слон', 'мышка'], ['мешок картошки', 'пушинка'], ['кирпич', 'воздушный шарик'], ['кот', 'слонёнок'], ['тыква', 'горошина'], ['ведро с водой', 'пёрышко']];
+    const bank = [['қарбыз', 'алма'], ['піл', 'тышқан'], ['қап картоп', 'мамық түгі'], ['кірпіш', 'ауа шары'], ['мысық', 'піл баласы'], ['асқабақ', 'бұршақ дәні'], ['су құйылған шелек', 'қауырсын']];
     const p = pick(bank), heavy = Math.random() < .5;
-    const asked = heavy ? 'тяжелее' : 'легче';
-    const heavyOne = (p[0] === 'кот' ? 'слонёнок' : p[0]), lightOne = (p[0] === 'кот' ? 'кот' : p[1]);
-    return { html: '<div class="ac-qtxt">Что ' + asked + '?</div>', opts: shuffle([heavyOne, lightOne]), ans: heavy ? heavyOne : lightOne,
-      hint: 'Тяжёлое — то, у чего больше масса. «' + heavyOne + '» тяжелее, чем «' + lightOne + '».' };
+    const asked = heavy ? 'ауыр' : 'жеңіл';
+    const heavyOne = (p[0] === 'мысық' ? 'піл баласы' : p[0]), lightOne = (p[0] === 'мысық' ? 'мысық' : p[1]);
+    return { html: '<div class="ac-qtxt">Қайсысы ' + asked + '?</div>', opts: shuffle([heavyOne, lightOne]), ans: heavy ? heavyOne : lightOne,
+      hint: 'Ауыр — массасы көбірек зат. «' + heavyOne + '» ауыр, ал «' + lightOne + '» жеңіл.' };
   },
   kgSum(){
     const sub = Math.random() < .5;
     if (!sub){
-      const v = pick([['моркови', 'картошки', 'овощей'], ['яблок', 'груш', 'фруктов'], ['риса', 'гречки', 'крупы']]), a = rnd(1, 8), b = rnd(1, 9 - a), s = a + b;
-      return { html: '<div class="ac-qtxt">Мама купила ' + a + ' кг ' + v[0] + ' и ' + b + ' кг ' + v[1] + '. Сколько килограммов ' + v[2] + ' она купила?</div>', opts: nums(s, 1, 10), ans: s,
-        hint: 'Всего: <b>' + a + ' + ' + b + ' = ' + s + '</b> (кг).' };
+      const v = pick([['сәбіз', 'картоп', 'көкөніс'], ['алма', 'алмұрттар', 'жеміс'], ['күріш', 'қарақұмық', 'жарма']]), a = rnd(1, 8), b = rnd(1, 9 - a), s = a + b;
+      return { html: '<div class="ac-qtxt">Анам ' + a + ' кг ' + v[0] + ' және ' + b + ' кг ' + v[1] + '. Барлығы неше килограмм ' + v[2] + ' сатып алды?</div>', opts: nums(s, 1, 10), ans: s,
+        hint: 'Барлығы: <b>' + a + ' + ' + b + ' = ' + s + '</b> (кг).' };
     }
     const n = rnd(4, 10), k = rnd(1, n - 1), r = n - k;
-    return { html: '<div class="ac-qtxt">В мешке было ' + n + ' кг картошки. ' + k + ' кг отдали соседям. Сколько килограммов осталось?</div>', opts: nums(r, 1, 9), ans: r,
-      hint: 'Осталось: <b>' + n + ' − ' + k + ' = ' + r + '</b> (кг).' };
+    return { html: '<div class="ac-qtxt">Қапта бар еді: ' + n + ' кг картоп. ' + k + ' кг көршілерге берілді. Қанша килограмм қалды?</div>', opts: nums(r, 1, 9), ans: r,
+      hint: 'Қалғаны: <b>' + n + ' − ' + k + ' = ' + r + '</b> (кг).' };
   },
   literSum(){
     const sub = Math.random() < .5;
     if (!sub){
       const a = rnd(1, 8), b = rnd(1, 9 - a), s = a + b;
-      return { html: '<div class="ac-qtxt">В первую банку налили ' + a + ' л сока, а во вторую — ' + b + ' л. Сколько литров сока в двух банках?</div>', opts: nums(s, 1, 10), ans: s,
-        hint: 'Всего: <b>' + a + ' + ' + b + ' = ' + s + '</b> (л).' };
+      return { html: '<div class="ac-qtxt">Бірінші банкаға ' + a + ' л шырын құйылды, ал екіншісіне — ' + b + ' л. Екі банкада барлығы неше литр шырын бар?</div>', opts: nums(s, 1, 10), ans: s,
+        hint: 'Барлығы: <b>' + a + ' + ' + b + ' = ' + s + '</b> (л).' };
     }
     const n = rnd(4, 10), k = rnd(1, n - 1), r = n - k;
-    return { html: '<div class="ac-qtxt">В ведре было ' + n + ' л воды. Вылили ' + k + ' л. Сколько литров воды осталось?</div>', opts: nums(r, 1, 9), ans: r,
-      hint: 'Осталось: <b>' + n + ' − ' + k + ' = ' + r + '</b> (л).' };
+    return { html: '<div class="ac-qtxt">Шелекте ' + n + ' л су бар еді. Төгілгені: ' + k + ' л. Неше литр су қалды?</div>', opts: nums(r, 1, 9), ans: r,
+      hint: 'Қалғаны: <b>' + n + ' − ' + k + ' = ' + r + '</b> (л).' };
   },
   how(){
-    const bank = [['Длину карандаша', 'линейкой'], ['Длину тетради', 'линейкой'], ['Массу арбуза', 'весами'], ['Массу кота', 'весами'], ['Сколько сока в кувшине', 'литровой банкой'], ['Сколько воды в ведре', 'литровой банкой']];
+    const bank = [['Қарындаштың ұзындығын', 'сызғышпен'], ['Дәптердің ұзындығын', 'сызғышпен'], ['Қарбыздың массасын', 'таразымен'], ['Мысықтың массасын', 'таразымен'], ['Құмырадағы шырынның мөлшерін', 'литрлік банкамен'], ['Шелектегі судың мөлшерін', 'литрлік банкамен']];
     const q = pick(bank);
-    return { html: '<div class="ac-qtxt">Чем измерить?<br><b>' + q[0] + '</b></div>', opts: ['линейкой', 'весами', 'литровой банкой'], ans: q[1],
-      hint: 'Длину измеряют линейкой, массу — весами, а жидкость — литровой банкой.' };
+    return { html: '<div class="ac-qtxt">Немен өлшейміз?<br><b>' + q[0] + '</b></div>', opts: ['сызғышпен', 'таразымен', 'литрлік банкамен'], ans: q[1],
+      hint: 'Ұзындықты сызғышпен, массаны таразымен, ал сұйықты литрлік банкамен өлшейді.' };
   },
   unit(){
-    const bank = [['Длина карандаша', 'см'], ['Рост ребёнка (длина)', 'см'], ['Масса арбуза', 'кг'], ['Масса мешка муки', 'кг'], ['Сок в пакете', 'л'], ['Вода в ведре', 'л']];
+    const bank = [['Қарындаштың ұзындығы', 'см'], ['Баланың бойы (ұзындығы)', 'см'], ['Қарбыздың массасы', 'кг'], ['Ұн қапшығының массасы', 'кг'], ['Пакеттегі шырын', 'л'], ['Шелектегі су', 'л']];
     const q = pick(bank);
-    return { html: '<div class="ac-qtxt">В каких единицах это измеряют?<br><b>' + q[0] + '</b></div>', opts: shuffle(['см', 'кг', 'л']), ans: q[1],
-      hint: 'Длину — в сантиметрах (см) и дециметрах (дм), массу — в килограммах (кг), жидкость — в литрах (л). Здесь: <b>' + q[1] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Мұны қандай бірліктермен өлшейді?<br><b>' + q[0] + '</b></div>', opts: shuffle(['см', 'кг', 'л']), ans: q[1],
+      hint: 'Ұзындықты — сантиметрмен (см) және дециметрмен (дм), массаны — килограммен (кг), сұйықты — литрмен (л) өлшейді. Мұнда: <b>' + q[1] + '</b>.' };
   }
 };
 
@@ -652,7 +652,7 @@ SCENES.video = window.LessonVideoScene;
 /* --- Урок 1: линейка, длина карандаша --- */
 SCENES.rulerLearn = function(stage, st, ctx){
   const seen = {}; let n = 0;
-  stage.innerHTML = '<div class="nc-chips" id="r-chips"></div><div id="r-ruler" style="min-height:140px"></div><div class="ac-qtxt" id="r-txt" style="min-height:3.2em;max-width:500px;margin:6px auto">Нажми на число 👆</div>';
+  stage.innerHTML = '<div class="nc-chips" id="r-chips"></div><div id="r-ruler" style="min-height:140px"></div><div class="ac-qtxt" id="r-txt" style="min-height:3.2em;max-width:500px;margin:6px auto">Санды бас 👆</div>';
   const chips = $('#r-chips', stage);
   chips.innerHTML = range(1, 10).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
@@ -660,24 +660,24 @@ SCENES.rulerLearn = function(stage, st, ctx){
     $$('.nc-chip', chips).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     if (!seen[k]){ seen[k] = 1; n++; }
     $('#r-ruler', stage).innerHTML = rulerSVG([{ len: k, color: PENCIL[k % PENCIL.length] }]);
-    $('#r-txt', stage).innerHTML = 'Начало карандаша — у нуля. Конец — у числа <b>' + k + '</b>. Длина карандаша — <b>' + k + ' см</b>. Сантиметр — это расстояние между соседними чёрточками.';
-    if (n >= 4){ ctx.fb('Длину считают от нуля до конца предмета.', 'ok'); ctx.done(); } else ctx.fb('Посмотрено длин: ' + n + '. Нужно хотя бы 4.', 'info');
+    $('#r-txt', stage).innerHTML = 'Қарындаштың басы — нөлде. Ұшы — мына санда: <b>' + k + '</b>. Қарындаштың ұзындығы — <b>' + k + ' см</b>. Сантиметр — көрші сызықтардың арасындағы қашықтық.';
+    if (n >= 4){ ctx.fb('Ұзындықты нөлден заттың ұшына дейін санайды.', 'ok'); ctx.done(); } else ctx.fb('Қаралған ұзындықтар: ' + n + '. Кемінде 4 керек.', 'info');
   });
 };
 
 /* --- Урок 1: измерь сам --- */
 SCENES.measureIt = function(stage, st, ctx){
   let rounds = 0, len, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="m-cnt"></div><div class="ac-qtxt">Нажми на число, у которого заканчивается карандаш.</div><div id="m-ruler"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="m-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="m-cnt"></div><div class="ac-qtxt">Қарындаш аяқталатын санды бас.</div><div id="m-ruler"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="m-more" style="display:none">Тағы бір рет ↻</button></div>';
   const more = $('#m-more', stage);
   function fresh(){
     const left = range(2, 9).filter(x => !used[x]); len = pick(left); used[len] = 1; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#m-cnt', stage).textContent = 'Задание ' + (rounds + 1) + ' из 4';
+    $('#m-cnt', stage).textContent = 'Тапсырма ' + (rounds + 1) + ' / 4';
     $('#m-ruler', stage).innerHTML = rulerSVG([{ len: len, color: pick(PENCIL) }], true);
     $$('.ms-n', stage).forEach(g => g.onclick = function(){
       if (locked) return; const k = +g.dataset.n;
-      if (k === len){ locked = true; rounds++; g.classList.add('good'); ctx.fb('Верно! Длина карандаша — ' + len + ' см.', 'ok'); if (rounds >= 4) ctx.done(); else more.style.display = ''; }
-      else { ctx.miss(); g.classList.add('bad'); ctx.fb('Это число ' + k + '. Смотри, где заканчивается карандаш: пунктирная линия показывает на его конец.', 'bad'); }
+      if (k === len){ locked = true; rounds++; g.classList.add('good'); ctx.fb('Дұрыс! Қарындаштың ұзындығы — ' + len + ' см.', 'ok'); if (rounds >= 4) ctx.done(); else more.style.display = ''; }
+      else { ctx.miss(); g.classList.add('bad'); ctx.fb('Бұл сан ' + k + '. Қарындаштың қай жерде аяқталатынына қара: үзік сызық оның ұшын көрсетеді.', 'bad'); }
     });
   }
   more.onclick = fresh; fresh();
@@ -686,11 +686,11 @@ SCENES.measureIt = function(stage, st, ctx){
 /* --- Урок 1: чертим отрезок заданной длины --- */
 SCENES.drawSeg = function(stage, st, ctx){
   let rounds = 0, len, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="ds-cnt"></div><div class="ac-qtxt" id="ds-q"></div><div id="ds-ruler"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="ds-more" style="display:none">Дальше ›</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="ds-cnt"></div><div class="ac-qtxt" id="ds-q"></div><div id="ds-ruler"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="ds-more" style="display:none">Әрі қарай ›</button></div>';
   const more = $('#ds-more', stage);
   function ruler(){
     let r = rulerSVG([], true);
-    r = r.replace(/viewBox="0 0 (\d+) (\d+)"/, function(m, w, h){ return 'viewBox="0 0 ' + w + ' ' + (+h + 40) + '"'; }).replace('aria-label="Линейка">', 'aria-label="Линейка"><g transform="translate(0,40)">').replace('</svg>', '</g><g id="ds-seg"></g></svg>');
+    r = r.replace(/viewBox="0 0 (\d+) (\d+)"/, function(m, w, h){ return 'viewBox="0 0 ' + w + ' ' + (+h + 40) + '"'; }).replace('aria-label="Сызғыш">', 'aria-label="Сызғыш"><g transform="translate(0,40)">').replace('</svg>', '</g><g id="ds-seg"></g></svg>');
     return r;
   }
   function seg(k, ok){
@@ -699,13 +699,13 @@ SCENES.drawSeg = function(stage, st, ctx){
   }
   function fresh(){
     const left = range(2, 9).filter(x => !used[x]); len = pick(left); used[len] = 1; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#ds-cnt', stage).textContent = 'Задание ' + (rounds + 1) + ' из 3';
-    $('#ds-q', stage).innerHTML = 'Начерти отрезок длиной <b>' + len + '</b> ' + pl(len, ['сантиметр', 'сантиметра', 'сантиметров']) + '. Начало отрезка стоит у нуля. Нажми на число, где он должен закончиться.';
+    $('#ds-cnt', stage).textContent = 'Тапсырма ' + (rounds + 1) + ' / 3';
+    $('#ds-q', stage).innerHTML = 'Мынадай ұзындықты кесінді сыз: <b>' + len + '</b> ' + pl(len, ['сантиметр', 'сантиметр', 'сантиметр']) + '. Кесіндінің басы нөлде. Ол аяқталатын санды бас.';
     $('#ds-ruler', stage).innerHTML = ruler();
     $$('.ms-n', stage).forEach(g => g.onclick = function(){
-      if (locked) return; const k = +g.dataset.n; if (k === 0){ ctx.fb('Это начало. Нажми на число, где отрезок заканчивается.', 'info'); return; }
-      if (k === len){ locked = true; rounds++; seg(k, true); g.classList.add('good'); ctx.fb('Верно! Длина отрезка — ' + len + ' см.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
-      else { ctx.miss(); seg(k, false); ctx.fb('Получился отрезок в ' + k + ' см, а нужно ' + len + ' см. Попробуй другое число.', 'bad'); }
+      if (locked) return; const k = +g.dataset.n; if (k === 0){ ctx.fb('Бұл — басы. Кесінді аяқталатын санды бас.', 'info'); return; }
+      if (k === len){ locked = true; rounds++; seg(k, true); g.classList.add('good'); ctx.fb('Дұрыс! Кесіндінің ұзындығы — ' + len + ' см.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
+      else { ctx.miss(); seg(k, false); ctx.fb('Ұзындығы ' + k + ' см кесінді шықты, ал керегі ' + len + ' см. Басқа санды байқап көр.', 'bad'); }
     });
   }
   more.onclick = fresh; fresh();
@@ -714,7 +714,7 @@ SCENES.drawSeg = function(stage, st, ctx){
 /* --- Урок 2: дециметр --- */
 SCENES.dmStrip = function(stage, st, ctx){
   let cm = 0;
-  stage.innerHTML = '<div class="ms-strip" id="d-strip"></div><div class="ac-bigeq" id="d-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="d-txt" style="min-height:3em;max-width:500px;margin:6px auto">Нажми «+ 1 см» и посчитай, сколько получится.</div><div class="ac-actions"><button class="ac-btn" id="d-add">+ 1 см</button><button class="ac-btn ac-alt" id="d-dm">+ 1 дм (10 см)</button></div>';
+  stage.innerHTML = '<div class="ms-strip" id="d-strip"></div><div class="ac-bigeq" id="d-eq" style="min-height:1.6em"></div><div class="ac-qtxt" id="d-txt" style="min-height:3em;max-width:500px;margin:6px auto">«+ 1 см» түймесін бас та, қанша болатынын сана.</div><div class="ac-actions"><button class="ac-btn" id="d-add">+ 1 см</button><button class="ac-btn ac-alt" id="d-dm">+ 1 дм (10 см)</button></div>';
   const strip = $('#d-strip', stage);
   function draw(){
     let h = '';
@@ -726,7 +726,7 @@ SCENES.dmStrip = function(stage, st, ctx){
     strip.innerHTML = h;
     const dm = Math.floor(cm / 10), rest = cm % 10;
     $('#d-eq', stage).innerHTML = cm === 0 ? '' : (rest === 0 ? '<span class="ac-red">' + cm + ' см</span> = <span class="ac-grn">' + dm + ' дм</span>' : '<span class="ac-red">' + cm + ' см</span>');
-    $('#d-txt', stage).innerHTML = cm === 0 ? 'Нажми «+ 1 см» и посчитай, сколько получится.' : rest === 0 ? 'Десять сантиметров — это <b>1 дециметр</b>. ' + (dm > 1 ? dm + ' дм — это ' + cm + ' см.' : '') : 'Ещё ' + (10 - rest) + ' см — и будет целый дециметр.';
+    $('#d-txt', stage).innerHTML = cm === 0 ? '«+ 1 см» түймесін бас та, қанша болатынын сана.' : rest === 0 ? 'Он сантиметр — бұл <b>1 дециметр</b>. ' + (dm > 1 ? dm + ' дм — бұл ' + cm + ' см.' : '') : 'Тағы ' + (10 - rest) + ' см — сонда толық дециметр болады.';
     if (cm >= 30){ ctx.fb('1 дм = 10 см, 2 дм = 20 см, 3 дм = 30 см.', 'ok'); ctx.done(); }
   }
   $('#d-add', stage).onclick = function(){ if (cm < 30){ cm++; draw(); } };
@@ -737,23 +737,23 @@ SCENES.dmStrip = function(stage, st, ctx){
 /* --- Урок 3: весы --- */
 SCENES.scales = function(stage, st, ctx){
   let rounds = 0, target, icon, name, cur = 0, locked = false; const used = {};
-  const GOODS = [['🍉', 'Арбуз'], ['🎃', 'Тыква'], ['🍈', 'Дыня'], ['🥔', 'Мешок картошки']];
-  stage.innerHTML = '<div class="ac-qcount" id="w-cnt"></div><div class="ac-qtxt" id="w-q"></div><div id="w-sc"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="w-minus">− 1 кг</button><button class="ac-btn" id="w-plus">+ 1 кг</button><button class="ac-btn ac-alt" id="w-more" style="display:none">Ещё раз ↻</button></div>';
+  const GOODS = [['🍉', 'Қарбыз'], ['🎃', 'Асқабақ'], ['🍈', 'Қауын'], ['🥔', 'Қап картоп']];
+  stage.innerHTML = '<div class="ac-qcount" id="w-cnt"></div><div class="ac-qtxt" id="w-q"></div><div id="w-sc"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="w-minus">− 1 кг</button><button class="ac-btn" id="w-plus">+ 1 кг</button><button class="ac-btn ac-alt" id="w-more" style="display:none">Тағы бір рет ↻</button></div>';
   const more = $('#w-more', stage);
   function draw(){ $('#w-sc', stage).innerHTML = scaleSVG(icon, target, cur); }
   function fresh(){
     const left = [2, 3, 4, 5].filter(x => !used[x]); target = pick(left); used[target] = 1; const g = pick(GOODS); icon = g[0]; name = g[1]; cur = 0; locked = false;
     more.style.display = 'none'; ctx.fb('', 'info');
-    $('#w-cnt', stage).textContent = 'Взвешивание ' + (rounds + 1) + ' из 3';
-    $('#w-q', stage).innerHTML = name + ' весит <b>' + target + ' кг</b>. Клади гири по 1 кг на правую чашу, пока весы не станут ровно.';
+    $('#w-cnt', stage).textContent = 'Өлшейміз: ' + (rounds + 1) + ' / 3';
+    $('#w-q', stage).innerHTML = name + ' массасы <b>' + target + ' кг</b>. Таразы теңелгенше, оң жақ табаққа 1 кг-дық тастарды қой.';
     draw();
   }
   $('#w-plus', stage).onclick = function(){ if (locked) return; if (cur < 8) cur++; draw(); check(); };
   $('#w-minus', stage).onclick = function(){ if (locked) return; if (cur > 0) cur--; draw(); check(); };
   function check(){
-    if (cur === target){ locked = true; rounds++; ctx.fb('Весы ровные: ' + target + ' гири по 1 кг — это ' + target + ' кг.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
-    else if (cur > target){ ctx.miss(); ctx.fb('Гирь слишком много: правая чаша тяжелее. Убери одну.', 'bad'); }
-    else ctx.fb('Гирь пока мало: тяжелее чаша с товаром. Добавь ещё.', 'info');
+    if (cur === target){ locked = true; rounds++; ctx.fb('Таразы тең: ' + target + ' тас, әрқайсысы 1 кг — бұл ' + target + ' кг.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
+    else if (cur > target){ ctx.miss(); ctx.fb('Тас тым көп: оң жақ табақ ауыр. Біреуін ал.', 'bad'); }
+    else ctx.fb('Тас әзірге аз: тауары бар табақ ауыр. Тағы қос.', 'info');
   }
   more.onclick = fresh; fresh();
 };
@@ -761,90 +761,90 @@ SCENES.scales = function(stage, st, ctx){
 /* --- Урок 4: литры --- */
 SCENES.liters = function(stage, st, ctx){
   let rounds = 0, target, cur = 0, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="l-cnt"></div><div class="ac-qtxt" id="l-q"></div><div class="ms-bwrap" id="l-b"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="l-minus">− 1 л</button><button class="ac-btn" id="l-plus">+ 1 л</button><button class="ac-btn ac-alt" id="l-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="l-cnt"></div><div class="ac-qtxt" id="l-q"></div><div class="ms-bwrap" id="l-b"></div><div class="ac-actions"><button class="ac-btn ac-alt" id="l-minus">− 1 л</button><button class="ac-btn" id="l-plus">+ 1 л</button><button class="ac-btn ac-alt" id="l-more" style="display:none">Тағы бір рет ↻</button></div>';
   const more = $('#l-more', stage);
   function draw(){ $('#l-b', stage).innerHTML = bucketSVG(6, cur); }
   function fresh(){
     const left = [2, 3, 4, 5, 6].filter(x => !used[x]); target = pick(left); used[target] = 1; cur = 0; locked = false; more.style.display = 'none'; ctx.fb('', 'info');
-    $('#l-cnt', stage).textContent = 'Задание ' + (rounds + 1) + ' из 3';
-    $('#l-q', stage).innerHTML = 'Налей в ведро ровно <b>' + target + ' ' + pl(target, ['литр', 'литра', 'литров']) + '</b> воды. Каждое нажатие добавляет 1 литр.';
+    $('#l-cnt', stage).textContent = 'Тапсырма ' + (rounds + 1) + ' / 3';
+    $('#l-q', stage).innerHTML = 'Шелекке дәл <b>' + target + ' ' + pl(target, ['литр', 'литр', 'литр']) + '</b> су құй. Әр басу 1 литр қосады.';
     draw();
   }
   $('#l-plus', stage).onclick = function(){ if (locked) return; if (cur < 6) cur++; draw(); check(); };
   $('#l-minus', stage).onclick = function(){ if (locked) return; if (cur > 0) cur--; draw(); check(); };
   function check(){
-    if (cur === target){ locked = true; rounds++; ctx.fb('Верно! В ведре ' + target + ' ' + pl(target, ['литр', 'литра', 'литров']) + ' воды.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
-    else if (cur > target){ ctx.miss(); ctx.fb('Налито ' + cur + ' л — это больше, чем нужно. Убери немного воды.', 'bad'); }
-    else ctx.fb('Налито ' + cur + ' л. Нужно ещё ' + (target - cur) + ' л.', 'info');
+    if (cur === target){ locked = true; rounds++; ctx.fb('Дұрыс! Шелекте ' + target + ' ' + pl(target, ['литр', 'литр', 'литр']) + ' су бар.', 'ok'); if (rounds >= 3) ctx.done(); else more.style.display = ''; }
+    else if (cur > target){ ctx.miss(); ctx.fb('Құйылған: ' + cur + ' л — бұл керектіден көп. Суды аздап ал.', 'bad'); }
+    else ctx.fb('Құйылған: ' + cur + ' л. Тағы керегі: ' + (target - cur) + ' л.', 'info');
   }
   more.onclick = fresh; fresh();
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'm1', icon: '📏', title: 'Сантиметр', goal: 'Измерять длину линейкой и чертить отрезок заданной длины',
+  { id: 'm1', icon: '📏', title: 'Сантиметр', goal: 'Ұзындықты сызғышпен өлшеу және берілген ұзындықта кесінді сызу',
     steps: [
-      { id: 'm1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сантиметр',
+      { id: 'm1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сантиметр',
         src: '../../../assets/video/grade1-math-measure-m1.mp4', poster: '../../../assets/video/grade1-math-measure-m1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm1s1', scene: 'rulerLearn', gate: true, title: 'Линейка и сантиметры',
-        text: 'Привет! Это Барсик. Длину измеряют линейкой. Карандаш кладут началом на ноль, а число у его конца показывает длину в сантиметрах. Нажимай на числа и смотри.' },
-      { id: 'm1s2', scene: 'measureIt', gate: true, title: 'Измерь сам',
-        text: 'Теперь твоя очередь. Найди, у какого числа заканчивается карандаш, и нажми на это число.' },
-      { id: 'm1s2b', scene: 'drawSeg', gate: true, title: 'Начерти отрезок',
-        text: 'Линейкой можно не только измерять, но и чертить. Чтобы начертить отрезок нужной длины, начни с нуля и закончи у нужного числа.' },
-      { id: 'm1s3', scene: 'quiz', gate: true, count: 6, gens: ['lenRead'], title: 'Какова длина?',
-        text: 'Посмотри, где заканчивается карандаш, и выбери его длину в сантиметрах.' },
-      { id: 'm1s4', scene: 'quiz', gate: true, count: 5, gens: ['lenCompare'], title: 'Длиннее и короче',
-        text: 'Сравни два карандаша: чем дальше от нуля заканчивается карандаш, тем он длиннее.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm1s1', scene: 'rulerLearn', gate: true, title: 'Сызғыш және сантиметрлер',
+        text: 'Сәлем! Бұл — Барсик. Ұзындықты сызғышпен өлшейді. Қарындаштың басын нөлге қояды, ал ұшындағы сан сантиметрмен ұзындықты көрсетеді. Сандарды басып, қарап көр.' },
+      { id: 'm1s2', scene: 'measureIt', gate: true, title: 'Өзің өлше',
+        text: 'Енді сенің кезегің. Қарындаштың қай санда аяқталатынын тап та, сол санды бас.' },
+      { id: 'm1s2b', scene: 'drawSeg', gate: true, title: 'Кесінді сыз',
+        text: 'Сызғышпен өлшеп қана қоймай, сызуға да болады. Керекті ұзындықтағы кесінді сызу үшін нөлден бастап, керекті санда аяқта.' },
+      { id: 'm1s3', scene: 'quiz', gate: true, count: 6, gens: ['lenRead'], title: 'Ұзындығы қанша?',
+        text: 'Қарындаштың қай жерде аяқталатынына қара да, оның ұзындығын сантиметрмен таңда.' },
+      { id: 'm1s4', scene: 'quiz', gate: true, count: 5, gens: ['lenCompare'], title: 'Ұзынырақ және қысқарақ',
+        text: 'Екі қарындашты салыстыр: қарындаш нөлден неғұрлым әрі аяқталса, соғұрлым ұзын.' }
     ] },
-  { id: 'm2', icon: '📐', title: 'Дециметр', goal: 'Знать, что 1 дм = 10 см, и переводить дециметры в сантиметры',
+  { id: 'm2', icon: '📐', title: 'Дециметр', goal: '1 дм = 10 см екенін білу және дециметрді сантиметрге айналдыру',
     steps: [
-      { id: 'm2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Дециметр',
+      { id: 'm2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Дециметр',
         src: '../../../assets/video/grade1-math-measure-m2.mp4', poster: '../../../assets/video/grade1-math-measure-m2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm2s1', scene: 'dmStrip', gate: true, title: 'Десять сантиметров',
-        text: 'Когда сантиметров набирается десять, получается новая единица — дециметр. Нажимай кнопки и смотри, как сантиметры собираются в дециметры.' },
-      { id: 'm2s2', scene: 'quiz', gate: true, count: 6, gens: ['dmcm'], title: 'Дециметры и сантиметры',
-        text: 'Помни: один дециметр — это десять сантиметров. Переведи одни единицы в другие.' },
-      { id: 'm2s3', scene: 'quiz', gate: true, count: 5, gens: ['lenDiff'], title: 'На сколько длиннее?',
-        text: 'Чтобы узнать, на сколько один карандаш длиннее другого, вычти меньшую длину из большей.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm2s1', scene: 'dmStrip', gate: true, title: 'Он сантиметр',
+        text: 'Сантиметр он болғанда жаңа бірлік шығады — дециметр. Түймелерді басып, сантиметрлердің дециметрге қалай жиналатынын қара.' },
+      { id: 'm2s2', scene: 'quiz', gate: true, count: 6, gens: ['dmcm'], title: 'Дециметрлер және сантиметрлер',
+        text: 'Есіңде болсын: бір дециметр — он сантиметр. Бір бірлікті екіншісіне айналдыр.' },
+      { id: 'm2s3', scene: 'quiz', gate: true, count: 5, gens: ['lenDiff'], title: 'Неше сантиметр ұзын?',
+        text: 'Бір қарындаштың екіншісінен қаншаға ұзын екенін білу үшін, үлкен ұзындықтан кішісін алып таста.' }
     ] },
-  { id: 'm3', icon: '⚖️', title: 'Килограмм', goal: 'Знать единицу массы — килограмм — и решать задачи на массу',
+  { id: 'm3', icon: '⚖️', title: 'Килограмм', goal: 'Масса бірлігі — килограмды білу және массаға есептер шығару',
     steps: [
-      { id: 'm3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Килограмм',
+      { id: 'm3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Килограмм',
         src: '../../../assets/video/grade1-math-measure-m3.mp4', poster: '../../../assets/video/grade1-math-measure-m3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm3s1', scene: 'scales', gate: true, title: 'Взвешиваем на весах',
-        text: 'Массу измеряют весами в килограммах. На одну чашу кладут товар, на другую — гири. Когда весы ровные, масса товара равна массе гирь. Добавляй гири по 1 килограмму.' },
-      { id: 'm3s2', scene: 'quiz', gate: true, count: 5, gens: ['heavier'], title: 'Что тяжелее?',
-        text: 'У тяжёлого предмета масса больше, у лёгкого — меньше. Выбери нужный предмет.' },
-      { id: 'm3s3', scene: 'quiz', gate: true, count: 5, gens: ['kgSum'], title: 'Задачи про килограммы',
-        text: 'Килограммы складывают и вычитают так же, как обычные числа. Не забывай про единицу измерения в ответе.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm3s1', scene: 'scales', gate: true, title: 'Таразыда өлшейміз',
+        text: 'Массаны таразымен килограммен өлшейді. Бір табаққа тауарды, екіншісіне тастарды қояды. Таразы теңелгенде, тауардың массасы тастардың массасына тең. 1 килограмдық тастарды қос.' },
+      { id: 'm3s2', scene: 'quiz', gate: true, count: 5, gens: ['heavier'], title: 'Қайсысы ауыр?',
+        text: 'Ауыр заттың массасы көп, жеңіл заттың массасы аз. Керекті затты таңда.' },
+      { id: 'm3s3', scene: 'quiz', gate: true, count: 5, gens: ['kgSum'], title: 'Килограмға есептер',
+        text: 'Килограмдарды қарапайым сандар сияқты қосады және азайтады. Жауапта өлшем бірлігін ұмытпа.' }
     ] },
-  { id: 'm4', icon: '🥛', title: 'Литр', goal: 'Знать единицу ёмкости — литр — и решать задачи',
+  { id: 'm4', icon: '🥛', title: 'Литр', goal: 'Сыйымдылық бірлігі — литрді білу және есептер шығару',
     steps: [
-      { id: 'm4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Литр',
+      { id: 'm4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Литр',
         src: '../../../assets/video/grade1-math-measure-m4.mp4', poster: '../../../assets/video/grade1-math-measure-m4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm4s1', scene: 'liters', gate: true, title: 'Наливаем литры',
-        text: 'Сколько жидкости помещается в сосуд, измеряют в литрах. Нажимай кнопку, чтобы налить воду литр за литром, и остановись на нужном числе.' },
-      { id: 'm4s2', scene: 'quiz', gate: true, count: 6, gens: ['literSum'], title: 'Задачи про литры',
-        text: 'Литры складывают и вычитают так же, как килограммы и сантиметры. Прочитай задачу и выбери ответ.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm4s1', scene: 'liters', gate: true, title: 'Литрлеп құямыз',
+        text: 'Ыдысқа қанша сұйықтық сыятынын литрмен өлшейді. Суды литрлеп құю үшін түймені бас та, керекті санда тоқта.' },
+      { id: 'm4s2', scene: 'quiz', gate: true, count: 6, gens: ['literSum'], title: 'Литрге есептер',
+        text: 'Литрлерді килограмдар мен сантиметрлер сияқты қосады және азайтады. Есепті оқы да, жауапты таңда.' }
     ] },
-  { id: 'm5', icon: '🧭', title: 'Чем и в чём измерять', goal: 'Выбирать, чем и в каких единицах измерять длину, массу и жидкость',
+  { id: 'm5', icon: '🧭', title: 'Немен және неден өлшейміз', goal: 'Ұзындықты, массаны және сұйықты немен және қандай бірліктермен өлшеу керегін таңдау',
     steps: [
-      { id: 'm5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Чем и в чём измерять',
+      { id: 'm5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Немен және неден өлшейміз',
         src: '../../../assets/video/grade1-math-measure-m5.mp4', poster: '../../../assets/video/grade1-math-measure-m5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'm5s1', scene: 'quiz', gate: true, count: 6, gens: ['how'], title: 'Чем измерить?',
-        text: 'Длину измеряют линейкой, массу — весами, а сколько жидкости — литровой банкой. Выбери подходящий прибор.' },
-      { id: 'm5s2', scene: 'quiz', gate: true, count: 6, gens: ['unit'], title: 'В каких единицах?',
-        text: 'Длину — в сантиметрах, массу — в килограммах, жидкость — в литрах. Выбери верную единицу.' },
-      { id: 'm5s3', scene: 'quiz', gate: true, count: 8, gens: ['lenRead', 'lenCompare', 'dmcm', 'heavier', 'kgSum', 'literSum', 'how', 'unit'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: длина, масса и литры.' },
-      { id: 'm5s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты умеешь измерять длину в сантиметрах и дециметрах, знаешь килограмм и литр и можешь решать задачи про них. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'm5s1', scene: 'quiz', gate: true, count: 6, gens: ['how'], title: 'Немен өлшейміз?',
+        text: 'Ұзындықты сызғышпен, массаны таразымен, ал сұйықтың көлемін литрлік банкамен өлшейді. Лайықты құралды таңда.' },
+      { id: 'm5s2', scene: 'quiz', gate: true, count: 6, gens: ['unit'], title: 'Қандай бірліктермен?',
+        text: 'Ұзындықты — сантиметрмен, массаны — килограммен, сұйықты — литрмен. Дұрыс бірлікті таңда.' },
+      { id: 'm5s3', scene: 'quiz', gate: true, count: 8, gens: ['lenRead', 'lenCompare', 'dmcm', 'heavier', 'kgSum', 'literSum', 'how', 'unit'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: ұзындық, масса және литр.' },
+      { id: 'm5s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен ұзындықты сантиметрмен және дециметрмен өлшей аласың, килограмм мен литрді білесің және олар туралы есептер шығара аласың. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -854,9 +854,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -868,7 +868,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -879,7 +879,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="measure.html">Тренажёр «Измерение» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="measure.html">«Өлшеу» тренажёрі →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -892,11 +892,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -909,15 +909,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -942,7 +942,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -952,10 +952,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));

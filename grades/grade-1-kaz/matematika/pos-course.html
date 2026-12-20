@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Где что находится — Білім Аралы</title>
+<title>Курс: Қайсысы қайда тұр — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -288,12 +288,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Где что находится</h1>
-      <p class="ac-sub">5 уроков · слева и справа, выше и ниже, внутри и снаружи, сравнение предметов, числовой луч · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Қайсысы қайда тұр</h1>
+      <p class="ac-sub">5 сабақ · солда және оңда, жоғарырақ және төменірек, ішінде және сыртында, заттарды салыстыру, сан сәулесі · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -302,7 +302,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -316,14 +316,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -332,12 +332,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -362,7 +362,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -403,7 +403,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -464,7 +464,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -480,12 +480,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -494,7 +494,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -516,7 +516,7 @@ function pl(n, f){ const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !==
 function range(a, n, d){ return Array.from({ length: n }, (_, k) => a + k * (d || 1)); }
 function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 
-const ANI = [['🐱', 'кот'], ['🐶', 'собака'], ['🐰', 'заяц'], ['🐻', 'медведь'], ['🦊', 'лиса'], ['🐼', 'панда'], ['🐸', 'лягушка'], ['🐭', 'мышь']];
+const ANI = [['🐱', 'мысық'], ['🐶', 'ит'], ['🐰', 'қоян'], ['🐻', 'аю'], ['🦊', 'түлкі'], ['🐼', 'панда'], ['🐸', 'бақа'], ['🐭', 'тышқан']];
 const aniName = e => ANI.filter(a => a[0] === e)[0][1];
 const cap = w => w[0].toUpperCase() + w.slice(1);
 function rowOf(n){ return shuffle(ANI).slice(0, n); }
@@ -527,9 +527,9 @@ function optsFrom(ans, arr){ return shuffle([ans].concat(shuffle(arr.filter(a =>
 /* картинки: мячик и стол / коробка (viewBox 0 0 300 180) */
 function sceneSVG(mode, withHint){
   const B = {
-    'на': [150, 86], 'под': [150, 150], 'над': [150, 38], 'в': [250, 140], 'рядом': [62, 148], 'вне': [262, 70]
+    'үстінде': [150, 86], 'астында': [150, 150], 'жоғарыда': [150, 38], 'ішінде': [250, 140], 'қасында': [62, 148], 'сыртында': [262, 70]
   }[mode];
-  let s = '<svg viewBox="0 0 300 180" class="nc-big ps-scene" role="img" aria-label="картинка">';
+  let s = '<svg viewBox="0 0 300 180" class="nc-big ps-scene" role="img" aria-label="сурет">';
   s += '<rect x="0" y="165" width="300" height="15" fill="#7FC96B"/>';
   s += '<rect x="96" y="100" width="108" height="10" rx="3" fill="#B97A3E" stroke="#1D3557" stroke-width="3"/><rect x="104" y="110" width="8" height="55" fill="#B97A3E" stroke="#1D3557" stroke-width="2"/><rect x="188" y="110" width="8" height="55" fill="#B97A3E" stroke="#1D3557" stroke-width="2"/>';
   s += '<path d="M222 110 L228 165 L282 165 L288 110" fill="#F2D49B" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>';
@@ -539,7 +539,7 @@ function sceneSVG(mode, withHint){
 
 /* числовой луч 0..10 */
 function rayLine(marks){
-  let s = '<svg viewBox="0 0 300 90" class="nc-big" role="img" aria-label="числовой луч"><line x1="14" y1="56" x2="286" y2="56" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/><path d="M276 48 L288 56 L276 64" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  let s = '<svg viewBox="0 0 300 90" class="nc-big" role="img" aria-label="сан сәулесі"><line x1="14" y1="56" x2="286" y2="56" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/><path d="M276 48 L288 56 L276 64" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   for (let n = 0; n <= 10; n++){
     const x = 22 + n * 25;
     s += '<line x1="' + x + '" y1="49" x2="' + x + '" y2="63" stroke="#1D3557" stroke-width="3"/><text x="' + x + '" y="82" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#1D3557">' + n + '</text>';
@@ -551,113 +551,113 @@ function rayLine(marks){
 /* сравнение: два предмета рядом */
 function cmpSVG(kind, bigLeft){
   const L = bigLeft ? 1 : 0;
-  let s = '<svg viewBox="0 0 240 130" class="nc-big" role="img" aria-label="два предмета" style="max-width:340px">';
+  let s = '<svg viewBox="0 0 240 130" class="nc-big" role="img" aria-label="екі зат" style="max-width:340px">';
   const c1 = '#4DA3FF', c2 = '#F5B400', st = 'stroke="#1D3557" stroke-width="3"';
-  if (kind === 'высота'){ const h = [92, 50]; const a = L ? h[0] : h[1], b = L ? h[1] : h[0];
+  if (kind === 'биіктік'){ const h = [92, 50]; const a = L ? h[0] : h[1], b = L ? h[1] : h[0];
     s += '<rect x="40" y="' + (120 - a) + '" width="44" height="' + a + '" fill="' + c1 + '" ' + st + '/><rect x="156" y="' + (120 - b) + '" width="44" height="' + b + '" fill="' + c2 + '" ' + st + '/>'; }
-  else if (kind === 'ширина'){ const w = [110, 60]; const a = L ? w[0] : w[1], b = L ? w[1] : w[0];
+  else if (kind === 'ені'){ const w = [110, 60]; const a = L ? w[0] : w[1], b = L ? w[1] : w[0];
     s += '<rect x="' + (66 - a / 2) + '" y="30" width="' + a + '" height="26" fill="' + c1 + '" ' + st + '/><rect x="' + (66 - b / 2 + 0) + '" y="78" width="' + b + '" height="26" fill="' + c2 + '" ' + st + '/>'; }
-  else if (kind === 'толщина'){ const t = [18, 6]; const a = L ? t[0] : t[1], b = L ? t[1] : t[0];
+  else if (kind === 'қалыңдығы'){ const t = [18, 6]; const a = L ? t[0] : t[1], b = L ? t[1] : t[0];
     s += '<line x1="62" y1="14" x2="62" y2="118" stroke="#4DA3FF" stroke-width="' + a + '" stroke-linecap="round"/><line x1="178" y1="14" x2="178" y2="118" stroke="#F5B400" stroke-width="' + b + '" stroke-linecap="round"/>'; }
   else { const r = [46, 24]; const a = L ? r[0] : r[1], b = L ? r[1] : r[0];
     s += '<circle cx="66" cy="66" r="' + a + '" fill="' + c1 + '" ' + st + '/><circle cx="174" cy="66" r="' + b + '" fill="' + c2 + '" ' + st + '/>'; }
   return s + '</svg>';
 }
-const SIDE = kind => kind === 'толщина' || kind === 'высота' || kind === 'размер' ? ['левый', 'правый'] : ['верхний', 'нижний'];
+const SIDE = kind => kind === 'қалыңдығы' || kind === 'биіктік' || kind === 'өлшем' ? ['сол жақтағы', 'оң жақтағы'] : ['жоғарғы', 'төменгі'];
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   leftRight(){
     const row = rowOf(5), i = rnd(1, 3), left = Math.random() < .5, tgt = row[i], ans = row[left ? i - 1 : i + 1];
-    return { html: '<div class="ac-qtxt">Кто стоит ' + (left ? '<b>слева</b>' : '<b>справа</b>') + ' от животного «' + tgt[1] + '» ' + tgt[0] + '?</div>' + rowHTML(row, i), opts: optsFrom(ans[0], row.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
-      hint: 'Смотри на картинку: ' + (left ? 'слева от' : 'справа от') + ' «' + tgt[1] + '» стоит <b>' + ans[1] + '</b>.' };
+    return { html: '<div class="ac-qtxt">«' + tgt[1] + '» ' + tgt[0] + ' жануарының ' + (left ? '<b>сол жағында</b>' : '<b>оң жағында</b>') + ' кім тұр?</div>' + rowHTML(row, i), opts: optsFrom(ans[0], row.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
+      hint: 'Суретке қара: «' + tgt[1] + '» жануарының ' + (left ? 'сол жағында' : 'оң жағында') + ' <b>' + ans[1] + '</b> тұр.' };
   },
   frontBack(){
     const row = rowOf(5), i = rnd(1, 3), front = Math.random() < .5, tgt = row[i], ans = row[front ? i + 1 : i - 1];
-    return { html: '<div class="ac-qtxt">Животные идут в ту сторону, куда показывает стрелка. Кто идёт <b>' + (front ? 'впереди' : 'позади') + '</b> животного «' + tgt[1] + '» ' + tgt[0] + '?</div>' + rowHTML(row, i) + '<div class="ps-arrow" aria-hidden="true">идут вправо ➜</div>', opts: optsFrom(ans[0], row.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
-      hint: 'Все идут вправо. Впереди — тот, кто стоит правее, позади — тот, кто левее. ' + (front ? 'Впереди' : 'Позади') + ' «' + tgt[1] + '» идёт <b>' + ans[1] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Жануарлар көрсеткі көрсеткен жаққа жүреді. «' + tgt[1] + '» ' + tgt[0] + ' жануарының <b>' + (front ? 'алдында' : 'артында') + '</b> кім жүреді?</div>' + rowHTML(row, i) + '<div class="ps-arrow" aria-hidden="true">оңға жүреді ➜</div>', opts: optsFrom(ans[0], row.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
+      hint: 'Бәрі оңға жүреді. Алда — оң жақта тұрған, артта — сол жақта тұрған. ' + (front ? 'Алдында' : 'Артында') + ' «' + tgt[1] + '» жануарының қасында жүреді: <b>' + ans[1] + '</b>.' };
   },
   between(){
     const row = rowOf(5), i = rnd(1, 3), a = row[i - 1], b = row[i + 1], ans = row[i];
-    return { html: '<div class="ac-qtxt">Кто стоит <b>между</b> животными «' + a[1] + '» ' + a[0] + ' и «' + b[1] + '» ' + b[0] + '?</div>' + rowHTML(row), opts: optsFrom(ans[0], row.map(x => x[0])), ans: emo(ans[0]), svgopts: true,
-      hint: 'Между ними стоит <b>' + ans[1] + '</b>: слева от неё ' + a[1] + ', справа ' + b[1] + '.' };
+    return { html: '<div class="ac-qtxt">Мына жануарлардың <b>арасында</b> кім тұр: «' + a[1] + '» ' + a[0] + ' және «' + b[1] + '» ' + b[0] + '?</div>' + rowHTML(row), opts: optsFrom(ans[0], row.map(x => x[0])), ans: emo(ans[0]), svgopts: true,
+      hint: 'Араларында: <b>' + ans[1] + '</b>. Сол жағында — ' + a[1] + ', оң жағында — ' + b[1] + '.' };
   },
   edge(){
     const row = rowOf(5), t = pick(['left', 'right', 'mid']), ans = t === 'left' ? row[0] : t === 'right' ? row[4] : row[2];
-    return { html: '<div class="ac-qtxt">Кто стоит ' + (t === 'left' ? '<b>с самого края слева</b>' : t === 'right' ? '<b>с самого края справа</b>' : '<b>посередине</b>') + '?</div>' + rowHTML(row), opts: optsFrom(ans[0], row.map(x => x[0])), ans: emo(ans[0]), svgopts: true,
-      hint: t === 'mid' ? 'Всего пять животных. Посередине стоит третье: по два слева и справа. Это <b>' + ans[1] + '</b>.' : 'Это <b>' + ans[1] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Кім тұр ' + (t === 'left' ? '<b>сол жақ шетінде</b>' : t === 'right' ? '<b>оң жақ шетінде</b>' : '<b>ортасында</b>') + '?</div>' + rowHTML(row), opts: optsFrom(ans[0], row.map(x => x[0])), ans: emo(ans[0]), svgopts: true,
+      hint: t === 'mid' ? 'Барлығы бес жануар. Ортасында үшіншісі тұр: екі жағында екіден. Бұл — <b>' + ans[1] + '</b>.' : 'Бұл — <b>' + ans[1] + '</b>.' };
   },
   countSide(){
     const row = rowOf(6), i = rnd(1, 4), left = Math.random() < .5, tgt = row[i], ans = left ? i : 5 - i;
-    return { html: '<div class="ac-qtxt">Сколько животных стоит ' + (left ? '<b>слева</b>' : '<b>справа</b>') + ' от животного «' + tgt[1] + '» ' + tgt[0] + '?</div>' + rowHTML(row, i), opts: nums(ans, 0, 5), ans: ans,
-      hint: 'Посчитай животных ' + (left ? 'слева' : 'справа') + ' от «' + tgt[1] + '». Их <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">«' + tgt[1] + '» ' + tgt[0] + ' жануарының ' + (left ? '<b>сол жағында</b>' : '<b>оң жағында</b>') + ' неше жануар тұр?</div>' + rowHTML(row, i), opts: nums(ans, 0, 5), ans: ans,
+      hint: 'Сана: «' + tgt[1] + '» жануарының ' + (left ? 'сол жағында' : 'оң жағында') + ' тұрғандар. Олардың саны <b>' + ans + '</b>.' };
   },
   aboveBelow(){
     const fl = shuffle(ANI).slice(0, 4), i = rnd(1, 2), tgt = fl[i], up = Math.random() < .5, ans = fl[up ? i - 1 : i + 1];
-    const col = '<div class="ps-col">' + fl.map((a, k) => '<div class="ps-fl' + (k === i ? ' hl' : '') + '"><span class="ps-no">' + (4 - k) + ' этаж</span><span class="ps-it">' + a[0] + '</span></div>').join('') + '</div>';
-    return { html: '<div class="ac-qtxt">Кто живёт <b>' + (up ? 'выше' : 'ниже') + '</b>, чем «' + tgt[1] + '»? (На соседнем этаже.)</div>' + col, opts: optsFrom(ans[0], fl.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
-      hint: (up ? 'Выше — значит, на этаж ближе к крыше' : 'Ниже — значит, на этаж ближе к земле') + '. Это <b>' + ans[1] + '</b>.' };
+    const col = '<div class="ps-col">' + fl.map((a, k) => '<div class="ps-fl' + (k === i ? ' hl' : '') + '"><span class="ps-no">' + (4 - k) + ' қабат</span><span class="ps-it">' + a[0] + '</span></div>').join('') + '</div>';
+    return { html: '<div class="ac-qtxt">Кім <b>' + (up ? 'жоғарырақ' : 'төменірек') + '</b> қабатта тұрады, «' + tgt[1] + '» жануарымен салыстырғанда? (Көрші қабатта.)</div>' + col, opts: optsFrom(ans[0], fl.map(a => a[0])), ans: emo(ans[0]), svgopts: true,
+      hint: (up ? 'Жоғарырақ — төбеге бір қабат жақын' : 'Төменірек — жерге бір қабат жақын') + '. Бұл — <b>' + ans[1] + '</b>.' };
   },
   onUnder(){
-    const m = pick(['на', 'под', 'над', 'рядом']);
-    const w = { 'на': 'Мячик лежит ... стола.', 'под': 'Мячик находится ... стола.', 'над': 'Мячик висит ... стола.', 'рядом': 'Мячик лежит ... со столом.' };
-    return { html: '<div class="ac-qtxt">Где мячик? Выбери слово.</div>' + sceneSVG(m), opts: ['на', 'под', 'над', 'рядом'], ans: m,
-      hint: { 'на': 'Мячик лежит прямо на столе: <b>на</b>.', 'под': 'Мячик внизу, под столешницей: <b>под</b>.', 'над': 'Мячик выше стола, но не лежит на нём: <b>над</b>.', 'рядом': 'Мячик стоит около стола, сбоку: <b>рядом</b>.' }[m] };
+    const m = pick(['үстінде', 'астында', 'жоғарыда', 'қасында']);
+    const w = { 'үстінде': 'Доп үстелдің ... жатыр.', 'астында': 'Доп үстелдің ... тұр.', 'жоғарыда': 'Доп үстелден ... ілулі тұр.', 'қасында': 'Доп үстелдің ... жатыр.' };
+    return { html: '<div class="ac-qtxt">Доп қайда? Сөзді таңда.</div>' + sceneSVG(m), opts: ['үстінде', 'астында', 'жоғарыда', 'қасында'], ans: m,
+      hint: { 'үстінде': 'Доп дәл үстелдің үстінде жатыр: <b>үстінде</b>.', 'астында': 'Доп астында, үстелдің төменгі жағында: <b>астында</b>.', 'жоғарыда': 'Доп үстелден жоғарыда, бірақ оның үстінде жатпайды: <b>жоғарыда</b>.', 'қасында': 'Доп үстелдің қасында, бүйір жағында тұр: <b>қасында</b>.' }[m] };
   },
   inOut(){
     const inside = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">Где мячик: внутри коробки или снаружи?</div>' + sceneSVG(inside ? 'в' : 'вне'), opts: ['внутри', 'снаружи'], ans: inside ? 'внутри' : 'снаружи',
-      hint: inside ? 'Мячик внутри коробки: коробка окружает его со всех сторон.' : 'Мячик вне коробки, то есть снаружи.' };
+    return { html: '<div class="ac-qtxt">Доп қайда: қораптың ішінде ме, сыртында ма?</div>' + sceneSVG(inside ? 'ішінде' : 'сыртында'), opts: ['ішінде', 'сыртында'], ans: inside ? 'ішінде' : 'сыртында',
+      hint: inside ? 'Доп қораптың ішінде: қорап оны барлық жағынан қоршап тұр.' : 'Доп қораптың сыртында.' };
   },
   center(){
-    const cols = shuffle([['красный', '#E8453C'], ['синий', '#4DA3FF'], ['жёлтый', '#F5B400'], ['зелёный', '#3FAE5A']]).slice(0, 3);
-    const svg = '<svg viewBox="0 0 240 70" class="nc-big" style="max-width:300px" role="img" aria-label="три кружка">' + cols.map((c, i) => '<circle cx="' + (40 + i * 80) + '" cy="35" r="26" fill="' + c[1] + '" stroke="#1D3557" stroke-width="3"/>').join('') + '</svg>';
+    const cols = shuffle([['қызыл', '#E8453C'], ['көк', '#4DA3FF'], ['сары', '#F5B400'], ['жасыл', '#3FAE5A']]).slice(0, 3);
+    const svg = '<svg viewBox="0 0 240 70" class="nc-big" style="max-width:300px" role="img" aria-label="үш шеңбер">' + cols.map((c, i) => '<circle cx="' + (40 + i * 80) + '" cy="35" r="26" fill="' + c[1] + '" stroke="#1D3557" stroke-width="3"/>').join('') + '</svg>';
     const t = pick(['left', 'mid', 'right']), ans = cols[t === 'left' ? 0 : t === 'mid' ? 1 : 2][0];
-    return { html: '<div class="ac-qtxt">Какого цвета кружок, который стоит ' + (t === 'left' ? '<b>слева</b>' : t === 'mid' ? '<b>посередине</b>' : '<b>справа</b>') + '?</div>' + svg, opts: shuffle(cols.map(c => c[0])), ans: ans,
-      hint: 'Кружки стоят слева направо: ' + cols.map(c => c[0]).join(', ') + '. Нужный — <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қандай түсті шеңбер тұр ' + (t === 'left' ? '<b>сол жағында</b>' : t === 'mid' ? '<b>ортасында</b>' : '<b>оң жағында</b>') + '?</div>' + svg, opts: shuffle(cols.map(c => c[0])), ans: ans,
+      hint: 'Шеңберлер солдан оңға қарай тұр: ' + cols.map(c => c[0]).join(', ') + '. Керегі — <b>' + ans + '</b>.' };
   },
   cmpPair(){
-    const k = pick(['высота', 'ширина', 'толщина', 'размер']), bigLeft = Math.random() < .5, big = Math.random() < .5;
-    const W = { 'высота': ['выше', 'ниже'], 'ширина': ['шире', 'уже'], 'толщина': ['толще', 'тоньше'], 'размер': ['больше', 'меньше'] }[k];
+    const k = pick(['биіктік', 'ені', 'қалыңдығы', 'өлшем']), bigLeft = Math.random() < .5, big = Math.random() < .5;
+    const W = { 'биіктік': ['жоғарырақ', 'төменірек'], 'ені': ['енірек', 'тарырақ'], 'қалыңдығы': ['қалыңырақ', 'жұқарақ'], 'өлшем': ['артық', 'кем'] }[k];
     const sides = SIDE(k), ans = (big === bigLeft) ? sides[0] : sides[1];
-    return { html: '<div class="ac-qtxt">Какой предмет <b>' + (big ? W[0] : W[1]) + '</b>?</div>' + cmpSVG(k, bigLeft), opts: sides.slice(), ans: ans,
-      hint: 'Сравни два предмета. ' + (big ? cap(W[0]) : cap(W[1])) + ' тот, который ' + (big ? 'больше' : 'меньше') + ' по ' + ({ 'высота': 'высоте', 'ширина': 'ширине', 'толщина': 'толщине', 'размер': 'размеру' }[k]) + '. Это <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай зат <b>' + (big ? W[0] : W[1]) + '</b>?</div>' + cmpSVG(k, bigLeft), opts: sides.slice(), ans: ans,
+      hint: 'Екі затты салыстыр. ' + (big ? cap(W[0]) : cap(W[1])) + ' — ' + (big ? 'артық' : 'кем') + ' ' + ({ 'биіктік': 'биіктігі бойынша', 'ені': 'ені бойынша', 'қалыңдығы': 'қалыңдығы бойынша', 'өлшем': 'өлшемі бойынша' }[k]) + '. Бұл — <b>' + ans + '</b>.' };
   },
   cmpThing(){
-    const bank = [['жираф', 'кошка', 'выше', 'ниже'], ['дерево', 'куст', 'выше', 'ниже'], ['слон', 'мышь', 'больше', 'меньше'], ['река', 'ручей', 'шире', 'уже'], ['дорога', 'тропинка', 'шире', 'уже'], ['бревно', 'ветка', 'толще', 'тоньше'], ['канат', 'нитка', 'толще', 'тоньше'], ['гора', 'холм', 'выше', 'ниже'], ['арбуз', 'вишня', 'больше', 'меньше']];
+    const bank = [['керік', 'мысық', 'жоғарырақ', 'төменірек'], ['ағаш', 'бұта', 'жоғарырақ', 'төменірек'], ['піл', 'тышқан', 'артық', 'кем'], ['өзен', 'бұлақ', 'енірек', 'тарырақ'], ['жол', 'соқпақ', 'енірек', 'тарырақ'], ['бөрене', 'бұтақ', 'қалыңырақ', 'жұқарақ'], ['арқан', 'жіп', 'қалыңырақ', 'жұқарақ'], ['тау', 'төбе', 'жоғарырақ', 'төменірек'], ['қарбыз', 'шие', 'артық', 'кем']];
     const q = pick(bank), big = Math.random() < .5, sw = Math.random() < .5, a = sw ? q[1] : q[0], b = sw ? q[0] : q[1];
-    return { html: '<div class="ac-qtxt">Что ' + (big ? '<b>' + q[2] + '</b>' : '<b>' + q[3] + '</b>') + ': ' + a + ' или ' + b + '?</div>', opts: [a, b], ans: big ? q[0] : q[1],
-      hint: cap(q[0]) + ' ' + q[2] + ', чем ' + q[1] + '. Значит, ' + (big ? q[2] : q[3]) + ' — <b>' + (big ? q[0] : q[1]) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қайсысы ' + (big ? '<b>' + q[2] + '</b>' : '<b>' + q[3] + '</b>') + ': ' + a + ' немесе ' + b + '?</div>', opts: [a, b], ans: big ? q[0] : q[1],
+      hint: 'Салыстырамыз: ' + q[0] + ' және ' + q[1] + '. ' + cap(q[0]) + ' — ' + q[2] + '. Демек, ' + (big ? q[2] : q[3]) + ' — <b>' + (big ? q[0] : q[1]) + '</b>.' };
   },
   nearFar(){
     const xa = pick([60, 95, 125]), xb = pick([210, 255]), near = Math.random() < .5, S = 160, pos = shuffle([xa, xb]);
-    const items = [['🏠', 'дом', pos[0]], ['🏪', 'магазин', pos[1]]];
+    const items = [['🏠', 'үй', pos[0]], ['🏪', 'дүкен', pos[1]]];
     const da = Math.abs(items[0][2] - S), db = Math.abs(items[1][2] - S);
     const closer = da < db ? items[0] : items[1], farther = da < db ? items[1] : items[0], ans = (near ? closer : farther)[1];
-    const svg = '<svg viewBox="0 0 300 100" class="nc-big" role="img" aria-label="дорога"><line x1="10" y1="72" x2="290" y2="72" stroke="#1D3557" stroke-width="5" stroke-linecap="round"/>' +
-      '<text x="' + S + '" y="58" text-anchor="middle" font-size="34">🏫</text><text x="' + S + '" y="94" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#1D3557">школа</text>' +
+    const svg = '<svg viewBox="0 0 300 100" class="nc-big" role="img" aria-label="жол"><line x1="10" y1="72" x2="290" y2="72" stroke="#1D3557" stroke-width="5" stroke-linecap="round"/>' +
+      '<text x="' + S + '" y="58" text-anchor="middle" font-size="34">🏫</text><text x="' + S + '" y="94" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#1D3557">мектеп</text>' +
       items.map(it => '<text x="' + it[2] + '" y="58" text-anchor="middle" font-size="34">' + it[0] + '</text><text x="' + it[2] + '" y="94" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#1D3557">' + it[1] + '</text>').join('') + '</svg>';
-    return { html: '<div class="ac-qtxt">Что находится <b>' + (near ? 'ближе' : 'дальше') + '</b> к школе: дом или магазин?</div>' + svg, opts: ['дом', 'магазин'], ans: ans,
-      hint: 'Сравни расстояния до школы. Чем меньше расстояние, тем ближе. ' + cap(ans) + ' ' + (near ? 'ближе' : 'дальше') + ' к школе.' };
+    return { html: '<div class="ac-qtxt">Қайсысы мектептен <b>' + (near ? 'жақынырақ' : 'алысырақ') + '</b>: үй немесе дүкен?</div>' + svg, opts: ['үй', 'дүкен'], ans: ans,
+      hint: 'Мектепке дейінгі қашықтықты салыстыр. Қашықтық аз болса, жақынырақ. ' + cap(ans) + ' мектептен ' + (near ? 'жақынырақ' : 'алысырақ') + '.' };
   },
   rayRight(){
     let p = rnd(0, 9), q = rnd(0, 10); while (q === p) q = rnd(0, 10);
     const swap = Math.random() < .5, right = Math.random() < .5, A = swap ? q : p, B = swap ? p : q;
     const ansLetter = ((A > B) === right) ? 'A' : 'B';
-    return { html: '<div class="ac-qtxt">Какая точка стоит <b>' + (right ? 'правее' : 'левее') + '</b> на числовом луче?</div>' + rayLine([[A, 'A'], [B, 'B']]), opts: ['A', 'B'], ans: ansLetter,
-      hint: 'Точка A стоит на числе ' + A + ', точка B на числе ' + B + '. На луче правее стоит большее число. ' + (right ? 'Правее' : 'Левее') + ' точка <b>' + ansLetter + '</b>.' };
+    return { html: '<div class="ac-qtxt">Сан сәулесінде қай нүкте <b>' + (right ? 'оңырақ' : 'солырақ') + '</b> тұр?</div>' + rayLine([[A, 'A'], [B, 'B']]), opts: ['A', 'B'], ans: ansLetter,
+      hint: 'A нүктесі мына санда: ' + A + ', B нүктесі мына санда: ' + B + '. Сәуледе оңырақ тұрған — үлкен сан. ' + (right ? 'Оңырақ' : 'Солырақ') + ' тұрған нүкте — <b>' + ansLetter + '</b>.' };
   },
   rayWhich(){
     let a = rnd(0, 9), b = rnd(0, 10); while (a === b) b = rnd(0, 10);
     const right = Math.random() < .5, ans = right ? Math.max(a, b) : Math.min(a, b);
-    return { html: '<div class="ac-qtxt">Какое число стоит <b>' + (right ? 'правее' : 'левее') + '</b> на числовом луче: ' + a + ' или ' + b + '?</div>', opts: shuffle([a, b]), ans: ans,
-      hint: 'На числовом луче числа растут слева направо. ' + (right ? 'Правее стоит большее число' : 'Левее стоит меньшее число') + ': <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қай сан <b>' + (right ? 'оңырақ' : 'солырақ') + '</b> тұр сан сәулесінде: ' + a + ' немесе ' + b + '?</div>', opts: shuffle([a, b]), ans: ans,
+      hint: 'Сан сәулесінде сандар солдан оңға қарай өседі. ' + (right ? 'Оңырақ үлкен сан тұр' : 'Солырақ кіші сан тұр') + ': <b>' + ans + '</b>.' };
   },
   rayBetween(){
     const a = rnd(0, 6), b = a + rnd(2, 4), ans = rnd(a + 1, b - 1);
     const bad = shuffle(range(0, 11).filter(x => x <= a || x >= b)).slice(0, 3);
-    return { html: '<div class="ac-qtxt">Какое число стоит <b>между</b> числами ' + a + ' и ' + b + '?</div>' + rayLine([[a, ''], [b, '']]), opts: shuffle([ans].concat(bad)), ans: ans,
-      hint: 'Между ' + a + ' и ' + b + ' на луче стоит число <b>' + ans + '</b>.' };
+    return { html: '<div class="ac-qtxt">Мына сандардың <b>арасында</b> қандай сан тұр: ' + a + ' және ' + b + '?</div>' + rayLine([[a, ''], [b, '']]), opts: shuffle([ans].concat(bad)), ans: ans,
+      hint: 'Сәуледе ' + a + ' және ' + b + ' сандарының арасында сан тұр: <b>' + ans + '</b>.' };
   }
 };
 
@@ -668,93 +668,93 @@ SCENES.video = window.LessonVideoScene;
 /* --- Урок 1: ряд животных, нажимаем и узнаём, кто слева и справа --- */
 SCENES.rowTap = function(stage, st, ctx){
   const row = rowOf(5), seen = {}; let n = 0;
-  stage.innerHTML = '<div class="ac-qtxt">Нажми на любое животное, и я расскажу, кто стоит слева и справа от него.</div><div class="ps-row" id="rt-row"></div><div class="ac-qtxt" id="rt-txt" style="min-height:4.5em;max-width:480px;margin:8px auto"></div>';
+  stage.innerHTML = '<div class="ac-qtxt">Кез келген жануарды бас, мен оның сол және оң жағында кім тұрғанын айтамын.</div><div class="ps-row" id="rt-row"></div><div class="ac-qtxt" id="rt-txt" style="min-height:4.5em;max-width:480px;margin:8px auto"></div>';
   const box = $('#rt-row', stage);
   row.forEach((a, i) => { const b = document.createElement('button'); b.className = 'ps-it ps-btn'; b.textContent = a[0]; b.setAttribute('aria-label', a[1]);
     b.onclick = function(){
       $$('.ps-btn', box).forEach(x => x.classList.remove('hl')); b.classList.add('hl'); if (!seen[i]){ seen[i] = 1; n++; }
-      const L = i ? 'слева стоит <b>' + row[i - 1][1] + '</b>' : 'слева никого нет, он с краю', R = i < 4 ? 'справа стоит <b>' + row[i + 1][1] + '</b>' : 'справа никого нет, он с краю';
-      $('#rt-txt', stage).innerHTML = cap(a[1]) + ' — ' + (i + 1) + '-й слева. У него ' + L + ', ' + R + '.' + (i === 2 ? ' Он стоит посередине.' : '');
-      if (n >= 4){ ctx.fb('Слева, справа и между: теперь ты знаешь, как найти место предмета.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + ' из 4 нужных.', 'info');
+      const L = i ? 'сол жағында тұр <b>' + row[i - 1][1] + '</b>' : 'сол жағында ешкім жоқ, ол шетінде', R = i < 4 ? 'оң жағында тұр <b>' + row[i + 1][1] + '</b>' : 'оң жағында ешкім жоқ, ол шетінде';
+      $('#rt-txt', stage).innerHTML = cap(a[1]) + ' — ' + (i + 1) + '-ші солдан. Оның ' + L + ', ' + R + '.' + (i === 2 ? ' Ол ортасында тұр.' : '');
+      if (n >= 4){ ctx.fb('Солда, оңда және арасында: енді сен заттың орнын қалай табуды білесің.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / 4 керек.', 'info');
     }; box.appendChild(b); });
 };
 
 /* --- Урок 2: двигаем мячик --- */
 SCENES.ballMove = function(stage, st, ctx){
   const seen = {}; let n = 0;
-  const W = [['на', 'на столе'], ['под', 'под столом'], ['над', 'над столом'], ['рядом', 'рядом со столом'], ['в', 'в коробке'], ['вне', 'вне коробки']];
+  const W = [['үстінде', 'үстелдің үстінде'], ['астында', 'үстелдің астында'], ['жоғарыда', 'үстелден жоғарыда'], ['қасында', 'үстелдің қасында'], ['ішінде', 'қораптың ішінде'], ['сыртында', 'қораптың сыртында']];
   stage.innerHTML = '<div id="bm-pic"></div><div class="nc-chips" id="bm-chips"></div><div class="ac-qtxt" id="bm-txt" style="min-height:2.4em"></div>';
-  $('#bm-pic', stage).innerHTML = sceneSVG('на');
+  $('#bm-pic', stage).innerHTML = sceneSVG('үстінде');
   const chips = $('#bm-chips', stage);
   chips.innerHTML = W.map(w => '<button class="nc-chip ps-w" data-m="' + w[0] + '">' + w[1] + '</button>').join('');
   $$('.ps-w', chips).forEach(b => b.onclick = function(){
     const m = b.dataset.m; $$('.ps-w', chips).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen'); if (!seen[m]){ seen[m] = 1; n++; }
-    $('#bm-pic', stage).innerHTML = sceneSVG(m); $('#bm-txt', stage).innerHTML = 'Мячик <b>' + b.textContent + '</b>.';
-    if (n >= 5){ ctx.fb('Теперь ты знаешь, как сказать, где находится предмет.', 'ok'); ctx.done(); } else ctx.fb('Показано положений: ' + n + ' из 5 нужных.', 'info');
+    $('#bm-pic', stage).innerHTML = sceneSVG(m); $('#bm-txt', stage).innerHTML = 'Доп <b>' + b.textContent + '</b>.';
+    if (n >= 5){ ctx.fb('Енді сен заттың қайда тұрғанын айта аласың.', 'ok'); ctx.done(); } else ctx.fb('Көрсетілген орналасулар: ' + n + ' / 5 керек.', 'info');
   });
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'p1', icon: '↔️', title: 'Слева, справа, впереди, между', goal: 'Определять расположение предметов: слева, справа, впереди, позади, между',
+  { id: 'p1', icon: '↔️', title: 'Солда, оңда, алда, арасында', goal: 'Заттардың орнын анықтау: солда, оңда, алда, артта, арасында',
     steps: [
-      { id: 'p1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Слева, справа, впереди, между',
+      { id: 'p1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Солда, оңда, алда, арасында',
         src: '../../../assets/video/grade1-math-pos-p1.mp4', poster: '../../../assets/video/grade1-math-pos-p1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'p1s1', scene: 'rowTap', gate: true, title: 'Кто где стоит',
-        text: 'Привет! Это Барсик. Чтобы сказать, где находится предмет, используют слова: слева, справа, между, с краю, посередине. Нажимай на животных!' },
-      { id: 'p1s2', scene: 'quiz', gate: true, count: 6, gens: ['leftRight'], title: 'Слева или справа?',
-        text: 'Найди животное на картинке и посмотри на соседей. Слева — там, где левая рука, справа — где правая.' },
-      { id: 'p1s2b', scene: 'quiz', gate: true, count: 5, gens: ['frontBack'], title: 'Впереди и позади',
-        text: 'Когда все идут в одну сторону, впереди — тот, кто идёт первым, а позади — тот, кто идёт следом.' },
-      { id: 'p1s3', scene: 'quiz', gate: true, count: 6, gens: ['between', 'edge', 'countSide'], title: 'Между, с краю, посередине',
-        text: 'Между — это в середине двух предметов. С краю — самый первый или самый последний. Посередине — одинаково далеко от обоих краёв.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'p1s1', scene: 'rowTap', gate: true, title: 'Кім қайда тұр',
+        text: 'Сәлем! Бұл — Барсик. Заттың қайда тұрғанын айту үшін мына сөздерді қолданады: солда, оңда, арасында, шетінде, ортасында. Жануарларды бас!' },
+      { id: 'p1s2', scene: 'quiz', gate: true, count: 6, gens: ['leftRight'], title: 'Солда ма, оңда ма?',
+        text: 'Суреттегі жануарды тап та, көршілеріне қара. Сол жақ — сол қол жағы, оң жақ — оң қол жағы.' },
+      { id: 'p1s2b', scene: 'quiz', gate: true, count: 5, gens: ['frontBack'], title: 'Алда және артта',
+        text: 'Бәрі бір жаққа жүргенде, алда — бірінші жүрген, ал артта — оның артынан жүрген.' },
+      { id: 'p1s3', scene: 'quiz', gate: true, count: 6, gens: ['between', 'edge', 'countSide'], title: 'Арасында, шетінде, ортасында',
+        text: 'Арасында — екі заттың ортасында. Шетінде — ең бірінші немесе ең соңғы. Ортасында — екі шетінен бірдей қашықтықта.' }
     ] },
-  { id: 'p2', icon: '⬆️', title: 'Выше, ниже, над, под', goal: 'Определять расположение: на, над, под, рядом, выше, ниже',
+  { id: 'p2', icon: '⬆️', title: 'Жоғарырақ, төменірек, үстінде, астында', goal: 'Орналасуды анықтау: үстінде, жоғарыда, астында, қасында, жоғарырақ, төменірек',
     steps: [
-      { id: 'p2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Выше, ниже, над, под',
+      { id: 'p2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жоғарырақ, төменірек, үстінде, астында',
         src: '../../../assets/video/grade1-math-pos-p2.mp4', poster: '../../../assets/video/grade1-math-pos-p2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'p2s1', scene: 'ballMove', gate: true, title: 'Где мячик',
-        text: 'Нажимай на кнопки, и мячик будет перемещаться. Смотри внимательно: на столе, под столом, над столом, рядом, в коробке, вне коробки.' },
-      { id: 'p2s2', scene: 'quiz', gate: true, count: 6, gens: ['onUnder'], title: 'На, под, над, рядом',
-        text: 'Посмотри, где находится мячик по отношению к столу, и выбери нужное слово.' },
-      { id: 'p2s3', scene: 'quiz', gate: true, count: 6, gens: ['aboveBelow'], title: 'Выше и ниже',
-        text: 'В этом доме живут звери. Чем выше этаж, тем ближе он к крыше. Найди, кто живёт выше или ниже.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'p2s1', scene: 'ballMove', gate: true, title: 'Доп қайда',
+        text: 'Түймелерді бас, доп орын ауыстырады. Мұқият қара: үстелдің үстінде, астында, жоғарыда, қасында, қораптың ішінде, сыртында.' },
+      { id: 'p2s2', scene: 'quiz', gate: true, count: 6, gens: ['onUnder'], title: 'Үстінде, астында, жоғарыда, қасында',
+        text: 'Доптың үстелге қатысты қайда екенін қарап, керекті сөзді таңда.' },
+      { id: 'p2s3', scene: 'quiz', gate: true, count: 6, gens: ['aboveBelow'], title: 'Жоғарырақ және төменірек',
+        text: 'Бұл үйде аңдар тұрады. Қабат неғұрлым жоғары болса, төбеге соғұрлым жақын. Кім жоғарырақ немесе төменірек тұратынын тап.' }
     ] },
-  { id: 'p3', icon: '📦', title: 'Внутри, снаружи, посередине', goal: 'Различать внутри и снаружи (вне), находить предмет посередине',
+  { id: 'p3', icon: '📦', title: 'Ішінде, сыртында, ортасында', goal: 'Ішін және сыртын ажырату, ортасындағы затты табу',
     steps: [
-      { id: 'p3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Внутри, снаружи, посередине',
+      { id: 'p3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ішінде, сыртында, ортасында',
         src: '../../../assets/video/grade1-math-pos-p3.mp4', poster: '../../../assets/video/grade1-math-pos-p3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'p3s1', scene: 'quiz', gate: true, count: 6, gens: ['inOut'], title: 'Внутри или снаружи?',
-        text: 'Если предмет окружён со всех сторон, он внутри. Если он за границей, он вне, то есть снаружи.' },
-      { id: 'p3s2', scene: 'quiz', gate: true, count: 5, gens: ['center'], title: 'Слева, посередине, справа',
-        text: 'Три кружка стоят в ряд. Назови цвет того, который слева, посередине или справа.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'p3s1', scene: 'quiz', gate: true, count: 6, gens: ['inOut'], title: 'Ішінде ме, сыртында ма?',
+        text: 'Егер зат барлық жағынан қоршалған болса, ол ішінде. Егер ол шекарадан тыс болса, ол сыртында.' },
+      { id: 'p3s2', scene: 'quiz', gate: true, count: 5, gens: ['center'], title: 'Солда, ортада, оңда',
+        text: 'Үш шеңбер қатар тұр. Солдағысының, ортадағысының немесе оңдағысының түсін ата.' }
     ] },
-  { id: 'p4', icon: '📏', title: 'Сравниваем предметы', goal: 'Сравнивать предметы: больше-меньше, выше-ниже, шире-уже, толще-тоньше',
+  { id: 'p4', icon: '📏', title: 'Заттарды салыстырамыз', goal: 'Заттарды салыстыру: үлкен-кіші, жоғары-төмен, енді-тар, қалың-жұқа',
     steps: [
-      { id: 'p4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Сравниваем предметы',
+      { id: 'p4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Заттарды салыстырамыз',
         src: '../../../assets/video/grade1-math-pos-p4.mp4', poster: '../../../assets/video/grade1-math-pos-p4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'p4s1', scene: 'quiz', gate: true, count: 8, gens: ['cmpPair'], title: 'Что больше, выше, шире, толще?',
-        text: 'Посмотри на два предмета и сравни их. Больше — меньше, выше — ниже, шире — уже, толще — тоньше.' },
-      { id: 'p4s2', scene: 'quiz', gate: true, count: 6, gens: ['cmpThing'], title: 'Сравни в жизни',
-        text: 'Подумай о настоящих предметах. Жираф выше кошки, а ручей уже реки.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'p4s1', scene: 'quiz', gate: true, count: 8, gens: ['cmpPair'], title: 'Не үлкен, жоғары, енді, қалың?',
+        text: 'Екі затқа қарап, оларды салыстыр. Үлкен — кіші, жоғары — төмен, енді — тар, қалың — жұқа.' },
+      { id: 'p4s2', scene: 'quiz', gate: true, count: 6, gens: ['cmpThing'], title: 'Өмірмен салыстыр',
+        text: 'Нақты заттар туралы ойла. Керік мысықтан биік, ал бұлақ өзеннен тар.' }
     ] },
-  { id: 'p5', icon: '🛣️', title: 'Ближе, дальше, числовой луч', goal: 'Определять расстояние и расположение чисел на числовом луче',
+  { id: 'p5', icon: '🛣️', title: 'Жақын, алыс, сан сәулесі', goal: 'Қашықтықты және сандардың сан сәулесіндегі орнын анықтау',
     steps: [
-      { id: 'p5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Ближе, дальше, числовой луч',
+      { id: 'p5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жақын, алыс, сан сәулесі',
         src: '../../../assets/video/grade1-math-pos-p5.mp4', poster: '../../../assets/video/grade1-math-pos-p5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'p5s1', scene: 'quiz', gate: true, count: 5, gens: ['nearFar'], title: 'Ближе или дальше?',
-        text: 'Расстояние — это путь от одного места до другого. Что ближе к школе, до того путь короче.' },
-      { id: 'p5s2', scene: 'quiz', gate: true, count: 6, gens: ['rayRight', 'rayWhich', 'rayBetween'], title: 'Слева и справа на луче',
-        text: 'На числовом луче числа растут слева направо. Чем правее число, тем оно больше.' },
-      { id: 'p5s3', scene: 'quiz', gate: true, count: 8, gens: ['leftRight', 'frontBack', 'between', 'aboveBelow', 'onUnder', 'inOut', 'cmpPair', 'cmpThing', 'nearFar', 'rayRight', 'rayBetween'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: слева и справа, выше и ниже, внутри и снаружи, сравнение и числовой луч.' },
-      { id: 'p5s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты можешь рассказать, где находится предмет, и сравнить предметы по размеру. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'p5s1', scene: 'quiz', gate: true, count: 5, gens: ['nearFar'], title: 'Жақын ба, алыс па?',
+        text: 'Қашықтық — бір жерден екінші жерге дейінгі жол. Мектепке жақыны — жолы қысқа болатыны.' },
+      { id: 'p5s2', scene: 'quiz', gate: true, count: 6, gens: ['rayRight', 'rayWhich', 'rayBetween'], title: 'Сан сәулесінде солда және оңда',
+        text: 'Сан сәулесінде сандар солдан оңға қарай өседі. Сан оңырақ тұрса, ол соғұрлым үлкен.' },
+      { id: 'p5s3', scene: 'quiz', gate: true, count: 8, gens: ['leftRight', 'frontBack', 'between', 'aboveBelow', 'onUnder', 'inOut', 'cmpPair', 'cmpThing', 'nearFar', 'rayRight', 'rayBetween'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: солда және оңда, жоғарырақ және төменірек, ішінде және сыртында, салыстыру және сан сәулесі.' },
+      { id: 'p5s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен заттың қайда тұрғанын айта аласың және заттарды өлшемі бойынша салыстыра аласың. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -763,9 +763,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -777,7 +777,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -788,7 +788,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="shapes.html">Тренажёр «Фигуры» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="shapes.html">«Фигуралар» тренажёрі →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -801,11 +801,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -818,15 +818,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -851,7 +851,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -861,10 +861,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
