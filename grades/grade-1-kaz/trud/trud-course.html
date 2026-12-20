@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Трудовое обучение — Білім Аралы</title>
+<title>Курс: Еңбекке баулу — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -281,15 +281,15 @@
 
   <!-- ===== КАРТА КУРСА ===== -->
   <section id="ac-v-map">
-    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Трудовое обучение</a>
+    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Еңбекке баулу</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Трудовое обучение</h1>
-      <p class="ac-sub">7 уроков · материалы, инструменты, безопасность, поделки, казахские узоры, выставка</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Еңбекке баулу</h1>
+      <p class="ac-sub">7 сабақ · материалдар, құралдар, қауіпсіздік, бұйым жасау, көрме · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 7</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -298,7 +298,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -312,14 +312,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -328,12 +328,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -358,7 +358,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -399,7 +399,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -460,7 +460,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -476,12 +476,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -490,7 +490,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -531,7 +531,7 @@ const BLD_SVG = {
   bridge: '<rect x="0" y="58" width="120" height="22" fill="#7FC4F0"/><rect x="6" y="34" width="108" height="26" fill="#9AA5B3" stroke="#6B7686" stroke-width="2"/><path d="M12 60 a14 14 0 0 1 28 0 Z M46 60 a14 14 0 0 1 28 0 Z M80 60 a14 14 0 0 1 28 0 Z" fill="#7FC4F0" stroke="#6B7686" stroke-width="2"/><rect x="6" y="26" width="108" height="4" fill="#8B5A2B"/><g stroke="#8B5A2B" stroke-width="2"><path d="M16 26 v8 M36 26 v8 M56 26 v8 M76 26 v8 M96 26 v8"/></g>'
 };
 /* элементы узора: цвет задаётся при рисовании */
-const EL_NAME = { circle: 'круг', triangle: 'треугольник', square: 'квадрат', horn: 'бараньи рога', leaf: 'лист', flower: 'цветок' };
+const EL_NAME = { circle: 'шеңбер', triangle: 'үшбұрыш', square: 'шаршы', horn: 'қошқар мүйіз', leaf: 'жапырақ', flower: 'гүл' };
 const EL_COL = { circle: '#E53935', triangle: '#2F9B4A', square: '#2F9BE6', horn: '#FF8A1F', leaf: '#3FA655', flower: '#8E44C8' };
 const EL_SVG = {
   circle: c => '<circle cx="20" cy="20" r="12" fill="' + c + '"/>',
@@ -556,21 +556,21 @@ const sample = (arr, n) => shuffle(arr).slice(0, n);
 
 const mkYN = (cat, ico) => () => {
   const r = pick(YN[cat]);
-  return { html: '<div class="ac-qtxt">Это правильно или неправильно?</div><div class="es-card"><div class="em">' + ico + '</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Правильно', 'Неправильно'], ans: r[1] ? 'Правильно' : 'Неправильно', wide: true, hint: r[2] };
+  return { html: '<div class="ac-qtxt">Бұл дұрыс па, әлде бұрыс па?</div><div class="es-card"><div class="em">' + ico + '</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Дұрыс', 'Бұрыс'], ans: r[1] ? 'Дұрыс' : 'Бұрыс', wide: true, hint: r[2] };
 };
 
 const SCENES = {};
 SCENES.video = window.LessonVideoScene;
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на карточку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Карточканы бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card;
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
 const card = (ill, nm, tx) => '<div class="iz-ill">' + ill + '</div><div class="nm">' + nm + '</div><div class="tx">' + tx + '</div>';
@@ -580,17 +580,17 @@ SCENES.ordScene = function(stage, st, ctx){
   const list = shuffle(ORD).slice(0, 3); let si = 0, pos = 0;
   function round(){
     const s = list[si]; pos = 0; const order = shuffle(s.map((x, i) => i));
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Задание ' + (si + 1) + ' из ' + list.length + '. Нажимай по порядку: что делаем сначала, что потом.</div><div class="iz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Что нужно сделать первым?</div></div>';
-    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="шаг">' + emo(s[i][0]) + '<small>' + s[i][1] + '</small></button>').join('');
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Тапсырма ' + (si + 1) + ' / ' + list.length + '. Ретімен бас: алдымен не істейміз, содан кейін не.</div><div class="iz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Алдымен не істеу керек?</div></div>';
+    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="қадам">' + emo(s[i][0]) + '<small>' + s[i][1] + '</small></button>').join('');
     $$('#o-p .es-pb', stage).forEach(b => b.onclick = function(){
       const i = +b.dataset.i;
       if (i === pos){
         const sl = $$('#o-slots span', stage)[pos]; sl.innerHTML = emo(s[i][0]); sl.classList.add('f'); b.disabled = true; b.style.opacity = .25; $('#o-c', stage).innerHTML = '<div class="nm">' + (pos + 1) + '. ' + s[i][1] + '</div>'; pos++;
         if (pos >= s.length){
           si++;
-          if (si >= list.length){ ctx.fb('Все порядки действий собраны верно!', 'ok'); ctx.done(); } else { ctx.fb('Верно! Теперь следующее задание.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
+          if (si >= list.length){ ctx.fb('Барлық іс-әрекет реті дұрыс жиналды!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! Енді келесі тапсырма.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
         }
-      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Не то. Подумай, что делаем раньше.</div>'; }
+      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Олай емес. Бұрын не істейтінімізді ойла.</div>'; }
     });
   }
   round();
@@ -602,16 +602,16 @@ SCENES.ornBuild = function(stage, st, ctx){
     const p = rnd(2, 3), base = sample(ELK, p), full = []; for (let i = 0; i < 8; i++) full.push(base[i % p]);
     let pos = 4; const cur = full.map((k, i) => i < pos ? k : '?');
     function draw(){
-      stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Узор ' + (round + 1) + ' из ' + N + '. Допиши орнамент: нажимай на нужные элементы по порядку.</div><div class="es-card">' + stripSvg(cur, 36) + '</div><div class="es-pick" id="ob-p"></div><div class="es-card" id="ob-c"><div class="tx">Что идёт дальше?</div></div>';
+      stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Өрнек ' + (round + 1) + ' / ' + N + '. Өрнекті аяқта: керекті элементтерді ретімен бас.</div><div class="es-card">' + stripSvg(cur, 36) + '</div><div class="es-pick" id="ob-p"></div><div class="es-card" id="ob-c"><div class="tx">Әрі қарай не келеді?</div></div>';
       $('#ob-p', stage).innerHTML = shuffle(ELK).map(k => '<button class="es-pb" data-k="' + k + '" aria-label="элемент">' + elSvg(k, 46) + '</button>').join('');
       $$('#ob-p .es-pb', stage).forEach(b => b.onclick = function(){
         if (b.dataset.k === full[pos]){
           cur[pos] = full[pos]; pos++;
           if (pos >= full.length){
             round++;
-            if (round >= N){ draw(); ctx.fb('Все узоры дописаны!', 'ok'); ctx.done(); } else { draw(); ctx.fb('Верно! Теперь следующий узор.', 'ok'); setTimeout(() => { if (ctx.alive()) start(); }, 1200); }
+            if (round >= N){ draw(); ctx.fb('Барлық өрнек аяқталды!', 'ok'); ctx.done(); } else { draw(); ctx.fb('Дұрыс! Енді келесі өрнек.', 'ok'); setTimeout(() => { if (ctx.alive()) start(); }, 1200); }
           } else draw();
-        } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#ob-c', stage).innerHTML = '<div class="tx">Не то. Посмотри, что повторяется в узоре.</div>'; }
+        } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#ob-c', stage).innerHTML = '<div class="tx">Олай емес. Өрнекте не қайталанатынына қара.</div>'; }
       });
     }
     draw();
@@ -654,152 +654,152 @@ const msvg = (k, w) => sv60(w || 56, MS[k]);
 /* ================= данные курса «Трудовое обучение» ================= */
 /* материалы: [ключ, название, группа, описание свойств] */
 const TM = [
-  ['paper', 'Цветная бумага', 'art', 'Цветная бумага тонкая и лёгкая. Её можно резать, сгибать и клеить.'],
-  ['cardboard', 'Цветной картон', 'art', 'Картон плотный и твёрдый. Из него делают основу для открытки и коробки.'],
-  ['plast', 'Пластилин', 'art', 'Пластилин мягкий. Он меняет форму, из него лепят фигурки.'],
-  ['leaf', 'Листья', 'nat', 'Листья тонкие и лёгкие. Их собирают в парке, высушивают и приклеивают.'],
-  ['cone', 'Шишка', 'nat', 'Шишка твёрдая и шершавая. Из неё делают поделки, например ёжика.'],
-  ['pebble', 'Камешек', 'nat', 'Камешек твёрдый и тяжёлый. Его можно раскрасить.'],
-  ['twig', 'Веточка', 'nat', 'Веточка твёрдая и длинная. Из неё делают рамки и фигурки.'],
-  ['fabric', 'Ткань', 'man', 'Ткань мягкая и гнётся. Её режут ножницами и шьют из неё одежду.'],
-  ['thread', 'Нитки', 'man', 'Нитки тонкие и мягкие. Ими шьют и вышивают.']
+  ['paper', 'Түрлі-түсті қағаз', 'art', 'Түрлі-түсті қағаз жұқа әрі жеңіл. Оны кесуге, бүгуге және жапсыруға болады.'],
+  ['cardboard', 'Түрлі-түсті картон', 'art', 'Картон тығыз әрі қатты. Одан ашықхаттың және қораптың негізін жасайды.'],
+  ['plast', 'Пластилин', 'art', 'Пластилин жұмсақ. Ол пішінін өзгертеді, одан мүсінше жасайды.'],
+  ['leaf', 'Жапырақтар', 'nat', 'Жапырақтар жұқа әрі жеңіл. Оларды саябақта жинап, кептіреді де, жапсырады.'],
+  ['cone', 'Қылқан жапырақты ағаштың бүрі', 'nat', 'Бүр қатты әрі кедір-бұдыр. Одан бұйымдар жасайды, мысалы, кірпі.'],
+  ['pebble', 'Тас', 'nat', 'Тас қатты әрі ауыр. Оны бояуға болады.'],
+  ['twig', 'Бұтақ', 'nat', 'Бұтақ қатты әрі ұзын. Одан жақтау мен мүсінше жасайды.'],
+  ['fabric', 'Мата', 'man', 'Мата жұмсақ әрі иіледі. Оны қайшымен кеседі, одан киім тігеді.'],
+  ['thread', 'Жіп', 'man', 'Жіп жұқа әрі жұмсақ. Онымен тігеді және кесте тігеді.']
 ];
 const TMD = {}; TM.forEach(m => TMD[m[0]] = m);
-const GRP = { art: 'Художественные материалы', nat: 'Природные материалы', man: 'Искусственные материалы' };
+const GRP = { art: 'Көркем материалдар', nat: 'Табиғи материалдар', man: 'Жасанды материалдар' };
 const GRPHINT = {
-  art: 'Бумагу, картон и пластилин используют для творчества. Это художественные материалы.',
-  nat: 'Листья, шишки, камешки и веточки берут из природы. Это природные материалы.',
-  man: 'Ткань и нитки делают люди на фабрике. Это искусственные материалы.'
+  art: 'Қағаз, картон және пластилинді шығармашылыққа қолданады. Бұл — көркем материалдар.',
+  nat: 'Жапырақтар, бүрлер, тастар және бұтақтар табиғаттан алынады. Бұл — табиғи материалдар.',
+  man: 'Мата мен жіпті адамдар фабрикада жасайды. Бұл — жасанды материалдар.'
 };
 /* свойства: ключ свойства -> [текст, верные материалы, неверные материалы] */
 const PROP = {
-  soft: ['мягкий', ['plast', 'fabric', 'thread'], ['pebble', 'twig', 'cone', 'cardboard'], 'Мягкие материалы легко мять и сгибать: пластилин, ткань, нитки.'],
-  hard: ['твёрдый', ['pebble', 'twig', 'cone', 'cardboard'], ['plast', 'fabric', 'thread'], 'Твёрдые материалы не мнутся: камешек, веточка, шишка, картон.'],
-  smooth: ['гладкий', ['paper', 'leaf', 'pebble'], ['cone', 'twig', 'cardboard'], 'Гладкий материал ровный на ощупь: бумага, лист, камешек.'],
-  rough: ['шершавый', ['cone', 'twig', 'cardboard'], ['paper', 'leaf', 'pebble', 'plast'], 'Шершавый материал неровный на ощупь: шишка, веточка, картон.'],
-  heavy: ['тяжёлый', ['pebble'], ['paper', 'leaf', 'thread', 'fabric'], 'Камешек тяжёлый, а бумага, лист и нитки очень лёгкие.']
+  soft: ['жұмсақ', ['plast', 'fabric', 'thread'], ['pebble', 'twig', 'cone', 'cardboard'], 'Жұмсақ материалдарды оңай мыжуға және бүгуге болады: пластилин, мата, жіп.'],
+  hard: ['қатты', ['pebble', 'twig', 'cone', 'cardboard'], ['plast', 'fabric', 'thread'], 'Қатты материалдар мыжылмайды: тас, бұтақ, бүр, картон.'],
+  smooth: ['тегіс', ['paper', 'leaf', 'pebble'], ['cone', 'twig', 'cardboard'], 'Тегіс материал сипағанда тегіс болады: қағаз, жапырақ, тас.'],
+  rough: ['кедір-бұдыр', ['cone', 'twig', 'cardboard'], ['paper', 'leaf', 'pebble', 'plast'], 'Кедір-бұдыр материал сипағанда тегіс емес: бүр, бұтақ, картон.'],
+  heavy: ['ауыр', ['pebble'], ['paper', 'leaf', 'thread', 'fabric'], 'Тас ауыр, ал қағаз, жапырақ және жіп өте жеңіл.']
 };
 /* для чего нужен материал: [вопрос, верный, неверные, подсказка] */
 const USEFOR = [
-  ['Из чего можно слепить фигурку?', 'plast', ['pebble', 'leaf', 'twig'], 'Фигурки лепят из пластилина, он мягкий.'],
-  ['Из чего вырезают детали для простой аппликации?', 'paper', ['pebble', 'plast', 'twig'], 'Для аппликации вырезают детали из цветной бумаги.'],
-  ['Из чего делают твёрдую основу для открытки или коробки?', 'cardboard', ['leaf', 'thread', 'plast'], 'Картон плотный и твёрдый, поэтому основа получается крепкой.'],
-  ['Из чего шьют одежду для куклы?', 'fabric', ['pebble', 'cone', 'cardboard'], 'Одежду шьют из ткани.'],
-  ['Из чего можно сделать забавного ёжика?', 'cone', ['paper', 'thread', 'fabric'], 'У шишки колючая чешуя, как иголки у ёжика.'],
-  ['Что нужно для вышивки узора?', 'thread', ['pebble', 'twig', 'cardboard'], 'Узор вышивают нитками.'],
-  ['Что можно приклеить на осеннюю картину?', 'leaf', ['pebble', 'plast', 'cone'], 'Осенью собирают красивые листья и делают из них картину.']
+  ['Неден мүсінше жасауға болады?', 'plast', ['pebble', 'leaf', 'twig'], 'Мүсінше пластилиннен жасалады, ол жұмсақ.'],
+  ['Қарапайым жапсырма үшін бөлшектерді неден кеседі?', 'paper', ['pebble', 'plast', 'twig'], 'Жапсырма үшін бөлшектерді түрлі-түсті қағаздан кеседі.'],
+  ['Ашықхат немесе қораптың қатты негізін неден жасайды?', 'cardboard', ['leaf', 'thread', 'plast'], 'Картон тығыз әрі қатты, сондықтан негізі беріктеу болады.'],
+  ['Қуыршаққа киімді неден тігеді?', 'fabric', ['pebble', 'cone', 'cardboard'], 'Киімді матадан тігеді.'],
+  ['Неден күлкілі кірпі жасауға болады?', 'cone', ['paper', 'thread', 'fabric'], 'Бүрдің тікенекті қабыршақтары кірпінің инелері сияқты.'],
+  ['Өрнек тігу үшін не керек?', 'thread', ['pebble', 'twig', 'cardboard'], 'Өрнекті жіппен тігеді.'],
+  ['Күзгі суретке нені жапсыруға болады?', 'leaf', ['pebble', 'plast', 'cone'], 'Күзде әдемі жапырақтарды жинап, одан сурет жасайды.']
 ];
 /* инструменты: [ключ, название, описание] */
 const TOOL = [
-  ['scissors', 'Ножницы', 'Ножницами режут бумагу, картон и ткань. Острые концы нужно беречь.'],
-  ['glue', 'Клей', 'Клеем соединяют детали. Клей наносят тонким слоем, пробовать его нельзя.'],
-  ['ruler', 'Линейка', 'Линейкой измеряют и проводят прямые линии.'],
-  ['pencil', 'Карандаш', 'Карандашом чертят и рисуют контур, чтобы потом вырезать деталь.'],
-  ['needle', 'Иголка', 'Иголкой с ниткой шьют. Иголка очень острая, её нужно держать осторожно.']
+  ['scissors', 'Қайшы', 'Қайшымен қағазды, картонды және матаны кеседі. Өткір ұштарын сақтау керек.'],
+  ['glue', 'Желім', 'Желіммен бөлшектерді жалғайды. Желімді жұқа қабатпен жағады, оны татып көруге болмайды.'],
+  ['ruler', 'Сызғыш', 'Сызғышпен өлшейді және түзу сызық жүргізеді.'],
+  ['pencil', 'Қарындаш', 'Қарындашпен бөлшекті кесу үшін контурын сызады және сурет салады.'],
+  ['needle', 'Ине', 'Инемен жіп өткізіп тігеді. Ине өте өткір, оны абайлап ұстау керек.']
 ];
 const TD = {}; TOOL.forEach(t => TD[t[0]] = t);
-const TOOLUSE = [['Чем режут бумагу?', 'scissors'], ['Чем склеивают детали?', 'glue'], ['Чем измеряют длину детали и чертят прямую линию?', 'ruler'], ['Чем обводят контур детали на бумаге?', 'pencil'], ['Чем шьют?', 'needle']];
+const TOOLUSE = [['Қағазды немен кеседі?', 'scissors'], ['Бөлшектерді немен желімдейді?', 'glue'], ['Бөлшектің ұзындығын немен өлшейді және түзу сызықты немен жүргізеді?', 'ruler'], ['Қағазға бөлшектің контурын немен сызады?', 'pencil'], ['Немен тігеді?', 'needle']];
 /* приёмы работы: [ключ, название, значок, описание] */
 const TECH = [
-  ['cut', 'Вырезать', 'scissors', 'Вырезать: отдели деталь от листа ножницами по линии.'],
-  ['glue', 'Приклеить', 'glue', 'Приклеить: нанеси тонкий слой клея и прижми деталь к основе.'],
-  ['bend', 'Согнуть', 'paper', 'Согнуть: сложи бумагу по линии и проведи по сгибу пальцем.'],
-  ['mould', 'Слепить', 'plast', 'Слепить: придай пластилину нужную форму руками.'],
-  ['sew', 'Сшить', 'needle', 'Сшить: соедини части ткани иголкой с ниткой.'],
-  ['mark', 'Разметить', 'ruler', 'Разметить: проведи по линейке линии и отметь, где резать.']
+  ['cut', 'Кесу', 'scissors', 'Кесу: бөлшекті парақтан қайшымен сызық бойымен бөліп ал.'],
+  ['glue', 'Жапсыру', 'glue', 'Жапсыру: жұқа қабат желім жағып, бөлшекті негізге басып қой.'],
+  ['bend', 'Бүгу', 'paper', 'Бүгу: қағазды сызық бойымен бүгіп, бүгілген жерді саусағыңмен жүргіз.'],
+  ['mould', 'Мүсіндеу', 'plast', 'Мүсіндеу: пластилинге қолыңмен керекті пішін бер.'],
+  ['sew', 'Тігу', 'needle', 'Тігу: мата бөліктерін инемен жіп өткізіп жалға.'],
+  ['mark', 'Белгілеу', 'ruler', 'Белгілеу: сызғышпен сызық жүргіз де, қайда кесетініңді белгіле.']
 ];
 const TQ = [
-  ['Как соединить части поделки из картона?', 'glue', ['sew']],
-  ['Как получить фигурку из пластилина?', 'mould', ['cut', 'sew']],
-  ['Как отделить деталь от листа цветной бумаги?', 'cut', ['sew', 'mould']],
-  ['Как получить складку на бумаге при работе над домиком из развёртки?', 'bend', ['mould', 'sew']],
-  ['Как соединить две части ткани?', 'sew', ['mould', 'bend']],
-  ['Как провести ровную линию, по которой будем резать?', 'mark', ['mould', 'sew']]
+  ['Картоннан жасалған бұйымның бөліктерін қалай жалғайды?', 'glue', ['sew']],
+  ['Пластилиннен мүсіншені қалай жасайды?', 'mould', ['cut', 'sew']],
+  ['Түрлі-түсті қағаз парағынан бөлшекті қалай бөліп алады?', 'cut', ['sew', 'mould']],
+  ['Жайылмадан үйшік жасағанда қағазда қатпарды қалай жасайды?', 'bend', ['mould', 'sew']],
+  ['Матаның екі бөлігін қалай жалғайды?', 'sew', ['mould', 'bend']],
+  ['Кесетін түзу сызықты қалай жүргізеді?', 'mark', ['mould', 'sew']]
 ];
 const TDq = {}; TECH.forEach(t => TDq[t[0]] = t);
 /* порядок работы */
 const ORD = [
-  [[msvg('apron', 50), 'Приготовить рабочее место'], [msvg('scissors', 50), 'Сделать поделку'], [msvg('bin', 50), 'Убрать мусор в корзину'], [msvg('soap', 50), 'Вымыть руки']],
-  [[msvg('pencil', 50), 'Придумать картинку'], [msvg('paper', 50), 'Выбрать материалы'], [msvg('scissors', 50), 'Вырезать детали'], [msvg('glue', 50), 'Приклеить детали']],
-  [[msvg('cone', 50), 'Выбрать шишку'], [msvg('plast', 50), 'Слепить из пластилина нос и глаза'], [msvg('conecraft', 50), 'Прикрепить их к шишке'], [msvg('applique', 50), 'Показать работу друзьям']],
-  [[msvg('cardboard', 50), 'Сложить картон пополам'], [msvg('pencil', 50), 'Нарисовать узор'], [msvg('glue', 50), 'Приклеить детали'], [msvg('paperHouse', 50), 'Подписать открытку']]
+  [[msvg('apron', 50), 'Жұмыс орнын дайындау'], [msvg('scissors', 50), 'Бұйым жасау'], [msvg('bin', 50), 'Қоқысты себетке тастау'], [msvg('soap', 50), 'Қолды жуу']],
+  [[msvg('pencil', 50), 'Суретті ойлап табу'], [msvg('paper', 50), 'Материалдарды таңдау'], [msvg('scissors', 50), 'Бөлшектерді кесу'], [msvg('glue', 50), 'Бөлшектерді жапсыру']],
+  [[msvg('cone', 50), 'Бүрді таңдау'], [msvg('plast', 50), 'Пластилиннен мұрын мен көзді мүсіндеу'], [msvg('conecraft', 50), 'Оларды бүрге бекіту'], [msvg('applique', 50), 'Жұмысты достарға көрсету']],
+  [[msvg('cardboard', 50), 'Картонды екіге бүгу'], [msvg('pencil', 50), 'Өрнек салу'], [msvg('glue', 50), 'Бөлшектерді жапсыру'], [msvg('paperHouse', 50), 'Ашықхатқа қол қою']]
 ];
 const oHint = s => s.map((x, i) => (i + 1) + '. ' + x[1]).join('; ');
 /* проекты: выбери нужное */
 const PROJ = [
-  ['Аппликация «Домик»', ['paper', 'scissors', 'glue'], ['pebble', 'twig', 'plast', 'cone']],
-  ['Ёжик из шишки', ['cone', 'plast'], ['scissors', 'paper', 'fabric', 'ruler']],
-  ['Платье для куклы', ['fabric', 'thread', 'needle', 'scissors'], ['pebble', 'cone', 'twig']],
-  ['Осенняя картина из листьев', ['leaf', 'paper', 'glue'], ['needle', 'ruler', 'plast']]
+  ['«Үйшік» жапсырмасы', ['paper', 'scissors', 'glue'], ['pebble', 'twig', 'plast', 'cone']],
+  ['Бүрден жасалған кірпі', ['cone', 'plast'], ['scissors', 'paper', 'fabric', 'ruler']],
+  ['Қуыршаққа арналған көйлек', ['fabric', 'thread', 'needle', 'scissors'], ['pebble', 'cone', 'twig']],
+  ['Жапырақтардан жасалған күзгі сурет', ['leaf', 'paper', 'glue'], ['needle', 'ruler', 'plast']]
 ];
-const NAMES = Object.assign({}, { glue: 'клей', scissors: 'ножницы', ruler: 'линейка', pencil: 'карандаш', needle: 'иголка', paper: 'цветная бумага', cardboard: 'картон', plast: 'пластилин', leaf: 'листья', cone: 'шишка', pebble: 'камешек', twig: 'веточка', fabric: 'ткань', thread: 'нитки' });
+const NAMES = Object.assign({}, { glue: 'желім', scissors: 'қайшы', ruler: 'сызғыш', pencil: 'қарындаш', needle: 'ине', paper: 'түрлі-түсті қағаз', cardboard: 'картон', plast: 'пластилин', leaf: 'жапырақтар', cone: 'қарағай бүршігі', pebble: 'тас', twig: 'бұтақ', fabric: 'мата', thread: 'жіп' });
 const ELK = ['circle', 'triangle', 'square', 'horn', 'leaf', 'flower'];
 /* национальное */
 const NAT = [
-  ['yurta', 'Юрта', 'Юрта — это переносной дом казахов-кочевников. Наверху у неё круглое окно, шанырак.'],
-  ['felt', 'Кошма', 'Кошма — это ковёр из войлока. Его делают из овечьей шерсти и украшают узорами.'],
-  ['cap', 'Тюбетейка (тақия)', 'Тақия — это шапочка, которую носят казахи. Её украшают узорами.'],
-  ['horn', 'Узор «қошқар мүйіз»', 'Қошқар мүйіз — это узор «бараньи рога». Им украшают ковры, одежду и посуду.']
+  ['yurta', 'Киіз үй', 'Киіз үй — көшпелі қазақтардың көшпелі үйі. Оның жоғарғы жағында дөңгелек терезе — шаңырақ бар.'],
+  ['felt', 'Киіз', 'Киіз — киізден жасалған кілем. Оны қой жүнінен жасап, өрнекпен әшекейлейді.'],
+  ['cap', 'Тақия', 'Тақия — қазақтар киетін бас киім. Оны өрнектермен әшекейлейді.'],
+  ['horn', 'Узор «қошқар мүйіз»', 'Қошқар мүйіз — «қошқардың мүйізі» өрнегі. Онымен кілемдерді, киімді және ыдыстарды әшекейлейді.']
 ];
 const NATSVG = (k, w) => k === 'horn' ? elSvg('horn', w) : msvg(k, w);
 const NATD = {}; NAT.forEach(n => NATD[n[0]] = n);
 /* правила */
 const YN = {
   safe: [
-    ['Ножницы передают другу кольцами вперёд', 1, 'Так передавать ножницы безопасно.'],
-    ['Ножницами можно размахивать', 0, 'Размахивать ножницами нельзя, можно пораниться.'],
-    ['Во время резки ножницами нельзя ходить по классу', 1, 'С ножницами в руках нужно сидеть на месте.'],
-    ['Ножницы можно держать во рту', 0, 'Ножницы нельзя брать в рот.'],
-    ['Иголку после работы нужно воткнуть в игольницу', 1, 'Иголку нельзя терять и оставлять на столе.'],
-    ['Иголку можно оставить на стуле', 0, 'На стуле на иголку можно сесть. Иголку убирают в игольницу.'],
-    ['Клей нельзя пробовать на вкус', 1, 'Клей несъедобный.'],
-    ['Клей нужно наносить тонким слоем', 1, 'От тонкого слоя бумага не размокнет и не будет пятен.'],
-    ['Мелкие детали можно класть в рот', 0, 'Мелкие детали нельзя класть в рот, нос или ухо.'],
-    ['Острыми инструментами нужно работать, когда рядом учитель или взрослый', 1, 'Рядом должен быть взрослый, он поможет и подскажет.'],
-    ['Если уколол палец, нужно сразу сказать взрослому', 1, 'Взрослый поможет и обработает ранку.']
+    ['Қайшыны досқа ұшымен қарсы бағыттап емес, сақинасын алға қаратып береді', 1, 'Қайшыны осылай беру қауіпсіз.'],
+    ['Қайшыны сілкуге болады', 0, 'Қайшыны сілкуге болмайды, жарақаттануға болады.'],
+    ['Қайшымен кесіп жатқанда сынып бойымен жүруге болмайды', 1, 'Қайшы қолда болғанда бір орында отыру керек.'],
+    ['Қайшыны аузыңа салуға болады', 0, 'Қайшыны аузыңа алуға болмайды.'],
+    ['Жұмыстан кейін инені инежастыққа қадау керек', 1, 'Инені жоғалтуға және үстелде қалдыруға болмайды.'],
+    ['Инені орындықта қалдыруға болады', 0, 'Орындықта иненің үстіне отырып қалуға болады. Инені инежастыққа жинайды.'],
+    ['Желімді татып көруге болмайды', 1, 'Желім жеуге жарамайды.'],
+    ['Желімді жұқа қабатпен жағу керек', 1, 'Жұқа қабаттан қағаз су болмайды және дақ түспейді.'],
+    ['Ұсақ бөлшектерді аузыңа салуға болады', 0, 'Ұсақ бөлшектерді аузыңа, мұрныңа немесе құлағыңа салуға болмайды.'],
+    ['Өткір құралдармен мұғалім немесе ересек адам жанында болғанда жұмыс істеу керек', 1, 'Жанында ересек адам болуы керек, ол көмектеседі және айтып отырады.'],
+    ['Егер саусағыңды түйреп алсаң, ересек адамға дереу айту керек', 1, 'Ересек адам көмектесіп, жараны өңдейді.']
   ],
   hyg: [
-    ['Перед работой нужно разложить только то, что нужно', 1, 'На столе должно быть всё нужное и ничего лишнего.'],
-    ['На столе можно оставлять лишние вещи', 0, 'Лишние вещи мешают работать, их нужно убрать.'],
-    ['После работы нужно убрать мусор в корзину', 1, 'Обрезки и мусор выбрасывают в корзину.'],
-    ['Обрезки бумаги можно бросать на пол', 0, 'Мусор на пол бросать нельзя.'],
-    ['После работы нужно вымыть руки с мылом', 1, 'Руки после клея и пластилина моют с мылом.'],
-    ['Грязные кисточку и клей можно оставить на столе', 0, 'После работы всё нужно убрать на место.'],
-    ['Фартук надевают, чтобы не испачкать одежду', 1, 'Фартук защищает одежду.'],
-    ['Работать нужно сидя ровно', 1, 'Прямая спина полезна для здоровья и зрения.'],
-    ['Рабочее место после работы нужно убрать', 1, 'Порядок на рабочем месте — это правило.']
+    ['Жұмыс алдында тек керегін ғана жайып қою керек', 1, 'Үстелде бәрі керекті болуы керек, артық ештеңе болмауы керек.'],
+    ['Үстелде артық заттарды қалдыруға болады', 0, 'Артық заттар жұмысқа кедергі келтіреді, оларды алып қою керек.'],
+    ['Жұмыстан кейін қоқысты себетке тастау керек', 1, 'Қиындыларды және қоқысты себетке тастайды.'],
+    ['Қағаз қиындыларын еденге тастауға болады', 0, 'Қоқысты еденге тастауға болмайды.'],
+    ['Жұмыстан кейін қолды сабынмен жуу керек', 1, 'Желім мен пластилиннен кейін қолды сабынмен жуады.'],
+    ['Лас қылқалам мен желімді үстелде қалдыруға болады', 0, 'Жұмыстан кейін бәрін орнына жинау керек.'],
+    ['Алжапқышты киімді былғамау үшін киеді', 1, 'Алжапқыш киімді қорғайды.'],
+    ['Түзу отырып жұмыс істеу керек', 1, 'Түзу арқа денсаулыққа және көру қабілетіне пайдалы.'],
+    ['Жұмыстан кейін жұмыс орнын жинау керек', 1, 'Жұмыс орнындағы тәртіп — бұл ереже.']
   ],
   exh: [
-    ['На выставке работы смотрят глазами и руками не трогают', 1, 'Работу можно испортить, поэтому её не трогают.'],
-    ['Можно смеяться над чужой работой', 0, 'Над чужой работой смеяться нельзя, это обидно.'],
-    ['О работе друга нужно сказать доброе слово', 1, 'Доброе слово радует автора.'],
-    ['Автор рассказывает, из чего и как он сделал работу', 1, 'Рассказ помогает зрителям понять работу.'],
-    ['У своей работы можно придумать название', 1, 'У каждой работы есть название.']
+    ['Көрмеде жұмыстарды көзбен қарайды, қолмен ұстамайды', 1, 'Жұмысты бүлдіріп алуға болады, сондықтан оны ұстамайды.'],
+    ['Біреудің жұмысына күлуге болады', 0, 'Біреудің жұмысына күлуге болмайды, бұл ренжітеді.'],
+    ['Достың жұмысы туралы жылы сөз айту керек', 1, 'Жылы сөз автордың көңілін көтереді.'],
+    ['Автор жұмысты неден және қалай жасағанын айтып береді', 1, 'Әңгіме көрермендерге жұмысты түсінуге көмектеседі.'],
+    ['Өз жұмысыңа ат қоюға болады', 1, 'Әр жұмыстың атауы болады.']
   ]
 };
 const EVAL = [
-  ['Мне понравились цвета. Можно было ровнее вырезать края.', 'Фу, какая некрасивая работа!', 'Хорошо сказать, что понравилось, и подсказать, что можно улучшить.'],
-  ['Работа аккуратная. Хорошо, что ты выбрал яркие детали.', 'Я сделал лучше, а у тебя ерунда.', 'Оценивай работу доброжелательно.'],
-  ['Мне нравится, как ты придумал. Попробуй приклеить деталь крепче.', 'Не буду смотреть, мне неинтересно.', 'Нужно внимательно рассмотреть работу и сказать, что понравилось.'],
-  ['Получилось красиво. Мне понравился узор на краю.', 'Ты всё испортил.', 'Грубые слова обижают. Лучше добрые.']
+  ['Маған түстері ұнады. Жиектерін тегісірек кесуге болар еді.', 'Фу, қандай ұсқынсыз жұмыс!', 'Не ұнағанын айтып, нені жақсартуға болатынын ұсынған дұрыс.'],
+  ['Жұмысың ұқыпты. Жарқын бөлшектерді таңдағаның жақсы.', 'Мен жақсырақ жасадым, ал сенікі — әшейін.', 'Жұмысты ізгі ниетпен бағала.'],
+  ['Саған ойлап тапқаның ұнайды. Бөлшекті беріктеу жапсырып көр.', 'Қарамаймын, маған қызық емес.', 'Жұмысты мұқият қарап, не ұнағанын айту керек.'],
+  ['Әдемі шықты. Жиегіндегі өрнек маған ұнады.', 'Сен бәрін бүлдірдің.', 'Дөрекі сөздер ренжітеді. Жақсы сөздер жақсырақ.']
 ];
 /* ================= генераторы вопросов ================= */
 const GENS = {
   matName(){
     const m = pick(TM), set = shuffle([m].concat(sample(TM.filter(x => x !== m), 3)));
-    return { html: '<div class="ac-qtxt">Что это за материал?</div><div class="es-card"><div class="em">' + msvg(m[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: m[1], hint: m[1] + '. ' + m[3] };
+    return { html: '<div class="ac-qtxt">Бұл қандай материал?</div><div class="es-card"><div class="em">' + msvg(m[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: m[1], hint: m[1] + '. ' + m[3] };
   },
   matFind(){
     const m = pick(TM), set = shuffle([m].concat(sample(TM.filter(x => x !== m), 3)));
-    return { html: '<div class="ac-qtxt">Найди материал</div><div class="es-card"><div class="nm">' + m[1] + '</div></div>', svgopts: true, opts: set.map(x => msvg(x[0], 66)), ans: msvg(m[0], 66), hint: m[1] + '. ' + m[3] };
+    return { html: '<div class="ac-qtxt">Материалды тап</div><div class="es-card"><div class="nm">' + m[1] + '</div></div>', svgopts: true, opts: set.map(x => msvg(x[0], 66)), ans: msvg(m[0], 66), hint: m[1] + '. ' + m[3] };
   },
   matGroup(){
     const m = pick(TM);
-    return { html: '<div class="ac-qtxt">К какой группе относится этот материал?</div><div class="es-card"><div class="em">' + msvg(m[0], 80) + '</div><div class="nm">' + m[1] + '</div></div>', opts: shuffle(Object.keys(GRP).map(k => GRP[k])), ans: GRP[m[2]], wide: true, hint: GRPHINT[m[2]] };
+    return { html: '<div class="ac-qtxt">Бұл материал қай топқа жатады?</div><div class="es-card"><div class="em">' + msvg(m[0], 80) + '</div><div class="nm">' + m[1] + '</div></div>', opts: shuffle(Object.keys(GRP).map(k => GRP[k])), ans: GRP[m[2]], wide: true, hint: GRPHINT[m[2]] };
   },
   matProp(){
     const k = pick(Object.keys(PROP)), p = PROP[k], c = pick(p[1]), set = shuffle([c].concat(sample(p[2], 3)));
-    return { html: '<div class="ac-qtxt">Какой материал ' + p[0] + '?</div>', opts: set.map(x => TMD[x][1]), ans: TMD[c][1], hint: p[3] };
+    return { html: '<div class="ac-qtxt">Қай материал ' + p[0] + '?</div>', opts: set.map(x => TMD[x][1]), ans: TMD[c][1], hint: p[3] };
   },
   matUse(){
     const u = pick(USEFOR), set = shuffle([u[1]].concat(u[2]));
@@ -807,7 +807,7 @@ const GENS = {
   },
   toolName(){
     const t = pick(TOOL), set = shuffle(TOOL.slice());
-    return { html: '<div class="ac-qtxt">Как называется этот инструмент?</div><div class="es-card"><div class="em">' + msvg(t[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: t[1], hint: t[1] + '. ' + t[2] };
+    return { html: '<div class="ac-qtxt">Бұл құрал қалай аталады?</div><div class="es-card"><div class="em">' + msvg(t[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: t[1], hint: t[1] + '. ' + t[2] };
   },
   toolUse(){
     const q = pick(TOOLUSE), t = TD[q[1]], set = shuffle(TOOL.slice());
@@ -820,82 +820,82 @@ const GENS = {
   ynSafe: mkYN('safe', '✂️'), ynHyg: mkYN('hyg', '🧼'), ynExh: mkYN('exh', '🖼️'),
   ordFirst(){
     const s = pick(ORD);
-    return { html: '<div class="ac-qtxt">Что нужно сделать <b>первым</b>?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Правильный порядок: ' + oHint(s) + '.' };
+    return { html: '<div class="ac-qtxt"><b>Алдымен</b> не істеу керек?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Дұрыс реті: ' + oHint(s) + '.' };
   },
   ordNext(){
     const s = pick(ORD), i = rnd(0, 2);
-    return { html: '<div class="ac-qtxt">Что делаем <b>сразу после</b> этого шага?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(s.filter((x, j) => j !== i).map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Правильный порядок: ' + oHint(s) + '.' };
+    return { html: '<div class="ac-qtxt">Осы қадамнан кейін <b>бірден</b> не істейміз?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(s.filter((x, j) => j !== i).map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Дұрыс реті: ' + oHint(s) + '.' };
   },
   natName(){
     const n = pick(NAT), set = shuffle(NAT.slice());
-    return { html: '<div class="ac-qtxt">Что это такое?</div><div class="es-card"><div class="em">' + NATSVG(n[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: n[1], hint: n[2] };
+    return { html: '<div class="ac-qtxt">Бұл не?</div><div class="es-card"><div class="em">' + NATSVG(n[0], 90) + '</div></div>', opts: set.map(x => x[1]), ans: n[1], hint: n[2] };
   },
   natElem(){
-    const n = pick(NAT), bad = sample(['Небоскрёб', 'Космический корабль', 'Робот-пылесос'], 3);
-    return { html: '<div class="ac-qtxt">Что относится к казахской национальной культуре?</div>', opts: shuffle([n[1]].concat(bad)), ans: n[1], wide: true, hint: n[2] };
+    const n = pick(NAT), bad = sample(['Зәулім үй', 'Ғарыш кемесі', 'Робот-шаңсорғыш'], 3);
+    return { html: '<div class="ac-qtxt">Қазақтың ұлттық мәдениетіне не жатады?</div>', opts: shuffle([n[1]].concat(bad)), ans: n[1], wide: true, hint: n[2] };
   },
   natMat(){
-    return { html: '<div class="ac-qtxt">Из чего делают кошму?</div><div class="es-card"><div class="em">' + msvg('felt', 90) + '</div></div>', opts: shuffle(['Из овечьей шерсти', 'Из бумаги', 'Из камня', 'Из стекла']), ans: 'Из овечьей шерсти', wide: true, hint: 'Кошму валяют из овечьей шерсти, поэтому она тёплая и мягкая.' };
+    return { html: '<div class="ac-qtxt">Киізді неден жасайды?</div><div class="es-card"><div class="em">' + msvg('felt', 90) + '</div></div>', opts: shuffle(['Қой жүнінен', 'Қағаздан', 'Тастан', 'Шыныдан']), ans: 'Қой жүнінен', wide: true, hint: 'Киізді қой жүнінен басады, сондықтан ол жылы әрі жұмсақ.' };
   },
   ornNext(){
     const p = rnd(2, 3), base = sample(ELK, p), seq = []; for (let i = 0; i < 6; i++) seq.push(base[i % p]);
     const nxt = base[6 % p], shown = seq.concat(['?']), set = shuffle([nxt].concat(sample(ELK.filter(k => k !== nxt), 3)));
-    return { html: '<div class="ac-qtxt">Что будет дальше в узоре?</div><div class="es-card">' + stripSvg(shown, 34) + '</div>', svgopts: true, opts: set.map(k => elSvg(k, 54)), ans: elSvg(nxt, 54), hint: 'Узор повторяется по порядку: ' + base.map(k => EL_NAME[k]).join(', ') + '. Дальше идёт ' + EL_NAME[nxt] + '.' };
+    return { html: '<div class="ac-qtxt">Өрнекте әрі қарай не болады?</div><div class="es-card">' + stripSvg(shown, 34) + '</div>', svgopts: true, opts: set.map(k => elSvg(k, 54)), ans: elSvg(nxt, 54), hint: 'Өрнек ретімен қайталанады: ' + base.map(k => EL_NAME[k]).join(', ') + '. Әрі қарай мынау келеді: ' + EL_NAME[nxt] + '.' };
   },
   evalGood(){
     const e = pick(EVAL);
-    return { html: '<div class="ac-qtxt">Что лучше сказать о работе друга?</div>', opts: shuffle([e[0], e[1]]), ans: e[0], wide: true, hint: e[2] };
+    return { html: '<div class="ac-qtxt">Достың жұмысы туралы не айтқан дұрыс?</div>', opts: shuffle([e[0], e[1]]), ans: e[0], wide: true, hint: e[2] };
   }
 };
 
 /* ================= сцены ================= */
-SCENES.matTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 7, done: 'Теперь ты знаешь материалы для поделок!',
+SCENES.matTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 7, done: 'Енді сен бұйымдарға арналған материалдарды білесің!',
   items: TM.map(m => ({ k: m[0], b: msvg(m[0], 46), small: m[1], card: card(msvg(m[0], 90), m[1], m[3]) })) });
-SCENES.propTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь свойства материалов!',
+SCENES.propTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен материалдардың қасиеттерін білесің!',
   items: [
-    { k: 'color', b: swatchRow(['#E53935', '#FFD21F', '#2FB04A'], 26), small: 'Цвет', card: card(swatchRow(['#E53935', '#FFD21F', '#2FB04A', '#1E73E8'], 40), 'Цвет', 'У материалов бывает разный цвет: красный, жёлтый, зелёный, синий. Бумага и картон бывают цветными.') },
-    { k: 'form', b: stripSvg(['circle', 'triangle', 'square'], 16), small: 'Форма', card: card(stripSvg(['circle', 'triangle', 'square'], 44), 'Форма', 'У деталей бывает разная форма: круглая, треугольная, квадратная. Камешек круглый, лист длинный.') },
-    { k: 'size', b: msvg('pebble', 46), small: 'Размер', card: card(msvg('pebble', 70) + msvg('twig', 90), 'Размер и объём', 'Материалы бывают большие и маленькие, тонкие и толстые. Бумага тонкая, а камешек объёмный.') },
-    { k: 'soft', b: msvg('plast', 46), small: 'Мягкий и твёрдый', card: card(msvg('plast', 70) + msvg('pebble', 70), 'Мягкий и твёрдый', 'Пластилин, ткань и нитки мягкие. Камешек, веточка и картон твёрдые.') },
-    { k: 'smooth', b: msvg('leaf', 46), small: 'Гладкий и шершавый', card: card(msvg('leaf', 70) + msvg('cone', 70), 'Гладкий и шершавый', 'Лист и бумага гладкие. Шишка и веточка шершавые. Это можно проверить пальцами.') }
+    { k: 'color', b: swatchRow(['#E53935', '#FFD21F', '#2FB04A'], 26), small: 'Түс', card: card(swatchRow(['#E53935', '#FFD21F', '#2FB04A', '#1E73E8'], 40), 'Түс', 'Материалдардың түсі әртүрлі болады: қызыл, сары, жасыл, көк. Қағаз бен картон түрлі-түсті болады.') },
+    { k: 'form', b: stripSvg(['circle', 'triangle', 'square'], 16), small: 'Пішін', card: card(stripSvg(['circle', 'triangle', 'square'], 44), 'Пішін', 'Бөлшектердің пішіні әртүрлі болады: дөңгелек, үшбұрышты, төртбұрышты. Тас дөңгелек, жапырақ ұзын.') },
+    { k: 'size', b: msvg('pebble', 46), small: 'Мөлшер', card: card(msvg('pebble', 70) + msvg('twig', 90), 'Мөлшер және көлем', 'Материалдар үлкен және кішкентай, жұқа және қалың болады. Қағаз жұқа, ал тас көлемді.') },
+    { k: 'soft', b: msvg('plast', 46), small: 'Жұмсақ және қатты', card: card(msvg('plast', 70) + msvg('pebble', 70), 'Жұмсақ және қатты', 'Пластилин, мата және жіп жұмсақ. Тас, бұтақ және картон қатты.') },
+    { k: 'smooth', b: msvg('leaf', 46), small: 'Тегіс және кедір-бұдыр', card: card(msvg('leaf', 70) + msvg('cone', 70), 'Тегіс және кедір-бұдыр', 'Жапырақ пен қағаз тегіс. Бүр мен бұтақ кедір-бұдыр. Мұны саусақпен тексеруге болады.') }
   ] });
 const swatchRow = (arr, d) => '<span>' + arr.map(c => '<span style="display:inline-block;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:' + c + ';margin:0 2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)"></span>').join('') + '</span>';
-SCENES.toolTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь инструменты и как ими пользоваться!',
+SCENES.toolTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен құралдарды және олармен қалай жұмыс істеу керегін білесің!',
   items: TOOL.map(t => ({ k: t[0], b: msvg(t[0], 46), small: t[1], card: card(msvg(t[0], 90), t[1], t[2]) })) });
-SCENES.hygTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь правила рабочего места!',
+SCENES.hygTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен жұмыс орнының ережелерін білесің!',
   items: [
-    { k: 'ord', b: msvg('paper', 46), small: 'Порядок', card: card(msvg('paper', 80) + msvg('scissors', 80), 'Порядок на столе', 'Перед работой положи на стол всё нужное и убери всё лишнее.') },
-    { k: 'apr', b: msvg('apron', 46), small: 'Фартук', card: card(msvg('apron', 90), 'Фартук', 'Фартук защищает одежду от пятен клея, краски и пластилина.') },
-    { k: 'pos', b: msvg('chair', 46), small: 'Осанка', card: card(msvg('chair', 90), 'Сиди ровно', 'Сиди ровно, спина прямая, свет падает слева. Так глаза не устают.') },
-    { k: 'bin', b: msvg('bin', 46), small: 'Мусор', card: card(msvg('bin', 90), 'Мусор', 'Обрезки и мусор после работы выбрасывай в корзину. На столе и на полу должно быть чисто.') },
-    { k: 'soap', b: msvg('soap', 46), small: 'Мыло', card: card(msvg('soap', 90), 'Мытьё рук', 'После работы обязательно вымой руки с мылом. На руках остаются клей и пластилин.') }
+    { k: 'ord', b: msvg('paper', 46), small: 'Тәртіп', card: card(msvg('paper', 80) + msvg('scissors', 80), 'Үстелдегі тәртіп', 'Жұмыс алдында үстелге керегінің бәрін қой да, артығын алып таста.') },
+    { k: 'apr', b: msvg('apron', 46), small: 'Алжапқыш', card: card(msvg('apron', 90), 'Алжапқыш', 'Алжапқыш киімді желім, бояу және пластилин дақтарынан қорғайды.') },
+    { k: 'pos', b: msvg('chair', 46), small: 'Отыру қалпы', card: card(msvg('chair', 90), 'Түзу отыр', 'Түзу отыр, арқаң түзу, жарық сол жақтан түссін. Сонда көзің шаршамайды.') },
+    { k: 'bin', b: msvg('bin', 46), small: 'Қоқыс', card: card(msvg('bin', 90), 'Қоқыс', 'Жұмыстан кейін қиындыларды және қоқысты себетке тастау керек. Үстелде де, еденде де таза болуы керек.') },
+    { k: 'soap', b: msvg('soap', 46), small: 'Сабын', card: card(msvg('soap', 90), 'Қол жуу', 'Жұмыстан кейін міндетті түрде қолыңды сабынмен жу. Қолда желім мен пластилин қалады.') }
   ] });
-SCENES.techTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Теперь ты знаешь приёмы работы!',
+SCENES.techTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Енді сен жұмыс әдістерін білесің!',
   items: TECH.map(t => ({ k: t[0], b: msvg(t[2], 46), small: t[1], card: card(msvg(t[2], 90), t[1], t[3].slice(t[1].length + 2)) })) });
-SCENES.natTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Теперь ты знаешь элементы казахской культуры!',
+SCENES.natTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 4, done: 'Енді сен қазақ мәдениетінің элементтерін білесің!',
   items: NAT.map(n => ({ k: n[0], b: NATSVG(n[0], 46), small: n[1], card: card(NATSVG(n[0], 100), n[1], n[2]) })).concat([
-    { k: 'use', b: msvg('applique', 46), small: 'В поделках', card: card(msvg('applique', 90), 'В поделках', 'Национальный узор можно приклеить на открытку, на аппликацию или на рамку. Так твоя работа станет красивой и особенной.') }]) });
-SCENES.exhTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Теперь ты знаешь, как показать и оценить работу!',
+    { k: 'use', b: msvg('applique', 46), small: 'Бұйымдарда', card: card(msvg('applique', 90), 'Бұйымдарда', 'Ұлттық өрнекті ашықхатқа, жапсырмаға немесе жақтауға жапсыруға болады. Сонда сенің жұмысың әдемі әрі ерекше болады.') }]) });
+SCENES.exhTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 5, done: 'Енді сен жұмысты қалай көрсету және бағалау керегін білесің!',
   items: [
-    { k: 'name', b: msvg('applique', 46), small: 'Название', card: card(msvg('applique', 90), 'Название', 'У каждой работы есть название. Придумай название для своей поделки.') },
-    { k: 'tell', b: '💬', small: 'Расскажи', card: card('<div class="em">💬</div>', 'Расскажи о работе', 'Расскажи, что ты сделал, из каких материалов и как.') },
-    { k: 'show', b: '🏛️', small: 'Выставка', card: card('<div class="em">🏛️</div>', 'Выставка', 'Выставка — это место, где работы показывают людям. Работы смотрят глазами и руками не трогают.') },
-    { k: 'eval', b: '⭐', small: 'Оценка', card: card('<div class="em">⭐</div>', 'Оцени работу', 'Скажи, что получилось хорошо, и что можно сделать ещё лучше.') },
-    { k: 'kind', b: '🤝', small: 'Доброе слово', card: card('<div class="em">🤝</div>', 'Доброе слово', 'О работе друга говори доброжелательно. Грубые слова обижают.') }
+    { k: 'name', b: msvg('applique', 46), small: 'Атауы', card: card(msvg('applique', 90), 'Атауы', 'Әр жұмыстың атауы болады. Өз бұйымыңа ат ойлап тап.') },
+    { k: 'tell', b: '💬', small: 'Айтып бер', card: card('<div class="em">💬</div>', 'Жұмыс туралы айтып бер', 'Не жасағаныңды, қандай материалдардан және қалай жасағаныңды айтып бер.') },
+    { k: 'show', b: '🏛️', small: 'Көрме', card: card('<div class="em">🏛️</div>', 'Көрме', 'Көрме — жұмыстарды адамдарға көрсететін орын. Жұмыстарды көзбен қарайды, қолмен ұстамайды.') },
+    { k: 'eval', b: '⭐', small: 'Баға', card: card('<div class="em">⭐</div>', 'Жұмысты бағала', 'Не жақсы шыққанын, және нені одан да жақсартуға болатынын айт.') },
+    { k: 'kind', b: '🤝', small: 'Жылы сөз', card: card('<div class="em">🤝</div>', 'Жылы сөз', 'Достың жұмысы туралы ізгі ниетпен айт. Дөрекі сөздер ренжітеді.') }
   ] });
 /* --- рассортируй материалы по группам --- */
 SCENES.sortMat = function(stage, st, ctx){
   const items = shuffle(TM.slice()).slice(0, 8); let i = 0, ok = 0;
   function draw(){
     const m = items[i];
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Материал ' + (i + 1) + ' из ' + items.length + '. К какой группе он относится?</div><div class="es-card"><div class="em">' + msvg(m[0], 90) + '</div><div class="nm">' + m[1] + '</div></div><div class="es-pick" id="s-p"></div><div class="es-card" id="s-c"><div class="tx">Выбери группу 👆</div></div>';
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Материал ' + (i + 1) + ' / ' + items.length + '. Ол қай топқа жатады?</div><div class="es-card"><div class="em">' + msvg(m[0], 90) + '</div><div class="nm">' + m[1] + '</div></div><div class="es-pick" id="s-p"></div><div class="es-card" id="s-c"><div class="tx">Топты таңда 👆</div></div>';
     $('#s-p', stage).innerHTML = Object.keys(GRP).map(g => '<button class="es-pb" data-g="' + g + '" style="font-size:1rem;font-weight:800">' + GRP[g] + '</button>').join('');
     $$('#s-p .es-pb', stage).forEach(b => b.onclick = function(){
       if (b.dataset.g === m[2]){
-        ok++; i++; $('#s-c', stage).innerHTML = '<div class="nm">Верно!</div><div class="tx">' + GRPHINT[m[2]] + '</div>';
+        ok++; i++; $('#s-c', stage).innerHTML = '<div class="nm">Дұрыс!</div><div class="tx">' + GRPHINT[m[2]] + '</div>';
         $$('#s-p .es-pb', stage).forEach(x => x.disabled = true);
-        if (i >= items.length){ ctx.fb('Все материалы разложены по группам!', 'ok'); ctx.done(); } else setTimeout(() => { if (ctx.alive()) draw(); }, 1500);
-      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#s-c', stage).innerHTML = '<div class="tx">Не то. ' + GRPHINT[m[2]] + '</div>'; }
+        if (i >= items.length){ ctx.fb('Барлық материал топтарға бөлінді!', 'ok'); ctx.done(); } else setTimeout(() => { if (ctx.alive()) draw(); }, 1500);
+      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#s-c', stage).innerHTML = '<div class="tx">Олай емес. ' + GRPHINT[m[2]] + '</div>'; }
     });
   }
   draw();
@@ -905,20 +905,20 @@ SCENES.planScene = function(stage, st, ctx){
   const list = shuffle(PROJ).slice(0, 3); let pi = 0;
   function round(){
     const p = list[pi], need = p[1].slice(), got = {}, set = shuffle(p[1].concat(p[2]));
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Работа ' + (pi + 1) + ' из ' + list.length + ': «' + p[0] + '». Выбери всё, что нужно для работы.</div><div class="es-pick" id="pl-p"></div><div class="es-card" id="pl-c"><div class="tx">Нажимай на нужные материалы и инструменты.</div></div>';
-    $('#pl-p', stage).innerHTML = set.map(k => '<button class="es-pb" data-k="' + k + '" aria-label="выбрать">' + msvg(k, 46) + '<small>' + NAMES[k] + '</small></button>').join('');
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E">Жұмыс ' + (pi + 1) + ' / ' + list.length + ': «' + p[0] + '». Жұмысқа керектінің бәрін таңда.</div><div class="es-pick" id="pl-p"></div><div class="es-card" id="pl-c"><div class="tx">Керекті материалдар мен құралдарды бас.</div></div>';
+    $('#pl-p', stage).innerHTML = set.map(k => '<button class="es-pb" data-k="' + k + '" aria-label="таңдау">' + msvg(k, 46) + '<small>' + NAMES[k] + '</small></button>').join('');
     $$('#pl-p .es-pb', stage).forEach(b => b.onclick = function(){
       const k = b.dataset.k;
       if (need.indexOf(k) >= 0){
         if (!got[k]){ got[k] = 1; b.classList.add('seen'); }
         const n = Object.keys(got).length;
-        $('#pl-c', stage).innerHTML = '<div class="tx">Верно! Выбрано: ' + n + ' из ' + need.length + '.</div>';
+        $('#pl-c', stage).innerHTML = '<div class="tx">Дұрыс! Таңдалғаны: ' + n + ' / ' + need.length + '.</div>';
         if (n >= need.length){
           pi++; $$('#pl-p .es-pb', stage).forEach(x => x.disabled = true);
-          $('#pl-c', stage).innerHTML = '<div class="nm">Готово!</div><div class="tx">Для «' + p[0] + '» нужны: ' + p[1].map(x => NAMES[x]).join(', ') + '.</div>';
-          if (pi >= list.length){ ctx.fb('Ты правильно подобрал всё для поделок!', 'ok'); ctx.done(); } else { ctx.fb('Верно! Теперь следующая работа.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1700); }
+          $('#pl-c', stage).innerHTML = '<div class="nm">Дайын!</div><div class="tx">«' + p[0] + '» үшін керегі: ' + p[1].map(x => NAMES[x]).join(', ') + '.</div>';
+          if (pi >= list.length){ ctx.fb('Сен бұйымдарға керектінің бәрін дұрыс таңдадың!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! Енді келесі жұмыс.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1700); }
         }
-      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#pl-c', stage).innerHTML = '<div class="tx">Это здесь не нужно. Подумай, из чего и чем будем делать.</div>'; }
+      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#pl-c', stage).innerHTML = '<div class="tx">Бұл мұнда керек емес. Неден және немен жасайтынымызды ойла.</div>'; }
     });
   }
   round();
@@ -926,93 +926,93 @@ SCENES.planScene = function(stage, st, ctx){
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 't1', icon: '🧵', title: 'Материалы', goal: 'Знать названия материалов и делить их на группы',
+  { id: 't1', icon: '🧵', title: 'Материалдар', goal: 'Материалдардың атауларын білу және оларды топтарға бөлу',
     steps: [
-      { id: 't1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Материалы',
+      { id: 't1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Материалдар',
         src: '../../../assets/video/grade1-trud-trud-t1.mp4', poster: '../../../assets/video/grade1-trud-trud-t1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't1s1', scene: 'matTap', gate: true, title: 'Какие бывают материалы',
-        text: 'Привет! Это Барсик. Сегодня мы начинаем трудовое обучение. Из чего можно делать поделки? Из цветной бумаги и картона, из пластилина, из листьев, шишек, камешков и веточек, из ткани и ниток. Нажми на каждую карточку и узнай, какой это материал.' },
-      { id: 't1s2', scene: 'sortMat', gate: true, title: 'Группы материалов',
-        text: 'Материалы бывают разные. Природные материалы мы берём из природы. Художественные материалы нужны для творчества, это бумага, картон и пластилин. А ткань и нитки делают люди, это искусственные материалы. Разложи материалы по группам.' },
-      { id: 't1s3', scene: 'quiz', gate: true, count: 8, gens: ['matName', 'matFind', 'matGroup'], title: 'Проверим себя',
-        text: 'Посмотри на картинку и назови материал. Найди нужный материал и скажи, к какой группе он относится.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't1s1', scene: 'matTap', gate: true, title: 'Материалдар қандай болады',
+        text: 'Сәлем! Бұл — Барсик. Бүгін еңбекке баулуды бастаймыз. Бұйымдарды неден жасауға болады? Түрлі-түсті қағаздан және картоннан, пластилиннен, жапырақтардан, бүрлерден, тастардан және бұтақтардан, матадан және жіптен. Әр карточканы бас та, бұл қандай материал екенін біл.' },
+      { id: 't1s2', scene: 'sortMat', gate: true, title: 'Материалдар топтары',
+        text: 'Материалдар әртүрлі болады. Табиғи материалдарды біз табиғаттан аламыз. Көркем материалдар шығармашылыққа керек, бұл — қағаз, картон және пластилин. Ал мата мен жіпті адамдар жасайды, бұл — жасанды материалдар. Материалдарды топтарға бөл.' },
+      { id: 't1s3', scene: 'quiz', gate: true, count: 8, gens: ['matName', 'matFind', 'matGroup'], title: 'Өзімізді тексерейік',
+        text: 'Суретке қарап, материалдың атын ата. Керекті материалды тауып, оның қай топқа жататынын айт.' }
     ] },
-  { id: 't2', icon: '👐', title: 'Свойства материалов', goal: 'Знать свойства материалов и где их применять',
+  { id: 't2', icon: '👐', title: 'Материалдардың қасиеттері', goal: 'Материалдардың қасиеттерін және оларды қайда қолданатынын білу',
     steps: [
-      { id: 't2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Свойства материалов',
+      { id: 't2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Материалдардың қасиеттері',
         src: '../../../assets/video/grade1-trud-trud-t2.mp4', poster: '../../../assets/video/grade1-trud-trud-t2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't2s1', scene: 'propTap', gate: true, title: 'Какие бывают свойства',
-        text: 'У каждого материала есть свои свойства. Это цвет, форма и размер. Ещё материал бывает мягкий или твёрдый, гладкий или шершавый. Нажми на карточки и узнай. А ещё можно потрогать материал пальцами.' },
-      { id: 't2s2', scene: 'quiz', gate: true, count: 8, gens: ['matProp'], title: 'Какой материал?',
-        text: 'Подумай, какой материал мягкий, а какой твёрдый, какой гладкий, шершавый или тяжёлый.' },
-      { id: 't2s3', scene: 'quiz', gate: true, count: 8, gens: ['matUse', 'matProp'], title: 'Для чего нужен материал',
-        text: 'Каждый материал подходит для своей работы. Например, из пластилина лепят, а из ткани шьют. Выбери подходящий материал.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't2s1', scene: 'propTap', gate: true, title: 'Қандай қасиеттер болады',
+        text: 'Әр материалдың өз қасиеттері бар. Бұл — түсі, пішіні және мөлшері. Және де материал жұмсақ немесе қатты, тегіс немесе кедір-бұдыр болады. Карточкаларды бас та, біл. Және де материалды саусақпен ұстап көруге болады.' },
+      { id: 't2s2', scene: 'quiz', gate: true, count: 8, gens: ['matProp'], title: 'Қай материал?',
+        text: 'Қай материал жұмсақ, қайсысы қатты, қайсысы тегіс, кедір-бұдыр немесе ауыр екенін ойла.' },
+      { id: 't2s3', scene: 'quiz', gate: true, count: 8, gens: ['matUse', 'matProp'], title: 'Материал не үшін керек',
+        text: 'Әр материал өз жұмысына лайық. Мысалы, пластилиннен мүсіндейді, ал матадан тігеді. Лайықты материалды таңда.' }
     ] },
-  { id: 't3', icon: '✂️', title: 'Инструменты и безопасность', goal: 'Знать инструменты и правила безопасной работы',
+  { id: 't3', icon: '✂️', title: 'Құралдар және қауіпсіздік', goal: 'Құралдарды және қауіпсіз жұмыс ережелерін білу',
     steps: [
-      { id: 't3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Инструменты и безопасность',
+      { id: 't3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Құралдар және қауіпсіздік',
         src: '../../../assets/video/grade1-trud-trud-t3.mp4', poster: '../../../assets/video/grade1-trud-trud-t3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't3s1', scene: 'toolTap', gate: true, title: 'Инструменты',
-        text: 'Для работы нужны инструменты. Это ножницы, клей, линейка, карандаш и иголка. Нажми на каждый и узнай, для чего он нужен. Ножницы и иголка острые, с ними нужно быть очень осторожным.' },
-      { id: 't3s2', scene: 'quiz', gate: true, count: 6, gens: ['toolName', 'toolUse'], title: 'Какой инструмент?',
-        text: 'Назови инструмент и скажи, чем ты будешь резать, измерять или склеивать.' },
-      { id: 't3s3', scene: 'quiz', gate: true, count: 8, gens: ['ynSafe'], title: 'Правила безопасности',
-        text: 'Прочитай правило и скажи, правильно ли так делать. Помни про ножницы, иголку и клей.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't3s1', scene: 'toolTap', gate: true, title: 'Құралдар',
+        text: 'Жұмыс үшін құралдар керек. Бұл — қайшы, желім, сызғыш, қарындаш және ине. Әрқайсысын бас та, не үшін керек екенін біл. Қайшы мен ине өткір, олармен өте абай болу керек.' },
+      { id: 't3s2', scene: 'quiz', gate: true, count: 6, gens: ['toolName', 'toolUse'], title: 'Қай құрал?',
+        text: 'Құралдың атын ата да, немен кесетініңді, өлшейтініңді немесе желімдейтініңді айт.' },
+      { id: 't3s3', scene: 'quiz', gate: true, count: 8, gens: ['ynSafe'], title: 'Қауіпсіздік ережелері',
+        text: 'Ережені оқы да, былай істеу дұрыс па, жоқ па, айт. Қайшыны, инені және желімді есіңде сақта.' }
     ] },
-  { id: 't4', icon: '🧼', title: 'Рабочее место и чистота', goal: 'Знать и соблюдать гигиенические правила',
+  { id: 't4', icon: '🧼', title: 'Жұмыс орны және тазалық', goal: 'Гигиеналық ережелерді білу және сақтау',
     steps: [
-      { id: 't4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Рабочее место и чистота',
+      { id: 't4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жұмыс орны және тазалық',
         src: '../../../assets/video/grade1-trud-trud-t4.mp4', poster: '../../../assets/video/grade1-trud-trud-t4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't4s1', scene: 'hygTap', gate: true, title: 'Правила рабочего места',
-        text: 'Чтобы работать удобно и красиво, на рабочем месте нужен порядок. Надень фартук, сядь ровно, убери лишнее. После работы выброси мусор и вымой руки с мылом. Нажми на карточки.' },
-      { id: 't4s2', scene: 'ordScene', gate: true, title: 'Расставь шаги по порядку',
-        text: 'Любую работу делают по порядку. Расставь шаги так, как их нужно выполнять. Нажимай по очереди: что делаем сначала, что потом.' },
-      { id: 't4s3', scene: 'quiz', gate: true, count: 8, gens: ['ynHyg', 'ynSafe'], title: 'Правильно или нет?',
-        text: 'Прочитай правило и скажи, правильно ли так делать. Подумай про чистоту и порядок.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't4s1', scene: 'hygTap', gate: true, title: 'Жұмыс орнының ережелері',
+        text: 'Ыңғайлы әрі әдемі жұмыс істеу үшін жұмыс орнында тәртіп болуы керек. Алжапқышты киіп, түзу отыр, артығын алып таста. Жұмыстан кейін қоқысты тастап, қолыңды сабынмен жу. Карточкаларды бас.' },
+      { id: 't4s2', scene: 'ordScene', gate: true, title: 'Қадамдарды ретімен қой',
+        text: 'Кез келген жұмысты ретімен жасайды. Қадамдарды орындалу ретімен қой. Кезекпен бас: алдымен не істейміз, содан кейін не.' },
+      { id: 't4s3', scene: 'quiz', gate: true, count: 8, gens: ['ynHyg', 'ynSafe'], title: 'Дұрыс па, әлде жоқ па?',
+        text: 'Ережені оқы да, былай істеу дұрыс па, жоқ па, айт. Тазалық пен тәртіпті ойла.' }
     ] },
-  { id: 't5', icon: '🧸', title: 'Делаем поделку', goal: 'Планировать работу, выбирать материалы и способ изготовления',
+  { id: 't5', icon: '🧸', title: 'Бұйым жасаймыз', goal: 'Жұмысты жоспарлау, материалдарды және жасау тәсілін таңдау',
     steps: [
-      { id: 't5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Делаем поделку',
+      { id: 't5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Бұйым жасаймыз',
         src: '../../../assets/video/grade1-trud-trud-t5.mp4', poster: '../../../assets/video/grade1-trud-trud-t5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't5s1', scene: 'techTap', gate: true, title: 'Как делают поделку',
-        text: 'Поделку делают разными способами. Можно вырезать, приклеить, согнуть, слепить, сшить и разметить по линейке. Нажми на карточки и посмотри, что делает каждый способ.' },
-      { id: 't5s2', scene: 'planScene', gate: true, title: 'Выбери материалы для работы',
-        text: 'Прежде чем начать, подумай, что тебе понадобится. Для каждой работы выбери нужные материалы и инструменты. Не бери лишнего.' },
-      { id: 't5s3', scene: 'ordScene', gate: true, title: 'План работы',
-        text: 'Работу делают по плану. Сначала придумывают и выбирают материалы, потом делают, в конце показывают. Расставь шаги по порядку.' },
-      { id: 't5s4', scene: 'quiz', gate: true, count: 8, gens: ['techFor', 'ordFirst', 'ordNext', 'matUse'], title: 'Проверим себя',
-        text: 'Скажи, каким способом сделать каждую деталь. И вспомни, что нужно сделать первым, а что потом.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't5s1', scene: 'techTap', gate: true, title: 'Бұйымды қалай жасайды',
+        text: 'Бұйымды әртүрлі тәсілмен жасайды. Кесуге, жапсыруға, бүгуге, мүсіндеуге, тігуге және сызғышпен белгілеуге болады. Карточкаларды бас та, әр тәсілдің не істейтінін қара.' },
+      { id: 't5s2', scene: 'planScene', gate: true, title: 'Жұмысқа материалдарды таңда',
+        text: 'Бастамас бұрын саған не керек болатынын ойла. Әр жұмысқа керекті материалдар мен құралдарды таңда. Артығын алма.' },
+      { id: 't5s3', scene: 'ordScene', gate: true, title: 'Жұмыс жоспары',
+        text: 'Жұмысты жоспар бойынша жасайды. Алдымен ойлап тауып, материалдарды таңдайды, содан кейін жасайды, соңында көрсетеді. Қадамдарды ретімен қой.' },
+      { id: 't5s4', scene: 'quiz', gate: true, count: 8, gens: ['techFor', 'ordFirst', 'ordNext', 'matUse'], title: 'Өзімізді тексерейік',
+        text: 'Әр бөлшекті қандай тәсілмен жасау керегін айт. Және алдымен не істеу керегін, содан кейін не істеу керегін есіңе түсір.' }
     ] },
-  { id: 't6', icon: '🧶', title: 'Казахские узоры и вещи', goal: 'Называть элементы национальной культуры в творческих работах',
+  { id: 't6', icon: '🧶', title: 'Қазақ өрнектері мен бұйымдары', goal: 'Шығармашылық жұмыстарда ұлттық мәдениет элементтерін атау',
     steps: [
-      { id: 't6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Казахские узоры и вещи',
+      { id: 't6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Қазақ өрнектері мен бұйымдары',
         src: '../../../assets/video/grade1-trud-trud-t6.mp4', poster: '../../../assets/video/grade1-trud-trud-t6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't6s1', scene: 'natTap', gate: true, title: 'Элементы национальной культуры',
-        text: 'У казахского народа красивая культура. Это юрта с круглым окном, шанырак, кошма из овечьей шерсти и шапочка, которую называют тақия. Любимый узор называется «қошқар мүйіз», то есть бараньи рога. Такие узоры можно приклеить на свою поделку. Нажми на карточки.' },
-      { id: 't6s2', scene: 'ornBuild', gate: true, title: 'Допиши узор',
-        text: 'Помоги мастерице. Посмотри, как повторяются элементы, и допиши узор до конца. Нажимай на нужные элементы по порядку.' },
-      { id: 't6s3', scene: 'quiz', gate: true, count: 8, gens: ['natName', 'natElem', 'natMat', 'ornNext'], title: 'Проверим себя',
-        text: 'Назови казахские предметы, вспомни, из чего делают кошму, и найди, что дальше в узоре.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't6s1', scene: 'natTap', gate: true, title: 'Ұлттық мәдениет элементтері',
+        text: 'Қазақ халқының әдемі мәдениеті бар. Бұл — дөңгелек терезесі, яғни шаңырағы бар киіз үй, қой жүнінен жасалған киіз және тақия деп аталатын бас киім. Сүйікті өрнек «қошқар мүйіз» деп аталады. Мұндай өрнектерді өз бұйымыңа жапсыруға болады. Карточкаларды бас.' },
+      { id: 't6s2', scene: 'ornBuild', gate: true, title: 'Өрнекті аяқта',
+        text: 'Шеберге көмектес. Элементтердің қалай қайталанатынына қара да, өрнекті соңына дейін аяқта. Керекті элементтерді ретімен бас.' },
+      { id: 't6s3', scene: 'quiz', gate: true, count: 8, gens: ['natName', 'natElem', 'natMat', 'ornNext'], title: 'Өзімізді тексерейік',
+        text: 'Қазақ заттарының атын ата, киізді неден жасайтынын еске түсір және өрнекте әрі қарай не келетінін тап.' }
     ] },
-  { id: 't7', icon: '🖼️', title: 'Моя выставка', goal: 'Презентовать свою работу, обсуждать и оценивать',
+  { id: 't7', icon: '🖼️', title: 'Менің көрмем', goal: 'Өз жұмысыңды таныстыру, талқылау және бағалау',
     steps: [
-      { id: 't7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Моя выставка',
+      { id: 't7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Менің көрмем',
         src: '../../../assets/video/grade1-trud-trud-t7.mp4', poster: '../../../assets/video/grade1-trud-trud-t7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't7s1', scene: 'exhTap', gate: true, title: 'Как показать и оценить работу',
-        text: 'Когда поделка готова, её можно показать на выставке. Придумай название и расскажи, из чего и как ты сделал. Потом вместе с друзьями обсуди работы. Скажи, что получилось хорошо и что можно улучшить. Нажми на карточки.' },
-      { id: 't7s2', scene: 'quiz', gate: true, count: 8, gens: ['evalGood', 'ynExh', 'ynHyg'], title: 'Оцени правильно',
-        text: 'Выбери, что лучше сказать о работе друга. И вспомни правила выставки.' },
-      { id: 't7s3', scene: 'quiz', gate: true, count: 10, gens: ['matName', 'matGroup', 'matProp', 'toolUse', 'ynSafe', 'ynHyg', 'techFor', 'ordFirst', 'natName', 'evalGood'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса. Материалы, инструменты, безопасность, порядок работы, казахские узоры и выставка.' },
-      { id: 't7s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь материалы, инструменты, правила безопасности, как делать поделки и показывать их друзьям. Делай и показывай свои работы. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't7s1', scene: 'exhTap', gate: true, title: 'Жұмысты қалай көрсету және бағалау керек',
+        text: 'Бұйым дайын болғанда, оны көрмеде көрсетуге болады. Атауын ойлап тап та, неден және қалай жасағаныңды айт. Содан кейін достарыңмен бірге жұмыстарды талқыла. Не жақсы шыққанын және нені жақсартуға болатынын айт. Карточкаларды бас.' },
+      { id: 't7s2', scene: 'quiz', gate: true, count: 8, gens: ['evalGood', 'ynExh', 'ynHyg'], title: 'Дұрыс бағала',
+        text: 'Достың жұмысы туралы не айтқан дұрыс екенін таңда. Және көрме ережелерін есіңе түсір.' },
+      { id: 't7s3', scene: 'quiz', gate: true, count: 10, gens: ['matName', 'matGroup', 'matProp', 'toolUse', 'ynSafe', 'ynHyg', 'techFor', 'ordFirst', 'natName', 'evalGood'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі. Материалдар, құралдар, қауіпсіздік, жұмыс реті, қазақ өрнектері және көрме.' },
+      { id: 't7s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен материалдарды, құралдарды, қауіпсіздік ережелерін, бұйымдарды қалай жасау керегін және оларды достарыңа қалай көрсету керегін білесің. Жұмыстарыңды жасап, көрсет. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -1021,9 +1021,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -1035,7 +1035,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -1046,7 +1046,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по труду →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Еңбек бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -1059,11 +1059,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -1076,15 +1076,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -1109,7 +1109,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1119,10 +1119,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
