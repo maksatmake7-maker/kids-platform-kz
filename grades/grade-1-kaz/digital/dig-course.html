@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Цифровая грамотность — Білім Аралы</title>
+<title>Курс: Цифрлық сауаттылық — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -299,15 +299,15 @@
 
   <!-- ===== КАРТА КУРСА ===== -->
   <section id="ac-v-map">
-    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Цифровая грамотность</a>
+    <a href="index.html" class="ac-back" style="margin-bottom:14px">← Цифрлық сауаттылық</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Цифровая грамотность</h1>
-      <p class="ac-sub">12 уроков · устройства, виды информации, Интернет и безопасность, графический редактор, алгоритмы и робот</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Цифрлық сауаттылық</h1>
+      <p class="ac-sub">12 сабақ: құрылғылар, ақпарат түрлері, Интернет және қауіпсіздік, графикалық редактор, алгоритмдер және робот · ойындар мен тексерумен</p>
+      <p class="ac-note">1-сынып бағдарламасы бойынша курс (№399 бұйрық). Әр сабақта: түсіндіру, ойын және тексеру.</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 12</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -316,7 +316,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -330,14 +330,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -346,12 +346,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -376,7 +376,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -417,7 +417,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -478,7 +478,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -494,12 +494,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -508,7 +508,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -532,25 +532,25 @@ const svgE = e => '<span style="font-size:2.3rem;line-height:1">' + e + '</span>
 /* ================= данные ================= */
 /* устройства: [ключ, значок, название, загадка (описание), чем занимается] */
 const DEV = [
-  ['monitor', '🖥️', 'Монитор', 'На нём мы видим картинки и буквы.', 'out'],
-  ['keyboard', '⌨️', 'Клавиатура', 'Ей печатают буквы и цифры.', 'ctl'],
-  ['mouse', '🖱️', 'Мышь', 'Ей двигают стрелку и нажимают.', 'ctl'],
-  ['printer', '🖨️', 'Принтер', 'Он печатает на бумаге.', 'out'],
-  ['speaker', '🔊', 'Колонки', 'Они громко играют звук.', 'out'],
-  ['laptop', '💻', 'Ноутбук', 'Это компьютер, который можно носить с собой.', 'both'],
-  ['headphones', '🎧', 'Наушники', 'В них звук слышишь только ты.', 'out'],
-  ['joystick', '🕹️', 'Джойстик', 'Им управляют в играх.', 'ctl']
+  ['monitor', '🖥️', 'Монитор', 'Одан біз суреттер мен әріптерді көреміз.', 'out'],
+  ['keyboard', '⌨️', 'Пернетақта', 'Онымен әріптер мен сандарды теруге болады.', 'ctl'],
+  ['mouse', '🖱️', 'Тінтуір', 'Онымен меңзерді жылжытады және басады.', 'ctl'],
+  ['printer', '🖨️', 'Принтер', 'Ол қағазға басып шығарады.', 'out'],
+  ['speaker', '🔊', 'Динамиктер', 'Олар дыбысты қатты шығарады.', 'out'],
+  ['laptop', '💻', 'Ноутбук', 'Бұл өзіңмен бірге алып жүруге болатын компьютер.', 'both'],
+  ['headphones', '🎧', 'Құлаққап', 'Құлаққапта дыбысты тек сен ғана естисің.', 'out'],
+  ['joystick', '🕹️', 'Джойстик', 'Онымен ойындарда басқарады.', 'ctl']
 ];
 const DD = {}; DEV.forEach(d => DD[d[0]] = d);
-const dtext = d => d[2] + '. ' + ({ monitor: 'На мониторе мы видим картинки и буквы.', keyboard: 'Клавиатурой мы печатаем буквы и цифры.', mouse: 'Мышкой мы двигаем стрелку и нажимаем.', printer: 'Принтер печатает на бумаге.', speaker: 'Колонки громко играют звук.', laptop: 'Ноутбук — это компьютер, который можно носить с собой.', headphones: 'В наушниках звук слышишь только ты.', joystick: 'Джойстиком управляют в играх.' })[d[0]];
-const RULES = [['Сидеть прямо и не слишком близко к экрану', 1, 'Так не устают спина и глаза.'], ['Делать перерыв, когда устали глаза', 1, 'Глазам и спине нужен отдых.'], ['Рассказывать незнакомым людям свой пароль', 0, 'Пароль — это секрет. Его знают только ты и родители.'], ['Трогать розетку и провода', 0, 'Электричество опасно, розетки и провода трогать нельзя.'], ['Есть и пить над клавиатурой', 0, 'Крошки и вода могут испортить клавиатуру.'], ['Позвать взрослого, если на экране что-то напугало', 1, 'Взрослые помогут и объяснят.'], ['Сидеть за компьютером весь день без перерыва', 0, 'Долго сидеть вредно: нужны перерывы и движение.'], ['Мыть руки перед работой на компьютере', 1, 'Чистые руки — чистая клавиатура и мышь.']];
+const dtext = d => d[2] + '. ' + ({ monitor: 'Мониторда біз суреттер мен әріптерді көреміз.', keyboard: 'Пернетақтамен біз әріптер мен сандарды термелейміз.', mouse: 'Тінтуірмен біз меңзерді жылжытып, басамыз.', printer: 'Принтер қағазға басып шығарады.', speaker: 'Динамиктер дыбысты қатты шығарады.', laptop: 'Ноутбук — өзіңмен бірге алып жүруге болатын компьютер.', headphones: 'Құлаққапта дыбысты тек сен ғана естисің.', joystick: 'Джойстикпен ойындарда басқарады.' })[d[0]];
+const RULES = [['Түзу отыру және экранға тым жақын болмау', 1, 'Сонда арқа мен көз шаршамайды.'], ['Көз шаршағанда үзіліс жасау', 1, 'Көз бен арқаға демалыс керек.'], ['Бейтаныс адамдарға құпия сөзіңді айту', 0, 'Құпия сөз — құпия. Оны тек сен және ата-анаң біледі.'], ['Розеткаға және сымдарға тиісу', 0, 'Электр қауіпті, розеткаларға және сымдарға тиюге болмайды.'], ['Пернетақтаның үстінде жеу және ішу', 0, 'Үгінділер мен су пернетақтаны бүлдіріп алады.'], ['Экранда бірдеңе қорқытса, ересек адамды шақыру', 1, 'Ересектер көмектесіп, түсіндіреді.'], ['Күні бойы үзіліссіз компьютер алдында отыру', 0, 'Ұзақ отыру зиян: үзіліс пен қозғалыс керек.'], ['Компьютерде жұмыс істемес бұрын қолды жуу', 1, 'Таза қол — таза пернетақта және тінтуір.']];
 /* алгоритмы: порядок действий */
 const ALG = [
-  [['🚰', 'Открыть кран'], ['🧼', 'Намылить руки'], ['💦', 'Смыть мыло'], ['🧻', 'Вытереть руки']],
-  [['📄', 'Взять лист'], ['✏️', 'Нарисовать рисунок'], ['🎨', 'Раскрасить'], ['🖼️', 'Показать маме']],
-  [['⌨️', 'Напечатать текст'], ['🖨️', 'Нажать «печать»'], ['📃', 'Принтер печатает'], ['📄', 'Взять готовый лист']],
-  [['🎧', 'Надеть наушники'], ['▶️', 'Нажать кнопку «пуск»'], ['🎵', 'Слушать музыку'], ['⏹️', 'Нажать «стоп»']],
-  [['🥚', 'Взять яйцо'], ['🍳', 'Разбить на сковородку'], ['🔥', 'Пожарить'], ['🍽️', 'Положить на тарелку']]
+  [['🚰', 'Шүмекті ашу'], ['🧼', 'Қолды сабындау'], ['💦', 'Сабынды шаю'], ['🧻', 'Қолды сүрту']],
+  [['📄', 'Парақ алу'], ['✏️', 'Сурет салу'], ['🎨', 'Бояу'], ['🖼️', 'Анаңа көрсету']],
+  [['⌨️', 'Мәтін теру'], ['🖨️', '«Басып шығару» түймесін басу'], ['📃', 'Принтер басып шығарады'], ['📄', 'Дайын парақты алу']],
+  [['🎧', 'Құлаққап кию'], ['▶️', '«Қосу» түймесін басу'], ['🎵', 'Музыка тыңдау'], ['⏹️', '«Тоқтату» түймесін басу']],
+  [['🥚', 'Жұмыртқа алу'], ['🍳', 'Табаға жару'], ['🔥', 'Қуыру'], ['🍽️', 'Тәрелкеге салу']]
 ];
 const aHint = s => s.map((x, i) => (i + 1) + '. ' + x[0] + ' ' + x[1]).join('; ');
 
@@ -558,36 +558,36 @@ const aHint = s => s.map((x, i) => (i + 1) + '. ' + x[0] + ' ' + x[1]).join('; '
 const GENS = {
   devName(){
     const d = pick(DEV), set = shuffle([d].concat(shuffle(DEV.filter(x => x !== d)).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Как называется это устройство?</div><div class="es-card"><div class="em" style="font-size:4.4rem">' + d[1] + '</div></div>', opts: set.map(x => x[2]), ans: d[2], hint: dtext(d) };
+    return { html: '<div class="ac-qtxt">Бұл құрылғы қалай аталады?</div><div class="es-card"><div class="em" style="font-size:4.4rem">' + d[1] + '</div></div>', opts: set.map(x => x[2]), ans: d[2], hint: dtext(d) };
   },
   devFind(){
     const d = pick(DEV), set = shuffle([d].concat(shuffle(DEV.filter(x => x !== d)).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Найди устройство</div><div class="es-card"><div class="nm">' + d[2] + '</div></div>', svgopts: true, opts: set.map(x => svgE(x[1])), ans: svgE(d[1]), hint: dtext(d) };
+    return { html: '<div class="ac-qtxt">Құрылғыны тап</div><div class="es-card"><div class="nm">' + d[2] + '</div></div>', svgopts: true, opts: set.map(x => svgE(x[1])), ans: svgE(d[1]), hint: dtext(d) };
   },
   devDo(){
     const d = pick(DEV), set = shuffle([d].concat(shuffle(DEV.filter(x => x !== d && x[3] !== d[3])).slice(0, 3)));
-    return { html: '<div class="ac-qtxt">Что это за устройство?</div><div class="es-card"><div class="em">🤔</div><div class="tx">' + d[3] + '</div></div>', opts: set.map(x => x[2]), ans: d[2], hint: dtext(d) };
+    return { html: '<div class="ac-qtxt">Бұл қандай құрылғы?</div><div class="es-card"><div class="em">🤔</div><div class="tx">' + d[3] + '</div></div>', opts: set.map(x => x[2]), ans: d[2], hint: dtext(d) };
   },
   devGroup(){
     const d = pick(DEV.filter(x => x[4] !== 'both')), y = d[4] === 'ctl';
-    return { html: '<div class="ac-qtxt">Что делает это устройство?</div><div class="es-card"><div class="em">' + d[1] + '</div><div class="nm">' + d[2] + '</div></div>', opts: ['Им управляют', 'Показывает, печатает или звучит'], ans: y ? 'Им управляют' : 'Показывает, печатает или звучит', wide: true,
-      hint: dtext(d) + (y ? ' Таким устройством мы управляем компьютером или игрой.' : ' Оно показывает, печатает или играет звук.') };
+    return { html: '<div class="ac-qtxt">Бұл құрылғы не істейді?</div><div class="es-card"><div class="em">' + d[1] + '</div><div class="nm">' + d[2] + '</div></div>', opts: ['Онымен басқарады', 'Көрсетеді, басып шығарады немесе дыбыстайды'], ans: y ? 'Онымен басқарады' : 'Көрсетеді, басып шығарады немесе дыбыстайды', wide: true,
+      hint: dtext(d) + (y ? ' Мұндай құрылғымен біз компьютерді немесе ойынды басқарамыз.' : ' Ол көрсетеді, басып шығарады немесе дыбыс шығарады.') };
   },
   ruleYN(){
     const r = pick(RULES);
-    return { html: '<div class="ac-qtxt">Это правильно или неправильно?</div><div class="es-card"><div class="em">💻</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Правильно', 'Неправильно'], ans: r[1] ? 'Правильно' : 'Неправильно', hint: (r[1] ? 'Это правильно. ' : 'Это неправильно. ') + r[2] };
+    return { html: '<div class="ac-qtxt">Бұл дұрыс па, бұрыс па?</div><div class="es-card"><div class="em">💻</div><div class="tx" style="font-size:1.15rem">' + r[0] + '</div></div>', opts: ['Дұрыс', 'Бұрыс'], ans: r[1] ? 'Дұрыс' : 'Бұрыс', hint: (r[1] ? 'Бұл дұрыс. ' : 'Бұл бұрыс. ') + r[2] };
   },
   algFirst(){
     const s = pick(ALG);
-    return { html: '<div class="ac-qtxt">Что нужно сделать <b>первым</b>?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Правильный порядок: ' + aHint(s) + '.' };
+    return { html: '<div class="ac-qtxt"><b>Алдымен</b> не істеу керек?</div>', opts: shuffle(s.map(x => x[1])), ans: s[0][1], wide: true, hint: 'Дұрыс реттілік: ' + aHint(s) + '.' };
   },
   algLast(){
     const s = pick(ALG);
-    return { html: '<div class="ac-qtxt">Что нужно сделать <b>последним</b>?</div>', opts: shuffle(s.map(x => x[1])), ans: s[3][1], wide: true, hint: 'Правильный порядок: ' + aHint(s) + '.' };
+    return { html: '<div class="ac-qtxt"><b>Соңында</b> не істеу керек?</div>', opts: shuffle(s.map(x => x[1])), ans: s[3][1], wide: true, hint: 'Дұрыс реттілік: ' + aHint(s) + '.' };
   },
   algNext(){
     const s = pick(ALG), i = rnd(0, 2), oth = s.filter((x, j) => j !== i);
-    return { html: '<div class="ac-qtxt">Что делаем <b>сразу после</b> этого шага?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(oth.map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Правильный порядок: ' + aHint(s) + '.' };
+    return { html: '<div class="ac-qtxt">Осы қадамнан <b>кейін бірден</b> не істейміз?</div><div class="es-card"><div class="em">' + s[i][0] + '</div><div class="nm">' + s[i][1] + '</div></div>', opts: shuffle(oth.map(x => x[1])), ans: s[i + 1][1], wide: true, hint: 'Дұрыс реттілік: ' + aHint(s) + '.' };
   }
 };
 
@@ -596,36 +596,36 @@ const SCENES = {};
 SCENES.video = window.LessonVideoScene;
 function tapScene(stage, ctx, o){
   const seen = {};
-  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Нажми на карточку 👆</div></div>';
-  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="выбрать">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
+  stage.innerHTML = '<div class="es-pick" id="t-p"></div><div class="es-card" id="t-c"><div class="tx">Карточканы бас 👆</div></div>';
+  $('#t-p', stage).innerHTML = o.items.map(it => '<button class="es-pb" data-k="' + it.k + '" aria-label="таңдау">' + it.b + (it.small ? '<small>' + it.small + '</small>' : '') + '</button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const k = b.dataset.k, it = o.items.find(x => x.k === k); seen[k] = 1;
     $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#t-c', stage).innerHTML = it.card;
     const n = Object.keys(seen).length;
-    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + '. Нужно хотя бы ' + o.need + '.', 'info');
+    if (n >= o.need){ ctx.fb(o.done, 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + '. Кемінде ' + o.need + '.', 'info');
   });
 }
-SCENES.devTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 8, done: 'Теперь ты знаешь устройства компьютера!',
+SCENES.devTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 8, done: 'Енді сен компьютер құрылғыларын білесің!',
   items: DEV.map(d => ({ k: d[0], b: d[1], small: d[2], card: '<div class="em">' + d[1] + '</div><div class="nm">' + d[2] + '</div><div class="tx">' + dtext(d).slice(d[2].length + 2) + '</div>' })) });
-SCENES.rulesTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Помни эти правила, когда садишься за компьютер!',
-  items: RULES.map((r, i) => ({ k: 'r' + i, b: r[1] ? '✅' : '⛔', small: r[1] ? 'Правило' : 'Нельзя', card: '<div class="em">' + (r[1] ? '✅' : '⛔') + '</div><div class="nm" style="font-size:1.15rem">' + r[0] + '</div><div class="tx">' + r[2] + '</div>' })) });
+SCENES.rulesTap = (stage, st, ctx) => tapScene(stage, ctx, { need: 6, done: 'Компьютердің алдына отырғанда осы ережелерді есіңде сақта!',
+  items: RULES.map((r, i) => ({ k: 'r' + i, b: r[1] ? '✅' : '⛔', small: r[1] ? 'Ереже' : 'Болмайды', card: '<div class="em">' + (r[1] ? '✅' : '⛔') + '</div><div class="nm" style="font-size:1.15rem">' + r[0] + '</div><div class="tx">' + r[2] + '</div>' })) });
 /* --- расставь шаги по порядку (алгоритм) --- */
 SCENES.algBuild = function(stage, st, ctx){
   const list = shuffle(ALG).slice(0, 3); let si = 0, pos = 0;
   function round(){
     const s = list[si]; pos = 0; const order = shuffle(s.map((x, i) => i));
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Порядок ' + (si + 1) + ' из ' + list.length + '. Нажимай по порядку: что делаем сначала, что потом.</div><div class="kz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Начни с того, что делаем первым.</div></div>';
-    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="шаг">' + s[i][0] + '<small>' + s[i][1] + '</small></button>').join('');
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:6px">Реттілік ' + (si + 1) + ' / ' + list.length + '. Ретімен бас: алдымен не істейміз, содан кейін не.</div><div class="kz-ord" id="o-slots">' + s.map(() => '<span></span>').join('') + '</div><div class="es-pick" id="o-p"></div><div class="es-card" id="o-c"><div class="tx">Алдымен не істейтінімізден баста.</div></div>';
+    $('#o-p', stage).innerHTML = order.map(i => '<button class="es-pb" data-i="' + i + '" aria-label="қадам">' + s[i][0] + '<small>' + s[i][1] + '</small></button>').join('');
     $$('#o-p .es-pb', stage).forEach(b => b.onclick = function(){
       const i = +b.dataset.i;
       if (i === pos){
         const sl = $$('#o-slots span', stage)[pos]; sl.textContent = s[i][0]; sl.classList.add('f'); b.disabled = true; b.style.opacity = .25; $('#o-c', stage).innerHTML = '<div class="nm">' + (pos + 1) + '. ' + s[i][1] + '</div>'; pos++;
         if (pos >= s.length){
           si++;
-          if (si >= list.length){ ctx.fb('Все порядки действий собраны верно!', 'ok'); ctx.done(); } else { ctx.fb('Верно! Теперь следующее задание.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
+          if (si >= list.length){ ctx.fb('Барлық әрекет реттілігі дұрыс жиналды!', 'ok'); ctx.done(); } else { ctx.fb('Дұрыс! Енді келесі тапсырма.', 'ok'); setTimeout(() => { if (ctx.alive()) round(); }, 1100); }
         }
-      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Не то. Подумай, что делаем раньше.</div>'; }
+      } else { ctx.miss(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#o-c', stage).innerHTML = '<div class="tx">Олай емес. Алдын не істейтінімізді ойла.</div>'; }
     });
   }
   round();
@@ -633,55 +633,55 @@ SCENES.algBuild = function(stage, st, ctx){
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 'd1', icon: '🖥️', title: 'Устройства компьютера', goal: 'Называть основные устройства компьютера',
+  { id: 'd1', icon: '🖥️', title: 'Компьютер құрылғылары', goal: 'Компьютердің негізгі құрылғыларын атау',
     steps: [
-      { id: 'd1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Устройства компьютера',
+      { id: 'd1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Компьютер құрылғылары',
         src: '../../../assets/video/grade1-digital-dig-d1.mp4', poster: '../../../assets/video/grade1-digital-dig-d1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd1s1', scene: 'devTap', gate: true, title: 'Знакомимся с устройствами',
-        text: 'Привет! Это Барсик. Сегодня мы познакомимся с компьютером. У компьютера есть разные устройства. Монитор, клавиатура, мышь, принтер, колонки, ноутбук, наушники и джойстик. Нажимай на каждое и узнавай, для чего оно нужно.' },
-      { id: 'd1s2', scene: 'quiz', gate: true, count: 6, gens: ['devName'], title: 'Как называется устройство?',
-        text: 'Посмотри на картинку и выбери название устройства.' },
-      { id: 'd1s3', scene: 'quiz', gate: true, count: 6, gens: ['devFind'], title: 'Найди устройство',
-        text: 'Теперь наоборот. Прочитай название и найди нужную картинку.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd1s1', scene: 'devTap', gate: true, title: 'Құрылғылармен танысамыз',
+        text: 'Сәлем! Бұл — Барсик. Бүгін компьютермен танысамыз. Компьютерде әртүрлі құрылғылар бар. Монитор, пернетақта, тінтуір, принтер, динамиктер, ноутбук, құлаққап және джойстик. Әрқайсысын басып, не үшін керек екенін біл.' },
+      { id: 'd1s2', scene: 'quiz', gate: true, count: 6, gens: ['devName'], title: 'Құрылғы қалай аталады?',
+        text: 'Суретке қарап, құрылғының атын таңда.' },
+      { id: 'd1s3', scene: 'quiz', gate: true, count: 6, gens: ['devFind'], title: 'Құрылғыны тап',
+        text: 'Енді керісінше. Атауын оқып, дұрыс суретті тап.' }
     ] },
-  { id: 'd2', icon: '⌨️', title: 'Что делает устройство?', goal: 'Знать, для чего нужны устройства',
+  { id: 'd2', icon: '⌨️', title: 'Құрылғы не істейді?', goal: 'Құрылғылардың не үшін керек екенін білу',
     steps: [
-      { id: 'd2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что делает устройство?',
+      { id: 'd2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Құрылғы не істейді?',
         src: '../../../assets/video/grade1-digital-dig-d2.mp4', poster: '../../../assets/video/grade1-digital-dig-d2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd2s1', scene: 'quiz', gate: true, count: 6, gens: ['devDo'], title: 'Угадай устройство',
-        text: 'Я опишу устройство, а ты угадаешь, что это. Читай внимательно.' },
-      { id: 'd2s2', scene: 'quiz', gate: true, count: 6, gens: ['devGroup'], title: 'Управляем или смотрим?',
-        text: 'Одними устройствами мы управляем: это клавиатура, мышь и джойстик. Другие показывают, печатают или звучат: монитор, принтер, колонки и наушники. Реши, к какой группе относится устройство.' },
-      { id: 'd2s3', scene: 'quiz', gate: true, count: 8, gens: ['devName', 'devFind', 'devDo', 'devGroup'], title: 'Проверим себя',
-        text: 'Повторим всё вместе: названия, описания и группы устройств.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd2s1', scene: 'quiz', gate: true, count: 6, gens: ['devDo'], title: 'Құрылғыны тап',
+        text: 'Мен құрылғыны сипаттаймын, ал сен оның не екенін тап. Мұқият оқы.' },
+      { id: 'd2s2', scene: 'quiz', gate: true, count: 6, gens: ['devGroup'], title: 'Басқарамыз ба, әлде қараймыз ба?',
+        text: 'Кейбір құрылғылармен біз басқарамыз: бұл пернетақта, тінтуір және джойстик. Басқалары көрсетеді, басып шығарады немесе дыбыстайды: монитор, принтер, динамиктер және құлаққап. Құрылғы қай топқа жататынын шеш.' },
+      { id: 'd2s3', scene: 'quiz', gate: true, count: 8, gens: ['devName', 'devFind', 'devDo', 'devGroup'], title: 'Өзімізді тексерейік',
+        text: 'Бәрін бірге қайталайық: құрылғылардың атаулары, сипаттамалары және топтары.' }
     ] },
-  { id: 'd3', icon: '🧘', title: 'Правила работы', goal: 'Знать правила безопасной работы за компьютером',
+  { id: 'd3', icon: '🧘', title: 'Жұмыс ережелері', goal: 'Компьютермен қауіпсіз жұмыс істеу ережелерін білу',
     steps: [
-      { id: 'd3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Правила работы',
+      { id: 'd3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Жұмыс ережелері',
         src: '../../../assets/video/grade1-digital-dig-d3.mp4', poster: '../../../assets/video/grade1-digital-dig-d3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd3s1', scene: 'rulesTap', gate: true, title: 'Правила за компьютером',
-        text: 'За компьютером нужно вести себя правильно. Сиди прямо и не слишком близко к экрану. Делай перерывы, когда устали глаза. Не трогай розетки и провода. Никому не говори свой пароль. А если что-то напугало, позови взрослого. Нажимай на карточки и читай.' },
-      { id: 'd3s2', scene: 'quiz', gate: true, count: 6, gens: ['ruleYN'], title: 'Правильно или нет?',
-        text: 'Прочитай правило и скажи, правильно ли так делать.' },
-      { id: 'd3s3', scene: 'quiz', gate: true, count: 8, gens: ['ruleYN', 'devDo'], title: 'Проверим правила',
-        text: 'Ещё раз проверим правила и устройства.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd3s1', scene: 'rulesTap', gate: true, title: 'Компьютердің алдындағы ережелер',
+        text: 'Компьютердің алдында өзіңді дұрыс ұстау керек. Түзу отыр және экранға тым жақын болма. Көзің шаршағанда үзіліс жаса. Розеткаларға және сымдарға тиіспе. Құпия сөзіңді ешкімге айтпа. Ал бірдеңе қорқытса, ересек адамды шақыр' },
+      { id: 'd3s2', scene: 'quiz', gate: true, count: 6, gens: ['ruleYN'], title: 'Дұрыс па, жоқ па?',
+        text: 'Ережені оқып, былай істеу дұрыс екенін айт.' },
+      { id: 'd3s3', scene: 'quiz', gate: true, count: 8, gens: ['ruleYN', 'devDo'], title: 'Ережелерді тексерейік',
+        text: 'Ережелер мен құрылғыларды тағы бір тексерейік.' }
     ] },
-  { id: 'd4', icon: '🧩', title: 'Порядок действий', goal: 'Понимать, что действия выполняются по порядку',
+  { id: 'd4', icon: '🧩', title: 'Амалдар реті', goal: 'Әрекеттердің ретімен орындалатынын түсіну',
     steps: [
-      { id: 'd4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Порядок действий',
+      { id: 'd4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Әрекеттер реттілігі',
         src: '../../../assets/video/grade1-digital-dig-d4.mp4', poster: '../../../assets/video/grade1-digital-dig-d4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd4s1', scene: 'algBuild', gate: true, title: 'Расставь шаги по порядку',
-        text: 'Компьютер умеет выполнять действия только по порядку, шаг за шагом. Такой порядок действий называют алгоритмом. Попробуй сам. Нажимай на шаги по порядку: что делаем сначала, что потом.' },
-      { id: 'd4s2', scene: 'quiz', gate: true, count: 6, gens: ['algFirst', 'algLast', 'algNext'], title: 'Что делаем раньше?',
-        text: 'Ответь, что нужно сделать первым, последним, а что сразу после этого шага.' },
-      { id: 'd4s3', scene: 'quiz', gate: true, count: 10, gens: ['devName', 'devFind', 'devDo', 'devGroup', 'ruleYN', 'algFirst', 'algLast', 'algNext'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса. Устройства, правила и порядок действий.' },
-      { id: 'd4s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь устройства компьютера, правила безопасной работы и умеешь расставлять шаги по порядку. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd4s1', scene: 'algBuild', gate: true, title: 'Қадамдарды ретімен қой',
+        text: 'Компьютер әрекеттерді тек ретімен, қадамдап орындай алады. Мұндай әрекеттер реттілігін алгоритм деп атайды. Өзің байқап көр. Қадамдарды ретімен бас: алдымен не істейміз, содан кейін не.' },
+      { id: 'd4s2', scene: 'quiz', gate: true, count: 6, gens: ['algFirst', 'algLast', 'algNext'], title: 'Алдымен не істейміз?',
+        text: 'Алдымен не, соңында не, ал осы қадамнан кейін бірден не істеу керегін жауап бер.' },
+      { id: 'd4s3', scene: 'quiz', gate: true, count: 10, gens: ['devName', 'devFind', 'devDo', 'devGroup', 'ruleYN', 'algFirst', 'algLast', 'algNext'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі. Құрылғылар, ережелер және әрекеттер реттілігі.' },
+      { id: 'd4s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен компьютер құрылғыларын, қауіпсіз жұмыс ережелерін білесің және қадамдарды ретімен қоя аласың. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -696,126 +696,126 @@ function qaGen(arr){
     return { html: '<div class="ac-qtxt">' + it.q + '</div>' + card, opts: opts, ans: it.a, wide: !!it.wide, hint: it.h };
   };
 }
-const SEN = ['Зрительная', 'Слуховая', 'Обонятельная', 'Вкусовая', 'Тактильная'];
-const FRM = ['Текстовая', 'Числовая', 'Графическая', 'Звуковая', 'Видео'];
+const SEN = ['Көру', 'Есту', 'Иіс сезу', 'Дәм сезу', 'Тию арқылы сезу'];
+const FRM = ['Мәтіндік', 'Сандық', 'Графикалық', 'Дыбыстық', 'Бейне'];
 const wr = (a, arr) => arr.filter(x => x !== a);
 const D = {};
 D.sense = [
-  ['Ты увидел красный сигнал светофора.', '🚦', 'Зрительная', 'Светофор мы видим глазами.'],
-  ['Ты услышал звонок на урок.', '🔔', 'Слуховая', 'Звонок мы слышим ушами.'],
-  ['Ты почувствовал запах свежего хлеба.', '🍞', 'Обонятельная', 'Запахи мы чувствуем носом.'],
-  ['Ты попробовал лимон. Он кислый.', '🍋', 'Вкусовая', 'Вкус мы узнаём языком.'],
-  ['Ты потрогал горячий чайник.', '☕', 'Тактильная', 'Горячее и холодное мы чувствуем кожей, руками.'],
-  ['Ты смотришь на красивую картинку.', '🖼️', 'Зрительная', 'Картинку мы видим глазами.'],
-  ['Ты слушаешь песню.', '🎵', 'Слуховая', 'Песню мы слышим ушами.'],
-  ['Ты погладил мягкого кота.', '🐱', 'Тактильная', 'Мягкость мы чувствуем рукой.']
-].map(x => ({ q: x[0] + '<br>Какая это информация?', e: x[1], a: x[2], w: wr(x[2], SEN), h: x[3] }));
+  ['Сен бағдаршамның қызыл сигналын көрдің.', '🚦', 'Көру', 'Бағдаршамды біз көзбен көреміз.'],
+  ['Сен сабақ қоңырауын естідің.', '🔔', 'Есту', 'Қоңырауды біз құлақпен естиміз.'],
+  ['Сен жаңа піскен нанның иісін сездің.', '🍞', 'Иіс сезу', 'Иісті біз мұрынмен сеземіз.'],
+  ['Сен лимонды таттың. Ол қышқыл.', '🍋', 'Дәм сезу', 'Дәмді біз тілмен білеміз.'],
+  ['Сен ыстық шәйнекке қол тигіздің.', '☕', 'Тию арқылы сезу', 'Ыстық пен суықты біз теріміз бен қолмен сеземіз.'],
+  ['Сен әдемі суретке қарап тұрсың.', '🖼️', 'Көру', 'Суретті біз көзбен көреміз.'],
+  ['Сен ән тыңдап тұрсың.', '🎵', 'Есту', 'Әнді біз құлақпен естиміз.'],
+  ['Сен жұмсақ мысықты сипадың.', '🐱', 'Тию арқылы сезу', 'Жұмсақтықты біз қолмен сеземіз.']
+].map(x => ({ q: x[0] + '<br>Бұл қандай ақпарат?', e: x[1], a: x[2], w: wr(x[2], SEN), h: x[3] }));
 D.organ = [
-  { q: 'Чем мы воспринимаем зрительную информацию?', a: 'Глазами', w: ['Ушами', 'Носом', 'Языком'], h: 'Видим мы глазами.' },
-  { q: 'Чем мы воспринимаем слуховую информацию?', a: 'Ушами', w: ['Глазами', 'Носом', 'Языком'], h: 'Слышим мы ушами.' },
-  { q: 'Чем мы воспринимаем запахи?', a: 'Носом', w: ['Глазами', 'Ушами', 'Языком'], h: 'Запахи чувствуем носом. Это обонятельная информация.' },
-  { q: 'Чем мы узнаём вкус?', a: 'Языком', w: ['Глазами', 'Ушами', 'Носом'], h: 'Вкус узнаём языком. Это вкусовая информация.' },
-  { q: 'Чем мы узнаём, тёплый предмет или холодный?', a: 'Кожей, руками', w: ['Ушами', 'Глазами', 'Носом'], wide: true, h: 'Это тактильная информация: её воспринимает кожа.' }
+  { q: 'Көру ақпаратын біз немен қабылдаймыз?', a: 'Көзбен', w: ['Құлақпен', 'Мұрынмен', 'Тілмен'], h: 'Көруді біз көзбен қабылдаймыз.' },
+  { q: 'Есту ақпаратын біз немен қабылдаймыз?', a: 'Құлақпен', w: ['Көзбен', 'Мұрынмен', 'Тілмен'], h: 'Естуді біз құлақпен қабылдаймыз.' },
+  { q: 'Иісті біз немен сеземіз?', a: 'Мұрынмен', w: ['Көзбен', 'Құлақпен', 'Тілмен'], h: 'Иісті мұрынмен сеземіз. Бұл — иіс сезу ақпараты.' },
+  { q: 'Дәмді біз немен білеміз?', a: 'Тілмен', w: ['Көзбен', 'Құлақпен', 'Мұрынмен'], h: 'Дәмді тілмен білеміз. Бұл — дәм сезу ақпараты.' },
+  { q: 'Заттың жылы екенін немесе суық екенін біз немен білеміз?', a: 'Теріммен, қолмен', w: ['Құлақпен', 'Көзбен', 'Мұрынмен'], wide: true, h: 'Бұл — тию арқылы сезу ақпараты: оны тері қабылдайды.' }
 ];
 D.form = [
-  ['Сообщение из слов: «Привет, Асан!»', '💬', 'Текстовая', 'Слова и буквы — это текст.'],
-  ['Цена в магазине: 1500 тенге.', '🏷️', 'Числовая', 'Цифры и числа — это числовая информация.'],
-  ['Фотография кота.', '📷', 'Графическая', 'Рисунки, фото и схемы — это графическая информация.'],
-  ['Любимая песня.', '🎶', 'Звуковая', 'Музыка и голос — это звуковая информация.'],
-  ['Мультфильм.', '🎬', 'Видео', 'Видео — это движущиеся картинки со звуком.'],
-  ['Нарисованная карта города.', '🗺️', 'Графическая', 'Карта — это рисунок, значит, информация графическая.'],
-  ['Номер телефона 8 701 123 45 67.', '📞', 'Числовая', 'Номер состоит из цифр.'],
-  ['Рассказ в книге без картинок.', '📖', 'Текстовая', 'Рассказ записан словами и буквами.'],
-  ['Запись голоса учителя.', '🎙️', 'Звуковая', 'Голос — это звук.'],
-  ['Ролик с играющими щенками.', '🐶', 'Видео', 'Ролик — движущиеся картинки: видео.']
-].map(x => ({ q: x[0] + '<br>Какая это информация по форме?', e: x[1], a: x[2], w: wr(x[2], FRM), h: x[3], wide: false }));
+  ['Сөздерден құралған хабарлама: «Сәлем, Асан!»', '💬', 'Мәтіндік', 'Сөздер мен әріптер — бұл мәтін.'],
+  ['Дүкендегі баға: 1500 теңге.', '🏷️', 'Сандық', 'Цифрлар мен сандар — бұл сандық ақпарат.'],
+  ['Мысықтың фотосуреті.', '📷', 'Графикалық', 'Суреттер, фотолар және сызбалар — бұл графикалық ақпарат.'],
+  ['Сүйікті ән.', '🎶', 'Дыбыстық', 'Музыка мен дауыс — бұл дыбыстық ақпарат.'],
+  ['Мультфильм.', '🎬', 'Бейне', 'Бейне — дыбысы бар қозғалатын суреттер.'],
+  ['Қаланың салынған картасы.', '🗺️', 'Графикалық', 'Карта — бұл сурет, демек ақпарат графикалық.'],
+  ['Телефон нөмірі 8 701 123 45 67.', '📞', 'Сандық', 'Нөмір цифрлардан тұрады.'],
+  ['Суретсіз кітаптағы әңгіме.', '📖', 'Мәтіндік', 'Әңгіме сөздер мен әріптермен жазылған.'],
+  ['Мұғалімнің дауысының жазбасы.', '🎙️', 'Дыбыстық', 'Дауыс — бұл дыбыс.'],
+  ['Ойнап жүрген күшіктері бар бейне.', '🐶', 'Бейне', 'Бейне — қозғалатын суреттер: бейне.']
+].map(x => ({ q: x[0] + '<br>Бұл түрі бойынша қандай ақпарат?', e: x[1], a: x[2], w: wr(x[2], FRM), h: x[3], wide: false }));
 D.chan = [
-  { q: 'Учитель рассказывает урок. Кто здесь источник информации?', a: 'Учитель', w: ['Ученик', 'Парта', 'Звонок'], h: 'Источник передаёт информацию: учитель.' },
-  { q: 'Учитель рассказывает урок. Кто здесь приёмник информации?', a: 'Ученик', w: ['Учитель', 'Мел', 'Портфель'], h: 'Приёмник получает информацию: ученик.' },
-  { q: 'Мама звонит тебе по телефону. Что здесь канал связи?', a: 'Телефон', w: ['Мама', 'Ты', 'Подушка'], h: 'Канал связи — путь, по которому идёт информация: телефонная связь.' },
-  { q: 'Папа прислал тебе сообщение. Кто приёмник?', a: 'Ты', w: ['Папа', 'Лампа', 'Стол'], h: 'Ты получаешь сообщение: ты приёмник.' },
-  { q: 'Через что идёт голос учителя до учеников?', a: 'Через воздух', w: ['Через провод', 'Через бумагу', 'Через воду'], h: 'Звук идёт по воздуху. Воздух здесь — канал связи.' },
-  { q: 'Что можно назвать каналом связи?', a: 'Письмо', w: ['Яблоко', 'Стул', 'Карандаш'], h: 'Письмо несёт информацию от одного человека к другому.' },
-  { q: 'Что может быть источником информации?', a: 'Книга', w: ['Подушка', 'Ложка', 'Камень'], h: 'Книга передаёт нам знания: это источник.' },
-  { q: 'Кто получает информацию?', a: 'Приёмник', w: ['Источник', 'Канал'], h: 'Получает информацию приёмник.' },
-  { q: 'Кто передаёт информацию?', a: 'Источник', w: ['Приёмник', 'Канал'], h: 'Передаёт информацию источник.' }
+  { q: 'Мұғалім сабақ айтып тұр. Мұнда ақпарат көзі кім?', a: 'Мұғалім', w: ['Оқушы', 'Парта', 'Қоңырау'], h: 'Көз ақпаратты жеткізеді: мұғалім.' },
+  { q: 'Мұғалім сабақ айтып тұр. Мұнда ақпарат қабылдағышы кім?', a: 'Оқушы', w: ['Мұғалім', 'Бор', 'Портфель'], h: 'Қабылдағыш ақпаратты алады: оқушы.' },
+  { q: 'Анаң саған телефон соғып тұр. Мұнда байланыс арнасы не?', a: 'Телефон', w: ['Ана', 'Сен', 'Жастық'], h: 'Байланыс арнасы — ақпарат жүретін жол: телефон байланысы.' },
+  { q: 'Әкең саған хабарлама жіберді. Қабылдағыш кім?', a: 'Сен', w: ['Әке', 'Шам', 'Үстел'], h: 'Сен хабарламаны аласың: сен қабылдағышсың.' },
+  { q: 'Мұғалімнің дауысы оқушыларға неше жетеді?', a: 'Ауа арқылы', w: ['Сым арқылы', 'Қағаз арқылы', 'Су арқылы'], h: 'Дыбыс ауамен жүреді. Ауа мұнда — байланыс арнасы.' },
+  { q: 'Нені байланыс арнасы деп атауға болады?', a: 'Хат', w: ['Алма', 'Орындық', 'Қарындаш'], h: 'Хат бір адамнан екінші адамға ақпарат жеткізеді.' },
+  { q: 'Не ақпарат көзі бола алады?', a: 'Кітап', w: ['Жастық', 'Қасық', 'Тас'], h: 'Кітап бізге білім береді: бұл — көз.' },
+  { q: 'Ақпаратты кім алады?', a: 'Қабылдағыш', w: ['Көз', 'Арна'], h: 'Ақпаратты қабылдағыш алады.' },
+  { q: 'Ақпаратты кім жеткізеді?', a: 'Көз', w: ['Қабылдағыш', 'Арна'], h: 'Ақпаратты көз жеткізеді.' }
 ];
 D.net = [
-  { q: 'Что такое Интернет?', a: 'Сеть, которая соединяет компьютеры', w: ['Вид игрушки', 'Одна большая книга', 'Название мультфильма'], wide: true, h: 'Интернет — большая сеть, соединяющая компьютеры и телефоны по всему миру.' },
-  { q: 'Ты хочешь узнать, как живут пингвины. Что можно сделать?', e: '🐧', a: 'Поискать в Интернете с взрослым', w: ['Не узнавать', 'Ждать, пока само узнается'], wide: true, h: 'Информацию можно найти в Интернете. Лучше искать вместе со взрослым.' },
-  { q: 'Бабушка живёт в другом городе. Как с ней увидеться?', e: '👵', a: 'Видеозвонок через Интернет', w: ['Это невозможно', 'Ждать десять лет'], wide: true, h: 'По Интернету можно говорить и видеть друг друга.' },
-  { q: 'Для чего можно использовать Интернет?', a: 'Учиться, искать, общаться', w: ['Только спать', 'Только готовить еду'], wide: true, h: 'Интернет помогает учиться, искать информацию и общаться.' },
-  { q: 'Что нужно, чтобы выйти в Интернет?', a: 'Устройство и подключение к сети', w: ['Только мяч', 'Только тетрадь'], wide: true, h: 'Нужен компьютер или телефон и подключение к сети.' },
-  { q: 'Где можно смотреть обучающие видео?', e: '🎓', a: 'В Интернете', w: ['В холодильнике', 'В портфеле'], h: 'Обучающие видео есть в Интернете.' },
-  { q: 'Как с помощью Интернета можно отдохнуть?', a: 'Послушать музыку, посмотреть мультфильм', w: ['Помыть посуду', 'Подмести пол'], wide: true, h: 'В Интернете есть музыка, мультфильмы и игры.' }
+  { q: 'Интернет деген не?', a: 'Компьютерлерді байланыстыратын желі', w: ['Ойыншықтың түрі', 'Бір үлкен кітап', 'Мультфильмнің атауы'], wide: true, h: 'Интернет — бүкіл әлемдегі компьютерлер мен телефондарды байланыстыратын үлкен желі.' },
+  { q: 'Сен пингвиндердің қалай өмір сүретінін білгің келеді. Не істеуге болады?', e: '🐧', a: 'Ересек адаммен бірге Интернеттен іздеу', w: ['Білмеу', 'Өзі білініп қалғанша күту'], wide: true, h: 'Ақпаратты Интернеттен табуға болады. Ересек адаммен бірге іздеген жөн.' },
+  { q: 'Әжең басқа қалада тұрады. Онымен қалай көрісуге болады?', e: '👵', a: 'Интернет арқылы бейнеқоңырау', w: ['Бұл мүмкін емес', 'Он жыл күту'], wide: true, h: 'Интернет арқылы сөйлесіп, бір-бірін көруге болады.' },
+  { q: 'Интернетті не үшін пайдалануға болады?', a: 'Оқу, іздеу, сөйлесу', w: ['Тек ұйықтау', 'Тек ас әзірлеу'], wide: true, h: 'Интернет оқуға, ақпарат іздеуге және сөйлесуге көмектеседі.' },
+  { q: 'Интернетке шығу үшін не керек?', a: 'Құрылғы және желіге қосылу', w: ['Тек доп', 'Тек дәптер'], wide: true, h: 'Компьютер немесе телефон және желіге қосылу керек.' },
+  { q: 'Оқу бейнелерін қайдан көруге болады?', e: '🎓', a: 'Интернетте', w: ['Тоңазытқышта', 'Портфельде'], h: 'Оқу бейнелері Интернетте бар.' },
+  { q: 'Интернет арқылы қалай демалуға болады?', a: 'Музыка тыңдап, мультфильм көру', w: ['Ыдыс жуу', 'Еденді сыпыру'], wide: true, h: 'Интернетте музыка, мультфильмдер және ойындар бар.' }
 ];
 D.trust = [
-  ['«Ты выиграл телефон! Скорее нажми на ссылку!»', '🎁', 'Обман', 'Так обманывают: приз за нажатие ссылки обычно ложь.'],
-  ['«Пришли мне свой пароль, и я верну тебе игру».', '🔑', 'Обман', 'Пароль никому нельзя отправлять. Так воруют аккаунты.'],
-  ['На сайте школы написано расписание уроков.', '🏫', 'Можно доверять', 'Официальный сайт школы надёжен. Если сомневаешься, спроси учителя.'],
-  ['Незнакомец пишет: «Пришли свои фото».', '👤', 'Обман', 'Незнакомцам фото не отправляют, это опасно.'],
-  ['«Нажми и скачай игру бесплатно — получишь подарок!»', '🎮', 'Обман', 'Нельзя нажимать на странные ссылки без разрешения взрослых.'],
-  ['Сайт музея: часы работы музея.', '🏛️', 'Можно доверять', 'Сайт музея — надёжный источник.']
-].map(x => ({ q: x[0] + '<br>Можно ли этому верить?', e: x[1], a: x[2], w: wr(x[2], ['Обман', 'Можно доверять']), h: x[3] }));
+  ['«Сен телефон ұтып алдың! Тез сілтемені бас!»', '🎁', 'Алдау', 'Мұндай алдау: сілтемені басқаны үшін сыйлық әдетте жалған.'],
+  ['«Маған құпия сөзіңді жібер, мен саған ойынды қайтарып беремін».', '🔑', 'Алдау', 'Құпия сөзді ешкімге жіберуге болмайды. Осылай аккаунттарды ұрлайды.'],
+  ['Мектеп сайтында сабақ кестесі жазылған.', '🏫', 'Сенуге болады', 'Мектептің ресми сайты сенімді. Күмәндансаң, мұғалімнен сұра.'],
+  ['Бейтаныс адам жазады: «Фотоларыңды жібер».', '👤', 'Алдау', 'Бейтаныс адамдарға фото жібермейді, бұл қауіпті.'],
+  ['«Бас та, ойынды тегін жүктеп ал — сыйлық аласың!»', '🎮', 'Алдау', 'Ересектердің рұқсатынсыз біртүрлі сілтемелерді басуға болмайды.'],
+  ['Мұражай сайты: мұражайдың жұмыс уақыты.', '🏛️', 'Сенуге болады', 'Мұражай сайты — сенімді дереккөз.']
+].map(x => ({ q: x[0] + '<br>Бұған сенуге бола ма?', e: x[1], a: x[2], w: wr(x[2], ['Алдау', 'Сенуге болады']), h: x[3] }));
 D.useful = [
-  ['Видео, как правильно чистить зубы.', '🪥', 'Полезная', 'Это учит заботиться о здоровье.'],
-  ['Мультфильм про дружбу для детей.', '🎬', 'Полезная', 'Добрый мультфильм учит хорошему.'],
-  ['Ролик, где дети дерутся.', '🥊', 'Вредная', 'Такое смотреть не нужно: оно может напугать и научить плохому.'],
-  ['Игра, где много крови и страшных монстров.', '👹', 'Вредная', 'Такая игра не для детей.'],
-  ['Урок о том, как растут цветы.', '🌷', 'Полезная', 'Такой урок учит интересным вещам.'],
-  ['Страница, где пишут: «Не мойте руки, это вредно».', '🧼', 'Вредная', 'Это неправда: руки мыть нужно!']
-].map(x => ({ q: x[0] + '<br>Какая это информация?', e: x[1], a: x[2], w: wr(x[2], ['Полезная', 'Вредная']), h: x[3] }));
+  ['Тісті қалай дұрыс тазалау керегі туралы бейне.', '🪥', 'Пайдалы', 'Бұл денсаулыққа қамқор болуды үйретеді.'],
+  ['Балаларға арналған достық туралы мультфильм.', '🎬', 'Пайдалы', 'Мейірімді мультфильм жақсылыққа үйретеді.'],
+  ['Балалар төбелесіп жатқан бейне.', '🥊', 'Зиянды', 'Мұны көрудің қажеті жоқ: ол қорқытып, жаманға үйретуі мүмкін.'],
+  ['Қан мен қорқынышты құбыжықтар көп ойын.', '👹', 'Зиянды', 'Мұндай ойын балаларға арналмаған.'],
+  ['Гүлдердің қалай өсетіні туралы сабақ.', '🌷', 'Пайдалы', 'Мұндай сабақ қызықты нәрселерге үйретеді.'],
+  ['«Қолды жумаңдар, бұл зиян» деп жазылған бет.', '🧼', 'Зиянды', 'Бұл өтірік: қолды жуу керек!']
+].map(x => ({ q: x[0] + '<br>Бұл қандай ақпарат?', e: x[1], a: x[2], w: wr(x[2], ['Пайдалы', 'Зиянды']), h: x[3] }));
 D.priv = [
-  ['Свой домашний адрес', 'Нельзя', 'Адрес нельзя сообщать незнакомым людям.'],
-  ['Свой пароль', 'Нельзя', 'Пароль знают только ты и родители.'],
-  ['Свой номер телефона', 'Нельзя', 'Номер телефона — личная информация.'],
-  ['Свою фамилию и номер школы', 'Нельзя', 'По ним можно найти тебя.'],
-  ['Любимый мультфильм', 'Можно', 'Это не личная информация.'],
-  ['Любимый цвет', 'Можно', 'Это не опасно.'],
-  ['Фото, где видно твой дом и номер', 'Нельзя', 'По фото можно узнать, где ты живёшь.'],
-  ['Любимое блюдо', 'Можно', 'Это можно рассказать.']
-].map(x => ({ q: 'Можно ли рассказать незнакомцу в Интернете?<br><b>' + x[0] + '</b>', e: '🔒', a: x[1], w: wr(x[1], ['Можно', 'Нельзя']), h: x[2] }));
+  ['Өз үйіңнің мекенжайы', 'Болмайды', 'Мекенжайды бейтаныс адамдарға айтуға болмайды.'],
+  ['Өз құпия сөзің', 'Болмайды', 'Құпия сөзді тек сен және ата-анаң біледі.'],
+  ['Өз телефон нөмірің', 'Болмайды', 'Телефон нөмірі — жеке ақпарат.'],
+  ['Өз тегің және мектеп нөмірі', 'Болмайды', 'Олар арқылы сені табуға болады.'],
+  ['Сүйікті мультфильм', 'Болады', 'Бұл жеке ақпарат емес.'],
+  ['Сүйікті түс', 'Болады', 'Бұл қауіпті емес.'],
+  ['Үйің мен нөмірің көрінетін фото', 'Болмайды', 'Фото арқылы сенің қайда тұратыныңды білуге болады.'],
+  ['Сүйікті тағам', 'Болады', 'Мұны айтуға болады.']
+].map(x => ({ q: 'Интернеттегі бейтаныс адамға айтуға бола ма?<br><b>' + x[0] + '</b>', e: '🔒', a: x[1], w: wr(x[1], ['Болады', 'Болмайды']), h: x[2] }));
 D.safe = [
-  { q: 'Незнакомец в сети просит твой адрес. Что делать?', a: 'Не отвечать и рассказать взрослым', w: ['Отправить адрес', 'Отправить фото', 'Дать адрес друга'], wide: true, h: 'Личную информацию незнакомым не сообщают. Нужно рассказать взрослым.' },
-  { q: 'Тебе пришла странная ссылка. Что делать?', a: 'Не нажимать, показать взрослым', w: ['Сразу нажать', 'Переслать друзьям'], wide: true, h: 'Странные ссылки могут быть опасны.' },
-  { q: 'Какой пароль лучше?', a: 'Сложный, и никому его не говорить', w: ['12345', 'Моё имя', 'Мой день рождения'], wide: true, h: 'Пароль должен быть сложным, и его знают только ты и родители.' },
-  { q: 'Кому можно сказать свой пароль?', a: 'Только родителям', w: ['Другу из игры', 'Незнакомцу', 'Всему классу'], wide: true, h: 'Пароль знают только ты и родители.' },
-  { q: 'В сети тебя обижают или пугают. Что делать?', a: 'Рассказать взрослым', w: ['Молчать', 'Ответить грубо'], wide: true, h: 'Взрослые помогут. Всегда рассказывай им о таком.' },
-  { q: 'Любая ли информация в Интернете правдива?', a: 'Нет, не вся', w: ['Да, вся'], h: 'В Интернете бывает неправда. Важную информацию проверяют вместе со взрослыми.' }
+  { q: 'Желідегі бейтаныс адам сенің мекенжайыңды сұрайды. Не істеу керек?', a: 'Жауап бермей, ересектерге айту', w: ['Мекенжайды жіберу', 'Фото жіберу', 'Досының мекенжайын беру'], wide: true, h: 'Жеке ақпаратты бейтаныс адамдарға айтпайды. Ересектерге айту керек.' },
+  { q: 'Саған біртүрлі сілтеме келді. Не істеу керек?', a: 'Баспай, ересектерге көрсету', w: ['Бірден басу', 'Достарға жіберу'], wide: true, h: 'Біртүрлі сілтемелер қауіпті болуы мүмкін.' },
+  { q: 'Қандай құпия сөз жақсы?', a: 'Күрделі, әрі оны ешкімге айтпау', w: ['12345', 'Менің атым', 'Менің туған күнім'], wide: true, h: 'Құпия сөз күрделі болуы керек, оны тек сен және ата-анаң білесің.' },
+  { q: 'Құпия сөзіңді кімге айтуға болады?', a: 'Тек ата-анаға', w: ['Ойыннан танысқан досқа', 'Бейтаныс адамға', 'Бүкіл сыныпқа'], wide: true, h: 'Құпия сөзді тек сен және ата-анаң біледі.' },
+  { q: 'Желіде сені ренжітеді немесе қорқытады. Не істеу керек?', a: 'Ересектерге айту', w: ['Үндемеу', 'Дөрекі жауап беру'], wide: true, h: 'Ересектер көмектеседі. Олай жағдайды әрқашан оларға айт.' },
+  { q: 'Интернеттегі кез келген ақпарат шын ба?', a: 'Жоқ, бәрі емес', w: ['Иә, бәрі'], h: 'Интернетте өтірік те болады. Маңызды ақпаратты ересектермен бірге тексереді.' }
 ];
 D.gedT = [
-  { q: 'Линия, которая обводит фигуру, называется ...', a: 'контур', w: ['заливка', 'фон', 'палитра'], h: 'Контур — линия вокруг фигуры.' },
-  { q: 'Цвет внутри фигуры называется ...', a: 'заливка', w: ['контур', 'фон', 'палитра'], h: 'Заливка — цвет внутри фигуры.' },
-  { q: 'Цвет за всеми фигурами называется ...', a: 'фон', w: ['контур', 'заливка', 'палитра'], h: 'Фон — цвет холста позади фигур.' },
-  { q: 'Набор цветов, из которого мы выбираем, называется ...', a: 'палитра', w: ['контур', 'ластик', 'мышка'], h: 'Палитра — набор цветов.' },
-  { q: 'Какие стандартные фигуры есть в редакторе?', a: 'Круг, квадрат, треугольник', w: ['Кот, собака, слон', 'Яблоко, груша, слива', 'Стол, стул, шкаф'], wide: true, h: 'Стандартные фигуры: круг, квадрат, треугольник и другие.' },
-  { q: 'Из каких фигур можно нарисовать домик?', e: '🏠', a: 'Квадрат и треугольник сверху', w: ['Круг и круг', 'Только звезда'], wide: true, h: 'Стена — квадрат, а крыша — треугольник.' }
+  { q: 'Фигураны айналдыра сызатын сызық ... деп аталады.', a: 'контур', w: ['бояу', 'фон', 'палитра'], h: 'Контур — фигураның айналасындағы сызық.' },
+  { q: 'Фигураның ішіндегі түс ... деп аталады.', a: 'бояу', w: ['контур', 'фон', 'палитра'], h: 'Бояу — фигураның ішіндегі түс.' },
+  { q: 'Барлық фигураның артындағы түс ... деп аталады.', a: 'фон', w: ['контур', 'бояу', 'палитра'], h: 'Фон — фигуралардың артындағы кенептің түсі.' },
+  { q: 'Біз таңдайтын түстер жиынтығы ... деп аталады.', a: 'палитра', w: ['контур', 'өшіргіш', 'тінтуір'], h: 'Палитра — түстер жиынтығы.' },
+  { q: 'Редакторда қандай стандартты фигуралар бар?', a: 'Шеңбер, шаршы, үшбұрыш', w: ['Мысық, ит, піл', 'Алма, алмұрт, қара өрік', 'Үстел, орындық, шкаф'], wide: true, h: 'Стандартты фигуралар: шеңбер, шаршы, үшбұрыш және басқалар.' },
+  { q: 'Қандай фигуралардан үйшік салуға болады?', e: '🏠', a: 'Шаршы және үстінде үшбұрыш', w: ['Шеңбер және шеңбер', 'Тек жұлдыз'], wide: true, h: 'Қабырға — шаршы, ал төбе — үшбұрыш.' }
 ];
 D.gedE = [
-  { q: 'Что нужно сделать перед копированием фигуры?', a: 'Выделить её', w: ['Закрасить фон', 'Выключить компьютер', 'Повернуть её'], wide: true, h: 'Копировать можно только выделенный фрагмент.' },
-  { q: 'Как выделить фрагмент рисунка?', a: 'Обвести рамкой', w: ['Нажать «Повернуть»', 'Выбрать цвет фона'], wide: true, h: 'Выделение делают рамкой: прямоугольной или овальной.' },
-  { q: 'Какие инструменты делают копию фигуры?', a: 'Копировать и Вставить', w: ['Повернуть и Отразить', 'Вырезать и Отразить'], wide: true, h: 'Копировать запоминает фигуру, Вставить размещает её ещё раз.' },
-  { q: 'Какие инструменты переносят фигуру в другое место?', a: 'Вырезать и Вставить', w: ['Копировать и Отразить', 'Повернуть и Копировать'], wide: true, h: 'Вырезать убирает фигуру, Вставить кладёт её в новое место.' },
-  { q: 'Какой инструмент сделает зеркальное отражение?', a: 'Отразить', w: ['Вырезать', 'Вставить', 'Копировать'], h: 'Отразить переворачивает фигуру как в зеркале.' },
-  { q: 'Каким инструментом можно повернуть фигуру?', a: 'Повернуть', w: ['Вырезать', 'Вставить', 'Копировать'], h: 'Повернуть меняет наклон фигуры.' },
-  { q: 'Чем закрашивают фигуру одним щелчком?', e: '🪣', a: 'Заливкой цветом (ведёрко)', w: ['Копированием', 'Вырезанием'], wide: true, h: 'Ведёрко заливает фигуру или фон выбранным цветом.' }
+  { q: 'Фигураны көшірмес бұрын не істеу керек?', a: 'Оны белгілеу', w: ['Фонды бояу', 'Компьютерді өшіру', 'Оны бұру'], wide: true, h: 'Тек белгіленген бөлікті көшіруге болады.' },
+  { q: 'Сурет бөлігін қалай белгілейді?', a: 'Жақтаумен қоршау', w: ['«Бұру» түймесін басу', 'Фон түсін таңдау'], wide: true, h: 'Белгілеуді жақтаумен жасайды: төртбұрышты немесе сопақ.' },
+  { q: 'Қандай құралдар фигураның көшірмесін жасайды?', a: 'Көшіру және Қою', w: ['Бұру және Айналдыру', 'Қиып алу және Айналдыру'], wide: true, h: 'Көшіру фигураны есте сақтайды, Қою оны тағы бір рет орналастырады.' },
+  { q: 'Қандай құралдар фигураны басқа жерге көшіреді?', a: 'Қиып алу және Қою', w: ['Көшіру және Айналдыру', 'Бұру және Көшіру'], wide: true, h: 'Қиып алу фигураны жояды, Қою оны жаңа жерге қояды.' },
+  { q: 'Қандай құрал айна тәрізді шағылыстырады?', a: 'Айналдыру', w: ['Қиып алу', 'Қою', 'Көшіру'], h: 'Айналдыру фигураны айнадағыдай аударады.' },
+  { q: 'Фигураны қандай құралмен бұруға болады?', a: 'Бұру', w: ['Қиып алу', 'Қою', 'Көшіру'], h: 'Бұру фигураның еңкеюін өзгертеді.' },
+  { q: 'Фигураны бір шертумен немен бояйды?', e: '🪣', a: 'Түспен толтырумен (шелек)', w: ['Көшірумен', 'Қиып алумен'], wide: true, h: 'Шелек фигураны немесе фонды таңдалған түспен толтырады.' }
 ];
 D.algD = [
-  { q: 'Как называется понятный порядок действий, который ведёт к цели?', a: 'Алгоритм', w: ['Картинка', 'Мышка', 'Принтер'], h: 'Алгоритм — порядок действий, например, как почистить зубы.' },
-  { q: 'Один шаг в алгоритме называют ...', a: 'действие', w: ['игра', 'адрес', 'экран'], h: 'Действие — один шаг: открыть кран, взять щётку.' },
-  { q: 'Команда — это ...', a: 'приказ исполнителю сделать действие', w: ['название игры', 'цвет на экране', 'вид сети'], wide: true, h: 'Команда говорит исполнителю, что сделать: «Шаг вперёд!».' },
-  { q: 'Кто выполняет команды?', a: 'Исполнитель', w: ['Алгоритм', 'Клавиатура', 'Заливка'], h: 'Команды выполняет исполнитель: человек, робот или компьютер.' },
-  { q: 'Кто может быть исполнителем?', e: '🤖', a: 'Робот', w: ['Облако', 'Камень', 'Радуга'], h: 'Исполнитель умеет выполнять команды: робот, человек, компьютер.' },
-  { q: 'Что такое система команд исполнителя?', a: 'Все команды, которые он понимает', w: ['Название исполнителя', 'Его цвет', 'Его возраст'], wide: true, h: 'Исполнитель понимает только команды из своей системы.' },
-  { q: 'Робот понимает команды «вверх, вниз, влево, вправо». Можно ли приказать ему «Прыгни»?', e: '🤖', a: 'Нет, такой команды нет', w: ['Да, всегда', 'Только днём'], wide: true, h: 'Исполнитель выполняет только команды из своей системы.' }
+  { q: 'Мақсатқа жеткізетін түсінікті әрекеттер реті қалай аталады?', a: 'Алгоритм', w: ['Сурет', 'Тінтуір', 'Принтер'], h: 'Алгоритм — әрекеттер реті, мысалы, тісті қалай тазалау.' },
+  { q: 'Алгоритмдегі бір қадам ... деп аталады.', a: 'әрекет', w: ['ойын', 'мекенжай', 'экран'], h: 'Әрекет — бір қадам: шүмекті ашу, щетканы алу.' },
+  { q: 'Команда — бұл ...', a: 'орындаушыға әрекет жасауға берілетін бұйрық', w: ['ойынның атауы', 'экрандағы түс', 'желінің түрі'], wide: true, h: 'Команда орындаушыға не істеу керегін айтады: «Алға бір қадам!».' },
+  { q: 'Командаларды кім орындайды?', a: 'Орындаушы', w: ['Алгоритм', 'Пернетақта', 'Бояу'], h: 'Командаларды орындаушы орындайды: адам, робот немесе компьютер.' },
+  { q: 'Кім орындаушы бола алады?', e: '🤖', a: 'Робот', w: ['Бұлт', 'Тас', 'Кемпірқосақ'], h: 'Орындаушы командаларды орындай алады: робот, адам, компьютер.' },
+  { q: 'Орындаушының команда жүйесі деген не?', a: 'Ол түсінетін барлық командалар', w: ['Орындаушының атауы', 'Оның түсі', 'Оның жасы'], wide: true, h: 'Орындаушы тек өз жүйесіндегі командаларды ғана түсінеді.' },
+  { q: 'Робот «жоғары, төмен, солға, оңға» командаларын түсінеді. Оған «Секір» деп бұйыруға бола ма?', e: '🤖', a: 'Жоқ, мұндай команда жоқ', w: ['Иә, әрқашан', 'Тек күндіз'], wide: true, h: 'Орындаушы тек өз жүйесіндегі командаларды орындайды.' }
 ];
 D.algL = [
-  { q: 'Что из этого алгоритм?', a: 'Открыть кран, намылить руки, смыть мыло, вытереть', w: ['Красный шарик', 'Большой дом', 'Кот спит'], wide: true, h: 'Алгоритм — это порядок действий.' },
-  { q: 'Где в жизни используют алгоритм?', e: '🍲', a: 'Рецепт блюда', w: ['Облако на небе', 'Цвет травы', 'Тень от дерева'], wide: true, h: 'Рецепт — алгоритм приготовления блюда.' },
-  { q: 'Алгоритм перехода дороги. Что сделать первым?', e: '🚦', a: 'Остановиться у края дороги', w: ['Побежать', 'Закрыть глаза', 'Крикнуть'], wide: true, h: 'Сначала остановись, посмотри на светофор и по сторонам.' },
-  { q: 'Алгоритм чистки зубов: паста на щётке. Что дальше?', e: '🪥', a: 'Чистим зубы', w: ['Ложимся спать', 'Моем пол'], wide: true, h: 'После пасты на щётку нужно чистить зубы.' },
-  { q: 'Инструкция к конструктору или игре — это ...', a: 'алгоритм', w: ['картинка в рамке', 'мебель'], h: 'В инструкции шаги идут по порядку: это алгоритм.' },
-  { q: 'Что не является алгоритмом?', a: 'Красный воздушный шарик', w: ['Рецепт блина', 'Инструкция к игре', 'Правило перехода дороги'], wide: true, h: 'Шарик — предмет, а алгоритм — порядок действий.' }
+  { q: 'Мыналардың қайсысы алгоритм?', a: 'Шүмекті ашу, қолды сабындау, сабынды шаю, сүрту', w: ['Қызыл шар', 'Үлкен үй', 'Мысық ұйықтап жатыр'], wide: true, h: 'Алгоритм — бұл әрекеттер реті.' },
+  { q: 'Алгоритмді өмірде қайда қолданады?', e: '🍲', a: 'Тағам рецепті', w: ['Көктегі бұлт', 'Шөптің түсі', 'Ағаштың көлеңкесі'], wide: true, h: 'Рецепт — тағам әзірлеу алгоритмі.' },
+  { q: 'Жолдан өту алгоритмі. Алдымен не істеу керек?', e: '🚦', a: 'Жолдың шетінде тоқтау', w: ['Жүгіріп өту', 'Көзді жұму', 'Айқайлау'], wide: true, h: 'Алдымен тоқта, бағдаршамға және екі жаққа қара.' },
+  { q: 'Тісті тазалау алгоритмі: щеткаға паста жағылды. Одан әрі не?', e: '🪥', a: 'Тісті тазалаймыз', w: ['Ұйықтаймыз', 'Едені жуамыз'], wide: true, h: 'Щеткаға паста жаққаннан кейін тісті тазалау керек.' },
+  { q: 'Конструктордың немесе ойынның нұсқаулығы — бұл ...', a: 'алгоритм', w: ['жақтаудағы сурет', 'жиһаз'], h: 'Нұсқаулықта қадамдар ретімен жүреді: бұл — алгоритм.' },
+  { q: 'Қайсысы алгоритм емес?', a: 'Қызыл әуе шары', w: ['Құймақ рецепті', 'Ойын нұсқаулығы', 'Жолдан өту ережесі'], wide: true, h: 'Шар — зат, ал алгоритм — әрекеттер реті.' }
 ];
 Object.assign(GENS, { sense: qaGen(D.sense), organ: qaGen(D.organ), form: qaGen(D.form), chan: qaGen(D.chan), net: qaGen(D.net), trust: qaGen(D.trust), useful: qaGen(D.useful),
   priv: qaGen(D.priv), safe: qaGen(D.safe), gedT: qaGen(D.gedT), gedE: qaGen(D.gedE), algD: qaGen(D.algD), algL: qaGen(D.algL) });
@@ -823,13 +823,13 @@ Object.assign(GENS, { sense: qaGen(D.sense), organ: qaGen(D.organ), form: qaGen(
 /* ---- новые сцены ---- */
 SCENES.infoTap = function(stage, st, ctx){
   const seen = {}, need = st.need || st.cards.length;
-  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Нажми на картинку 👆</div></div>';
+  stage.innerHTML = '<div class="es-pick" id="i-p"></div><div class="es-card" id="i-c"><div class="tx">Суретті бас 👆</div></div>';
   $('#i-p', stage).innerHTML = st.cards.map((c, i) => '<button class="es-pb" data-i="' + i + '" aria-label="' + c.b + '">' + c.e + '<small>' + c.b + '</small></button>').join('');
   $$('.es-pb', stage).forEach(b => b.onclick = function(){
     const c = st.cards[+b.dataset.i]; seen[b.dataset.i] = 1; $$('.es-pb', stage).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     $('#i-c', stage).innerHTML = '<div class="em">' + c.e + '</div><div class="nm">' + (c.nm || c.b) + '</div><div class="tx">' + c.tx + '</div>';
     const n = Object.keys(seen).length;
-    if (n >= need){ ctx.fb('Здорово! Всё посмотрели.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено: ' + n + ' из ' + need + '.', 'info');
+    if (n >= need){ ctx.fb('Керемет! Бәрін қарадық.', 'ok'); ctx.done(); } else ctx.fb('Қаралды: ' + n + ' / ' + need + '.', 'info');
   });
 };
 SCENES.seqBuild = function(stage, st, ctx){
@@ -842,9 +842,9 @@ SCENES.seqBuild = function(stage, st, ctx){
       if (i === pos){
         b.disabled = true; b.style.visibility = 'hidden'; pos++;
         const li = document.createElement('li'); li.innerHTML = (it.e ? '<span class="dg-sqe">' + it.e + '</span> ' : '') + it.t; done.appendChild(li);
-        if (pos >= st.items.length){ ctx.fb(st.ok || 'Всё верно!', 'ok'); ctx.done(); } else ctx.fb('Верно! Что дальше?', 'ok');
+        if (pos >= st.items.length){ ctx.fb(st.ok || 'Бәрі дұрыс!', 'ok'); ctx.done(); } else ctx.fb('Дұрыс! Одан әрі не?', 'ok');
       } else {
-        ctx.miss(); ctx.fb('Пока не сюда. ' + (st.hint || 'Подумай, что идёт раньше.'), 'bad');
+        ctx.miss(); ctx.fb('Әзірге бұл жерге емес. ' + (st.hint || 'Одан бұрын не болатынын ойла.'), 'bad');
         b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope');
       }
     };
@@ -853,8 +853,9 @@ SCENES.seqBuild = function(stage, st, ctx){
 };
 /* --- мини-графический редактор --- */
 const PAL = [['красный', '#E8453C'], ['жёлтый', '#F5B400'], ['зелёный', '#3FAE5A'], ['синий', '#2F7BE6'], ['голубой', '#BFE3FF'], ['розовый', '#FF9EC4'], ['чёрный', '#25324A'], ['белый', '#FFFFFF']];
+const KZC = { 'красный': 'қызыл', 'жёлтый': 'сары', 'зелёный': 'жасыл', 'синий': 'көк', 'голубой': 'көгілдір', 'розовый': 'қызғылт', 'чёрный': 'қара', 'белый': 'ақ' };
 const palC = k => { if (k === 'нет') return 'none'; const p = PAL.find(x => x[0] === k); return p ? p[1] : '#fff'; };
-const SHP = [['circle', '⚪', 'Круг'], ['square', '⬜', 'Квадрат'], ['triangle', '🔺', 'Треугольник'], ['star', '⭐', 'Звезда'], ['arrow', '➡️', 'Стрелка']];
+const SHP = [['circle', '⚪', 'Шеңбер'], ['square', '⬜', 'Шаршы'], ['triangle', '🔺', 'Үшбұрыш'], ['star', '⭐', 'Жұлдыз'], ['arrow', '➡️', 'Көрсеткі']];
 function geoSVG(t, p){
   if (t === 'circle') return '<circle r="' + p + '"/>';
   if (t === 'square') return '<rect x="' + (-p) + '" y="' + (-p) + '" width="' + (2 * p) + '" height="' + (2 * p) + '" rx="4"/>';
@@ -867,7 +868,7 @@ SCENES.gEdit = function(stage, st, ctx){
   let ti = 0, drag = null;
   window.__ge = S;
   stage.innerHTML = '<div class="dg-task" id="g-task"></div><div class="dg-tb" id="g-tool"></div><div class="dg-tb" id="g-prop"></div><div class="dg-tb" id="g-pal"></div>' +
-    '<svg id="g-cv" class="dg-cv" viewBox="0 0 360 240" role="img" aria-label="Холст"></svg><div class="dg-tb" id="g-act"></div>';
+    '<svg id="g-cv" class="dg-cv" viewBox="0 0 360 240" role="img" aria-label="Кенеп"></svg><div class="dg-tb" id="g-act"></div>';
   const svg = $('#g-cv', stage);
   const snap = () => { S.hist.push(JSON.stringify({ shapes: S.shapes, bg: S.bg })); if (S.hist.length > 30) S.hist.shift(); };
   const hit = (x, y) => { for (let i = S.shapes.length - 1; i >= 0; i--){ const s = S.shapes[i]; if (Math.abs(x - s.x) <= s.s * 1.05 && Math.abs(y - s.y) <= s.s * 1.05) return s; } return null; };
@@ -887,31 +888,31 @@ SCENES.gEdit = function(stage, st, ctx){
   const btn = (a, label, on, extra) => '<button class="dg-b' + (on ? ' on' : '') + '" data-a="' + a + '"' + (extra || '') + '>' + label + '</button>';
   function drawUI(){
     const draw = st.ui !== 'edit';
-    $('#g-tool', stage).innerHTML = (draw ? btn('t:draw', '✏️ Рисовать', S.tool === 'draw') : '') + btn('t:select', '🔲 Выделить', S.tool === 'select') + btn('t:bucket', '🪣 Заливка', S.tool === 'bucket') + btn('undo', '↩️ Назад', false);
+    $('#g-tool', stage).innerHTML = (draw ? btn('t:draw', '✏️ Салу', S.tool === 'draw') : '') + btn('t:select', '🔲 Белгілеу', S.tool === 'select') + btn('t:bucket', '🪣 Бояу', S.tool === 'bucket') + btn('undo', '↩️ Артқа', false);
     $('#g-prop', stage).innerHTML = S.tool === 'draw'
-      ? SHP.map(x => btn('s:' + x[0], x[1] + '<small>' + x[2] + '</small>', S.shape === x[0])).join('') + '<span class="dg-sp"></span>' + btn('w:3', 'Контур: тонкий', S.sw === 3 && !S.dash) + btn('w:9', 'толстый', S.sw === 9 && !S.dash) + btn('w:d', 'пунктир', S.dash)
-      : S.tool === 'select' ? btn('f:rect', '▭ Рамка прямоугольная', S.form === 'rect') + btn('f:oval', '◯ Рамка овальная', S.form === 'oval') : '<span class="dg-hint">Выбери цвет заливки и нажми на фигуру или на фон</span>';
-    const tg = [['stroke', 'Линия', S.stroke], ['fill', 'Заливка', S.fill], ['bg', 'Фон', S.bg]];
+      ? SHP.map(x => btn('s:' + x[0], x[1] + '<small>' + x[2] + '</small>', S.shape === x[0])).join('') + '<span class="dg-sp"></span>' + btn('w:3', 'Контур: жіңішке', S.sw === 3 && !S.dash) + btn('w:9', 'жуан', S.sw === 9 && !S.dash) + btn('w:d', 'нүктелі сызық', S.dash)
+      : S.tool === 'select' ? btn('f:rect', '▭ Төртбұрышты жақтау', S.form === 'rect') + btn('f:oval', '◯ Сопақ жақтау', S.form === 'oval') : '<span class="dg-hint">Бояу түсін таңда да, фигураны немесе фонды бас</span>';
+    const tg = [['stroke', 'Сызық', S.stroke], ['fill', 'Бояу', S.fill], ['bg', 'Фон', S.bg]];
     $('#g-pal', stage).innerHTML = tg.map(t => '<button class="dg-b dg-t' + (S.target === t[0] ? ' on' : '') + '" data-a="g:' + t[0] + '"><i style="background:' + palC(t[2]) + (t[2] === 'нет' ? ';background:repeating-linear-gradient(45deg,#fff,#fff 3px,#f3a 3px,#f3a 5px)' : '') + '"></i>' + t[1] + '</button>').join('') +
-      '<div class="dg-sw">' + (S.target === 'fill' ? '<button class="dg-c" data-a="c:нет" title="без заливки" aria-label="без заливки" style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#f3a 3px,#f3a 5px)"></button>' : '') +
-      PAL.map(p => '<button class="dg-c" data-a="c:' + p[0] + '" title="' + p[0] + '" aria-label="' + p[0] + '" style="background:' + p[1] + '"></button>').join('') + '</div>';
-    $('#g-act', stage).innerHTML = st.ui === 'edit' ? btn('copy', '📄 Копировать') + btn('cut', '✂️ Вырезать') + btn('paste', '📋 Вставить') + btn('rot', '🔄 Повернуть') + btn('flip', '↔️ Отразить') : '';
+      '<div class="dg-sw">' + (S.target === 'fill' ? '<button class="dg-c" data-a="c:нет" title="толтырусыз" aria-label="толтырусыз" style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#f3a 3px,#f3a 5px)"></button>' : '') +
+      PAL.map(p => '<button class="dg-c" data-a="c:' + p[0] + '" title="' + KZC[p[0]] + '" aria-label="' + KZC[p[0]] + '" style="background:' + p[1] + '"></button>').join('') + '</div>';
+    $('#g-act', stage).innerHTML = st.ui === 'edit' ? btn('copy', '📄 Көшіру') + btn('cut', '✂️ Қиып алу') + btn('paste', '📋 Қою') + btn('rot', '🔄 Бұру') + btn('flip', '↔️ Айналдыру') : '';
   }
   function tasks(){
     const T = st.tasks; let h = '';
-    if (ti < T.length){ h = '<div class="dg-ti cur"><b>Задание ' + (ti + 1) + ' из ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>'; }
-    else h = '<div class="dg-ti ok">✅ Все ' + T.length + ' заданий выполнены!</div>';
+    if (ti < T.length){ h = '<div class="dg-ti cur"><b>Тапсырма ' + (ti + 1) + ' / ' + T.length + '.</b> ' + T[ti].t + (T[ti].h ? '<small>' + T[ti].h + '</small>' : '') + '</div>'; }
+    else h = '<div class="dg-ti ok">✅ Барлығы — ' + T.length + ' тапсырма орындалды!</div>';
     $('#g-task', stage).innerHTML = h;
   }
   function check(){
     const T = st.tasks;
     while (ti < T.length && T[ti].ok(S)){ ti++; }
     tasks();
-    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Все задания выполнены!', 'ok'); ctx.done(); }
+    if (ti >= T.length && !S.fin){ S.fin = true; ctx.fb('Барлық тапсырма орындалды!', 'ok'); ctx.done(); }
   }
   function upd(){ drawCanvas(); drawUI(); check(); }
   const msg = (t, k) => ctx.fb(t, k || 'info');
-  const needSel = () => { if (!S.sel.length){ msg('Сначала выдели фигуру инструментом «Выделить».', 'bad'); return false; } return true; };
+  const needSel = () => { if (!S.sel.length){ msg('Алдымен «Белгілеу» құралымен фигураны белгіле.', 'bad'); return false; } return true; };
   const pt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 240 / r.height]; };
   svg.onpointerdown = function(e){
     const [x, y] = pt(e); try { svg.setPointerCapture(e.pointerId); } catch(_){}
@@ -933,7 +934,7 @@ SCENES.gEdit = function(stage, st, ctx){
       S.sel = S.shapes.filter(s => S.form === 'oval' ? Math.pow((s.x - x - w / 2) / (w / 2), 2) + Math.pow((s.y - y - h / 2) / (h / 2), 2) <= 1 : (s.x >= x && s.x <= x + w && s.y >= y && s.y <= y + h)).map(s => s.id);
       S.log.push('select');
     }
-    if (S.sel.length) msg('Выделено фигур: ' + S.sel.length + '. Теперь можно копировать, вырезать, поворачивать.', 'ok'); else msg('Ничего не выделено. Обведи фигуру рамкой.', 'info');
+    if (S.sel.length) msg('Белгіленген фигура: ' + S.sel.length + '. Енді көшіруге, қиып алуға, бұруға болады.', 'ok'); else msg('Ештеңе белгіленген жоқ. Фигураны жақтаумен қорша.', 'info');
     upd();
   };
   stage.onclick = function(e){
@@ -945,9 +946,9 @@ SCENES.gEdit = function(stage, st, ctx){
     else if (a.indexOf('g:') === 0){ S.target = k; }
     else if (a.indexOf('c:') === 0){ S[S.target] = k; }
     else if (a === 'undo'){ const h = S.hist.pop(); if (h){ const o = JSON.parse(h); S.shapes = o.shapes; S.bg = o.bg; S.sel = []; } }
-    else if (a === 'copy'){ if (needSel()){ S.clip = S.shapes.filter(s => S.sel.indexOf(s.id) >= 0).map(s => Object.assign({}, s)); S.log.push('copy'); msg('Скопировано. Теперь нажми «Вставить».', 'ok'); } }
-    else if (a === 'cut'){ if (needSel()){ snap(); S.clip = S.shapes.filter(s => S.sel.indexOf(s.id) >= 0).map(s => Object.assign({}, s)); S.shapes = S.shapes.filter(s => S.sel.indexOf(s.id) < 0); S.sel = []; S.log.push('cut'); msg('Вырезано. Теперь нажми «Вставить».', 'ok'); } }
-    else if (a === 'paste'){ if (!S.clip.length) msg('Сначала скопируй или вырежи фигуру.', 'bad'); else { snap(); const ids = []; S.clip.forEach(c => { const n = Object.assign({}, c, { id: ++S.uid, x: Math.min(330, c.x + 50), y: Math.min(210, c.y + 40) }); S.shapes.push(n); ids.push(n.id); }); S.sel = ids; S.log.push('paste'); msg('Вставлено!', 'ok'); } }
+    else if (a === 'copy'){ if (needSel()){ S.clip = S.shapes.filter(s => S.sel.indexOf(s.id) >= 0).map(s => Object.assign({}, s)); S.log.push('copy'); msg('Көшірілді. Енді «Қою» түймесін бас.', 'ok'); } }
+    else if (a === 'cut'){ if (needSel()){ snap(); S.clip = S.shapes.filter(s => S.sel.indexOf(s.id) >= 0).map(s => Object.assign({}, s)); S.shapes = S.shapes.filter(s => S.sel.indexOf(s.id) < 0); S.sel = []; S.log.push('cut'); msg('Қиып алынды. Енді «Қою» түймесін бас.', 'ok'); } }
+    else if (a === 'paste'){ if (!S.clip.length) msg('Алдымен фигураны көшір немесе қиып ал.', 'bad'); else { snap(); const ids = []; S.clip.forEach(c => { const n = Object.assign({}, c, { id: ++S.uid, x: Math.min(330, c.x + 50), y: Math.min(210, c.y + 40) }); S.shapes.push(n); ids.push(n.id); }); S.sel = ids; S.log.push('paste'); msg('Қойылды!', 'ok'); } }
     else if (a === 'rot'){ if (needSel()){ snap(); S.shapes.forEach(s => { if (S.sel.indexOf(s.id) >= 0) s.rot = (s.rot + 90) % 360; }); S.log.push('rot'); } }
     else if (a === 'flip'){ if (needSel()){ snap(); S.shapes.forEach(s => { if (S.sel.indexOf(s.id) >= 0) s.flip = !s.flip; }); S.log.push('flip'); } }
     upd();
@@ -957,13 +958,13 @@ SCENES.gEdit = function(stage, st, ctx){
 /* --- робот-исполнитель --- */
 SCENES.robot = function(stage, st, ctx){
   let li = 0, prog = [], busy = false;
-  const DIR = { U: [0, -1, '⬆️', 'вверх'], D: [0, 1, '⬇️', 'вниз'], L: [-1, 0, '⬅️', 'влево'], R: [1, 0, '➡️', 'вправо'] };
+  const DIR = { U: [0, -1, '⬆️', 'жоғары'], D: [0, 1, '⬇️', 'төмен'], L: [-1, 0, '⬅️', 'солға'], R: [1, 0, '➡️', 'оңға'] };
   function level(){
     const L = st.levels[li], C = 52; prog = []; busy = false; window.__rb = { L: L, prog: prog };
-    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:4px">Уровень ' + (li + 1) + ' из ' + st.levels.length + '. Составь алгоритм: не больше ' + L.max + ' команд.</div>' +
+    stage.innerHTML = '<div class="tx" style="text-align:center;font-weight:800;color:#41566E;margin-bottom:4px">Деңгей ' + (li + 1) + ' / ' + st.levels.length + '. Алгоритм құр: ең көбі ' + L.max + ' команда.</div>' +
       '<div class="dg-grid" id="r-g" style="width:' + (L.cols * C) + 'px;height:' + (L.rows * C) + 'px"></div>' +
       '<div class="dg-prog" id="r-p"></div><div class="dg-tb" id="r-c">' + Object.keys(DIR).map(k => '<button class="dg-b dg-cmd" data-c="' + k + '">' + DIR[k][2] + '<small>' + DIR[k][3] + '</small></button>').join('') + '</div>' +
-      '<div class="dg-tb"><button class="dg-b dg-go" id="r-go">▶️ Пуск</button><button class="dg-b" id="r-del">⌫ Убрать</button><button class="dg-b" id="r-clr">🗑️ Сбросить</button></div>';
+      '<div class="dg-tb"><button class="dg-b dg-go" id="r-go">▶️ Іске қосу</button><button class="dg-b" id="r-del">⌫ Алып тастау</button><button class="dg-b" id="r-clr">🗑️ Тазалау</button></div>';
     const g = $('#r-g', stage); let pos = L.start.slice();
     const walls = L.walls.map(w => w.join(','));
     function draw(){
@@ -972,26 +973,26 @@ SCENES.robot = function(stage, st, ctx){
       h += '<div class="dg-bot" style="left:' + (pos[0] * C) + 'px;top:' + (pos[1] * C) + 'px;width:' + C + 'px;height:' + C + 'px">🤖</div>';
       g.innerHTML = h;
     }
-    function plist(){ $('#r-p', stage).innerHTML = prog.length ? prog.map((k, i) => '<span class="dg-pc">' + (i + 1) + DIR[k][2] + '</span>').join('') : '<span class="dg-hint">Нажимай команды: они встанут в алгоритм</span>'; }
+    function plist(){ $('#r-p', stage).innerHTML = prog.length ? prog.map((k, i) => '<span class="dg-pc">' + (i + 1) + DIR[k][2] + '</span>').join('') : '<span class="dg-hint">Командаларды бас: олар алгоритмге тіркеледі</span>'; }
     draw(); plist();
-    $$('#r-c .dg-b', stage).forEach(b => b.onclick = () => { if (busy) return; if (prog.length >= L.max){ ctx.fb('Это максимум команд. Убери лишнее.', 'bad'); return; } prog.push(b.dataset.c); plist(); });
+    $$('#r-c .dg-b', stage).forEach(b => b.onclick = () => { if (busy) return; if (prog.length >= L.max){ ctx.fb('Бұл — командалардың ең көп саны. Артығын алып таста.', 'bad'); return; } prog.push(b.dataset.c); plist(); });
     $('#r-del', stage).onclick = () => { if (!busy){ prog.pop(); plist(); } };
     $('#r-clr', stage).onclick = () => { if (!busy){ prog.length = 0; pos = L.start.slice(); draw(); plist(); ctx.fb('', 'info'); } };
     $('#r-go', stage).onclick = async function(){
-      if (busy) return; if (!prog.length){ ctx.fb('Сначала добавь команды.', 'bad'); return; }
+      if (busy) return; if (!prog.length){ ctx.fb('Алдымен командалар қос.', 'bad'); return; }
       busy = true; pos = L.start.slice(); draw(); let ok = true;
       for (const k of prog){
         await sleep(st.fast ? 20 : 380); if (!ctx.alive()) return;
         const nx = [pos[0] + DIR[k][0], pos[1] + DIR[k][1]];
-        if (nx[0] < 0 || nx[1] < 0 || nx[0] >= L.cols || nx[1] >= L.rows || walls.indexOf(nx.join(',')) >= 0){ ok = false; ctx.fb('Робот упёрся в стену! Найди ошибку в алгоритме.', 'bad'); ctx.miss(); break; }
+        if (nx[0] < 0 || nx[1] < 0 || nx[0] >= L.cols || nx[1] >= L.rows || walls.indexOf(nx.join(',')) >= 0){ ok = false; ctx.fb('Робот қабырғаға тіреліп қалды! Алгоритмдегі қатені тап.', 'bad'); ctx.miss(); break; }
         pos = nx; draw();
       }
       if (ok){
         if (pos[0] === L.goal[0] && pos[1] === L.goal[1]){
-          li++; if (li >= st.levels.length){ ctx.fb('Робот справился со всеми заданиями!', 'ok'); ctx.done(); return; }
-          ctx.fb('Робот дошёл до звезды! Следующий уровень.', 'ok'); setTimeout(() => { if (ctx.alive()) level(); }, st.fast ? 50 : 1100); return;
+          li++; if (li >= st.levels.length){ ctx.fb('Робот барлық тапсырманы орындады!', 'ok'); ctx.done(); return; }
+          ctx.fb('Робот жұлдызға жетті! Келесі деңгей.', 'ok'); setTimeout(() => { if (ctx.alive()) level(); }, st.fast ? 50 : 1100); return;
         }
-        ctx.fb('Робот не дошёл до звезды. Проверь порядок команд.', 'bad'); ctx.miss();
+        ctx.fb('Робот жұлдызға жетпеді. Командалардың ретін тексер.', 'bad'); ctx.miss();
       }
       await sleep(st.fast ? 20 : 700); if (!ctx.alive()) return; busy = false; pos = L.start.slice(); draw();
     };
@@ -1000,142 +1001,142 @@ SCENES.robot = function(stage, st, ctx){
 };
 /* ---- уроки ---- */
 const NEW_LESSONS = [
-  { id: 'd5', icon: '👀', title: 'Как мы получаем информацию', goal: 'Определять виды информации по способу восприятия',
+  { id: 'd5', icon: '👀', title: 'Біз ақпаратты қалай аламыз', goal: 'Ақпарат түрлерін қабылдау тәсілі бойынша анықтау',
     steps: [
-      { id: 'd5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Как мы получаем информацию',
+      { id: 'd5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Біз ақпаратты қалай аламыз',
         src: '../../../assets/video/grade1-digital-dig-d5.mp4', poster: '../../../assets/video/grade1-digital-dig-d5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd5s1', scene: 'infoTap', gate: true, title: 'Пять способов узнавать мир', cards: [
-        { e: '👀', b: 'Глаза', nm: 'Зрительная информация', tx: 'Мы получаем её глазами: картинки, буквы, сигнал светофора.' },
-        { e: '👂', b: 'Уши', nm: 'Слуховая информация', tx: 'Мы получаем её ушами: музыка, речь, звонок.' },
-        { e: '👃', b: 'Нос', nm: 'Обонятельная информация', tx: 'Мы получаем её носом: запах цветов, хлеба, дыма.' },
-        { e: '👅', b: 'Язык', nm: 'Вкусовая информация', tx: 'Мы получаем её языком: сладкое, кислое, солёное, горькое.' },
-        { e: '✋', b: 'Кожа', nm: 'Тактильная информация', tx: 'Мы получаем её кожей и руками: тёплое, холодное, гладкое, колючее.' }],
-        text: 'Привет! Это Барсик. Мир вокруг мы узнаём пятью способами. Глазами, ушами, носом, языком и кожей. Нажимай на картинки и узнавай, как называется каждая информация.' },
-      { id: 'd5s2', scene: 'quiz', gate: true, count: 5, gens: ['organ'], title: 'Чем мы воспринимаем?', text: 'Выбери, каким органом мы воспринимаем информацию.' },
-      { id: 'd5s3', scene: 'quiz', gate: true, count: 8, gens: ['sense'], title: 'Какая это информация?', text: 'Прочитай историю и скажи, какая это информация: зрительная, слуховая, обонятельная, вкусовая или тактильная.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd5s1', scene: 'infoTap', gate: true, title: 'Әлемді білудің бес тәсілі', cards: [
+        { e: '👀', b: 'Көз', nm: 'Көру ақпараты', tx: 'Біз оны көзбен аламыз: суреттер, әріптер, бағдаршам сигналы.' },
+        { e: '👂', b: 'Құлақ', nm: 'Есту ақпараты', tx: 'Біз оны құлақпен аламыз: музыка, сөйлеу, қоңырау.' },
+        { e: '👃', b: 'Мұрын', nm: 'Иіс сезу ақпараты', tx: 'Біз оны мұрынмен аламыз: гүлдің, нанның, түтіннің иісі.' },
+        { e: '👅', b: 'Тіл', nm: 'Дәм сезу ақпараты', tx: 'Біз оны тілмен аламыз: тәтті, қышқыл, тұзды, ащы.' },
+        { e: '✋', b: 'Тері', nm: 'Тию арқылы сезу ақпараты', tx: 'Біз оны теріміз бен қолмен аламыз: жылы, суық, тегіс, тікенекті.' }],
+        text: 'Сәлем! Бұл — Барсик. Айналамыздағы әлемді біз бес тәсілмен білеміз. Көзбен, құлақпен, мұрынмен, тілмен және терімен. Суреттерді бас та, әр ақпараттың қалай аталатынын біл.' },
+      { id: 'd5s2', scene: 'quiz', gate: true, count: 5, gens: ['organ'], title: 'Біз немен қабылдаймыз?', text: 'Ақпаратты қай мүшемен қабылдайтынымызды таңда.' },
+      { id: 'd5s3', scene: 'quiz', gate: true, count: 8, gens: ['sense'], title: 'Бұл қандай ақпарат?', text: 'Әңгімені оқып, бұл қандай ақпарат екенін айт: көру, есту, иіс сезу, дәм сезу немесе тию арқылы сезу.' }
     ] },
-  { id: 'd6', icon: '📝', title: 'Формы информации', goal: 'Различать информацию по форме: текст, числа, рисунки, звук, видео',
+  { id: 'd6', icon: '📝', title: 'Ақпарат түрлері', goal: 'Ақпаратты түрі бойынша ажырату: мәтін, сандар, суреттер, дыбыс, бейне',
     steps: [
-      { id: 'd6v0', scene: 'video', gate: true, silent: true, title: 'Видео: Формы информации',
+      { id: 'd6v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ақпарат түрлері',
         src: '../../../assets/video/grade1-digital-dig-d6.mp4', poster: '../../../assets/video/grade1-digital-dig-d6.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd6s1', scene: 'infoTap', gate: true, title: 'Как выглядит информация', cards: [
-        { e: '📝', b: 'Текст', nm: 'Текстовая информация', tx: 'Слова и буквы: сообщение, книга, подпись к картинке.' },
-        { e: '🔢', b: 'Числа', nm: 'Числовая информация', tx: 'Цифры и числа: цена, номер телефона, возраст.' },
-        { e: '🖼️', b: 'Рисунок', nm: 'Графическая информация', tx: 'Рисунки, фотографии, схемы и карты.' },
-        { e: '🎵', b: 'Звук', nm: 'Звуковая информация', tx: 'Музыка, песня, голос, шум.' },
-        { e: '🎬', b: 'Видео', nm: 'Видеоинформация', tx: 'Движущиеся картинки со звуком: мультфильм, ролик.' }],
-        text: 'Информацию можно записать по-разному. Это называется формой представления. Бывает текст, числа, рисунки, звук и видео. Нажимай на картинки.' },
-      { id: 'd6s2', scene: 'quiz', gate: true, count: 8, gens: ['form'], title: 'Какая это форма?', text: 'Определи, в какой форме представлена информация.' },
-      { id: 'd6s3', scene: 'quiz', gate: true, count: 8, gens: ['form', 'sense', 'organ'], title: 'Проверим себя', text: 'Повторим всё: способы восприятия и формы информации.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd6s1', scene: 'infoTap', gate: true, title: 'Ақпарат қандай болады', cards: [
+        { e: '📝', b: 'Мәтін', nm: 'Мәтіндік ақпарат', tx: 'Сөздер мен әріптер: хабарлама, кітап, суреттің жазуы.' },
+        { e: '🔢', b: 'Сандар', nm: 'Сандық ақпарат', tx: 'Цифрлар мен сандар: баға, телефон нөмірі, жас.' },
+        { e: '🖼️', b: 'Сурет', nm: 'Графикалық ақпарат', tx: 'Суреттер, фотосуреттер, сызбалар және карталар.' },
+        { e: '🎵', b: 'Дыбыс', nm: 'Дыбыстық ақпарат', tx: 'Музыка, ән, дауыс, шу.' },
+        { e: '🎬', b: 'Бейне', nm: 'Бейне ақпарат', tx: 'Дыбысы бар қозғалатын суреттер: мультфильм, бейне.' }],
+        text: 'Ақпаратты әртүрлі түрде жазуға болады. Бұл ұсыну түрі деп аталады. Мәтін, сандар, суреттер, дыбыс және бейне болады. Суреттерді бас.' },
+      { id: 'd6s2', scene: 'quiz', gate: true, count: 8, gens: ['form'], title: 'Бұл қандай түр?', text: 'Ақпарат қандай түрде берілгенін анықта.' },
+      { id: 'd6s3', scene: 'quiz', gate: true, count: 8, gens: ['form', 'sense', 'organ'], title: 'Өзімізді тексерейік', text: 'Бәрін қайталайық: қабылдау тәсілдері мен ақпарат түрлері.' }
     ] },
-  { id: 'd7', icon: '📡', title: 'Передача информации', goal: 'Приводить примеры источников, каналов связи и приёмников информации',
+  { id: 'd7', icon: '📡', title: 'Ақпаратты беру', goal: 'Ақпарат көздерінің, байланыс арналарының және қабылдағыштардың мысалдарын келтіру',
     steps: [
-      { id: 'd7v0', scene: 'video', gate: true, silent: true, title: 'Видео: Передача информации',
+      { id: 'd7v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Ақпаратты беру',
         src: '../../../assets/video/grade1-digital-dig-d7.mp4', poster: '../../../assets/video/grade1-digital-dig-d7.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd7s1', scene: 'infoTap', gate: true, title: 'Источник, канал, приёмник', cards: [
-        { e: '🗣️', b: 'Источник', nm: 'Источник информации', tx: 'Тот, кто передаёт информацию: учитель, мама, книга, телевизор.' },
-        { e: '📡', b: 'Канал связи', nm: 'Канал связи', tx: 'Путь, по которому идёт информация: воздух (голос), телефон, письмо, Интернет.' },
-        { e: '👂', b: 'Приёмник', nm: 'Приёмник информации', tx: 'Тот, кто получает информацию: ты, твои уши и глаза, телефон, компьютер.' }],
-        text: 'Когда мы передаём информацию, участвуют трое. Источник — кто передаёт. Канал связи — путь, по которому информация идёт. Приёмник — тот, кто получает. Нажимай на картинки.' },
-      { id: 'd7s2', scene: 'seqBuild', gate: true, title: 'Передача по телефону', q: 'Расставь по порядку: откуда идёт информация и куда.', hint: 'Сначала тот, кто говорит.', ok: 'Верно: источник, канал, приёмник!',
-        items: [{ e: '👩', t: 'Мама говорит (источник)' }, { e: '📱', t: 'Телефон передаёт голос (канал связи)' }, { e: '🧒', t: 'Ты слушаешь (приёмник)' }],
-        text: 'Мама звонит тебе по телефону. Расставь по порядку: источник, канал связи и приёмник.' },
-      { id: 'd7s3', scene: 'quiz', gate: true, count: 8, gens: ['chan'], title: 'Кто есть кто?', text: 'Найди в каждой истории источник, канал связи и приёмник информации.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd7s1', scene: 'infoTap', gate: true, title: 'Көз, арна, қабылдағыш', cards: [
+        { e: '🗣️', b: 'Көз', nm: 'Ақпарат көзі', tx: 'Ақпаратты жеткізетін: мұғалім, ана, кітап, теледидар.' },
+        { e: '📡', b: 'Байланыс арнасы', nm: 'Байланыс арнасы', tx: 'Ақпарат жүретін жол: ауа (дауыс), телефон, хат, Интернет.' },
+        { e: '👂', b: 'Қабылдағыш', nm: 'Ақпарат қабылдағышы', tx: 'Ақпаратты алатын: сен, сенің құлағың мен көзің, телефон, компьютер.' }],
+        text: 'Біз ақпарат бергенде үшеу қатысады. Көз — кім жеткізеді. Байланыс арнасы — ақпарат жүретін жол. Қабылдағыш — кім алады. Суреттерді бас.' },
+      { id: 'd7s2', scene: 'seqBuild', gate: true, title: 'Телефон арқылы беру', q: 'Ретімен қой: ақпарат қайдан қайда жүреді.', hint: 'Алдымен сөйлеп тұрған адам.', ok: 'Дұрыс: көз, арна, қабылдағыш!',
+        items: [{ e: '👩', t: 'Ана сөйлейді (көз)' }, { e: '📱', t: 'Телефон дауысты жеткізеді (байланыс арнасы)' }, { e: '🧒', t: 'Сен тыңдайсың (қабылдағыш)' }],
+        text: 'Анаң саған телефон соғып тұр. Ретімен қой: көз, байланыс арнасы және қабылдағыш.' },
+      { id: 'd7s3', scene: 'quiz', gate: true, count: 8, gens: ['chan'], title: 'Кім кім?', text: 'Әр әңгімеде ақпарат көзін, байланыс арнасын және қабылдағышты тап.' }
     ] },
-  { id: 'd8', icon: '🌐', title: 'Что такое Интернет', goal: 'Приводить примеры использования сети Интернет в жизни человека',
+  { id: 'd8', icon: '🌐', title: 'Интернет деген не', goal: 'Интернетті адам өмірінде қолдануға мысалдар келтіру',
     steps: [
-      { id: 'd8v0', scene: 'video', gate: true, silent: true, title: 'Видео: Что такое Интернет',
+      { id: 'd8v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Интернет деген не',
         src: '../../../assets/video/grade1-digital-dig-d8.mp4', poster: '../../../assets/video/grade1-digital-dig-d8.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd8s1', scene: 'infoTap', gate: true, title: 'Для чего нужен Интернет', cards: [
-        { e: '🌐', b: 'Сеть', nm: 'Что такое Интернет', tx: 'Интернет — большая сеть. Она соединяет компьютеры и телефоны по всему миру.' },
-        { e: '🔎', b: 'Поиск', nm: 'Искать информацию', tx: 'Можно найти ответ на вопрос: как растут цветы, где живут пингвины.' },
-        { e: '📚', b: 'Учёба', nm: 'Учиться', tx: 'Можно смотреть уроки, читать и выполнять задания.' },
-        { e: '💬', b: 'Общение', nm: 'Общаться', tx: 'Можно писать и звонить родным, показывать им фото и видео.' },
-        { e: '🎬', b: 'Отдых', nm: 'Отдыхать', tx: 'Можно слушать музыку, смотреть мультфильмы и играть.' }],
-        text: 'Интернет — это большая сеть, которая соединяет компьютеры и телефоны по всему миру. Нажимай на картинки и узнай, как люди используют Интернет.' },
-      { id: 'd8s2', scene: 'quiz', gate: true, count: 7, gens: ['net'], title: 'Как помогает Интернет?', text: 'Подумай, как можно использовать Интернет в жизни.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd8s1', scene: 'infoTap', gate: true, title: 'Интернет не үшін керек', cards: [
+        { e: '🌐', b: 'Желі', nm: 'Интернет деген не', tx: 'Интернет — үлкен желі. Ол бүкіл әлемдегі компьютерлер мен телефондарды байланыстырады.' },
+        { e: '🔎', b: 'Іздеу', nm: 'Ақпарат іздеу', tx: 'Сұраққа жауап табуға болады: гүлдер қалай өседі, пингвиндер қайда тұрады.' },
+        { e: '📚', b: 'Оқу', nm: 'Оқу', tx: 'Сабақтарды көруге, оқуға және тапсырмаларды орындауға болады.' },
+        { e: '💬', b: 'Қарым-қатынас', nm: 'Сөйлесу', tx: 'Туыстарға жазуға және қоңырау шалуға, оларға фото мен бейне көрсетуге болады.' },
+        { e: '🎬', b: 'Демалыс', nm: 'Демалу', tx: 'Музыка тыңдауға, мультфильм көруге және ойнауға болады.' }],
+        text: 'Интернет — бүкіл әлемдегі компьютерлер мен телефондарды байланыстыратын үлкен желі. Суреттерді бас та, адамдардың Интернетті қалай пайдаланатынын біл.' },
+      { id: 'd8s2', scene: 'quiz', gate: true, count: 7, gens: ['net'], title: 'Интернет қалай көмектеседі?', text: 'Интернетті өмірде қалай пайдалануға болатынын ойла.' }
     ] },
-  { id: 'd9', icon: '🛡️', title: 'Безопасность в сети', goal: 'Понимать, что не вся информация в сети достоверна и полезна, беречь личные данные',
+  { id: 'd9', icon: '🛡️', title: 'Желідегі қауіпсіздік', goal: 'Желідегі ақпараттың бәрі сенімді әрі пайдалы бола бермейтінін түсіну, жеке деректерді сақтау',
     steps: [
-      { id: 'd9v0', scene: 'video', gate: true, silent: true, title: 'Видео: Безопасность в сети',
+      { id: 'd9v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Желідегі қауіпсіздік',
         src: '../../../assets/video/grade1-digital-dig-d9.mp4', poster: '../../../assets/video/grade1-digital-dig-d9.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd9s1', scene: 'quiz', gate: true, count: 6, gens: ['trust'], title: 'Можно ли этому верить?', text: 'В Интернете не вся информация правдива. Бывают обманщики. Прочитай и реши, можно ли верить.' },
-      { id: 'd9s2', scene: 'quiz', gate: true, count: 6, gens: ['useful'], title: 'Полезная или вредная?', text: 'Информация бывает полезной, а бывает вредной. Подумай, какая она.' },
-      { id: 'd9s3', scene: 'quiz', gate: true, count: 8, gens: ['priv'], title: 'Личная информация', text: 'Личную информацию нельзя сообщать незнакомым людям: адрес, телефон, пароль, школу. Реши, что можно, а что нельзя.' },
-      { id: 'd9s4', scene: 'quiz', gate: true, count: 6, gens: ['safe', 'priv', 'trust'], title: 'Как вести себя в сети', text: 'Проверим, как ты умеешь защищать себя в Интернете. Если что-то странное, всегда расскажи взрослым.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd9s1', scene: 'quiz', gate: true, count: 6, gens: ['trust'], title: 'Бұған сенуге бола ма?', text: 'Интернеттегі ақпараттың бәрі шын емес. Алдаушылар да болады. Оқып, сенуге бола ма, жоқ па, шеш.' },
+      { id: 'd9s2', scene: 'quiz', gate: true, count: 6, gens: ['useful'], title: 'Пайдалы ма, зиянды ма?', text: 'Ақпарат пайдалы да, зиянды да болады. Оның қандай екенін ойла.' },
+      { id: 'd9s3', scene: 'quiz', gate: true, count: 8, gens: ['priv'], title: 'Жеке ақпарат', text: 'Жеке ақпаратты бейтаныс адамдарға айтуға болмайды: мекенжай, телефон, құпия сөз, мектеп. Нені айтуға болатынын, нені болмайтынын шеш.' },
+      { id: 'd9s4', scene: 'quiz', gate: true, count: 6, gens: ['safe', 'priv', 'trust'], title: 'Желіде өзіңді қалай ұстау керек', text: 'Интернетте өзіңді қалай қорғай алатыныңды тексерейік. Бірдеңе біртүрлі болса, ересектерге әрқашан айт.' }
     ] },
-  { id: 'd10', icon: '🎨', title: 'Рисуем фигурами', goal: 'Создавать изображение из стандартных фигур, выбирать цвет, контур, заливку и фон',
+  { id: 'd10', icon: '🎨', title: 'Фигуралармен сурет саламыз', goal: 'Стандартты фигуралардан сурет жасау, түсті, контурды, бояуды және фонды таңдау',
     steps: [
-      { id: 'd10v0', scene: 'video', gate: true, silent: true, title: 'Видео: Рисуем фигурами',
+      { id: 'd10v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Фигуралармен сурет саламыз',
         src: '../../../assets/video/grade1-digital-dig-d10.mp4', poster: '../../../assets/video/grade1-digital-dig-d10.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd10s1', scene: 'infoTap', gate: true, title: 'Графический редактор', cards: [
-        { e: '⭐', b: 'Фигуры', nm: 'Стандартные фигуры', tx: 'Круг, квадрат, треугольник, звезда, стрелка. Из них можно составить рисунок.' },
-        { e: '🎨', b: 'Палитра', nm: 'Палитра', tx: 'Палитра — набор цветов. Из неё выбирают цвет линии, заливки или фона.' },
-        { e: '🖍️', b: 'Контур', nm: 'Контур', tx: 'Контур — линия вокруг фигуры. Он может быть тонким, толстым или пунктиром.' },
-        { e: '🪣', b: 'Заливка', nm: 'Заливка', tx: 'Заливка — цвет внутри фигуры.' },
-        { e: '🖼️', b: 'Фон', nm: 'Фон', tx: 'Фон — цвет холста позади фигур.' }],
-        text: 'В графическом редакторе можно рисовать на компьютере. У редактора есть фигуры, палитра цветов, контур, заливка и фон. Нажимай на картинки.' },
-      { id: 'd10s2', scene: 'quiz', gate: true, count: 6, gens: ['gedT'], title: 'Как называется?', text: 'Вспомни названия: контур, заливка, фон и палитра.' },
-      { id: 'd10s3', scene: 'gEdit', gate: true, ui: 'draw', title: 'Рисуем в редакторе', tasks: [
-        { t: 'Нарисуй на холсте круг и квадрат', h: 'Выбери фигуру (Круг), нажми на холст. Потом выбери Квадрат и снова нажми на холст.', ok: S => S.shapes.some(s => s.type === 'circle') && S.shapes.some(s => s.type === 'square') },
-        { t: 'Выбери красный цвет линии и нарисуй треугольник', h: 'Внизу выбери «Линия», потом красный цвет. Затем фигура Треугольник и нажми на холст.', ok: S => S.shapes.some(s => s.type === 'triangle' && s.stroke === 'красный') },
-        { t: 'Выбери голубой цвет фона', h: 'Нажми кнопку «Фон», затем голубой цвет.', ok: S => S.bg === 'голубой' },
-        { t: 'Нарисуй фигуру с толстым контуром', h: 'Выбери «Контур: толстый» и нажми на холст.', ok: S => S.shapes.some(s => s.sw >= 9) },
-        { t: 'Нарисуй фигуру с жёлтой заливкой', h: 'Нажми «Заливка», выбери жёлтый цвет, потом нарисуй любую фигуру.', ok: S => S.shapes.some(s => s.fill === 'жёлтый') }],
-        text: 'Теперь попробуй сам! Выполняй задания по порядку. Нажимай на кнопки с фигурами и цветами, потом на холст.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd10s1', scene: 'infoTap', gate: true, title: 'Графикалық редактор', cards: [
+        { e: '⭐', b: 'Фигуралар', nm: 'Стандартты фигуралар', tx: 'Шеңбер, шаршы, үшбұрыш, жұлдыз, көрсеткі. Олардан сурет құрастыруға болады.' },
+        { e: '🎨', b: 'Палитра', nm: 'Палитра', tx: 'Палитра — түстер жиынтығы. Одан сызықтың, бояудың немесе фонның түсін таңдайды.' },
+        { e: '🖍️', b: 'Контур', nm: 'Контур', tx: 'Контур — фигураның айналасындағы сызық. Ол жіңішке, жуан немесе нүктелі сызықты болуы мүмкін.' },
+        { e: '🪣', b: 'Бояу', nm: 'Бояу', tx: 'Бояу — фигураның ішіндегі түс.' },
+        { e: '🖼️', b: 'Фон', nm: 'Фон', tx: 'Фон — фигуралардың артындағы кенептің түсі.' }],
+        text: 'Графикалық редакторда компьютерде сурет салуға болады. Редакторда фигуралар, түстер палитрасы, контур, бояу және фон бар. Суреттерді бас.' },
+      { id: 'd10s2', scene: 'quiz', gate: true, count: 6, gens: ['gedT'], title: 'Бұл қалай аталады?', text: 'Атауларды еске түсір: контур, бояу, фон және палитра.' },
+      { id: 'd10s3', scene: 'gEdit', gate: true, ui: 'draw', title: 'Редакторда сурет саламыз', tasks: [
+        { t: 'Кенепке шеңбер мен шаршы сал', h: 'Фигураны (Шеңбер) таңда да, кенепті бас. Содан кейін Шаршыны таңда да, кенепті тағы бас.', ok: S => S.shapes.some(s => s.type === 'circle') && S.shapes.some(s => s.type === 'square') },
+        { t: 'Сызықтың қызыл түсін таңда да, үшбұрыш сал', h: 'Төменнен «Сызық» таңда, содан кейін қызыл түсті. Одан кейін Үшбұрыш фигурасын таңда да, кенепті бас.', ok: S => S.shapes.some(s => s.type === 'triangle' && s.stroke === 'красный') },
+        { t: 'Фонның көк түсін таңда', h: '«Фон» түймесін бас, содан кейін көгілдір түсті таңда.', ok: S => S.bg === 'голубой' },
+        { t: 'Контуры жуан фигура сал', h: '«Контур: жуан» таңда да, кенепті бас.', ok: S => S.shapes.some(s => s.sw >= 9) },
+        { t: 'Сары бояулы фигура сал', h: '«Бояу» түймесін бас, сары түсті таңда, содан кейін кез келген фигура сал.', ok: S => S.shapes.some(s => s.fill === 'жёлтый') }],
+        text: 'Енді өзің байқап көр! Тапсырмаларды ретімен орында. Фигуралар мен түстері бар түймелерді бас, содан кейін кенепті бас.' }
     ] },
-  { id: 'd11', icon: '✂️', title: 'Правим рисунок', goal: 'Выделять фрагмент, копировать, вырезать, вставлять, поворачивать и отражать, закрашивать',
+  { id: 'd11', icon: '✂️', title: 'Суретті түзетеміз', goal: 'Бөлікті белгілеу, көшіру, қиып алу, қою, бұру және айналдыру, бояу',
     steps: [
-      { id: 'd11v0', scene: 'video', gate: true, silent: true, title: 'Видео: Правим рисунок',
+      { id: 'd11v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Суретті түзетеміз',
         src: '../../../assets/video/grade1-digital-dig-d11.mp4', poster: '../../../assets/video/grade1-digital-dig-d11.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd11s1', scene: 'infoTap', gate: true, title: 'Инструменты правки', cards: [
-        { e: '🔲', b: 'Выделить', nm: 'Выделение', tx: 'Чтобы работать с фрагментом, его нужно выделить рамкой: прямоугольной или овальной.' },
-        { e: '📄', b: 'Копировать', nm: 'Копировать и вставить', tx: 'Копировать запоминает фрагмент, Вставить кладёт его ещё раз. Так получается копия.' },
-        { e: '✂️', b: 'Вырезать', nm: 'Вырезать и вставить', tx: 'Вырезать убирает фрагмент, Вставить кладёт его в другое место.' },
-        { e: '🔄', b: 'Повернуть', nm: 'Повернуть', tx: 'Поворот наклоняет фигуру: на четверть оборота за раз.' },
-        { e: '↔️', b: 'Отразить', nm: 'Отразить', tx: 'Отражение переворачивает фигуру как в зеркале.' },
-        { e: '🪣', b: 'Заливка', nm: 'Заливка цветом', tx: 'Выбери цвет, нажми на фигуру — она закрасится. Нажми на фон — закрасится фон.' }],
-        text: 'Рисунок можно править. Выделить фрагмент, скопировать, вырезать, вставить, повернуть, отразить и закрасить. Нажимай на картинки.' },
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd11s1', scene: 'infoTap', gate: true, title: 'Түзету құралдары', cards: [
+        { e: '🔲', b: 'Белгілеу', nm: 'Белгілеу', tx: 'Бөлікпен жұмыс істеу үшін оны жақтаумен белгілеу керек: төртбұрышты немесе сопақ.' },
+        { e: '📄', b: 'Көшіру', nm: 'Көшіру және қою', tx: 'Көшіру бөлікті есте сақтайды, Қою оны тағы бір рет орналастырады. Осылай көшірме шығады.' },
+        { e: '✂️', b: 'Қиып алу', nm: 'Қиып алу және қою', tx: 'Қиып алу бөлікті жояды, Қою оны басқа жерге қояды.' },
+        { e: '🔄', b: 'Бұру', nm: 'Бұру', tx: 'Бұру фигураны еңкейтеді: бір рет басқанда төрттен бір айналым.' },
+        { e: '↔️', b: 'Айналдыру', nm: 'Айналдыру', tx: 'Айналдыру фигураны айнадағыдай аударады.' },
+        { e: '🪣', b: 'Бояу', nm: 'Түспен толтыру', tx: 'Түсті таңда да, фигураны бас — ол боялады. Фонды бассаң — фон боялады.' }],
+        text: 'Суретті түзетуге болады. Бөлікті белгілеу, көшіру, қиып алу, қою, бұру, айналдыру және бояу. Суреттерді бас.' },
       { id: 'd11s2', scene: 'gEdit', gate: true, ui: 'edit',
         pre: [{ type: 'circle', x: 70, y: 70, stroke: 'зелёный', fill: 'голубой' }, { type: 'square', x: 180, y: 70, stroke: 'чёрный', fill: 'белый' }, { type: 'arrow', x: 120, y: 170, stroke: 'красный', fill: 'розовый' }],
-        title: 'Правим картинку', tasks: [
-          { t: 'Выдели круг рамкой', h: 'Выбери «Выделить» и обведи круг рамкой: нажми и тяни.', ok: S => S.sel.some(id => (S.shapes.find(s => s.id === id) || {}).type === 'circle') },
-          { t: 'Скопируй круг и вставь копию', h: 'Нажми «Копировать», затем «Вставить».', ok: S => S.shapes.filter(s => s.type === 'circle').length >= 2 },
-          { t: 'Вырежь квадрат и вставь его в другое место', h: 'Выдели квадрат, нажми «Вырезать», потом «Вставить».', ok: S => S.log.indexOf('cut') >= 0 && S.log.lastIndexOf('paste') > S.log.indexOf('cut') && S.shapes.filter(s => s.type === 'square').length === 1 },
-          { t: 'Поверни стрелку', h: 'Выдели стрелку и нажми «Повернуть».', ok: S => S.shapes.some(s => s.type === 'arrow' && s.rot !== 0) },
-          { t: 'Отрази стрелку', h: 'Стрелка выделена? Нажми «Отразить».', ok: S => S.shapes.some(s => s.type === 'arrow' && s.flip) },
-          { t: 'Закрась квадрат красным инструментом «Заливка»', h: 'Выбери «Заливка», цель «Заливка» в палитре и красный цвет. Нажми на квадрат.', ok: S => S.shapes.some(s => s.type === 'square' && s.fill === 'красный') && S.log.indexOf('bucket') >= 0 }],
-        text: 'На холсте уже есть три фигуры. Выполняй задания по порядку: выдели, скопируй, вырежи, поверни, отрази и закрась.' },
-      { id: 'd11s3', scene: 'quiz', gate: true, count: 6, gens: ['gedE', 'gedT'], title: 'Что делает инструмент?', text: 'Вспомни, что делает каждый инструмент.' }
+        title: 'Суретті түзетеміз', tasks: [
+          { t: 'Шеңберді жақтаумен белгіле', h: '«Белгілеу» таңда да, шеңберді жақтаумен қорша: басып, сүйре.', ok: S => S.sel.some(id => (S.shapes.find(s => s.id === id) || {}).type === 'circle') },
+          { t: 'Шеңберді көшіріп, көшірмесін қой', h: '«Көшіру» түймесін бас, содан кейін «Қою».', ok: S => S.shapes.filter(s => s.type === 'circle').length >= 2 },
+          { t: 'Шаршыны қиып алып, басқа жерге қой', h: 'Шаршыны белгіле, «Қиып алу» түймесін бас, содан кейін «Қою».', ok: S => S.log.indexOf('cut') >= 0 && S.log.lastIndexOf('paste') > S.log.indexOf('cut') && S.shapes.filter(s => s.type === 'square').length === 1 },
+          { t: 'Көрсеткіні бұр', h: 'Көрсеткіні белгіле де, «Бұру» түймесін бас.', ok: S => S.shapes.some(s => s.type === 'arrow' && s.rot !== 0) },
+          { t: 'Көрсеткіні айналдыр', h: 'Көрсеткі белгіленді ме? «Айналдыру» түймесін бас.', ok: S => S.shapes.some(s => s.type === 'arrow' && s.flip) },
+          { t: 'Шаршыны «Бояу» құралымен қызылға боя', h: '«Бояу» таңда, палитрадағы «Бояу» нысанасын және қызыл түсті таңда. Шаршыны бас.', ok: S => S.shapes.some(s => s.type === 'square' && s.fill === 'красный') && S.log.indexOf('bucket') >= 0 }],
+        text: 'Кенепте үш фигура бар. Тапсырмаларды ретімен орында: белгіле, көшір, қиып ал, бұр, айналдыр және боя.' },
+      { id: 'd11s3', scene: 'quiz', gate: true, count: 6, gens: ['gedE', 'gedT'], title: 'Құрал не істейді?', text: 'Әр құралдың не істейтінін еске түсір.' }
     ] },
-  { id: 'd12', icon: '🤖', title: 'Алгоритмы и роботы', goal: 'Объяснять понятия алгоритм, действие, команда; определять исполнителя и систему команд; приводить примеры алгоритмов',
+  { id: 'd12', icon: '🤖', title: 'Алгоритмдер және роботтар', goal: 'Алгоритм, әрекет, команда ұғымдарын түсіндіру; орындаушы мен команда жүйесін анықтау; алгоритм мысалдарын келтіру',
     steps: [
-      { id: 'd12v0', scene: 'video', gate: true, silent: true, title: 'Видео: Алгоритмы и роботы',
+      { id: 'd12v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Алгоритмдер және роботтар',
         src: '../../../assets/video/grade1-digital-dig-d12.mp4', poster: '../../../assets/video/grade1-digital-dig-d12.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 'd12s1', scene: 'infoTap', gate: true, title: 'Слова-помощники', cards: [
-        { e: '📋', b: 'Алгоритм', nm: 'Алгоритм', tx: 'Понятный порядок действий, который ведёт к цели. Например: как помыть руки.' },
-        { e: '👣', b: 'Действие', nm: 'Действие', tx: 'Один шаг: открыть кран, взять мыло.' },
-        { e: '📣', b: 'Команда', nm: 'Команда', tx: 'Приказ исполнителю сделать одно действие: «Шаг вперёд!».' },
-        { e: '🤖', b: 'Исполнитель', nm: 'Исполнитель', tx: 'Тот, кто выполняет команды: человек, робот или компьютер.' },
-        { e: '🔤', b: 'Система команд', nm: 'Система команд', tx: 'Все команды, которые понимает исполнитель. Наш робот знает четыре: вверх, вниз, влево, вправо.' }],
-        text: 'Сегодня узнаем важные слова. Алгоритм — порядок действий. Действие — один шаг. Команда — приказ. Исполнитель — тот, кто выполняет команды. А система команд — это все команды, которые он понимает.' },
-      { id: 'd12s2', scene: 'quiz', gate: true, count: 7, gens: ['algD'], title: 'Что это за слово?', text: 'Вспомни слова: алгоритм, действие, команда, исполнитель, система команд.' },
-      { id: 'd12s3', scene: 'robot', gate: true, title: 'Управляем роботом', levels: [
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 'd12s1', scene: 'infoTap', gate: true, title: 'Көмекші сөздер', cards: [
+        { e: '📋', b: 'Алгоритм', nm: 'Алгоритм', tx: 'Мақсатқа жеткізетін түсінікті әрекеттер реті. Мысалы: қолды қалай жуу керек.' },
+        { e: '👣', b: 'Әрекет', nm: 'Әрекет', tx: 'Бір қадам: шүмекті ашу, сабын алу.' },
+        { e: '📣', b: 'Команда', nm: 'Команда', tx: 'Орындаушыға бір әрекет жасау туралы бұйрық: «Алға бір қадам!».' },
+        { e: '🤖', b: 'Орындаушы', nm: 'Орындаушы', tx: 'Командаларды орындайтын: адам, робот немесе компьютер.' },
+        { e: '🔤', b: 'Команда жүйесі', nm: 'Команда жүйесі', tx: 'Орындаушы түсінетін барлық командалар. Біздің робот төртеуін біледі: жоғары, төмен, солға, оңға.' }],
+        text: 'Бүгін маңызды сөздерді білеміз. Алгоритм — әрекеттер реті. Әрекет — бір қадам. Команда — бұйрық. Орындаушы — командаларды орындайтын. Ал команда жүйесі — ол түсінетін барлық командалар.' },
+      { id: 'd12s2', scene: 'quiz', gate: true, count: 7, gens: ['algD'], title: 'Бұл қандай сөз?', text: 'Сөздерді еске түсір: алгоритм, әрекет, команда, орындаушы, команда жүйесі.' },
+      { id: 'd12s3', scene: 'robot', gate: true, title: 'Роботты басқарамыз', levels: [
         { cols: 4, rows: 3, start: [0, 0], goal: [3, 0], walls: [], max: 4, sol: 'RRR' },
         { cols: 4, rows: 3, start: [0, 2], goal: [3, 0], walls: [[1, 2], [1, 1]], max: 6, sol: 'UURRR' },
         { cols: 5, rows: 4, start: [0, 0], goal: [4, 3], walls: [[1, 0], [1, 1], [3, 2], [3, 3]], max: 10, sol: 'DDRRURRDD' }],
-        text: 'Ты исполнитель команд для робота. Составь алгоритм из команд так, чтобы робот дошёл до звезды и не упёрся в стену. Нажимай команды, потом «Пуск».' },
-      { id: 'd12s4', scene: 'quiz', gate: true, count: 6, gens: ['algL'], title: 'Алгоритмы в жизни', text: 'Алгоритмы есть везде: в рецептах, инструкциях, правилах. Найди примеры.' },
-      { id: 'd12s5', scene: 'quiz', gate: true, count: 12, gens: ['devName', 'devDo', 'ruleYN', 'algFirst', 'sense', 'form', 'chan', 'net', 'trust', 'priv', 'gedE', 'algD'], title: 'Смешанные задания', text: 'Последняя проверка курса: устройства, информация, Интернет, редактор и алгоритмы.' },
-      { id: 'd12s6', scene: 'finale', title: 'Курс пройден!', text: 'Теперь ты знаешь устройства компьютера, виды информации, правила безопасности в Интернете, умеешь рисовать в графическом редакторе и составлять алгоритмы для робота. Дальше тренируйся в играх. Я буду рядом!' }
+        text: 'Сен робот үшін командалардың орындаушысысың. Робот жұлдызға жетіп, қабырғаға тіреліп қалмайтындай командалардан алгоритм құр. Командаларды бас, содан кейін «Іске қосу».' },
+      { id: 'd12s4', scene: 'quiz', gate: true, count: 6, gens: ['algL'], title: 'Өмірдегі алгоритмдер', text: 'Алгоритмдер барлық жерде бар: рецепттерде, нұсқаулықтарда, ережелерде. Мысалдар тап.' },
+      { id: 'd12s5', scene: 'quiz', gate: true, count: 12, gens: ['devName', 'devDo', 'ruleYN', 'algFirst', 'sense', 'form', 'chan', 'net', 'trust', 'priv', 'gedE', 'algD'], title: 'Аралас тапсырмалар', text: 'Курстың соңғы тексеруі: құрылғылар, ақпарат, Интернет, редактор және алгоритмдер.' },
+      { id: 'd12s6', scene: 'finale', title: 'Курс аяқталды!', text: 'Енді сен компьютер құрылғыларын, ақпарат түрлерін, Интернеттегі қауіпсіздік ережелерін білесің, графикалық редакторда сурет сала аласың және робот үшін алгоритмдер құра аласың. Әрі қарай ойындарда жаттық. Мен жанымда боламын!' }
     ] }
 ];
 (function(){
@@ -1148,9 +1149,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -1162,7 +1163,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -1173,7 +1174,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Все игры по цифровой грамотности →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="index.html">Цифрлық сауаттылық бойынша барлық ойындар →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -1186,11 +1187,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -1203,15 +1204,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -1236,7 +1237,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -1246,10 +1247,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
