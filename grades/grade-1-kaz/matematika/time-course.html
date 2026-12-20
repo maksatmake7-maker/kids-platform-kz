@@ -6,7 +6,7 @@
 <script src="../../../assets/stats.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс: Время и часы — Білім Аралы</title>
+<title>Курс: Уақыт — Білім Аралы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/styles.css">
@@ -290,12 +290,12 @@
     <a href="index.html" class="ac-back" style="margin-bottom:14px">← Математика</a>
     <div class="ac-card">
       <div id="ac-mapbs" style="width:118px;margin:0 auto 4px" aria-hidden="true"></div>
-      <h1>Курс: Время и часы</h1>
-      <p class="ac-sub">5 уроков · части суток, раньше и позже, часы, неделя, месяц, год · с играми и проверкой</p>
-      <p class="ac-note">🧪 Новый курс в обновлённом формате</p>
+      <h1>Курс: Уақыт</h1>
+      <p class="ac-sub">5 сабақ · тәулік бөліктері, сағат, апта күндері, айлар · ойындармен және тексерумен</p>
+      <p class="ac-note">🧪 Жаңартылған форматтағы жаңа курс</p>
       <div class="ac-progress">
         <div class="ac-progress-bar"><div class="ac-progress-fill" id="ac-pfill" style="width:0%"></div></div>
-        <div class="ac-progress-txt" id="ac-ptxt">0 из 5</div>
+        <div class="ac-progress-txt" id="ac-ptxt">0 / 5</div>
       </div>
       <div class="ac-map" id="ac-map"></div>
     </div>
@@ -304,7 +304,7 @@
   <!-- ===== УРОК ===== -->
   <section id="ac-v-lesson" style="display:none">
     <div class="ac-topbar">
-      <button class="ac-back" id="ac-tomap">← К карте курса</button>
+      <button class="ac-back" id="ac-tomap">← Курс картасына</button>
       <div class="ac-dots" id="ac-dots"></div>
     </div>
     <div class="ac-card">
@@ -318,14 +318,14 @@
         <div class="ac-bubble" id="ac-bubble"></div>
       </div>
       <div class="ac-speakrow">
-        <button class="ac-speak" id="ac-speak">🔊 Послушать</button>
-        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик читает вслух сам</label>
+        <button class="ac-speak" id="ac-speak">🔊 Тыңдау</button>
+        <label class="ac-auto"><input type="checkbox" id="ac-auto"> Барсик өзі дауыстап оқиды</label>
       </div>
       <div class="ac-stage" id="ac-stage"></div>
       <div class="ac-fb" id="ac-fb" aria-live="polite"></div>
       <div class="ac-nav">
-        <button class="ac-btn ac-alt" id="ac-prev">← Назад</button>
-        <button class="ac-btn ac-go" id="ac-next">Дальше →</button>
+        <button class="ac-btn ac-alt" id="ac-prev">← Артқа</button>
+        <button class="ac-btn ac-go" id="ac-next">Әрі қарай →</button>
       </div>
     </div>
   </section>
@@ -334,12 +334,12 @@
   <section id="ac-v-end" style="display:none">
     <div class="ac-card ac-finish">
       <div id="ac-endbs" style="width:170px;margin:0 auto" aria-hidden="true"></div>
-      <h2 id="ac-endtitle">Урок пройден!</h2>
+      <h2 id="ac-endtitle">Сабақ өтілді!</h2>
       <div class="ac-stars" id="ac-endstars"></div>
       <p class="ac-sub" id="ac-endtext"></p>
       <div class="ac-actions" style="margin-top:18px">
-        <button class="ac-btn ac-alt" id="ac-endmap">К карте курса</button>
-        <button class="ac-btn ac-go" id="ac-endnext">Следующий урок →</button>
+        <button class="ac-btn ac-alt" id="ac-endmap">Курс картасына</button>
+        <button class="ac-btn ac-go" id="ac-endnext">Келесі сабақ →</button>
       </div>
     </div>
   </section>
@@ -364,7 +364,7 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PRAISE = ['Верно! 🎉', 'Отлично! ⭐', 'Молодец! 👏', 'Так держать! 🚀', 'Точно! ✅'];
+const PRAISE = ['Дұрыс! 🎉', 'Тамаша! ⭐', 'Жарайсың! 👏', 'Осылай жалғастыр! 🚀', 'Дәл солай! ✅'];
 function nums(correct, lo, hi){ // 4 варианта ответа
   const set = new Set([correct]);
   const near = shuffle([correct - 2, correct - 1, correct + 1, correct + 2, correct + 3, correct - 3]).filter(x => x >= lo && x <= hi);
@@ -405,7 +405,7 @@ function hareG(){
 function Line(maxN){
   const W = 680, X0 = 34, DX = (W - 2*X0) / maxN, LY = 128, HY = 112;
   const xAt = n => X0 + n * DX;
-  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Числовой луч">';
+  let s = '<svg class="ac-nl" viewBox="0 0 ' + W + ' 180" role="img" aria-label="Сан түзуі">';
   s += '<line x1="' + (X0 - 14) + '" y1="' + LY + '" x2="' + (W - X0 + 18) + '" y2="' + LY + '" stroke="#1D3557" stroke-width="4" stroke-linecap="round"/>';
   s += '<path d="M' + (W - X0 + 10) + ' ' + (LY - 8) + ' L' + (W - X0 + 22) + ' ' + LY + ' L' + (W - X0 + 10) + ' ' + (LY + 8) + '" fill="none" stroke="#1D3557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g class="nl-arcs"></g>';
@@ -466,7 +466,7 @@ let BSE = null;
 const bsTalk = on => { if (BS) BS.talk(on); };
 const bsReact = (s, ms) => { if (BS) BS.react(s, ms); };
 function ttsClean(t){
-  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' плюс ').replace(/=/g, ' равно ').replace(/[−–]/g, ' минус ').replace(/≠/g, ' не равно ').replace(/☐/g, ' окошко ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
+  return t.replace(/<[^>]+>/g, ' ').replace(/\+/g, ' қосу ').replace(/=/g, ' тең ').replace(/[−–]/g, ' алу ').replace(/≠/g, ' тең емес ').replace(/☐/g, ' жасырын сан ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim();
 }
 const MALE_RE = /pavel|dmitri|dmitry|dmitriy|yuri|yury|maxim|ivan|aleksandr|alexander|mikhail|boris|павел|дмитр|юри|максим|иван|александр|михаил|борис|male|мужск/i;
 const FEMALE_RE = /milena|alena|katya|svetlana|dariya|daria|irina|tatyana|elena|anna|female|женск|милена|алён|алена|катя|светлан|дарь|ирин|татьян|елен|анна/i;
@@ -482,12 +482,12 @@ function stopSpeak(){
   speakToken++; bsTalk(false);
   try { if (audioEl){ audioEl.pause(); audioEl = null; } } catch(e){}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
-  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Послушать'; }
+  const b = $('#ac-speak'); if (b){ b.classList.remove('ac-on'); b.textContent = '🔊 Тыңдау'; }
 }
 function speak(id, text){
   stopSpeak();
   const tok = speakToken, btn = $('#ac-speak');
-  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Послушать'; bsTalk(false); } };
+  const end = () => { if (tok === speakToken){ btn.classList.remove('ac-on'); btn.textContent = '🔊 Тыңдау'; bsTalk(false); } };
   const tts = () => {
     if (tok !== speakToken || !window.speechSynthesis) return end();
     const u = new SpeechSynthesisUtterance(ttsClean(text));
@@ -496,7 +496,7 @@ function speak(id, text){
     u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
   };
-  btn.classList.add('ac-on'); btn.textContent = '⏹ Стоп'; bsTalk(true);
+  btn.classList.add('ac-on'); btn.textContent = '⏹ Тоқтату'; bsTalk(true);
   let fell = false;
   const fallback = () => { if (fell) return; fell = true; tts(); };
   try {
@@ -516,13 +516,13 @@ function saveAuto(v){ try { localStorage.setItem(KEY + '_auto', v ? '1' : '0'); 
 /* ================= помощники курса «Время и часы» ================= */
 function pl(n, f){ const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return f[0]; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return f[1]; return f[2]; }
 function range(a, n, d){ return Array.from({ length: n }, (_, k) => a + k * (d || 1)); }
-const hrTxt = h => h + ' ' + pl(h, ['час', 'часа', 'часов']);
+const hrTxt = h => h + ' ' + pl(h, ['сағат', 'сағат', 'сағат']);
 function $$(s, r){ return Array.from((r || document).querySelectorAll(s)); }
 
 /* часы: короткая красная стрелка — часовая, длинная всегда смотрит на 12 (минуты в 1 классе не вводятся) */
 function clockSVG(h, size){
   size = size || 190;
-  let s = '<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" role="img" aria-label="Часы">';
+  let s = '<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" role="img" aria-label="Сағат">';
   s += '<circle cx="100" cy="100" r="93" fill="#fff" stroke="#1D3557" stroke-width="7"/>';
   for (let n = 1; n <= 12; n++){
     const a = n * Math.PI / 6, x = 100 + 75 * Math.sin(a), y = 100 - 75 * Math.cos(a);
@@ -535,91 +535,91 @@ function clockSVG(h, size){
 }
 
 const PARTS = [
-  { id: 'morning', name: 'Утро', icon: '🌅', text: 'Утром Барсик просыпается, умывается и завтракает.' },
-  { id: 'day', name: 'День', icon: '☀️', text: 'Днём солнце высоко. Барсик учится, играет и обедает.' },
-  { id: 'evening', name: 'Вечер', icon: '🌇', text: 'Вечером солнце садится. Барсик ужинает и гуляет.' },
-  { id: 'night', name: 'Ночь', icon: '🌙', text: 'Ночью темно, видны луна и звёзды. Барсик спит.' }
+  { id: 'morning', name: 'Таң', icon: '🌅', text: 'Таңертең Барсик оянады, жуынады және таңғы ас ішеді.' },
+  { id: 'day', name: 'Күндіз', icon: '☀️', text: 'Күндіз күн биікте. Барсик оқиды, ойнайды және түскі ас ішеді.' },
+  { id: 'evening', name: 'Кеш', icon: '🌇', text: 'Кешке күн батады. Барсик кешкі ас ішеді және серуендейді.' },
+  { id: 'night', name: 'Түн', icon: '🌙', text: 'Түнде қараңғы, ай мен жұлдыздар көрінеді. Барсик ұйықтайды.' }
 ];
 
-const DAYS = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
-const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
-const UNITS = ['минута', 'час', 'день', 'неделя', 'месяц', 'год'];
+const DAYS = ['дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі', 'жексенбі'];
+const MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+const UNITS = ['минут', 'сағат', 'күн', 'апта', 'ай', 'жыл'];
 const cap = w => w[0].toUpperCase() + w.slice(1);
 
 /* ================= генераторы вопросов ================= */
 const GENS = {
   partOfDay(){
     const bank = [
-      ['Барсик чистит зубы и завтракает.', 'Утро'], ['Барсик встречает рассвет.', 'Утро'],
-      ['Солнце высоко. Барсик обедает.', 'День'], ['Солнце ярко светит. Барсик играет во дворе.', 'День'],
-      ['Солнце садится. Барсик ужинает.', 'Вечер'], ['Барсик возвращается домой, на улице темнеет.', 'Вечер'],
-      ['За окном луна и звёзды. Барсик спит.', 'Ночь'], ['На улице темно и тихо. Барсик видит сны.', 'Ночь']
+      ['Барсик тісін тазалап, таңғы ас ішеді.', 'Таң'], ['Барсик таңның атуын қарсы алады.', 'Таң'],
+      ['Күн биікте. Барсик түскі ас ішеді.', 'Күндіз'], ['Күн жарқырап тұр. Барсик аулада ойнайды.', 'Күндіз'],
+      ['Күн батып барады. Барсик кешкі ас ішеді.', 'Кеш'], ['Барсик үйге оралады, көшеде қараңғылық түсіп барады.', 'Кеш'],
+      ['Терезенің сыртында ай мен жұлдыздар. Барсик ұйықтайды.', 'Түн'], ['Көшеде қараңғы және тыныш. Барсик түс көреді.', 'Түн']
     ];
     const q = pick(bank);
-    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Какая это часть суток?</div>', opts: shuffle(PARTS.map(p => p.name)), ans: q[1],
-      hint: 'Подумай, что видно за окном и что делает Барсик. Это <b>' + q[1].toLowerCase() + '</b>.' };
+    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Бұл тәуліктің қай бөлігі?</div>', opts: shuffle(PARTS.map(p => p.name)), ans: q[1],
+      hint: 'Терезенің сыртында не көрінетінін және Барсиктің не істеп жатқанын ойла. Бұл — <b>' + q[1].toLowerCase() + '</b>.' };
   },
   beforeAfter(){
     const pairs = [
-      ['Барсик посадил семечко.', 'Из семечка вырос цветок.'], ['Барсик замесил тесто.', 'Барсик съел пирожок.'],
-      ['Барсик надел куртку.', 'Барсик вышел гулять.'], ['Барсик налил чай в чашку.', 'Барсик выпил чай.'],
-      ['Барсик намазал хлеб маслом.', 'Барсик съел бутерброд.'], ['Барсик проснулся.', 'Барсик пошёл завтракать.'],
-      ['Барсик позавтракал.', 'Барсик пообедал.'], ['Барсик поужинал.', 'Барсик лёг спать.']
+      ['Барсик тұқым егті.', 'Тұқымнан гүл өсті.'], ['Барсик қамыр иледі.', 'Барсик пирожок жеді.'],
+      ['Барсик күртешесін киді.', 'Барсик серуендеуге шықты.'], ['Барсик шыныаяққа шай құйды.', 'Барсик шайды ішті.'],
+      ['Барсик нанға май жақты.', 'Барсик бутерброд жеді.'], ['Барсик оянды.', 'Барсик таңғы асқа барды.'],
+      ['Барсик таңғы ас ішті.', 'Барсик түскі ас ішті.'], ['Барсик кешкі ас ішті.', 'Барсик ұйықтауға жатты.']
     ];
     const p = pick(pairs), early = Math.random() < .5;
-    return { html: '<div class="ac-qtxt">Что произошло ' + (early ? '<b>раньше</b>' : '<b>позже</b>') + '?</div>', opts: shuffle([p[0], p[1]]), ans: early ? p[0] : p[1], wide: true,
-      hint: 'Сначала: «' + p[0] + '» Потом: «' + p[1] + '» ' + (early ? 'Раньше — то, что было первым.' : 'Позже — то, что было потом.') };
+    return { html: '<div class="ac-qtxt">Қайсысы ' + (early ? '<b>бұрын</b>' : '<b>кейін</b>') + ' болды?</div>', opts: shuffle([p[0], p[1]]), ans: early ? p[0] : p[1], wide: true,
+      hint: 'Алдымен: «' + p[0] + '» Содан кейін: «' + p[1] + '» ' + (early ? 'Бұрын — бірінші болғаны.' : 'Кейін — содан кейін болғаны.') };
   },
   ydt(){
     const bank = [
-      ['Вчера Барсик лепил снеговика.', 'Вчера'], ['Вчера Барсик рисовал радугу.', 'Вчера'],
-      ['Сегодня Барсик читает книгу.', 'Сегодня'], ['Сегодня Барсик играет с мячом.', 'Сегодня'],
-      ['Завтра Барсик пойдёт в зоопарк.', 'Завтра'], ['Завтра у Барсика будут гости.', 'Завтра']
+      ['Кеше Барсик қар адам жасады.', 'Кеше'], ['Кеше Барсик кемпірқосақ салды.', 'Кеше'],
+      ['Бүгін Барсик кітап оқып жатыр.', 'Бүгін'], ['Бүгін Барсик доппен ойнап жатыр.', 'Бүгін'],
+      ['Ертең Барсик хайуанаттар бағына барады.', 'Ертең'], ['Ертең Барсиктің қонақтары болады.', 'Ертең']
     ];
     const q = pick(bank);
-    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Когда это происходит: уже было, сейчас или ещё будет?</div>', opts: ['Вчера', 'Сегодня', 'Завтра'], ans: q[1],
-      hint: '«Вчера» — это уже было. «Сегодня» — это сейчас. «Завтра» — это ещё будет. В предложении есть слово «' + q[1].toLowerCase() + '».' };
+    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Бұл қашан болады: болып қойды ма, қазір ме, әлде әлі болады ма?</div>', opts: ['Кеше', 'Бүгін', 'Ертең'], ans: q[1],
+      hint: '«Кеше» — болып қойды. «Бүгін» — қазір. «Ертең» — әлі болады. Сөйлемде мына сөз бар: «' + q[1].toLowerCase() + '».' };
   },
   dayNext(){
     const i = rnd(0, 6), after = Math.random() < .5, j = (i + (after ? 1 : 6)) % 7;
-    return { html: '<div class="ac-qtxt">Какой день недели идёт ' + (after ? '<b>после</b>' : '<b>перед</b>') + ' днём «' + DAYS[i] + '»?</div>', opts: shuffle([j].concat(shuffle([0, 1, 2, 3, 4, 5, 6].filter(x => x !== j && x !== i)).slice(0, 3))).map(x => cap(DAYS[x])), ans: cap(DAYS[j]),
-      hint: 'Дни недели идут по кругу: ' + DAYS.map(cap).join(', ') + '. ' + (after ? 'После' : 'Перед') + ' днём «' + DAYS[i] + '» — <b>' + DAYS[j] + '</b>.' };
+    return { html: '<div class="ac-qtxt">«' + DAYS[i] + '» күнінен ' + (after ? '<b>кейін</b>' : '<b>бұрын</b>') + ' қай күн келеді?</div>', opts: shuffle([j].concat(shuffle([0, 1, 2, 3, 4, 5, 6].filter(x => x !== j && x !== i)).slice(0, 3))).map(x => cap(DAYS[x])), ans: cap(DAYS[j]),
+      hint: 'Апта күндері шеңбер бойынша жүреді: ' + DAYS.map(cap).join(', ') + '. ' + '«' + DAYS[i] + '» күнінен ' + (after ? 'кейін' : 'бұрын') + ' — <b>' + DAYS[j] + '</b>.' };
   },
   monthNext(){
     const i = rnd(0, 11), after = Math.random() < .5, j = (i + (after ? 1 : 11)) % 12;
-    return { html: '<div class="ac-qtxt">Какой месяц идёт ' + (after ? '<b>после</b>' : '<b>перед</b>') + ' месяцем «' + MONTHS[i] + '»?</div>', opts: shuffle([j].concat(shuffle(range(0, 12).filter(x => x !== j && x !== i)).slice(0, 3))).map(x => cap(MONTHS[x])), ans: cap(MONTHS[j]),
-      hint: 'Месяцы идут по порядку, а после декабря снова январь. ' + (after ? 'После' : 'Перед') + ' месяцем «' + MONTHS[i] + '» — <b>' + MONTHS[j] + '</b>.' };
+    return { html: '<div class="ac-qtxt">«' + MONTHS[i] + '» айынан ' + (after ? '<b>кейін</b>' : '<b>бұрын</b>') + ' қай ай келеді?</div>', opts: shuffle([j].concat(shuffle(range(0, 12).filter(x => x !== j && x !== i)).slice(0, 3))).map(x => cap(MONTHS[x])), ans: cap(MONTHS[j]),
+      hint: 'Айлар ретімен жүреді, ал желтоқсаннан кейін қайтадан қаңтар. ' + '«' + MONTHS[i] + '» айынан ' + (after ? 'кейін' : 'бұрын') + ' — <b>' + MONTHS[j] + '</b>.' };
   },
   howManyUnits(){
-    const bank = [['Сколько дней в неделе?', 7, 'В неделе 7 дней: ' + DAYS.join(', ') + '.'], ['Сколько месяцев в году?', 12, 'В году 12 месяцев: от января до декабря.']];
+    const bank = [['Аптада неше күн бар?', 7, 'Аптада 7 күн бар: ' + DAYS.join(', ') + '.'], ['Жылда неше ай бар?', 12, 'Жылда 12 ай бар: қаңтардан желтоқсанға дейін.']];
     const q = pick(bank);
     return { html: '<div class="ac-qtxt">' + q[0] + '</div>', opts: nums(q[1], 5, 14), ans: q[1], hint: q[2] };
   },
   longerUnit(){
     let a = rnd(0, 5), b; do { b = rnd(0, 5); } while (b === a);
     const longer = Math.random() < .5, w = longer ? Math.max(a, b) : Math.min(a, b);
-    return { html: '<div class="ac-qtxt">Что длится ' + (longer ? '<b>дольше</b>' : '<b>короче</b>') + ': ' + UNITS[a] + ' или ' + UNITS[b] + '?</div>', opts: shuffle([UNITS[a], UNITS[b]]).map(cap), ans: cap(UNITS[w]),
-      hint: 'Единицы времени от короткой к длинной: ' + UNITS.join(' → ') + '. ' + (longer ? 'Дольше' : 'Короче') + ' — <b>' + UNITS[w] + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қайсысы ' + (longer ? '<b>ұзағырақ</b>' : '<b>қысқарақ</b>') + ' созылады: ' + UNITS[a] + ' немесе ' + UNITS[b] + '?</div>', opts: shuffle([UNITS[a], UNITS[b]]).map(cap), ans: cap(UNITS[w]),
+      hint: 'Уақыт бірліктері қысқадан ұзынға қарай: ' + UNITS.join(' → ') + '. ' + (longer ? 'Ұзағырақ' : 'Қысқарақ') + ' — <b>' + UNITS[w] + '</b>.' };
   },
   readClock(){
     const h = rnd(1, 12);
-    return { html: '<div class="ac-qtxt">Сколько часов показывают часы?</div><div class="tm-clock">' + clockSVG(h, 190) + '</div>', opts: nums(h, 1, 12).map(hrTxt), ans: hrTxt(h),
-      hint: 'Короткая красная стрелка — часовая. Она показывает на число <b>' + h + '</b>. Длинная стрелка смотрит на 12. Значит, ровно <b>' + hrTxt(h) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Сағат неше сағат көрсетіп тұр?</div><div class="tm-clock">' + clockSVG(h, 190) + '</div>', opts: nums(h, 1, 12).map(hrTxt), ans: hrTxt(h),
+      hint: 'Қысқа қызыл тіл — сағат тілі. Ол мына санды көрсетеді: <b>' + h + '</b>. Ұзын тіл 12-ні көрсетеді. Демек, дәл <b>' + hrTxt(h) + '</b>.' };
   },
   routine(){
     const bank = [
-      ['Барсик просыпается в 7 часов утра.', 7], ['Урок начинается в 9 часов утра.', 9], ['Барсик идёт в школу в 8 часов утра.', 8],
-      ['Барсик обедает в 1 час дня.', 1], ['Барсик гуляет в 4 часа дня.', 4], ['Мультфильм начинается в 5 часов вечера.', 5],
-      ['Барсик ужинает в 6 часов вечера.', 6], ['Барсик ложится спать в 9 часов вечера.', 9]
+      ['Барсик таңғы 7 сағатта оянады.', 7], ['Сабақ таңғы 9 сағатта басталады.', 9], ['Барсик мектепке таңғы 8 сағатта барады.', 8],
+      ['Барсик күндізгі 1 сағатта түскі ас ішеді.', 1], ['Барсик күндізгі 4 сағатта серуендейді.', 4], ['Мультфильм кешкі 5 сағатта басталады.', 5],
+      ['Барсик кешкі 6 сағатта кешкі ас ішеді.', 6], ['Барсик кешкі 9 сағатта ұйықтауға жатады.', 9]
     ];
     const q = pick(bank), h = q[1];
-    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Какие часы показывают это время?</div>', opts: nums(h, 1, 12).map(x => clockSVG(x, 112)), ans: clockSVG(h, 112), svgopts: true,
-      hint: 'Нужно время <b>' + hrTxt(h) + '</b>. Ищи часы, где короткая стрелка смотрит на число ' + h + ', а длинная — на 12.' };
+    return { html: '<div class="ac-qtxt">' + q[0] + '<br>Қай сағат осы уақытты көрсетеді?</div>', opts: nums(h, 1, 12).map(x => clockSVG(x, 112)), ans: clockSVG(h, 112), svgopts: true,
+      hint: 'Керек уақыт: <b>' + hrTxt(h) + '</b>. Қысқа тілі мына санды көрсететін сағатты тап: ' + h + ', ал ұзыны — 12-ні.' };
   },
   hourLater(){
     const later = Math.random() < .5, h = later ? rnd(1, 11) : rnd(2, 12), a = later ? h + 1 : h - 1;
-    return { html: '<div class="ac-qtxt">Сейчас часы показывают ' + hrTxt(h) + '. Какое время они покажут ' + (later ? '<b>через 1 час</b>' : '<b>1 час назад</b>') + '?</div><div class="tm-clock">' + clockSVG(h, 150) + '</div>', opts: nums(a, 1, 12).map(hrTxt), ans: hrTxt(a),
-      hint: (later ? 'Через час к числу прибавляем 1: ' + h + ' + 1 = ' + a + '.' : 'Час назад от числа отнимаем 1: ' + h + ' − 1 = ' + a + '.') + ' Это <b>' + hrTxt(a) + '</b>.' };
+    return { html: '<div class="ac-qtxt">Қазір сағат көрсетіп тұр: ' + hrTxt(h) + '. Ал ' + (later ? '<b>1 сағаттан кейін</b>' : '<b>1 сағат бұрын</b>') + ' қандай уақытты көрсетеді?</div><div class="tm-clock">' + clockSVG(h, 150) + '</div>', opts: nums(a, 1, 12).map(hrTxt), ans: hrTxt(a),
+      hint: (later ? '1 сағаттан кейін санға 1 қосамыз: ' + h + ' + 1 = ' + a + '.' : '1 сағат бұрын — саннан 1 азайтамыз: ' + h + ' − 1 = ' + a + '.') + ' Бұл — <b>' + hrTxt(a) + '</b>.' };
   }
 };
 
@@ -630,7 +630,7 @@ SCENES.video = window.LessonVideoScene;
 /* --- Урок 1: части суток --- */
 SCENES.dayParts = function(stage, st, ctx){
   const seen = {}; let n = 0;
-  stage.innerHTML = '<div class="tm-parts" id="p-btns"></div><div class="ac-bigeq" id="p-ic" style="min-height:1.4em"></div><div class="ac-qtxt" id="p-txt" style="min-height:3em;max-width:480px;margin:6px auto">Нажми на любую часть суток 👆</div>';
+  stage.innerHTML = '<div class="tm-parts" id="p-btns"></div><div class="ac-bigeq" id="p-ic" style="min-height:1.4em"></div><div class="ac-qtxt" id="p-txt" style="min-height:3em;max-width:480px;margin:6px auto">Тәуліктің кез келген бөлігін бас 👆</div>';
   const box = $('#p-btns', stage);
   box.innerHTML = PARTS.map(p => '<button class="tm-part" data-id="' + p.id + '"><span class="em">' + p.icon + '</span>' + p.name + '</button>').join('');
   $$('.tm-part', box).forEach(b => b.onclick = function(){
@@ -638,14 +638,14 @@ SCENES.dayParts = function(stage, st, ctx){
     $$('.tm-part', box).forEach(x => x.classList.remove('cur')); b.classList.add('cur', 'seen');
     if (!seen[p.id]){ seen[p.id] = 1; n++; }
     $('#p-ic', stage).textContent = p.icon; $('#p-txt', stage).innerHTML = '<b>' + p.name + '.</b> ' + p.text;
-    if (n >= 4){ ctx.fb('В сутках четыре части: утро, день, вечер, ночь.', 'ok'); ctx.done(); } else ctx.fb('Осмотрено частей суток: ' + n + ' из 4.', 'info');
+    if (n >= 4){ ctx.fb('Тәулікте төрт бөлік бар: таң, күндіз, кеш, түн.', 'ok'); ctx.done(); } else ctx.fb('Қаралған тәулік бөліктері: ' + n + ' / 4.', 'info');
   });
 };
 
 /* --- Урок 1: по порядку --- */
 SCENES.orderDay = function(stage, st, ctx){
   let next = 0, locked = false;
-  stage.innerHTML = '<div class="ac-qtxt">Нажимай на части суток по порядку, начиная с утра. Что идёт после ночи — снова утро!</div><div class="tm-parts" id="o-btns"></div><div class="tm-order" id="o-row"></div>';
+  stage.innerHTML = '<div class="ac-qtxt">Тәулік бөліктерін ретімен бас, таңнан бастап. Түннен кейін не келеді — қайтадан таң!</div><div class="tm-parts" id="o-btns"></div><div class="tm-order" id="o-row"></div>';
   const box = $('#o-btns', stage), row = $('#o-row', stage);
   shuffle(PARTS).forEach(p => {
     const b = document.createElement('button'); b.className = 'tm-part'; b.dataset.id = p.id; b.innerHTML = '<span class="em">' + p.icon + '</span>' + p.name;
@@ -654,8 +654,8 @@ SCENES.orderDay = function(stage, st, ctx){
       if (p.id === PARTS[next].id){
         b.disabled = true; b.classList.add('seen'); next++;
         row.innerHTML += '<span class="tm-step">' + next + '. ' + p.icon + ' ' + p.name + '</span>';
-        if (next === 4){ locked = true; ctx.fb('Утро → день → вечер → ночь. Так проходят сутки!', 'ok'); ctx.done(); } else ctx.fb('Верно! Что идёт дальше?', 'ok');
-      } else { ctx.miss(); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); ctx.fb('Сейчас нужно «' + PARTS[next].name.toLowerCase() + '». Подумай, что идёт после «' + (next ? PARTS[next - 1].name.toLowerCase() : 'ночи') + '».', 'bad'); }
+        if (next === 4){ locked = true; ctx.fb('Таң → күндіз → кеш → түн. Тәулік осылай өтеді!', 'ok'); ctx.done(); } else ctx.fb('Дұрыс! Әрі қарай не келеді?', 'ok');
+      } else { ctx.miss(); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); ctx.fb('Қазір керегі: «' + PARTS[next].name.toLowerCase() + '». Мына сөзден кейін не келетінін ойла: «' + (next ? PARTS[next - 1].name.toLowerCase() : 'түн') + '».', 'bad'); }
     };
     box.appendChild(b);
   });
@@ -664,7 +664,7 @@ SCENES.orderDay = function(stage, st, ctx){
 /* --- Урок: дни недели по порядку --- */
 SCENES.weekTap = function(stage, st, ctx){
   let next = 0, locked = false;
-  stage.innerHTML = '<div class="ac-qtxt">В неделе 7 дней. Нажимай на дни по порядку, начиная с понедельника.</div><div class="tm-parts" id="w-btns"></div><div class="tm-order" id="w-row" style="min-height:2.4em"></div>';
+  stage.innerHTML = '<div class="ac-qtxt">Аптада 7 күн бар. Күндерді ретімен бас, дүйсенбіден бастап.</div><div class="tm-parts" id="w-btns"></div><div class="tm-order" id="w-row" style="min-height:2.4em"></div>';
   const box = $('#w-btns', stage), row = $('#w-row', stage);
   shuffle(DAYS.map((d, i) => i)).forEach(i => {
     const b = document.createElement('button'); b.className = 'tm-part'; b.innerHTML = cap(DAYS[i]);
@@ -673,8 +673,8 @@ SCENES.weekTap = function(stage, st, ctx){
       if (i === next){
         b.disabled = true; b.classList.add('seen'); next++;
         row.innerHTML += '<span class="tm-step">' + next + '. ' + cap(DAYS[i]) + '</span>';
-        if (next === 7){ locked = true; ctx.fb('Семь дней — это одна неделя. После воскресенья снова понедельник!', 'ok'); ctx.done(); } else ctx.fb('Верно! Какой день дальше?', 'ok');
-      } else { ctx.miss(); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); ctx.fb('Сейчас нужен день «' + DAYS[next] + '». Подумай, какой день идёт после «' + (next ? DAYS[next - 1] : 'воскресенья') + '».', 'bad'); }
+        if (next === 7){ locked = true; ctx.fb('Жеті күн — бір апта. Жексенбіден кейін қайтадан дүйсенбі!', 'ok'); ctx.done(); } else ctx.fb('Дұрыс! Қай күн әрі қарай?', 'ok');
+      } else { ctx.miss(); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); ctx.fb('Қазір керек күн: «' + DAYS[next] + '». Мына күннен кейін қай күн келетінін ойла: «' + (next ? DAYS[next - 1] : 'жексенбі') + '».', 'bad'); }
     };
     box.appendChild(b);
   });
@@ -683,7 +683,7 @@ SCENES.weekTap = function(stage, st, ctx){
 /* --- Урок 3: знакомство с часами --- */
 SCENES.clockLearn = function(stage, st, ctx){
   const seen = {}; let n = 0;
-  stage.innerHTML = '<div class="nc-chips" id="c-chips"></div><div class="tm-clock" id="c-clock" style="min-height:190px"></div><div class="ac-bigeq" id="c-eq" style="min-height:1.4em"></div><div class="ac-qtxt" id="c-txt" style="min-height:3.4em;max-width:480px;margin:6px auto">Нажми на число 👆</div>';
+  stage.innerHTML = '<div class="nc-chips" id="c-chips"></div><div class="tm-clock" id="c-clock" style="min-height:190px"></div><div class="ac-bigeq" id="c-eq" style="min-height:1.4em"></div><div class="ac-qtxt" id="c-txt" style="min-height:3.4em;max-width:480px;margin:6px auto">Санды бас 👆</div>';
   const chips = $('#c-chips', stage);
   chips.innerHTML = range(1, 12).map(k => '<button class="nc-chip" data-k="' + k + '">' + k + '</button>').join('');
   $$('.nc-chip', chips).forEach(b => b.onclick = function(){
@@ -692,97 +692,97 @@ SCENES.clockLearn = function(stage, st, ctx){
     if (!seen[k]){ seen[k] = 1; n++; }
     $('#c-clock', stage).innerHTML = clockSVG(k, 190);
     $('#c-eq', stage).innerHTML = '<span class="ac-red">' + hrTxt(k) + '</span>';
-    $('#c-txt', stage).innerHTML = 'Короткая <b class="ac-red">красная</b> стрелка — часовая. Она смотрит на число <b>' + k + '</b>. Длинная стрелка смотрит на <b>12</b>. Так часы показывают ровно ' + hrTxt(k) + '.';
-    if (n >= 6){ ctx.fb('Теперь ты понимаешь, как часы показывают час.', 'ok'); ctx.done(); } else ctx.fb('Посмотрено чисел: ' + n + '. Нужно хотя бы 6.', 'info');
+    $('#c-txt', stage).innerHTML = 'Қысқа <b class="ac-red">қызыл</b> тіл — сағат тілі. Ол мына санды көрсетеді: <b>' + k + '</b>. Ұзын тіл <b>12</b>-ні көрсетеді. Осылай сағат дәл мына уақытты көрсетеді: ' + hrTxt(k) + '.';
+    if (n >= 6){ ctx.fb('Енді сен сағаттың бүтін сағатты қалай көрсететінін түсінесің.', 'ok'); ctx.done(); } else ctx.fb('Қаралған сандар: ' + n + '. Кемінде 6 керек.', 'info');
   });
 };
 
 /* --- Урок 3: поставь часы --- */
 SCENES.clockSet = function(stage, st, ctx){
   let rounds = 0, target, cur = 12, locked = false; const used = {};
-  stage.innerHTML = '<div class="ac-qcount" id="k-cnt"></div><div class="ac-qtxt" id="k-q"></div><div class="tm-clockrow"><button class="tm-round" id="k-minus" aria-label="назад">◀</button><div id="k-clock"></div><button class="tm-round" id="k-plus" aria-label="вперёд">▶</button></div><div class="ac-actions"><button class="ac-btn" id="k-go">Проверить</button><button class="ac-btn ac-alt" id="k-more" style="display:none">Ещё раз ↻</button></div>';
+  stage.innerHTML = '<div class="ac-qcount" id="k-cnt"></div><div class="ac-qtxt" id="k-q"></div><div class="tm-clockrow"><button class="tm-round" id="k-minus" aria-label="артқа">◀</button><div id="k-clock"></div><button class="tm-round" id="k-plus" aria-label="алға">▶</button></div><div class="ac-actions"><button class="ac-btn" id="k-go">Тексеру</button><button class="ac-btn ac-alt" id="k-more" style="display:none">Тағы бір рет ↻</button></div>';
   const clock = $('#k-clock', stage), go = $('#k-go', stage), more = $('#k-more', stage);
   function draw(){ clock.innerHTML = clockSVG(cur, 190); }
   function fresh(){
     const left = range(1, 12).filter(x => !used[x]); target = pick(left); used[target] = 1; cur = 12; locked = false;
     more.style.display = 'none'; go.style.display = ''; ctx.fb('', 'info');
-    $('#k-cnt', stage).textContent = 'Задание ' + (rounds + 1) + ' из 4';
-    $('#k-q', stage).innerHTML = 'Поставь часы на <b>' + hrTxt(target) + '</b>. Двигай часовую стрелку кнопками ◀ ▶.';
+    $('#k-cnt', stage).textContent = 'Тапсырма ' + (rounds + 1) + ' / 4';
+    $('#k-q', stage).innerHTML = 'Сағатты қой: <b>' + hrTxt(target) + '</b>. Сағат тілін ◀ ▶ түймелерімен жылжыт.';
     draw();
   }
   $('#k-minus', stage).onclick = function(){ if (locked) return; cur = cur === 1 ? 12 : cur - 1; draw(); };
   $('#k-plus', stage).onclick = function(){ if (locked) return; cur = cur === 12 ? 1 : cur + 1; draw(); };
   go.onclick = function(){
     if (locked) return;
-    if (cur === target){ locked = true; rounds++; go.style.display = 'none'; ctx.fb('Верно! Часы показывают ' + hrTxt(target) + '.', 'ok'); if (rounds >= 4) ctx.done(); else more.style.display = ''; }
-    else { ctx.miss(); ctx.fb('Сейчас часы показывают ' + hrTxt(cur) + ', а нужно ' + hrTxt(target) + '. Короткая стрелка должна смотреть на число ' + target + '.', 'bad'); }
+    if (cur === target){ locked = true; rounds++; go.style.display = 'none'; ctx.fb('Дұрыс! Сағат көрсетіп тұр: ' + hrTxt(target) + '.', 'ok'); if (rounds >= 4) ctx.done(); else more.style.display = ''; }
+    else { ctx.miss(); ctx.fb('Қазір сағат көрсетіп тұр: ' + hrTxt(cur) + ', ал керегі ' + hrTxt(target) + '. Қысқа тіл мына санды көрсетуі керек: ' + target + '.', 'bad'); }
   };
   more.onclick = fresh; fresh();
 };
 
 /* ================= содержание курса ================= */
 const LESSONS = [
-  { id: 't1', icon: '🌅', title: 'Утро, день, вечер, ночь', goal: 'Знать части суток и их порядок',
+  { id: 't1', icon: '🌅', title: 'Таң, күндіз, кеш, түн', goal: 'Тәулік бөліктерін және олардың ретін білу',
     steps: [
-      { id: 't1v0', scene: 'video', gate: true, silent: true, title: 'Видео: Утро, день, вечер, ночь',
+      { id: 't1v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Таң, күндіз, кеш, түн',
         src: '../../../assets/video/grade1-math-time-t1.mp4', poster: '../../../assets/video/grade1-math-time-t1.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't1s1', scene: 'dayParts', gate: true, title: 'Из чего состоят сутки',
-        text: 'Привет! Это Барсик. Сутки делятся на четыре части: утро, день, вечер и ночь. Нажимай на каждую и смотри, чем я занимаюсь.' },
-      { id: 't1s2', scene: 'orderDay', gate: true, title: 'Что за чем идёт',
-        text: 'Части суток всегда идут в одном порядке. Нажми на них по очереди: сначала утро, потом день, вечер и ночь.' },
-      { id: 't1s3', scene: 'quiz', gate: true, count: 6, gens: ['partOfDay'], title: 'Какая это часть суток?',
-        text: 'Прочитай, что делает Барсик и что видно за окном, и выбери, какая это часть суток.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't1s1', scene: 'dayParts', gate: true, title: 'Тәулік неден тұрады',
+        text: 'Сәлем! Бұл — Барсик. Тәулік төрт бөлікке бөлінеді: таң, күндіз, кеш және түн. Әрқайсысын бас та, менің не істеп жатқанымды қара.' },
+      { id: 't1s2', scene: 'orderDay', gate: true, title: 'Не неден кейін келеді',
+        text: 'Тәулік бөліктері әрқашан бір ретпен жүреді. Оларды ретімен бас: алдымен таң, содан кейін күндіз, кеш және түн.' },
+      { id: 't1s3', scene: 'quiz', gate: true, count: 6, gens: ['partOfDay'], title: 'Бұл тәуліктің қай бөлігі?',
+        text: 'Барсиктің не істеп жатқанын және терезенің сыртында не көрінетінін оқы да, тәуліктің қай бөлігі екенін таңда.' }
     ] },
-  { id: 't2', icon: '⏳', title: 'Раньше и позже', goal: 'Определять, что было раньше, что позже, и различать вчера, сегодня, завтра',
+  { id: 't2', icon: '⏳', title: 'Бұрын және кейін', goal: 'Не бұрын, не кейін болғанын анықтау және кеше, бүгін, ертеңді ажырату',
     steps: [
-      { id: 't2v0', scene: 'video', gate: true, silent: true, title: 'Видео: Раньше и позже',
+      { id: 't2v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Бұрын және кейін',
         src: '../../../assets/video/grade1-math-time-t2.mp4', poster: '../../../assets/video/grade1-math-time-t2.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't2s1', scene: 'quiz', gate: true, count: 6, gens: ['beforeAfter'], title: 'Что было раньше?',
-        text: 'Сначала что-то случается, а потом — следующее. То, что случилось первым, было раньше. То, что потом, — позже. Выбери нужное событие.' },
-      { id: 't2s2', scene: 'quiz', gate: true, count: 6, gens: ['ydt'], title: 'Вчера, сегодня, завтра',
-        text: 'Вчера — это уже было. Сегодня — это сейчас. Завтра — это ещё будет. Найди в предложении подсказку-слово.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't2s1', scene: 'quiz', gate: true, count: 6, gens: ['beforeAfter'], title: 'Не бұрын болды?',
+        text: 'Алдымен бір нәрсе болады, содан кейін — келесісі. Бірінші болғаны — бұрын болды. Содан кейінгісі — кейін. Керекті оқиғаны таңда.' },
+      { id: 't2s2', scene: 'quiz', gate: true, count: 6, gens: ['ydt'], title: 'Кеше, бүгін, ертең',
+        text: 'Кеше — болып қойды. Бүгін — қазір. Ертең — әлі болады. Сөйлемнен нұсқау сөзді тап.' }
     ] },
-  { id: 't3', icon: '🕒', title: 'Часы показывают час', goal: 'Читать и ставить часы с точностью до часа',
+  { id: 't3', icon: '🕒', title: 'Сағат бүтін сағатты көрсетеді', goal: 'Сағатты бүтін сағатқа дейін оқу және қою',
     steps: [
-      { id: 't3v0', scene: 'video', gate: true, silent: true, title: 'Видео: Часы показывают час',
+      { id: 't3v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Сағат бүтін сағатты көрсетеді',
         src: '../../../assets/video/grade1-math-time-t3.mp4', poster: '../../../assets/video/grade1-math-time-t3.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't3s1', scene: 'clockLearn', gate: true, title: 'Как устроены часы',
-        text: 'На часах две стрелки. Короткая красная — часовая, она показывает час. Длинная стрелка в начале каждого часа смотрит на число двенадцать. Минуты ты узнаешь позже, а пока читаем только ровный час. Нажимай на числа.' },
-      { id: 't3s2', scene: 'clockSet', gate: true, title: 'Поставь часы',
-        text: 'Теперь твоя очередь. Двигай короткую стрелку кнопками, пока часы не покажут нужное время, и нажми «Проверить».' },
-      { id: 't3s3', scene: 'quiz', gate: true, count: 6, gens: ['readClock'], title: 'Сколько часов?',
-        text: 'Смотри, на какое число показывает короткая красная стрелка. Это и есть час.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't3s1', scene: 'clockLearn', gate: true, title: 'Сағат қалай жасалған',
+        text: 'Сағатта екі тіл бар. Қысқа қызыл — сағат тілі, ол сағатты көрсетеді. Ұзын тіл әр сағаттың басында он екі санын көрсетеді. Минутты кейін үйренесің, ал әзірге тек бүтін сағатты оқимыз. Сандарды бас.' },
+      { id: 't3s2', scene: 'clockSet', gate: true, title: 'Сағатты қой',
+        text: 'Енді сенің кезегің. Сағат керекті уақытты көрсеткенше қысқа тілді түймелермен жылжыт та, «Тексеру» түймесін бас.' },
+      { id: 't3s3', scene: 'quiz', gate: true, count: 6, gens: ['readClock'], title: 'Неше сағат?',
+        text: 'Қысқа қызыл тілдің қай санды көрсетіп тұрғанына қара. Бұл — сағат.' }
     ] },
-  { id: 't5', icon: '📅', title: 'Неделя, месяц, год', goal: 'Различать единицы времени: день, неделя, месяц, год',
+  { id: 't5', icon: '📅', title: 'Апта, ай, жыл', goal: 'Уақыт бірліктерін ажырату: күн, апта, ай, жыл',
     steps: [
-      { id: 't5v0', scene: 'video', gate: true, silent: true, title: 'Видео: Неделя, месяц, год',
+      { id: 't5v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Апта, ай, жыл',
         src: '../../../assets/video/grade1-math-time-t5.mp4', poster: '../../../assets/video/grade1-math-time-t5.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't5s1', scene: 'weekTap', gate: true, title: 'Дни недели',
-        text: 'Сутки — это один день. Семь дней вместе — это неделя. Расставь дни недели по порядку.' },
-      { id: 't5s2', scene: 'quiz', gate: true, count: 6, gens: ['dayNext', 'howManyUnits'], title: 'Какой день дальше?',
-        text: 'Дни недели идут по кругу. После воскресенья снова начинается понедельник.' },
-      { id: 't5s3', scene: 'quiz', gate: true, count: 6, gens: ['monthNext', 'howManyUnits'], title: 'Месяцы и год',
-        text: 'Двенадцать месяцев вместе — это год. Месяцы идут по порядку, а после декабря снова январь.' },
-      { id: 't5s4', scene: 'quiz', gate: true, count: 6, gens: ['longerUnit'], title: 'Что длится дольше?',
-        text: 'Минута, час, день, неделя, месяц, год — это единицы времени. Каждая следующая длится дольше предыдущей.' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't5s1', scene: 'weekTap', gate: true, title: 'Апта күндері',
+        text: 'Тәулік — бір күн. Жеті күн бірге — бір апта. Апта күндерін ретімен қой.' },
+      { id: 't5s2', scene: 'quiz', gate: true, count: 6, gens: ['dayNext', 'howManyUnits'], title: 'Қай күн әрі қарай?',
+        text: 'Апта күндері шеңбер бойынша жүреді. Жексенбіден кейін қайтадан дүйсенбі басталады.' },
+      { id: 't5s3', scene: 'quiz', gate: true, count: 6, gens: ['monthNext', 'howManyUnits'], title: 'Айлар және жыл',
+        text: 'Он екі ай бірге — бір жыл. Айлар ретімен жүреді, ал желтоқсаннан кейін қайтадан қаңтар.' },
+      { id: 't5s4', scene: 'quiz', gate: true, count: 6, gens: ['longerUnit'], title: 'Не ұзағырақ созылады?',
+        text: 'Минут, сағат, күн, апта, ай, жыл — бұл уақыт бірліктері. Әрбір келесісі алдыңғысынан ұзағырақ созылады.' }
     ] },
-  { id: 't4', icon: '🕗', title: 'Время в нашем дне', goal: 'Связывать время на часах с событиями дня',
+  { id: 't4', icon: '🕗', title: 'Біздің күнімізде уақыт', goal: 'Сағаттағы уақытты күн оқиғаларымен байланыстыру',
     steps: [
-      { id: 't4v0', scene: 'video', gate: true, silent: true, title: 'Видео: Время в нашем дне',
+      { id: 't4v0', scene: 'video', gate: true, silent: true, title: 'Бейне: Біздің күнімізде уақыт',
         src: '../../../assets/video/grade1-math-time-t4.mp4', poster: '../../../assets/video/grade1-math-time-t4.jpg',
-        text: 'Посмотри видео от Барсика. Когда досмотришь, нажми «Дальше» — и тебя ждут задания.' },
-      { id: 't4s1', scene: 'quiz', gate: true, count: 5, gens: ['routine'], title: 'Какие часы нужны?',
-        text: 'Барсик рассказывает, когда он что делает. Найди часы, которые показывают это время.' },
-      { id: 't4s2', scene: 'quiz', gate: true, count: 5, gens: ['hourLater'], title: 'Через час и час назад',
-        text: 'Через час — это на один час позже, значит, число увеличивается на один. Час назад — на один раньше, число уменьшается на один.' },
-      { id: 't4s3', scene: 'quiz', gate: true, count: 8, gens: ['partOfDay', 'beforeAfter', 'ydt', 'readClock', 'routine', 'hourLater', 'dayNext', 'monthNext', 'longerUnit'], title: 'Смешанные задания',
-        text: 'Последняя проверка курса: части суток, раньше и позже, часы, дни недели, месяцы и события дня.' },
-      { id: 't4s4', scene: 'finale', title: 'Курс пройден!',
-        text: 'Теперь ты знаешь части суток, умеешь сказать, что было раньше и что позже, и читаешь часы с точностью до часа, знаешь дни недели, месяцы и год. Минуты на часах будут впереди. Дальше — тренировка без конца в игре. Я буду рядом!' }
+        text: 'Барсиктің бейнесін қара. Қарап болған соң «Әрі қарай» түймесін бас — тапсырмалар күтіп тұр.' },
+      { id: 't4s1', scene: 'quiz', gate: true, count: 5, gens: ['routine'], title: 'Қандай сағат керек?',
+        text: 'Барсик қашан не істейтінін айтады. Осы уақытты көрсететін сағатты тап.' },
+      { id: 't4s2', scene: 'quiz', gate: true, count: 5, gens: ['hourLater'], title: '1 сағаттан кейін және 1 сағат бұрын',
+        text: '1 сағаттан кейін — бір сағат кеш, демек, сан бірге артады. 1 сағат бұрын — бір сағат ерте, сан бірге кемиді.' },
+      { id: 't4s3', scene: 'quiz', gate: true, count: 8, gens: ['partOfDay', 'beforeAfter', 'ydt', 'readClock', 'routine', 'hourLater', 'dayNext', 'monthNext', 'longerUnit'], title: 'Аралас тапсырмалар',
+        text: 'Курстың соңғы тексеруі: тәулік бөліктері, бұрын және кейін, сағат, апта күндері, айлар және күн оқиғалары.' },
+      { id: 't4s4', scene: 'finale', title: 'Курс аяқталды!',
+        text: 'Енді сен тәулік бөліктерін білесің, не бұрын, не кейін болғанын айта аласың, сағатты бүтін сағатқа дейін оқисың, апта күндерін, айларды және жылды білесің. Сағаттағы минуттар алда. Әрі қарай — ойында шексіз жаттығу. Мен жанымда боламын!' }
     ] }
 ];
 
@@ -792,9 +792,9 @@ SCENES.quiz = function(stage, st, ctx){
   let i = 0, locked = false;
   stage.innerHTML = '<div class="ac-qcount" id="q-cnt"></div><div id="q-body"></div><div class="ac-opts" id="q-opts"></div><div class="ac-hint" id="q-hint" style="display:none"></div>';
   function next(){
-    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Все вопросы позади!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
+    if (i >= st.count){ $('#q-body', stage).innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🌟</div><div class="ac-qtxt">Барлық сұрақ артта қалды!</div></div>'; $('#q-opts', stage).innerHTML = ''; $('#q-cnt', stage).textContent = ''; $('#q-hint', stage).style.display = 'none'; ctx.done(); return; }
     const q = GENS[pick(st.gens)](); locked = false;
-    $('#q-cnt', stage).textContent = 'Вопрос ' + (i + 1) + ' из ' + st.count;
+    $('#q-cnt', stage).textContent = 'Сұрақ ' + (i + 1) + ' / ' + st.count;
     $('#q-body', stage).innerHTML = q.html || ''; $('#q-hint', stage).style.display = 'none'; ctx.fb('', 'info');
     const o = $('#q-opts', stage); o.style.gridTemplateColumns = (!q.svgopts && (q.wide || q.opts.some(v => typeof v === 'string' && v.length > 8))) ? '1fr' : ''; o.innerHTML = '';
     q.opts.forEach(function(v){
@@ -806,7 +806,7 @@ SCENES.quiz = function(stage, st, ctx){
           locked = true; b.classList.add('ok'); $$('.ac-opt', o).forEach(x => x.disabled = true);
           ctx.fb(pick(PRAISE), 'ok'); i++; setTimeout(() => { if (ctx.alive()) next(); }, 1000);
         } else {
-          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Подумай ещё — смотри подсказку', 'bad');
+          b.classList.add('bad'); b.disabled = true; ctx.miss(); ctx.fb('Тағы ойлан — кеңесті қара', 'bad');
           const h = $('#q-hint', stage); h.style.display = ''; h.innerHTML = '💡 ' + q.hint;
         }
       };
@@ -817,7 +817,7 @@ SCENES.quiz = function(stage, st, ctx){
 };
 
 SCENES.finale = function(stage, st, ctx){
-  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Теперь можно тренироваться без конца — задания каждый раз новые.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="clock.html">Тренажёр «Часы» →</a></div></div>';
+  stage.innerHTML = '<div class="ac-finish"><div style="font-size:3rem">🎯</div><p class="ac-sub">Енді шексіз жаттығуға болады — тапсырмалар әр жолы жаңа.</p><div class="ac-actions"><a class="ac-btn ac-go ac-link" href="clock.html">«Сағат» тренажёрі →</a></div></div>';
 };
 
 /* ================= движок ================= */
@@ -830,11 +830,11 @@ function renderMap(){
   let done = 0, h = '';
   LESSONS.forEach(function(L, i){
     const st = P[L.id] || 0; if (st) done++;
-    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Урок ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Пройти снова' : 'Начать') + '</button></div>';
+    h += '<div class="ac-lcard' + (st ? ' ac-done' : '') + '"><div class="ac-lnum">Сабақ ' + (i + 1) + '</div><div class="ac-licon">' + L.icon + '</div><div class="ac-ltitle">' + L.title + '</div><div class="ac-lgoal">' + L.goal + '</div><div class="ac-lstars" style="color:#F5B400">' + (st ? starsTxt(st) : '') + '</div><button class="ac-btn' + (st ? ' ac-alt' : ' ac-go') + '" data-i="' + i + '">' + (st ? 'Қайта өту' : 'Бастау') + '</button></div>';
   });
   $('#ac-map').innerHTML = h;
   $('#ac-pfill').style.width = (done * 100 / LESSONS.length) + '%';
-  $('#ac-ptxt').textContent = done + ' из ' + LESSONS.length;
+  $('#ac-ptxt').textContent = done + ' / ' + LESSONS.length;
   $$('#ac-map .ac-btn').forEach(b => b.onclick = () => openLesson(+b.dataset.i));
 }
 function openLesson(i){ S.li = i; S.si = 0; S.mist = 0; S.passed = {}; view('lesson'); renderStep(); }
@@ -847,15 +847,15 @@ function renderStep(){
   stopSpeak();
   const L = LESSONS[S.li], st = L.steps[S.si], tok = ++S.token, stage = $('#ac-stage');
   const gated = !!st.gate && !S.passed[S.si];
-  $('#ac-stepno').textContent = 'Шаг ' + (S.si + 1) + ' из ' + L.steps.length;
-  $('#ac-lessonname').textContent = 'Урок ' + (S.li + 1) + ': ' + L.title;
+  $('#ac-stepno').textContent = 'Қадам ' + (S.si + 1) + ' / ' + L.steps.length;
+  $('#ac-lessonname').textContent = 'Сабақ ' + (S.li + 1) + ': ' + L.title;
   $('#ac-title').textContent = st.title;
   $('#ac-bubble').innerHTML = st.text;
   stage.innerHTML = ''; $('#ac-fb').textContent = ''; $('#ac-fb').className = 'ac-fb';
   const next = $('#ac-next'), prev = $('#ac-prev');
   next.disabled = gated; next.classList.remove('ac-pulse');
   if (BS){ BS.base(gated ? 'think' : 'idle'); if (S.si === 0) BS.react('wave', 2400); }
-  next.textContent = S.si === L.steps.length - 1 ? 'Завершить урок ✓' : 'Дальше →';
+  next.textContent = S.si === L.steps.length - 1 ? 'Сабақты аяқтау ✓' : 'Әрі қарай →';
   prev.disabled = S.si === 0;
   const ctx = {
     alive: () => tok === S.token,
@@ -880,7 +880,7 @@ function courseReward(L, oldStars, newStars){
       if (!al[slug]){
         al[slug] = Date.now(); try { localStorage.setItem('bilim_stickers_v1', JSON.stringify(al)); } catch(e){}
         const name = document.title.replace(/^Курс:\s*/, '').replace(/\s*—.*$/, '');
-        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» пройден! Наклейка добавлена в альбом.' }]);
+        if (window.showCelebrationQueue) showCelebrationQueue([{ type: 'achievement', icon: '🏅', titleKey: 'Курс «' + name + '» өтілді! Жапсырма альбомға қосылды.' }]);
       }
     }
   } catch(e){}
@@ -890,10 +890,10 @@ function finishLesson(){
   const stars = S.mist <= 1 ? 3 : S.mist <= 4 ? 2 : 1;
   const oldStars = P[L.id] || 0; P[L.id] = Math.max(oldStars, stars); saveP(P); courseReward(L, oldStars, stars);
   stopSpeak();
-  $('#ac-endtitle').textContent = 'Урок «' + L.title + '» пройден!';
+  $('#ac-endtitle').textContent = 'Сабақ «' + L.title + '» өтілді!';
   let h = ''; for (let k = 0; k < 3; k++) h += '<span style="animation-delay:' + (k * 250) + 'ms;color:' + (k < stars ? '#F5B400' : '#D5DCE4') + '">★</span>';
   $('#ac-endstars').innerHTML = h;
-  $('#ac-endtext').textContent = S.mist === 0 ? 'Без единой ошибки — великолепно!' : S.mist <= 4 ? 'Ошибок: ' + S.mist + '. Хороший результат!' : 'Ошибок: ' + S.mist + '. Можно пройти урок ещё раз и улучшить результат.';
+  $('#ac-endtext').textContent = S.mist === 0 ? 'Бірде-бір қатесіз — тамаша!' : S.mist <= 4 ? 'Қателер: ' + S.mist + '. Жақсы нәтиже!' : 'Қателер: ' + S.mist + '. Сабақты қайта өтіп, нәтижені жақсартуға болады.';
   $('#ac-endnext').style.display = S.li < LESSONS.length - 1 ? '' : 'none';
   if (BS) BS.talk(false);
   if (!BSE && window.Barsik) BSE = Barsik.mount($('#ac-endbs'));
