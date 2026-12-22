@@ -149,8 +149,8 @@
     <div class="walker" id="walker" aria-hidden="true"></div>
   </div>
 
-  <a class="logic-banner" href="logic/index.html"><span class="lb-i">🧩</span><span><b>Задачи на логику</b><small>Для каждого класса, от лёгких к сложным</small></span><span class="lb-go">Решать →</span></a>
-  <p style="text-align:center;margin:10px 0 0;position:relative;z-index:2"><a href="offline-manager.html" style="color:#fff;font-weight:800;text-decoration:underline">📶 Учиться без интернета: сохранить уроки на устройство</a></p>
+  <a class="logic-banner" href="logic/index.html"><span class="lb-i">🧩</span><span><b data-bw="lgt">Задачи на логику</b><small data-bw="lgd">Для каждого класса, от лёгких к сложным</small></span><span class="lb-go" data-bw="lgg">Решать →</span></a>
+  <p style="text-align:center;margin:10px 0 0;position:relative;z-index:2"><a href="offline-manager.html" style="color:#fff;font-weight:800;text-decoration:underline" data-bw="off">📶 Учиться без интернета: сохранить уроки на устройство</a></p>
 
   <section class="beyond" aria-labelledby="beyond-h">
     <h3 class="beyond-h" id="beyond-h" data-bw="h"></h3>
@@ -200,6 +200,10 @@
     t2:{ru:'Старшая школа',kz:'Жоғары мектеп',en:'High school',fr:'Lycée',de:'Oberstufe',tg:'Синфҳои болоӣ',zh:'高中',uz:'Yuqori maktab'},
     n2:{ru:'Подготовка к ЕНТ · 9–11 классы',kz:'ҰБТ-ға дайындық · 9–11 сыныптар',en:'Exam prep · Grades 9–11',fr:'Préparation à l’examen · classes 9–11',de:'Prüfungsvorbereitung · Klassen 9–11',tg:'Омодагӣ ба ЕНТ · синфҳои 9–11',zh:'考试备考 · 9–11 年级',uz:'Imtihonga tayyorgarlik · 9–11-sinflar'},
     d2:{ru:'Пробные тесты с таймером, разбор ошибок, цель по баллам',kz:'Таймерлі сынақ тесттер, қателерді талдау, балл мақсаты',en:'Timed mock tests, mistake review, score target',fr:'Tests blancs chronométrés, analyse des erreurs, objectif de points',de:'Probetests mit Zeitlimit, Fehleranalyse, Punkteziel',tg:'Санҷишҳои озмоишӣ бо таймер, таҳлили хатоҳо, ҳадафи холҳо',zh:'限时模拟测试、错题分析、分数目标',uz:'Vaqt o‘lchagichli sinov testlari, xatolar tahlili, ball maqsadi'},
+    lgt:{ru:'Задачи на логику',kz:'Логика есептері',en:'Logic puzzles',fr:'Énigmes de logique',de:'Logikaufgaben',tg:'Масъалаҳои мантиқӣ',zh:'逻辑题',uz:'Mantiq masalalari'},
+    lgd:{ru:'Для каждого класса, от лёгких к сложным',kz:'Әр сынып үшін, оңайдан қиынға қарай',en:'For every grade, from easy to hard',fr:'Pour chaque classe, du facile au difficile',de:'Für jede Klasse, von leicht bis schwer',tg:'Барои ҳар синф, аз осон ба душвор',zh:'每个年级都有，由易到难',uz:'Har bir sinf uchun, osondan qiyinga'},
+    lgg:{ru:'Решать →',kz:'Шешу →',en:'Solve →',fr:'Résoudre →',de:'Lösen →',tg:'Ҳал кардан →',zh:'去解题 →',uz:'Yechish →'},
+    off:{ru:'📶 Учиться без интернета: сохранить уроки на устройство',kz:'📶 Интернетсіз оқу: сабақтарды құрылғыға сақтау',en:'📶 Learn offline: save lessons on your device',fr:'📶 Apprendre hors ligne : enregistrer les leçons sur l’appareil',de:'📶 Offline lernen: Lektionen auf dem Gerät speichern',tg:'📶 Бе интернет омӯхтан: дарсҳоро дар дастгоҳ нигоҳ доред',zh:'📶 离线学习：把课程保存到设备',uz:'📶 Internetsiz o‘qish: darslarni qurilmaga saqlash'},
     go:{ru:'Открыть макет →',kz:'Макетті ашу →',en:'Open preview →',fr:'Ouvrir l’aperçu →',de:'Vorschau öffnen →',tg:'Кушодани макет →',zh:'打开预览 →',uz:'Maketni ochish →'}
   };
   function beyond(lang){ if(!BW.h[lang]) lang='ru'; $$('[data-bw]').forEach(function(e){ e.textContent=BW[e.getAttribute('data-bw')][lang]; }); }
