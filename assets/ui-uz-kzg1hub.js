@@ -1,0 +1,1 @@
+UI_I18N_REG("uz",{ex:{"мектеп":"maktab","бас":"bosh","алға":"oldinga","ана":"ona","жану":"yonish","тіл":"til","кесте":"kashta","жануарлар":"hayvonlar","← Сынып таңдауға":"← Sinf tanlashga","су":"suv","Б":"Б","ақ":"oq","сынып":"sinf","Арал":"Orol","түсте":"tush paytida","тер":"ter","түс":"rang","отбасы":"oila","Ағылшын тілі":"Inglizcha"}});

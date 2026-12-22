@@ -85,6 +85,35 @@
     [/\/grades\/grade-4(?:-kaz)?\//, 'g4'],
     [/\/(?:privacy\.html|gift\/)/, 'root'],
     /*CRB*/
+    [/\/grades\/grade-[12]-kaz\//, 'kzbtn'],
+    /* казахский отдел 1–2 классов: казахский текст -> иностранные языки (assets/ui-<язык>-kzg*.js) */
+    [/\/grades\/grade-1-kaz\/alippe\//, 'kzg1alippe'],
+    [/\/grades\/grade-1-kaz\/anatili\//, 'kzg1anatili'],
+    [/\/grades\/grade-1-kaz\/digital\//, 'kzg1digital'],
+    [/\/grades\/grade-1-kaz\/english\//, 'kzg1english'],
+    [/\/grades\/grade-1-kaz\/estestvo\//, 'kzg1estestvo'],
+    [/\/grades\/grade-1-kaz\/fizra\//, 'kzg1fizra'],
+    [/\/grades\/grade-1-kaz\/(?:index\.html)?$/, 'kzg1hub'],
+    [/\/grades\/grade-1-kaz\/izo\//, 'kzg1izo'],
+    [/\/grades\/grade-1-kaz\/matematika\//, 'kzg1matematika'],
+    [/\/grades\/grade-1-kaz\/muzyka\//, 'kzg1muzyka'],
+    [/\/grades\/grade-1-kaz\/poznanie\//, 'kzg1poznanie'],
+    [/\/grades\/grade-1-kaz\/rusyaz\//, 'kzg1rusyaz'],
+    [/\/grades\/grade-1-kaz\/trud\//, 'kzg1trud'],
+    [/\/grades\/grade-2-kaz\/adebiet\//, 'kzg2adebiet'],
+    [/\/grades\/grade-2-kaz\/anatili\//, 'kzg2anatili'],
+    [/\/grades\/grade-2-kaz\/digital\//, 'kzg2digital'],
+    [/\/grades\/grade-2-kaz\/english\//, 'kzg2english'],
+    [/\/grades\/grade-2-kaz\/estestvo\//, 'kzg2estestvo'],
+    [/\/grades\/grade-2-kaz\/fizra\//, 'kzg2fizra'],
+    [/\/grades\/grade-2-kaz\/(?:index\.html)?$/, 'kzg2hub'],
+    [/\/grades\/grade-2-kaz\/izo\//, 'kzg2izo'],
+    [/\/grades\/grade-2-kaz\/math\//, 'kzg2math'],
+    [/\/grades\/grade-2-kaz\/muzyka\//, 'kzg2muzyka'],
+    [/\/grades\/grade-2-kaz\/poznanie\//, 'kzg2poznanie'],
+    [/\/grades\/grade-2-kaz\/rusyaz\//, 'kzg2rusyaz'],
+    [/\/grades\/grade-2-kaz\/samopoznanie\//, 'kzg2samopoznanie'],
+    [/\/grades\/grade-2-kaz\/trud\//, 'kzg2trud'],
     [/\/grades\/grade-[12]\//, 'sl'],
     [/\/grades\/grade-1\/estestvo\/estestvo-course\.html$/, 'crestestvog1'],
     [/\/grades\/grade-1\/math\/addition-course\.html$/, 'cradditiong1'],
@@ -151,6 +180,8 @@
      Добавили новый файл пакета — впишите его сюда. */
   var G2ALL = ['g2', 'g2m', 'g2fizra', 'g2izo', 'g2muzyka', 'g2trud', 'g2estestvo', 'g2digital', 'g2poznanie', 'g2math', 'g2samo', 'g2eng'];
   var AVAIL = { kz: ['g1', 'g1b', 'g1eng', 'g4', 'root', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g4eng', 'g4fiz', 'g4mus', 'g4trud', 'g4izo', 'g4dig', 'g4est', 'g4poz', 'g4math', 'g4mq1', 'g4mq2', 'g4mq3', 'g4mq4', 'g4mqx', 'pz2eng', 'crsui'].concat(G2ALL), uz: ['g1', 'kd1', 'kd2', 'g2x', 'g4', 'root', 'g2', 'g2izo', 'g2trud', 'g2fizra', 'g2muzyka', 'g2poznanie', 'g2math', 'g2m', 'g2eng', 'g2estestvo', 'g2samo', 'g2digital', 'kdx', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'crsui', 'pz2eng', 'g3mx', 'gapq', 'gapr'], tg: ['g1', 'kd1', 'kd2', 'g2x', 'g4', 'root', 'g2', 'g2izo', 'g2trud', 'g2fizra', 'g2muzyka', 'g2math', 'g2m', 'g2eng', 'g2estestvo', 'g2poznanie', 'g2samo', 'g2digital', 'kdx', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'g3mx', 'crsui', 'pz2eng', 'gap', 'gapq', 'gapr'], en: ['g1', 'g1b', 'kd1', 'kd2', 'kdx', 'g4', 'root', 'g2', 'g2m', 'g2fizra', 'g2izo', 'g2trud', 'g2estestvo', 'g2poznanie', 'g2math', 'g2digital', 'g2samo', 'g2eng', 'g2muzyka', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'crsui', 'pz2eng', 'g3mx', 'gapq', 'gapr'], zh: ['g1', 'kd1', 'kd2', 'g2x', 'kdx', 'g4', 'root', 'g2poznanie', 'g2', 'g2math', 'g2m', 'g2izo', 'g2trud', 'g2muzyka', 'g2fizra', 'g2estestvo', 'g2digital', 'g2samo', 'g2eng', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'crsui', 'pz2eng', 'g3mx', 'gapq', 'gapr', 'gapw'], ug: ['g1', 'kd1', 'kd2', 'g2x', 'kdx', 'g4', 'root', 'g2', 'g2gap', 'g2izo', 'g2trud', 'g2fizra', 'g2muzyka', 'g2poznanie', 'g2math', 'g2m', 'g2eng', 'g2estestvo', 'g2samo', 'g2digital', 'g3mx', 'g3math', 'g3eng', 'g3est', 'g3poz', 'g3dig', 'g3trud', 'g3mus', 'g3izo', 'g3fiz', 'g3samo', 'crsui', 'pz2eng', 'gapq', 'gapr'], fr: ['g1', 'kd1', 'kd2', 'g2x', 'kdx', 'g4', 'root', 'g2', 'g2izo', 'g2trud', 'g2fizra', 'g2muzyka', 'g2poznanie', 'g2math', 'g2m', 'g2eng', 'g2estestvo', 'g2samo', 'g2digital', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'crsui', 'pz2eng', 'g3mx', 'gapq', 'gapr'], de: ['g1', 'kd1', 'kd2', 'g2x', 'kdx', 'root', 'g2', 'g2izo', 'g2trud', 'g2fizra', 'g2poznanie', 'g2muzyka', 'g2math', 'g2m', 'g2eng', 'g2estestvo', 'g2samo', 'g2digital', 'g3est', 'g3poz', 'g3izo', 'g3mus', 'g3trud', 'g3fiz', 'g3dig', 'g3math', 'g3eng', 'g3samo', 'crsui', 'pz2eng', 'g3mx', 'gapq', 'gapr'] };
+  var KZPK = {"en": ["g1alippe", "g1anatili", "g1digital", "g1english", "g1estestvo", "g1fizra", "g1hub", "g1izo", "g1matematika", "g1muzyka", "g1poznanie", "g1rusyaz", "g1trud", "g2adebiet", "g2anatili", "g2digital", "g2english", "g2estestvo", "g2fizra", "g2hub", "g2izo", "g2math", "g2muzyka", "g2poznanie", "g2rusyaz", "g2samopoznanie", "g2trud"], "uz": ["g1alippe", "g1anatili", "g1digital", "g1english", "g1estestvo", "g1fizra", "g1hub", "g1izo", "g1matematika", "g1muzyka", "g1poznanie", "g1rusyaz", "g1trud", "g2adebiet", "g2anatili", "g2digital", "g2english", "g2estestvo", "g2fizra", "g2hub", "g2izo", "g2math", "g2muzyka", "g2poznanie", "g2rusyaz", "g2samopoznanie", "g2trud"], "zh": ["g1alippe", "g1anatili", "g1digital", "g1english", "g1estestvo", "g1fizra", "g1hub", "g1izo", "g1matematika", "g1muzyka", "g1poznanie", "g1rusyaz", "g1trud", "g2adebiet", "g2anatili", "g2digital", "g2english", "g2estestvo", "g2fizra", "g2hub", "g2izo", "g2math", "g2muzyka", "g2poznanie", "g2rusyaz", "g2samopoznanie", "g2trud"], "fr": ["g1alippe", "g1anatili", "g1digital", "g1english", "g1estestvo", "g1fizra", "g1hub", "g1izo", "g1matematika", "g1muzyka", "g1poznanie", "g1rusyaz", "g1trud", "g2adebiet", "g2anatili", "g2digital", "g2english", "g2estestvo", "g2fizra", "g2hub", "g2izo", "g2math", "g2muzyka", "g2poznanie", "g2rusyaz", "g2samopoznanie", "g2trud"], "de": ["g1alippe", "g1anatili", "g1digital", "g1english", "g1estestvo", "g1fizra", "g1hub", "g1izo", "g1matematika", "g1muzyka", "g1poznanie", "g1rusyaz", "g1trud", "g2adebiet", "g2anatili", "g2digital", "g2english", "g2estestvo", "g2fizra", "g2hub", "g2izo", "g2math", "g2muzyka", "g2poznanie", "g2rusyaz", "g2samopoznanie", "g2trud"]};
+  Object.keys(KZPK).forEach(function(l){ if (AVAIL[l]) KZPK[l].forEach(function(n){ AVAIL[l].push('kz' + n); }); AVAIL[l].push('kzbtn'); });
   ['uz', 'fr', 'de', 'en', 'zh', 'tg', 'ug'].forEach(function(l){ if (AVAIL[l]) AVAIL[l].push('g3fix'); });
   ['kz', 'uz', 'fr', 'de', 'en', 'zh', 'tg', 'ug'].forEach(function(l){ if (AVAIL[l]) AVAIL[l].push('g1gapa'); });
   ['kz', 'uz', 'fr', 'de', 'en', 'zh', 'tg', 'ug'].forEach(function(l){ if (AVAIL[l]) AVAIL[l].push('g1gapb'); });

@@ -267,7 +267,7 @@
   if(window.Barsik){ try{ Barsik.mount(document.getElementById('hubBs'),{grade:C.grade||1,track:true}); }catch(e){} }
 
   document.addEventListener('DOMContentLoaded',function(){
-    applyLang((C.lang && C.lang!=='ru') ? C.lang : (savedLang()||'ru'));   /* казахский хаб — по-казахски, русский — на запомненном языке */
+    var _sv=savedLang(); applyLang((C.lang && C.lang!=='ru') ? (_sv && ['en','uz','zh','fr','de'].indexOf(_sv)>=0 ? _sv : C.lang) : (_sv||'ru'));   /* казахский хаб — по-казахски, русский — на запомненном языке */
     syncQuest();
     fillProgress();
   });

@@ -1,0 +1,1 @@
+UI_I18N_REG("en",{ex:{"мектеп":"school","бас":"bass","алға":"forward","ана":"mother","жану":"burning","тіл":"tongue","кесте":"embroidery","жануарлар":"animals","← Сынып таңдауға":"← Back to grade selection","су":"water","Б":"Б","ақ":"white","сынып":"class","Арал":"Aral","түсте":"at noon","тер":"sweat","түс":"colour","отбасы":"family","Ағылшын тілі":"English"}});
