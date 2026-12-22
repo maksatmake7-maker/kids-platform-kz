@@ -26,7 +26,7 @@
     en: { zone: '🎮 Fun zone', sub: 'Rest after lessons', g: [['🎬','Be a director','Make your own cartoons','rezhisser/index.html','#B79CFF'],['🎲','Tycoon','A trip around Kazakhstan','magnat/index.html','#FFB74D']] }
   };
   function gl(){ var l = lang(); if (G[l]) return G[l]; if (l === 'de' || l === 'fr' || l === 'zh') return G.en; return G.ru; }
-  function lang(){ try { var s = localStorage.getItem('bilim_lang_v1'); if (s && T[s]) return s; } catch(e){} return 'ru'; }
+  function lang(){ var c = document.documentElement.getAttribute('data-current'); if (c && T[c]) return c; try { var s = localStorage.getItem('bilim_lang_v1'); if (s && T[s]) return s; } catch(e){} return 'ru'; }
   function tx(k){ return (T[lang()] || T.ru)[k] || T.ru[k]; }
 
   var CSS = '' +
