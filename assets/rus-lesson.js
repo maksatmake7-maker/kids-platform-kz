@@ -1,5 +1,7 @@
 /* Движок уроков «нового формата»: видео-лекция → практика → проверка освоения → отчёт.
    Урок = описание (spec), см. grades/grade-4/russian/lessons/*.js */
+/* слой перевода интерфейса на иностранные языки: пока только для казахского отдела 1–2 классов */
+(function(){try{if(!/\/grade-[12]-kaz\//.test(location.pathname))return;var me=document.currentScript;if(!me||!me.src)return;var s=document.createElement('script');s.src=me.src.replace(/rus-lesson\.js.*$/,'ui-i18n.js');s.async=true;document.head.appendChild(s)}catch(e){}})();
 (function(){
 "use strict";
 function $(id){return document.getElementById(id)}
